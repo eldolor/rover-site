@@ -23,3 +23,16 @@ claims or sessions from it.
    they record; the article page states that date. Do not "update" an old
    entry's claims; write a new entry.
 7. **Check pages at phone width (390 px)** before asking for review.
+
+## Decisions (the owner, 2026-12-06)
+
+* **Build story:** told publicly, with real numbers from the main repo
+  (plan sections, the parallel-session rules, the review gate, code size).
+* **Hosting:** this repo becomes public at launch and is served by free
+  GitHub Pages at eldolor.github.io/rover-site. No custom domain for now.
+* **Launch:** soon, once the owner has reviewed the draft, ahead of the
+  real-robot video; the robot-video launch comes later on the same site.
+* **Notebook:** every Rover-related artifact may be converted; the owner
+  approves each before launch. Personal artifacts are never used.
+* **Household objects** from recorded walks (a teal bin, a laundry basket)
+  may be named; frames and maps of the home are never published.
