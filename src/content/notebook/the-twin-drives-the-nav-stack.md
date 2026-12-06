@@ -1,0 +1,172 @@
+---
+title: "The Twin Drives the Nav Stack"
+description: "Adopting ROS 2 without giving up the digital twin: nav2, slam_toolbox and ros2_control run against the simulator, and hardware day becomes a plugin swap."
+date: 2026-09-25
+tags: [ros2, simulator, build-plan]
+sourceArtifact: "84171205-caed-458f-a509-aa1b0a72ac67"
+---
+
+*Build plan, revised 25 September 2026. It supersedes the four-track plan of 24 September. Nothing was ordered when this was written.*
+
+Adopting ROS 2 without giving up the digital twin. The whole stack (nav2, slam_toolbox, ros2_control, TF) runs against the grid world on a laptop, and hardware day becomes a plugin swap.
+
+## The mechanism
+
+### One contract, two plugins
+
+`hardware_interface::SystemInterface` is `RobotInterface` by another name: `read()` pulls state, `write()` pushes commands, and **nothing requires the hardware to be real**. Write two implementations of it and everything above the line is identical in both cases.
+
+No Gazebo. The simulator you already have (`GridWorld`, `MockRobot`, `MockWorld`'s 360-ray ring) becomes the robot ROS drives. A second simulator would be a second thing to disagree with the first.
+
+```text
+                 the twin, on a phone
+         (map · pose · goal · D-pad · error)
+                          │ HTTP
+┌─ one container: the only place rclpy exists ───────────────────────────────┐
+│ bridge node                                                                │
+│   GET /world/pose · /world/map · /world/truth                              │
+│   POST /nav/goal · /cmd · GET /nav/status                                  │
+│                                                                            │
+│ nav2 ──> twist_mux ──────────> collision_monitor ───> ros2_control         │
+│ (plan ·   (M4's order,          (M3's veto,            (diff_drive)        │
+│  control · as config)            standard)                                 │
+│  recover)                                                                  │
+│                                                                            │
+│ slam_toolbox            robot_state_publisher       robot_localization     │
+│ (/map · map→odom TF)    (URDF · base_link ·         (EKF: wheel            │
+│                          laser · pan)                odometry + IMU)       │
+│                                                                            │
+│ ══ hardware_interface::SystemInterface: read() / write(): THE SEAM ══════  │
+│ picar_sim_hardware                    │ picar_hardware                     │
+└──────────│────────────────────────────┴──────────│─────────────────────────┘
+           │ HTTP                                  │ USB JSON
+           ▼                                       ▼
+robot/server.py, mode: sim                the real robot
+  GET /wheels · POST /wheels:               ESP32: velocity PID, encoders,
+    rad/s, encoder counts                     IMU, deadman
+  GET /world/scan: MockWorld's              RPLidar C1: sllidar_ros2
+    360-ray ring                              publishes /scan
+  GET /world/truth: the pose SLAM           no ground truth exists here
+    is graded against
+TODAY: laptop only, no purchase           HARDWARE DAY: swap one plugin
+```
+
+**Everything above the seam is written once and never changes.** The left column is what you build now, on a laptop; the right is what replaces it when the boards arrive. The asymmetry at the bottom is the point: the simulator can publish the true pose, so `slam_toolbox` can be *graded*. A real living room cannot do that.
+
+## Why this is better, not merely equal
+
+### The sim knows the answer
+
+On hardware you can watch SLAM produce a map and judge whether it looks like your house. You cannot measure its error, because nothing in the room knows where the robot actually is.
+
+`GridWorld` does. So the twin can draw **the estimated pose against the true pose**, plot the error, and show it collapsing at the moment a loop closes. Feed the odometry an opt-in drift model (exactly the pattern `sim/sensors.py` already uses for the distance sensor) and loop closure has something to close.
+
+That turns the map view from a picture into an instrument, and it makes every nav2 parameter tunable against a number instead of an impression.
+
+| Question | On hardware | In the twin |
+|---|---|---|
+| Is the map right? | Looks about right | **Error in metres, per frame** |
+| Did the loop close? | The map stopped looking doubled | **The pose jumped and error fell to X** |
+| Is the TF tree correct? | Things drive oddly | **Estimated and true disagree by a fixed offset** |
+| Does the controller flicker? | It looks jittery | **Median command run-length, P25's metric** |
+| Does recovery work? | Block it and see | Block it and see, plus a repeatable scenario |
+| Does the lidar survive glass? | **Only here** | No. A raycaster is geometrically perfect |
+
+## The plan
+
+### Ten phases, nine of them on a laptop
+
+R0–R7 need no purchase. Each ships something to press, per §7. This supersedes the earlier four-track version, which assumed Track D could only be watched on hardware.
+
+### Make the simulator continuous (no ROS yet)
+
+**R0. Continuous pose and differential-drive kinematics.** This is C2 and 1.14's continuous motion, merged, and it is the one phase everything else waits on. `sim/grid_world.py` currently holds `robot_x: int`, `robot_y: int` and a four-value `Heading` enum. nav2 cannot drive that.
+
+- `GridWorld` gains a float pose: `x`, `y`, `theta` in radians
+- `MockRobot` takes **left and right wheel angular velocities** and integrates the diff-drive model over `dt`, using `sim.realtime` (S4, already built)
+- Encoder counts fall out of that integration, so `get_odometry()` reports what the real board will
+- Continuous collision against wall cells: `renderer.cast_ray()` already does the geometry
+
+Taking *wheel* velocities rather than a twist is deliberate: it puts `diff_drive_controller`'s kinematics under test with the same track-width and wheel-radius parameters that will ship.
+
+> **Watch this:** Drive the D-pad in the Sim tab. The robot rotates through angles that are not multiples of 90°, the FPV and depth strip track smoothly, and a move genuinely occupies its duration.
+
+**R1. P25's A/B, finally runnable.** `brain/goal_pose.py` is built, unit-tested and default OFF because the comparison had nowhere to run: the sim turned in 90° quanta against a 10° centre band, so every turn overshot and flipped the error's sign. R0 removes that. Wire it into `brain/tiered.py`, add median-run-length and immediate-reversal metrics to `control/walk_eval.py`, run the A/B.
+
+Do this *before* ROS, so you have a baseline number for the flickering controller. R6 will beat it, and you will be able to say by how much.
+
+> **Watch this:** The run-length metric rises above 1.0 and the log stops alternating LEFT/RIGHT on a stationary target.
+
+**R2. Three routes, so the sim can be a robot to ROS.**
+
+- `GET /wheels` / `POST /wheels`: per-wheel position and velocity, the shape `read()` and `write()` want
+- `GET /world/scan`: `MockWorld` already casts **360 rays, one per degree**; this publishes the ranges rather than only the cells they marked
+- `GET /world/truth`: the true pose, **sim-only and named so**. The hardware backend must return "unavailable", never a plausible guess
+
+> **Watch this:** A new "ground truth" ghost on the twin's map beside the robot. Identical today, which is exactly what makes it useful once SLAM is the one drawing the robot.
+
+### ROS, against the simulator (Docker on the laptop, still no purchase)
+
+**R3. The URDF and the TF tree.** `base_link`, two wheel joints, `laser`, and `camera_link` as the child of a **revolute pan joint**: the ST3215. Track width and wheel radius as parameters; the chassis measurement gets a placeholder and a TODO that bring-up resolves.
+
+Two things this buys immediately. §900's 11–14 cm sensor-to-bumper offset (a term the collar has never had) becomes a transform rather than a constant. And every bearing computation composes through the pan joint automatically, which is the general form of what `goal_pose.py` does by hand.
+
+> **Watch this:** The frames drawn on the twin's map view (where the laser is, where the camera is pointing) swinging as you pan the servo.
+
+**R4. `picar_sim_hardware`: ros2_control drives the grid world.** The plugin, plus `diff_drive_controller`, `joint_state_broadcaster`, `twist_mux` configured with `AGENT-HARNESS.md` §4.1's order (`stop > manual D-pad > remote mission > local brain`), and a `sim_scan_node` republishing `GET /world/scan` as `sensor_msgs/LaserScan`.
+
+From here there is **exactly one writer to the wheels**, and M4's decision survives as priorities rather than as branching in `robot/server.py`.
+
+> **Watch this:** The twin's D-pad drives the robot through the entire ROS chain: same picture, different plumbing. Then start a mission and grab the pad: it still ends `preempted`, the log still names `twin-dpad`, and authority still lapses on silence.
+
+**R5. `slam_toolbox`, and the error readout that grades it.** SLAM in mapping mode over the simulated scans. The bridge serves `GET /world/pose` and `GET /world/map` from `slam_toolbox` instead of `MockWorld`: the routes the twin already consumes, which is N1's wall doing its job.
+
+Then add the opt-in odometry drift model (`sim.odom_drift`, following `sim/sensors.py`'s pattern: per-wheel scale and slip error, default off). Without drift there is nothing for loop closure to correct.
+
+> **Watch this:** The map view's new **"map source: sim / slam"** toggle, the ground-truth ghost beside the estimated robot, and a live error number. Drive a lap: watch the error grow, then **watch the pose jump and the error collapse** when the loop closes. This is the observation hardware cannot give you.
+
+**R6. nav2 and `collision_monitor`.** Costmaps, global planner, local controller, recovery behaviours, and `nav2_collision_monitor` between the mux and the base, reading `/scan` directly, with the footprint term the hand-written collar never had. `robot/safety.py` is **not deleted**: it keeps the teleop and vision-policy paths.
+
+Then run R1's metric against nav2's controller. A DWB or MPPI planner scores trajectories with continuity in the cost function; it should not flicker. **That comparison is a number, and R1 is its baseline.**
+
+> **Watch this:** Tap a goal on the twin's map; the planned path draws; the robot follows it. Drop a wall in front of it and watch recovery fire. Then read the run-length metric against R1's.
+
+**R7. The fake ESP32, and the real plugin against it.** A simulated serial peer on a pty speaking `HARDWARE-BOM.md` §4.2's real protocol: `T=1/11/13/126/130/131/136` and the `1001`/`1002` feedback frames. `PLAN-onboard-perception.md` C3 names this as the reason the ESP32 deadman cannot be drilled: *"nothing in this repo simulates a serial peer."*
+
+`picar_hardware` is then written and tested against it, before the board exists. It also falsifies the belief §4.2 marks unverified, that the heartbeat stops the motors.
+
+> **Watch this:** A drill in the twin's picker that severs the serial link mid-mission. The fake board's heartbeat expires and reports motors stopped, with the watchdog readout staying quiet, which is the point.
+
+### Hardware
+
+**R8. Order and bring up.** `JETSON-BOM.md` as priced, plus the **latching emergency stop in the motor rail** that 1.16 #19 flags as absent from every bill, and a decision on pack capacity. `HARDWARE-BOM.md` §5 order, unchanged: firmware check on the 19 V adapter never the battery, JetPack, Wi-Fi, camera, motor pin order, encoder sign, then the three firmware constants that are wrong for this chassis and the track width the URDF is waiting for.
+
+> **Watch this:** The twin's D-pad moving real wheels, and the e-stop killing them mid-move with the software none the wiser.
+
+**R9. Swap the plugin; validate the lidar; re-run everything.** `picar_sim_hardware` → `picar_hardware`, and `sim_scan_node` → `sllidar_ros2`. **Nothing above the seam changes.** Then N5's real work, which no simulator can do: sanity-check scans in the actual house against glass, mirrors, dark matte and mounting vibration, and re-read P7e here.
+
+What you are testing on hardware day is *physics*: lidar returns, wheel slip, CPU contention, the serial link. The logic, the frames, the parameters and the behaviour were all settled at a desk.
+
+> **Watch this:** The same map view, the same goal-tap, the same recovery, now in a real room. Drive at glass and watch what the ring does; that readout *is* the validation.
+
+## Honest residue
+
+### What the twin still cannot tell you
+
+Five things, and they are all physical. Each one is a hardware-day item rather than a gap in this plan.
+
+| Unknown | Why the sim can't | Where it lands |
+|---|---|---|
+| Lidar on glass, mirrors, dark matte | A raycaster always returns the geometric answer | R9 / N5 |
+| Mounting vibration | No mechanical model | R9 / N5 |
+| CPU contention | A laptop is not 6 A78AE cores at 25 W | R9, plus P7b's preprocessing work |
+| Wheel slip magnitude | You can model slip; the real coefficient is unknown | R8 calibration |
+| Serial electrical reality | R7's pty tests the protocol, not the wire | R8 |
+
+> **One setup cost worth knowing up front**
+>
+> You are on macOS, so ROS 2 means Docker. Every node lives in one Linux container, which keeps DDS entirely container-internal: no multicast-across-Docker problems. The container reaches `robot/server.py` on the host through Docker's name for the host machine, and publishes the bridge's port back out to the twin.
+>
+> A useful consequence: **you never need RViz.** Getting X11 out of Docker on a Mac is the usual misery, and the twin is doing RViz's job, on a phone, which RViz cannot.
+
+*R0–R7: no purchase. R8–R9: hardware. Supersedes the four-track plan of 2026-09-24. Nothing ordered.*

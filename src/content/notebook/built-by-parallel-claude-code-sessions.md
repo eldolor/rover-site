@@ -1,0 +1,167 @@
+---
+title: "One Plan, Many Sessions: How Rover Was Built by Parallel Claude Code Sessions"
+description: "Rover's code was written by Claude Code sessions working in parallel from one written plan. The rules that kept them apart, and the collisions behind each."
+date: 2026-12-06
+tags: [claude-code, ai-agents, process]
+---
+
+Rover is an open-source robot that searches a house for an object. Its code was written by Claude Code sessions, often several at once, working from one written plan. One person, the owner, set the goals, made the calls only a person can make, and kept the hardware. This entry is about how that worked: the rules the sessions follow, the collisions behind each rule, and what still goes wrong.
+
+**Status, 2026-12-06:** 5,466 commits on `dev` in 103 days · 346 plan sections · 9,757 tests collected · the search works in the simulator · the real Rover has not finished a search yet.
+
+## TL;DR
+
+- **The plan is the coordination layer.** Every piece of work is a numbered section with its own file, its own branch and its own steps. Sessions pick steps from it; they do not talk to each other much.
+- **Almost every rule came from a collision.** Two sessions took the same number. Two edited the same safety file. Two worked the same step. A test run spoiled a timing measurement. Each incident produced a rule, and most rules are enforced by a tool or a test, not by memory.
+- **Review is two passes, and the gate warns before it blocks.** On six commits, one review found 17 of 18 real bugs, the other 15, and together all 18.
+- **Numbers are judged against bars written down before measuring.** 158 of the 346 section files record a criterion that failed or was not met. They stay recorded as failed.
+- **The cost limit is the weekly usage quota.** An orchestrator session paces its workers against it.
+
+## The project in numbers
+
+| What | Number | How it was counted |
+|---|---:|---|
+| Commits on `dev`, the integration branch | 5,466 | GitHub API, last page of a one-per-page commit list |
+| First commit | 2026-08-25 | the same API, last page |
+| Plan sections (one file each) | 346 | files in `docs/plans/ros-alignment/` |
+| Lines in those section files | 89,821 | `wc -l` |
+| Other plan files | 11 (15,789 lines) | `docs/plans/PLAN-*.md` |
+| Handoff notes between sessions | 106 | files in `docs/handoffs/` |
+| Tests | 9,757 | `pytest --collect-only` on 2026-12-06 |
+| Lines of code, all parts | about 159,400 | the README's `cloc` count of 2026-11-18 |
+| Tests compared with product code | about 1.4 times | the same count: 63,800 test lines, 44,400 product lines |
+
+The first commit carried 68 tests. The code counts exclude comments, blank lines and the Markdown documents.
+
+## What Rover is, briefly
+
+Rover is a Waveshare UGV Rover (a small skid-steer chassis with a lidar and cameras) carrying an NVIDIA Jetson board. The Jetson runs a robot server, a "brain" that decides where to go, and a container with ROS 2, the robotics framework that does mapping and path planning. A cloud vision model is called only when the on-board models are unsure.
+
+Development is simulation-first. A simulator drives the same API the hardware will, so a mission that succeeds in the simulator exercises the code path the car will use. Every search result quoted on this site is from the simulator unless it says otherwise.
+
+The simulator is what made parallel work possible: many sessions could run missions at once without sharing a robot.
+
+## One plan, many sessions
+
+In its first weeks the plan was one Markdown file. By early October it was about 5,000 lines, and every session appended its new section at the same line, so every pair of sessions had a merge conflict.
+
+So the plan was split. Each section is now its own file, numbered `3.N`. A section has a `## Steps` table: each step names what it needs first, whether it waits on the owner or the robot, which files it will touch, and whether it is open or done. A small tool, `tools/plan_section.py`, does the bookkeeping:
+
+- `new` reserves the next section number and creates its branch and worktree (a second checkout of the repository in its own folder, sharing one history).
+- `env` gives each section its own network ports, container and image tag.
+- `board` lists open steps and who holds them; `claim` reserves one.
+- `overlap` lists files another branch is also changing.
+- `reviewed` records a review; `ready` runs the suite and records a pass.
+
+The rules that sit on top of the tool are in one document, `PARALLEL-SESSIONS.md`. It has 13 numbered rules. Most end with a *Why* paragraph naming the incident that caused it.
+
+## Collisions, and the rules they produced
+
+| What went wrong | The rule that followed |
+|---|---|
+| Every session edited the same 5,000-line plan file | One file per section |
+| Two sessions both wrote a section 3.42 (2026-10-06/07) | The number is reserved by creating the branch at once; git refuses a duplicate branch name |
+| One branch's status text was stale the moment another merged | Shared status files are edited only at merge |
+| Two ROS containers on one network domain crossed messages; 8 of 13 tests failed | Each section gets its own ports, domain, container and image |
+| The safety file changed on two branches at once (2026-10-06/07) | Check `overlap` before editing a shared file |
+| A session asked "what is next?" had to guess who was working from commit times (2026-10-12) | Steps are claimed before work starts |
+| Two sessions worked the same step on 2026-11-01 | Claims live on the shared remote, not on one machine |
+| One session's test run overlapped another's timed run (2026-10-31) | A lock: timed runs alone, other heavy work together |
+| Nine stale branches had piled up by 2026-10-15, six already merged | Delete your branch once its work is merged |
+
+The early collisions were about files. The later ones were about things git does not protect: a network domain, a CPU, a board on the desk.
+
+## Claim first, on the remote
+
+The first claim system (section 3.75) wrote a claim file into the repository's shared `.git` folder. Every worktree on one machine could see it. Sessions on other machines, including cloud sessions, could not.
+
+On 2026-11-01 that gap showed. Two sessions worked the same step. One held a claim only its own machine could see; the other worked from an old copy of the plan. Nothing on the shared remote showed the step was taken. The same day, a `release` command run in one session dropped four other sessions' claims, because a claim's owner was identified by the local process, and several sessions shared it.
+
+The fix (section 3.139) makes a claim a branch on the remote, named `claim/<step>`. The tool pushes it with a "create only" condition, so if two sessions race, the git server accepts exactly one push and refuses the other. The refused session stops and reports; it never works around the refusal. Ownership moved from the process to the session. A claim from another machine is never freed automatically. After 24 hours with no activity the board marks it as possibly stale, and only the owner may free it.
+
+Hooks, scripts that run before a commit, an edit or a push, back this up. They refuse a commit without a claim, an edit inside another session's step, and a push that touches another session's claimed files.
+
+One honest limit: all of this is advisory. A claim identifies sessions; it does not authenticate them. A session that poses as another breaks the rule, and nothing technical stops it.
+
+## Review: two passes, warn before blocking
+
+Every code change gets a `/code-review` pass before it is committed or merged. A change is called risky if it touches certain areas: a loop that can be stopped while calls are in flight, anything that writes recorded data, the safety or motion path, retries and paid cloud calls, or cloud infrastructure. Risky changes also get a second, independent bug pass, adapted from an open-source review rubric.
+
+Why two? The project measured it. On six commits, with each finding judged against the code:
+
+- There were 18 real bugs.
+- `/code-review` found 17, in 52 findings; 81% of its findings held up.
+- The bug pass found 15, in 32 findings; 91% held up. It caught the one bug the first missed, which had shipped.
+- Together they found all 18.
+
+A finding only one reviewer raised is treated as a claim to check, not an order. A third pass, on code quality, was tried and dropped: it found no bug the others missed, and about half its unique findings did not hold up.
+
+The review rule became a gate on 2026-10-09, after a session pushed three commits with no review. The owner chose to warn first and block only if warnings were ignored. Today the push gate prints a warning for any code commit with no recorded review, and never blocks on it. Review records are keyed to each commit's change rather than its hash, so they survive a rebase.
+
+The test gate was also cut down. It first ran the full suite, about 40 minutes, on every push, and every rebase started it over. Now a push runs a fast tier in parallel, and the slow sweeps and browser tests run nightly.
+
+## Locks: why a measurement needs the machine alone
+
+Many of Rover's acceptance bars are timing numbers: late ticks in the 20 Hz wheel loop, skew in a lidar scan, how smoothly the planner drives. Those numbers are only valid on a machine doing nothing else.
+
+On 2026-10-31 one session's test suite ran during another session's live simulator run. The machine's load sat above the project's validity bar for about three minutes, and the CPU clock dropped from about 4.0 GHz to about 3 GHz. The run had to be redone.
+
+The fix (section 3.128) is a readers-writer lock on one file. Timed work takes it exclusively and has the desktop to itself. Other heavy work (test suites, training, builds) takes it shared and runs side by side. A waiting exclusive job blocks new shared jobs, so a busy day cannot starve a measurement forever. The push gate takes the lock too: shared for its fast tier, then exclusive for about four minutes to run the tests whose verdict is a wall-clock number.
+
+The Jetson board has its own lock (section 3.93), held on the board itself. It ends by itself if its session dies, if its heartbeat stops for 90 seconds, or after 4 hours by default.
+
+The locks are still learning. On 2026-12-02 four test runs at once filled 15 GB of memory plus swap, and the operating system killed the Claude app. Now at most two run together, and test processes are the first thing killed when memory runs out.
+
+## Write the bar down first; a failure stays a failure
+
+The owner set the definition of done on 2026-09-25: use logs and data to decide. The project's working rules turn that into five points. Two of them carry most of the weight:
+
+1. **Write the metric and its threshold down before measuring**, in the plan section. A threshold chosen after seeing the numbers is a description, not a test.
+2. **A failed criterion is recorded as failed, not re-scoped.** An amendment to a criterion is written down before the run it affects.
+
+Measurements go through the same mission loop and safety layer the car uses, and the numbers are pinned in a test. Every stability metric is paired with a progress metric, because a robot that spins in place has very stable steering.
+
+This produces a lot of recorded failure, and that is the point. 158 of the 346 section files contain the words FAILED or NOT MET. One open example: automatic room labelling in the simulator names 46 of 90 rooms correctly against a bar of 95%. Several attempts to fix it are recorded, each with its own failed or met criteria, and none has been re-scoped to pass.
+
+For agents this matters more than for people. A coding agent is good at finding a framing in which the work looks done. A bar written down earlier removes that option.
+
+## The memory file has a budget
+
+Claude Code loads a project's `CLAUDE.md` into every session's context. It is the shared memory: what is built, what is open, and the rules. It tends to grow.
+
+On 2026-11-12 the owner noticed that a freshly cleared session already used 13% of its context window. So `CLAUDE.md` now has a budget, enforced by `tools/claude_md_budget.py`. Above 38,000 bytes a trim is due. Above 46,000 bytes the test suite fails. A weekly scheduled task does the trim, under a written procedure: move text, do not delete it; send finished work to a separate "merged state" file; copy the old version to an archive before cutting.
+
+On 2026-12-06 the file is 38,090 bytes and 619 lines, just over the soft limit, so this week's trim is due. Its own text says "Add a line, not a paragraph."
+
+## Tests written after a bug escaped
+
+On 2026-08-29 two bugs shipped in the phone interface and were found on a phone, not by the 283 Python tests that existed then. A model picker never filled in, and it rendered as a small arrow with no readable text. The second bug needs real layout at phone width to see, so the fix was browser tests in a real browser at a 390-pixel viewport. Both bugs were put back on purpose to confirm the new tests failed on them.
+
+That became a rule: when adding a UI test, re-introduce the bug and watch the test fail first. Another rule asks for a phone-size screenshot with any change to a page. One session of watching caught five defects that, at the time, 1,100 tests had not.
+
+## The orchestrator, and the weekly quota
+
+Later, the owner stopped starting each session by hand. An orchestrator is a Claude Code session running a project skill (a packaged set of instructions in `.claude/skills/orchestrate`). It reads the plan board, picks steps that can be claimed, starts a fresh worker session for each, checks their pushed work, and tells them when to push. It writes no feature code.
+
+Its main constraint is not the context window but the weekly usage quota. Some of what the skill records:
+
+- On 2026-11-15, four sessions used about 3% of the week's quota an hour.
+- On 2026-11-21, ten workers ran with no quota reading and hit the weekly limit.
+- So the orchestrator starts with two workers and adds one only when the week's use is at or under pace (percent used no more than the share of the week gone). At 85% of the week it starts no new worker.
+- A fresh session holds about 100,000 tokens before its first tool call: the system prompt, tools, `CLAUDE.md` and hooks. Every token read is re-read on every later turn. So the orchestrator reads on a budget, sends wide reading to subagents, and hands over to a fresh successor above about 200,000 tokens.
+- Reviewers run on a cheaper model to save quota.
+
+The orchestrator decides almost everything on the evidence and records each decision in the step's file. The owner keeps spending money, anything that needs hands on the robot, and a few overrides such as skipping the gate. Before changing a threshold or touching the safety path, the orchestrator asks a fresh reviewer session for a second opinion, giving it the evidence rather than its conclusion. Workers never ask the owner directly; their questions go to the orchestrator, and reach the owner one at a time, with a recommendation first.
+
+## What did not go well
+
+- **Rules accumulate.** `PARALLEL-SESSIONS.md` is 448 lines. Rule 6, on the push gate, is one very long paragraph. Each clause answers a real failure, but a new session has to read a lot before its first commit.
+- **Coordination costs quota.** Handoffs, board reads and review passes are paid for in tokens. The orchestrator's own notes estimate a handoff at about 1.3 million tokens of cached reads.
+- **Advisory controls depend on honesty.** Claims and allowances are not authentication. They keep cooperating sessions apart.
+- **The simulator is not the house.** All of this produced a search that works in the simulator. The real Rover is still in bring-up and has not finished a search.
+
+## Where the numbers come from
+
+Commits: the GitHub API on `dev`, read 2026-12-06. Plan, test and failure counts: a clone of `dev` on the same day. Code size: the README's `cloc` table. Review numbers: the project's bug-pass rubric. Quota figures: the orchestrator skill's records. Incidents: the *Why* paragraphs in `PARALLEL-SESSIONS.md` and the section files cited.
+
+The repository is public: [eldolor/physical-ai-rover](https://github.com/eldolor/physical-ai-rover).
