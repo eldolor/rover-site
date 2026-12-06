@@ -92,6 +92,11 @@ import { CHAPTERS } from '../chapters';
     <h2>What happens next</h2>
     <p class="prose">The first searches in a real home, on the real robot, on video. Until then, every search result on this site comes from the
       simulator. Follow along, or run it yourself today.</p>
+    <figure class="sim-clip">
+      <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"></video>
+      <figcaption class="dim small">Getting ready for real floors: the Rover's model meets a balance board in MuJoCo, a physics simulator.
+        A scripted test drive, not the real Rover. <a href={url('/notebook/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
+    </figure>
     <div class="ctas">
       <a class="btn primary" href={REPO}>Follow on GitHub</a>
       <a class="btn" href={url('/get-started/')}>Try it in five minutes</a>
@@ -104,6 +109,9 @@ import { CHAPTERS } from '../chapters';
   .lede { font-size: 1.15rem; max-width: 60ch; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 12px; }
   .small { font-size: 0.85rem; }
+  .sim-clip { margin: 20px 0 8px; max-width: 640px; }
+  .sim-clip video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .sim-clip figcaption { margin-top: 8px; }
   .phone { margin: 0; text-align: center; }
   .phone video { display: block; margin: 0 auto 8px; height: auto; background: var(--surface); width: min(300px, 100%); border-radius: 28px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-1); }
   @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } .phone video { width: min(240px, 70%); } }

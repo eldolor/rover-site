@@ -23,6 +23,14 @@ What we most need to practise is contact: what happens where wheels meet the wor
 * **Braking on slippery hardwood,** where the Rover slides further before it stops, and the safety code must start braking early enough.
 * **Things that move,** like a balance board whose deck rocks and rises when pushed while its base stays below where the lidar (the spinning laser on top that measures distance) can see.
 
+<div class="clips">
+<figure><video src="../../media/mujoco-edge.mp4" poster="../../media/mujoco-edge.jpg" controls muted playsinline preload="none"></video><figcaption>A 12 mm hard edge, like a mat lip.</figcaption></figure>
+<figure><video src="../../media/mujoco-board.mp4" poster="../../media/mujoco-board.jpg" controls muted playsinline preload="none"></video><figcaption>A balance board with a sloped edge.</figcaption></figure>
+<figure><video src="../../media/mujoco-chair-legs.mp4" poster="../../media/mujoco-chair-legs.jpg" controls muted playsinline preload="none"></video><figcaption>Four chair legs, where a robot can get wedged.</figcaption></figure>
+</div>
+
+*The Rover's model, built from the maker's design drawings, on scripted test drives in MuJoCo. These are physics simulations, not the real Rover and not searches.*
+
 ## Every engine failed the first round
 
 We started with ten engines and five practical gates: it runs on an ordinary computer, it can be driven from Python, it installs with one command, it has an open licence, and it has had a release in the past year. Four went through: MuJoCo, Drake, Genesis and Chrono, all free and widely used in robotics research.
