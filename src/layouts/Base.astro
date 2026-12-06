@@ -17,17 +17,11 @@ const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, 
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/how-it-works/', label: 'How it works' },
-  { href: '/notebook/built-by-parallel-claude-code-sessions/', label: 'How it was built' },
+  { href: '/how-it-was-built/', label: 'How it was built' },
   { href: '/notebook/', label: 'Notebook' },
   { href: '/get-started/', label: 'Try it' },
 ];
-const story = '/notebook/built-by-parallel-claude-code-sessions';
-const isActive = (href: string) => {
-  const h = href.replace(/\/$/, '');
-  if (href === '/') return path === '/';
-  if (h === '/notebook' && path.startsWith(story)) return false;
-  return path.startsWith(h);
-};
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
 ---
 <!doctype html>
 <html lang="en">

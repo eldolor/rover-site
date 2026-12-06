@@ -6,11 +6,11 @@ or say which article to drop or change. Any entry can be held back with
 
 ## 1. Read first (the pages people will land on)
 
-- [ ] **How it was built** (`built-by-parallel-claude-code-sessions`), the
-      LinkedIn page. Spot-checked against the repo: 5,466 commits, the 13%
-      context figure, the 5,000-line plan, the 2.8-3.2 GHz clock, the review
-      rubric's licence (MIT). It quotes the weekly-quota figures and says the
-      app was killed for memory on 2026-12-02. Is that OK to publish?
+- [ ] **How it was built** (`/how-it-was-built/`), the LinkedIn page:
+      rewritten 2026-12-06 as a short story (four ideas, cost, takeaways).
+      Its engineering detail is the notebook entry *The rules that keep
+      parallel Claude Code sessions apart*, which quotes the weekly-quota
+      figures and the app being killed for memory on 2026-12-02. OK to publish?
 - [ ] Home, How it works, Try it.
 
 ## 2. Privacy and judgement calls

@@ -1,9 +1,11 @@
 ---
-title: "One Plan, Many Sessions: How Rover Was Built by Parallel Claude Code Sessions"
-description: "Rover's code was written by Claude Code sessions working in parallel from one written plan. The rules that kept them apart, and the collisions behind each."
+title: "The rules that keep parallel Claude Code sessions apart"
+description: "The mechanics behind How it was built: the plan tool, claims, locks, the review gate and the incident behind each rule, with dates and numbers."
 date: 2026-12-06
 tags: [claude-code, ai-agents, process]
 ---
+
+*The engineering detail behind [How it was built](../../how-it-was-built/). Start there for the short version.*
 
 Rover is an open-source robot that searches a house for an object. Its code was written by Claude Code sessions, often several at once, working from one written plan. One person, the owner, set the goals, made the calls only a person can make, and kept the hardware. This entry is about how that worked: the rules the sessions follow, the collisions behind each rule, and what still goes wrong.
 
