@@ -1,0 +1,44 @@
+// The notebook's story, in reading order. Each chapter lists its entries
+// (notebook ids, i.e. file names without .md) in the order to read them.
+// An entry not listed here still builds, under "More from the notebook".
+export interface Chapter { n: number; title: string; intro: string; entries: string[] }
+
+export const CHAPTERS: Chapter[] = [
+  {
+    n: 1, title: 'Where it started',
+    intro: 'A small car with a camera, a question about whether it could find a backpack, and the first answers.',
+    entries: ['teaching-a-car-to-look', 'early-features', 'microduck-borrowings'],
+  },
+  {
+    n: 2, title: 'A brain small enough to carry',
+    intro: 'The robot has to see for itself. Which computer can ride on it, and which AI models are good enough, fast enough, on that computer?',
+    entries: ['edge-perception-bench', 'hailo-10h-pricing-notes', 'pi5-vs-jetson', 'qwen-vs-gemma-on-the-jetson', 'perception-on-the-car', 'which-vision-model'],
+  },
+  {
+    n: 3, title: 'Wiring it together',
+    intro: 'A phone, a brain, a robot body and a robotics framework have to talk to each other without any one of them being able to make the robot unsafe.',
+    entries: ['one-brain-three-links', 'the-twin-drives-the-nav-stack', 'ros2-for-rover', 'rover-steering-comparison'],
+  },
+  {
+    n: 4, title: 'Learning to search',
+    intro: 'Seeing the object is half the job. The other half is deciding where to look next in a house the robot has never seen.',
+    entries: ['ten-facts-in-one-score-out', 'a-thousand-houses', 'room-prior-models', 'learning-when-to-ask'],
+  },
+  {
+    n: 5, title: 'Getting ready for the real world',
+    intro: 'Choosing the body that will carry it all, listing what a real home will throw at it, and making the simulator honest about those things.',
+    entries: ['jetson-rover-kits-compared', 'ugv-rover-vs-turtlebot3', 'ugv-rover-vs-roboclaw', 'fifty-household-hurdles', 'bake-off-bars-realism-check', 'mujoco-for-the-rover'],
+  },
+  {
+    n: 6, title: 'How it was built',
+    intro: 'One person and a team of AI coding agents working side by side. The short version is its own page; this is the detail.',
+    entries: ['built-by-parallel-claude-code-sessions'],
+  },
+];
+
+/** Reading order across the whole notebook. */
+export const ORDER: string[] = CHAPTERS.flatMap((c) => c.entries);
+
+export function chapterOf(id: string): Chapter | undefined {
+  return CHAPTERS.find((c) => c.entries.includes(id));
+}

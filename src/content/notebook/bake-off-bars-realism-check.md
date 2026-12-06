@@ -1,10 +1,86 @@
 ---
-title: "Bake-off Bars, Realism Check"
-description: "The physics-engine bake-off's pass bars, held against what the real Rover has shown: three keep, three tighten, three need rewriting."
+title: "Did our physics tests reward what the real Rover does?"
+description: "We held the physics-engine contest's pass marks up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behaviour the Rover never showed."
 date: 2026-12-04
 tags: [simulator, physics-engines, evaluation]
 sourceArtifact: "2eb06a55-c09b-4833-8920-bd17b77af326"
 ---
+
+To choose a physics engine for the Rover's simulator, we had set nine pass marks. They asked how fast an engine runs, whether it stays stable, whether a run repeats exactly, and whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
+
+The pass marks were written before anything was measured, as they should be. But they were also written before the real Rover had driven anywhere, so most of them were judgement. By early December the Rover had made its first short drives over rugs and mats. Not searches: bring-up drives, the first careful tests of a new robot. That gave us a little real evidence, and a fair question. Did our tests ask for what the real robot actually does?
+
+The answer: three tests stand, three should be tightened, and three rewarded behaviour the Rover has never shown. And one number nobody had measured, how stiff the motors are, decided two of the verdicts on its own.
+
+## The real Rover had shown only a little, but it was real
+
+Everything the check could stand on came from the Rover's own logs:
+
+* On thick shag carpet it drove into a balance board and **stalled**. Its wheels turned 0.46 m; its body moved 1 cm. Its nose rode up the board's sloped edge by about 2.7 degrees.
+* Told to turn 10 degrees on shag, it **turned 6.66**, about two thirds.
+* At a doormat lip, 1 to 2 cm high but never measured, it **crossed 7 times out of 7** at 0.3 m/s. Creeping at 0.03 m/s, it was held 5 times out of 6, though that speed may simply have been too small to start the wheels.
+* With a front wheel on the mat's lip, it completed a turn of 96 degrees.
+
+Just as important was what nobody had measured: the Rover's mass, its braking distance, how its motors respond, the board's size and weight, and the height of any lip. In the simulator every one of those was a placeholder, a guessed value marked so it cannot pass for a fact.
+
+## The turning test was really a test of a guessed motor
+
+We picked MuJoCo, the engine that had passed the contest, and ran three quick probes on it. Each changed one placeholder and nothing else.
+
+The first was the motor. A simulated motor has a gain: how hard it pushes to hold the speed it was asked for. The contest used a placeholder gain of 1, a soft motor. With it, MuJoCo turned only 10 to 23 degrees of a commanded 90, which looked like a serious flaw. A real geared motor under a speed controller is much stiffer. Raise the gain, and the picture changes:
+
+| Motor gain | Friction 0.3 | Friction 0.7 | Friction 1.0 |
+|---|---:|---:|---:|
+| 1 (the contest's placeholder) | 23° | 15° | 10° |
+| 10 | 89° | 34° | 15° |
+| 50 | 89° | 96° | 43° |
+
+*Degrees turned of a commanded 90, in the simulator. Friction is the grip between tyre and floor; higher numbers grip harder.*
+
+So the turning verdict was never about physics. It was about a guess. The test also asked that grippier floors make the turn fall further short. That direction may come from the layout of the wheels rather than from friction itself, so it should not be a requirement. The proposed replacement is simpler: a turn made without feedback reaches at least half of what was asked at ordinary grip, and a turn with feedback (the robot keeps correcting until it gets there) always completes 90 degrees.
+
+Braking moved with the motor too. From 0.5 m/s on a slippery floor, physics alone allows a stop in 42 mm. The simulated Rover stopped in 67 mm with the soft motor and 276 mm with the stiff one. The robot's safety code assumes 250 mm, itself a placeholder. A braking test can fairly demand only that a stop is never shorter than physics allows. Whether it is accurate has to wait until the motor is measured.
+
+## The board test rewarded the opposite of what happened
+
+MuJoCo had passed the board test because, when pushed, the board slid 41 to 50 cm ahead of the Rover and its deck rose. The test treated that as success and a board that held still as failure, on the idea that a board should never act like a wall.
+
+The real Rover met a board that acted exactly like a wall. So the second probe made the board grip the floor harder, or weigh more, the way it might on carpet:
+
+| Board–floor friction | Board mass | Board moved | Deck rose | The test as written |
+|---|---|---:|---:|---|
+| 0.6 (the contest's) | 1.8 kg | 41–50 cm | 17 mm | pass |
+| 1.0 | 1.8 kg | 19–23 cm | 7–8 mm | pass |
+| 1.5 | 1.8 kg | 6–8 mm | 0.5–1.2 mm | fail |
+| 1.0 | 3.0 kg | 18–20 mm | 0.8–1.0 mm | fail |
+| 1.5 | 3.0 kg | 3–5 mm | 0.3–0.5 mm | fail |
+| **Real Rover on thick shag** | unmeasured | held | nose up about 2.7° | would fail |
+
+With carpet-like grip MuJoCo reproduced the real stall, and the test would have marked it a failure. One more thing did not match: the simulated board had a square edge, so the simulated Rover could not ride up onto it the way the real one did.
+
+The proposed fix is a test with two sides. On a slippery floor the board may rock or slide. On carpet the Rover must stall: at least 80 percent wheel slip (the wheels turning, the body barely moving), with its nose pitched up at least a degree. The owner later sharpened the point: the goal is a robot that detects the board and avoids it, not a convincing simulation of pushing it.
+
+## The lip held the simulated Rover where the real one crossed
+
+The third probe was the 12 mm lip. At ordinary grip, MuJoCo held the Rover back at every speed from 0.05 to 0.3 m/s and let it over only at 0.5, at every motor setting we tried. The real Rover crossed a mat lip 7 times out of 7 at 0.3 m/s.
+
+Something in the simulated lip held the Rover too hard. The rewritten test says what the real Rover does: at ordinary grip, cross at 0.3 m/s or slower, and stay held when creeping at 0.03. MuJoCo did not meet it. Finding out why became a task of its own, and the later model built from the maker's design drawings gave one lead: the simulated Rover balanced on its free middle wheels at a hard edge, like a seesaw, while its driven wheels spun.
+
+## Three tests stand, three tighten
+
+The rest held up better:
+
+* **Kept:** speed (at least five times faster than real time, when the real need is two with every sensor running in a full house; MuJoCo ran at 32 times); exact repeatability, needed to replay any failure; and a lidar scan in under 2 ms (MuJoCo took 0.14 ms).
+* **Tightened:** how far hard surfaces may sink into each other. The contest allowed 2 mm, but some planned lips are only 3 mm high, and a 2 mm sink would shrink one to about 1 mm. The proposal: 0.5 mm at rest and when rolling slowly. Braking, as above. And slip on shag keeps its direction, softer carpet more slip, but adds a progress check: the Rover must still move forward through deep pile.
+
+One caution applies to all of this. The probes were run after the contest's numbers had been seen, so they are descriptions, not tests. They show which verdicts hang on a placeholder. They cannot overturn the choice of engine. MuJoCo still stands, and Drake and Chrono, 9 and 17 times too slow, stay out on speed.
+
+## What it led to
+
+The first job became clear: measure the motor on the real Rover before fitting anything else, since turning, braking and the board all hinge on it. The placeholders also disagreed with each other, one model using a 3.2 kg Rover with 25 mm under the belly and another 4.0 kg with 40 mm; the maker's design drawings later settled them at 3.92 kg, and 23.4 mm under the centre. Every pass mark, kept, tightened or rewritten, went into the fairer re-run of all four engines on the Rover's real shape and the household hurdles, proposed and waiting on the owner's yes. The next entry, "Which physics engine should the Rover practise in?", tells how the contest ended and how practice in the simulator will reach the real robot.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *The simulator, a follow-up to "Choosing a Physics Engine". Probes run 4 December 2026.*
 
@@ -199,3 +275,5 @@ Probes run 2026-12-04 in a cloud container on a scratch copy of `evaluations/muj
 - Rover evidence: 3.263, 3.230, 3.247; `evaluations/rover-2026-12-01/`
 - The re-evaluation: `docs/plans/ros-alignment/3.332-engine-reeval.md` (branch `plan/3.332-engine-reeval`, 2026-12-04)
 - Companions: Choosing a Physics Engine · Fifty Household Hurdles
+
+</details>

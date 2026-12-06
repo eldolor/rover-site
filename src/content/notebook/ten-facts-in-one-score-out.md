@@ -1,10 +1,85 @@
 ---
-title: "Ten Facts In, One Score Out"
-description: "The robot's goal-ranking network taken apart piece by piece: units, layers, width and depth, explained with the robot's own numbers."
+title: "How does the robot score the places it could look next?"
+description: "Inside the tiny neural network that picks where the robot goes next, and why better facts and more practice houses beat a bigger network. Search results from the simulator."
 date: 2026-10-25
 tags: [neural-networks, exploration, simulator, jetson]
 sourceArtifact: "5e6100cf-0d9e-4bfd-99aa-005ed6eef92e"
 ---
+
+A robot searching a house it has never seen keeps meeting the same small question. It has finished looking at one spot, and its map now shows several places it could go next: a doorway into an unmapped room, a gap behind a sofa, a patch of floor the camera has not looked at yet. Which one?
+
+Every choice costs time, and a poor one sends the robot back across the house for nothing. So the robot needs a way to give each candidate place a score and drive to the best. This entry takes that scorer apart, piece by piece, using the robot's own numbers.
+
+The short answer: the scorer is a tiny neural network of 1,441 numbers, about 6 KB, that turns ten facts about a place into one score, and its size was never the problem. What made it better was better facts and more houses to learn from. Every search result here comes from the simulator, not the real Rover, which has not yet finished a search. Times marked as Jetson times were measured on the Jetson, the robot's on-board computer.
+
+## The simplest scorer is one weighted sum
+
+The first scorer the robot learned works like this. Each candidate place comes with ten facts, each scaled to roughly 0 to 1: how long the route there is, how far the robot must turn, whether it is an opening into unmapped space or a patch the camera missed, how wide the opening is, how much unmapped space lies nearby, and a few more. Each fact is multiplied by a weight, and the results are added up. The highest total wins.
+
+The weights were found by breeding: many slightly different sets were tried in practice searches, the best were kept, and new sets were made around them. Here is that model scoring two made-up places, using its real learned weights.
+
+| Fact | Weight | Doorway, 4 m away | Camera patch, 1 m away |
+|---|---:|---:|---:|
+| Route length (per 10 m) | −11.9 | 0.4 → −4.76 | 0.1 → −1.19 |
+| Turn needed (per 180°) | −1.2 | 0.5 → −0.60 | 0.1 → −0.12 |
+| Kind of goal (1 = camera patch) | −14.8 | 0 → 0 | 1 → −14.80 |
+| Opening size (per 3 m) | +6.5 | 0.5 → +3.25 | 0 → 0 |
+| Patch area (per 3 m²) | +1.3 | 0 → 0 | 0.3 → +0.39 |
+| Unmapped space nearby | +2.7 | 0.6 → +1.62 | 0.1 → +0.27 |
+| Unseen space nearby | +0.2 | 0.2 → +0.04 | 0.6 → +0.12 |
+| **Score** | | **−0.45** | **−15.33** |
+
+The doorway wins easily. The large negative weight on "camera patch" is the model's way of saying: save close-up looking for later.
+
+This is exactly what one unit of a neural network does (units are also called neurons): multiply each input by a weight and add them up. The ten weights the breeding found are the whole model. It is a network of one unit.
+
+## One sum cannot say "it depends"
+
+A weighted sum has a blind spot. Each fact pushes the score up or down by a fixed amount, whatever the other facts say. Distance always costs 11.9 for every 10 m, even when a huge unexplored room waits at the end of the drive. The model cannot express "far is fine if the area there is big and unmapped".
+
+A neural network fixes this with a bend after each sum, called an activation. The usual one, ReLU, passes a positive total through unchanged and turns a negative one into zero. That small rule turns a unit into a switch. Give a unit positive weights on opening size and unmapped space, plus a negative starting offset (its bias), and it fires only when both facts are high. A unit in the next layer can then use that signal to cancel the distance penalty. That is an "if", built out of sums and bends. Nobody writes these conditions; training finds weights that make them useful.
+
+Stacking layers is where the power comes from. Without the bends, ten layers of sums collapse into one sum. With them, each layer builds ideas out of the previous layer's ideas: "wide opening" and "unknown beyond" can become "doorway into the unknown", which can become "worth the drive, even if far". Width, the number of units side by side, decides how many ideas a layer can hold at once. Depth, the number of layers, decides how many steps of combining there are.
+
+## The robot's network is tiny
+
+The network from the second round of training takes the same ten facts, passes them through two hidden layers of 32 units each, and produces one score. Every fact is wired to every unit in the first layer, and every unit to every unit in the next. Count one weight per wire and one bias per unit, and the total is 1,441 learned numbers.
+
+| Layer | Wiring | Numbers |
+|---|---|---:|
+| Hidden layer 1 | 10 facts × 32 units | 352 |
+| Hidden layer 2 | 32 × 32 | 1,056 |
+| Output | 32 × 1 | 33 |
+| **Network** | | **1,441** |
+
+Two things follow from that count. The facts only affect the first layer: going from 10 facts to 42 adds 1,024 numbers there and nothing anywhere else. Width is the expensive dial instead; doubling the width to 64 roughly quadruples the middle layer, from 1,056 to 4,160.
+
+The other point is reuse. The robot scores one candidate at a time with the same weights, then picks the best, so it does not matter whether it is offered 5 places or 40. Using one scorer for every item is called weight sharing, and it is one of the central ideas of network design.
+
+## A bigger network did not help, until the facts and houses changed
+
+The network and the ten weights were both trained in 270 simulated houses. On 200 test houses the network cut trips by 27% against the hand-written rule the robot used, against 18% for the ten weights. It looked clearly better.
+
+Then both were run on 613 fresh simulated houses that no version had seen. There the network saved 11% of trips, exactly the same as the ten weights, and found the same houses. Its extra numbers had bought nothing that carried over to new houses. Part of the drop came from using the same test houses to judge two models. Either way, the lesson matches what is called overfitting: like a student who memorised past exam papers, a model with many numbers and few examples learns the quirks of what it has seen.
+
+The next round changed what went in, not the shape. It added seven facts about rooms (has the robot entered this room, how big is it, is this kind of object usually found in this kind of room) and trained on 5,464 houses instead of 270. On fresh houses it cut trips by 43%. The facts and the training method changed at the same time, so the extra houses cannot take all the credit. But the direction is the standard one: more varied data is what lets a bigger network pay off.
+
+Round 4 then added 25 more facts, 42 in all. The score rose by 0.010 against a goal of 0.020, and each choice took twice as long. A shuffle test, which scrambles one fact at a time to see how much the model leans on it, showed why. One new fact, how much unmapped space is visible from the place, mattered more than any of the earlier 17. Most of the others did almost nothing. More facts is not the same as more information.
+
+## The time goes into the facts, not the network
+
+On the robot, each choice has a budget of 0.1 s. Even with 42 facts, the network's arithmetic is about 50,000 multiply-adds per choice, well under a millisecond even on the Jetson's ordinary processor. Yet the room-facts model took about 0.31 s per choice on the Jetson.
+
+So the network was not where the time went. Two clues pointed at working out the facts. The hand-written rule, which has no network at all, took 1.4 s per choice on the Jetson. And computing round 4's extra facts, which includes casting rays across the map, doubled the time per choice. The lesson recorded: measure where the time goes before shrinking anything.
+
+Network size does matter on the Jetson, just not for this scorer. A camera's object detector has millions of numbers and needs billions of multiply-adds per frame. That is where the board's graphics processor and its 8 GB of memory are really spent.
+
+## What it led to
+
+Three things were settled by the date of this entry: the network's shape is not the lever, better facts beat more numbers, and speed on the board depends on the work done before the network runs. One idea was still untried. Every model so far scored each place alone, so none could say "this doorway is good, but that one is better". The next step in the plan was to let the candidates look at each other before being scored, with a kind of layer called attention. How that turned out, and where the thousands of practice houses came from, is the next entry: A thousand practice houses: how the robot learned where to look.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *How the network is built, 25 October 2026.*
 
@@ -493,3 +568,5 @@ Network size does matter on the Jetson, just not for this ranker. A small object
 
 - A Thousand Houses: where the ranker's numbers come from, round by round
 - Teaching a Car to Look: the whole project, in plain language
+
+</details>

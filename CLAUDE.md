@@ -19,9 +19,12 @@ claims or sessions from it.
    about the Rover's hardware faults unless the owner decides otherwise.
 5. **Third-party names factually only** (Waveshare, NVIDIA, Amazon, ...),
    with no implied endorsement. The chassis is "the Waveshare UGV Rover".
-6. **Lab-notebook entries keep the author's words and numbers** and the date
-   they record; the article page states that date. Do not "update" an old
-   entry's claims; write a new entry.
+6. **Every page tells one story; follow `STORY-GUIDE.md`.** A notebook entry
+   is a story for a newcomer, then its original record, verbatim, in the
+   `<details class="notes">` block. Never edit the record; never put a
+   number in the story that the record does not hold. Entries keep the date
+   they record. Do not "update" an old entry's claims; write a new entry.
+   Reading order and chapters live in `src/chapters.ts`.
 7. **Check pages at phone width (390 px)** before asking for review.
 
 ## Decisions (the owner, 2026-12-06)

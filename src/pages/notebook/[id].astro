@@ -2,35 +2,55 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { url, fmtDate } from '../../lib';
+import { ORDER, chapterOf } from '../../chapters';
 
 export async function getStaticPaths() {
   const posts = await getCollection('notebook', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, all: posts } }));
 }
-const { post } = Astro.props;
+const { post, all } = Astro.props;
 const { Content } = await render(post);
+const chapter = chapterOf(post.id);
+const i = ORDER.indexOf(post.id);
+const find = (id?: string) => (id ? all.find((p) => p.id === id) : undefined);
+const prev = i > 0 ? find(ORDER[i - 1]) : undefined;
+const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
 ---
 <Base title={post.data.title} description={post.data.description} type="article">
   <article class="wrap">
     <div class="prose">
-      <p><a href={url('/notebook/')}>← Lab notebook</a></p>
+      <p class="crumb"><a href={url('/notebook/')}>The story so far</a>
+        {chapter && <> · <a href={url(`/notebook/#chapter-${chapter.n}`)}>Chapter {chapter.n}: {chapter.title}</a></>}</p>
       <h1>{post.data.title}</h1>
-      <p class="meta dim">
-        <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time>
-        {post.data.tags.map((t) => <span class="pill">{t}</span>)}
-      </p>
-      <p class="asof">A lab-notebook entry: it records what was true on {fmtDate(post.data.date)}. Results are from the simulator unless they say
-        they were measured on the Jetson.</p>
+      <p class="meta dim"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time></p>
       <div class="body"><Content /></div>
+      <p class="asof">Written {fmtDate(post.data.date)}, and true as of then. Results come from the simulator unless they say they were
+        measured on the Jetson, the robot's own computer. The real Rover has not finished a search yet.</p>
+      <nav class="pager" aria-label="Continue reading">
+        {prev ? <a class="card" href={url(`/notebook/${prev.id}/`)}><span class="dim">← Previous</span><strong>{prev.data.title}</strong></a> : <span />}
+        {next ? <a class="card next" href={url(`/notebook/${next.id}/`)}><span class="dim">Next →</span><strong>{next.data.title}</strong></a>
+              : <a class="card next" href={url('/get-started/')}><span class="dim">What now →</span><strong>Try Rover yourself</strong></a>}
+      </nav>
     </div>
   </article>
 </Base>
 
 <style>
   article { padding-top: 32px; }
-  .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.9rem; }
-  .asof { font-size: 0.88rem; color: var(--text-dim); border-left: 3px solid var(--accent-warn); padding: 6px 12px; background: var(--surface); border-radius: 0 8px 8px 0; }
+  .crumb { font-size: 0.9rem; }
+  .meta { font-size: 0.9rem; margin-top: -0.4em; }
+  .asof { font-size: 0.85rem; color: var(--text-dim); border-left: 3px solid var(--accent-warn); padding: 6px 12px; background: var(--surface); border-radius: 0 8px 8px 0; margin-top: 2.5em; }
   .body :global(a) { overflow-wrap: anywhere; }
   .body :global(table) { font-size: 0.88rem; margin: 1em 0; }
   .body :global(blockquote) { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--border-strong); color: var(--text-dim); }
+  .body :global(details.notes) { margin-top: 2.5em; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .body :global(details.notes > summary) { cursor: pointer; padding: 14px 16px; font-weight: 600; min-height: 44px; }
+  .body :global(details.notes[open] > summary) { border-bottom: 1px solid var(--border); }
+  .body :global(details.notes > :not(summary)) { margin-left: 16px; margin-right: 16px; }
+  .body :global(details.notes) { font-size: 0.95rem; }
+  .pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+  .pager a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text); }
+  .pager a:hover { border-color: var(--accent-primary); }
+  .pager .next { text-align: right; }
+  @media (max-width: 560px) { .pager { grid-template-columns: 1fr; } .pager .next { text-align: left; } }
 </style>

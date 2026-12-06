@@ -1,87 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
-import { REPO } from '../lib';
+import { url, REPO } from '../lib';
 ---
-<Base title="How it works" description="Three tiers of perception, cheapest first; search with no map; behavior trees; and one safety layer every movement passes through.">
+<Base title="How it works" description="Follow one search, from “find my red backpack” to “found”: how Rover looks, explores, double-checks and stays safe, all on one small computer.">
   <article class="wrap prose">
-    <p class="eyebrow">Under the hood</p>
-    <h1>How Rover works</h1>
-    <p class="lede">Finding a named object in a home it has never seen stacks four hard problems. Here is each one, and what Rover does about it.</p>
+    <p class="eyebrow">How it works</p>
+    <h1>Follow one search</h1>
+    <p class="lede">The clearest way to see how Rover works is to follow it through one search, from the moment you ask to the moment it
+      stops in front of what you lost.</p>
 
-    <h2>Why this is hard</h2>
+    <h2>1. You ask</h2>
+    <p>You open Rover's phone app and type <em>red backpack</em>. The app is only a window: it shows the robot's camera and map and sends your
+      request, but it decides nothing. The request goes to Rover's <strong>brain</strong>, the program that runs the search. The brain does not move
+      the wheels itself. It asks the <strong>robot server</strong> to, and the robot server can say no (more on that below).</p>
+
+    <h2>2. It looks at everything, cheaply</h2>
+    <p>As Rover drives, every camera frame goes through a fast pair of models on the robot. The first, YOLOE, draws boxes around anything that
+      looks like an object. The second, CLIP, scores each box against your words. A box that scores high enough becomes a <em>candidate</em>.</p>
+    <p>This takes about 61 milliseconds a frame on the robot's computer, so it can run on every frame. It is fast because it is not careful:
+      a red cushion can look like a red backpack. That is fine, because the next step is careful.</p>
+
+    <h2>3. It explores, without a map</h2>
+    <p>At the start, Rover knows nothing about your house. Its <strong>lidar</strong>, a spinning laser that measures the distance to
+      everything around it, feeds a mapping program that draws the floor plan as the robot drives. A route planner then gets it from where it is to
+      where it wants to go.</p>
+    <p>The interesting question is <em>where</em> it wants to go. The candidates are the edges of the known map: doorways, unexplored rooms,
+      corners it has not seen. A small neural network ranks them using what a person would weigh: rooms not yet entered, how far away each place
+      is, where the robot has already been, and which rooms such an object is usually in. That network learned by searching 1,000 floor plans
+      in the simulator, many times over. On 588 houses it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it
+      replaced, and found the target just as often.</p>
+
+    <h2>4. It double-checks before it says “found”</h2>
+    <p>When a candidate appears, Rover drives toward it and looks closely. Now a slower, smarter model takes over: a small vision-language
+      model (Qwen2.5-VL-3B, compressed to fit) that runs on the robot and answers the question “is this a red backpack?”. On a test set of 299
+      camera frames, it was right 97.2% of the time when it said yes. A large cloud model scored 67.9% on the same set.</p>
+    <p>Only if the local model repeatedly cannot decide does Rover pay to ask a large model in the cloud. Across 21 simulated houses, that
+      order of asking cut paid cloud calls from 765 to 6.</p>
+    <p>Even a confident “yes” is not enough. Rover says <strong>found</strong> only when the object is centred in view and the lidar says it is
+      less than 40 cm away, for two frames in a row. If the internet is down and the local model cannot settle it, the search ends as
+      <em>arrived, unconfirmed</em>, never as “found”.</p>
+
+    <h2>5. All along, one safety layer has the last word</h2>
+    <p>Every movement, whether it comes from the brain, the route planner or a person on the phone's D-pad, passes through the same safety layer in
+      the robot server. It checks the depth camera's view ahead, sweeps the robot's full outline along its path against the 360-degree lidar,
+      watches for things too low for the lidar to see, refuses to move without fresh word from the wheels, and stops if they stall.</p>
     <ul>
-      <li><strong>Recognising anything you name, on a small computer.</strong> The target is free text, not a trained class, and homes are full of
-        near-misses: a teal bin pulls large cloud vision models to 68% precision on our identity set. The models that tell things apart well are
-        big, and the Jetson has 8 GB of memory shared with detection, mapping, route planning and the safety loop.</li>
-      <li><strong>Search with no map.</strong> With the target out of view, no vision model we measured, local or cloud, predicts its direction
-        better than a base-rate guess. Where to look has to come from the map the robot is still building.</li>
-      <li><strong>Real time beside heavy computing.</strong> The wheel loop runs 20 times a second, next to everything else the robot does.</li>
-      <li><strong>Safety that does not trust the planner.</strong> The route planner, the brain and a person on the D-pad all issue motion. None of
-        them may be trusted to be right about clearance.</li>
-    </ul>
-
-    <h2>Perception: three tiers, cheapest first</h2>
-    <ol>
-      <li><strong>Every frame, on board.</strong> YOLOE-11s-seg proposes crops of anything that could be an object; CLIP RN50 scores each against
-        the target's words and passes only confident matches. 61 ms typical, 110 ms at the 90th percentile, a frame on the Jetson.</li>
-      <li><strong>Identity, on board.</strong> A candidate goes to a small vision-language model, Qwen2.5-VL-3B, compressed to fit and run with
-        NVIDIA TensorRT Edge-LLM. 97.2% precision on the 299-frame identity set (the cloud model scored 67.9%).</li>
-      <li><strong>The cloud, as a last resort.</strong> Claude on Amazon Bedrock is asked only when the local model repeatedly cannot answer, or
-        is down. A lower tier never overrides a higher one's answer.</li>
-    </ol>
-    <p>Across 21 simulated houses, this ladder took paid cloud calls from 765 to 6. Arrival is geometric as well as visual: the target centred and
-      the lidar under 40 cm for two frames before identity is asked. With the cloud unreachable, an arrival the local tier cannot settle ends
-      <code>arrived_unconfirmed</code>, never <code>found</code>.</p>
-
-    <h2>Search: a map, a route planner, and a learned sense of where to look</h2>
-    <p>The lidar feeds <strong>slam_toolbox</strong>, which builds the map, and <strong>nav2</strong> plans and follows routes. All of ROS 2
-      lives in one container, and the rest of the system talks to it through one small HTTP bridge.</p>
-    <p><strong>Where to look next is learned.</strong> The candidates are the edges of the known map that the chassis can actually reach. A small
-      network ranks them on room structure (rooms not yet entered, doorways, which rooms an object tends to be in), travel distance and the robot's
-      own trail. It first copied an oracle that knew where the target was, then improved with reinforcement learning over 1,000 imported floor plans
-      (ProcTHOR-10K). On 588 held-out simulated houses it chose 14–22% fewer goals than the hand-written rule, with finds within 1%.</p>
-
-    <h2>Decisions: behavior trees</h2>
-    <p>What to do this frame, when to ask, and whom to ask are <strong>behavior trees</strong>, under a millisecond a frame on the Jetson. Some
-      things stay outside the trees on purpose: safety, a person's Stop, the arrival rule, and who may declare “found”.</p>
-
-    <h2>Safety: in one place, on every path</h2>
-    <ul>
-      <li><strong>Every motion passes one safety layer</strong> in the robot server: the depth camera's view ahead, the chassis' swept path
-        checked against the 360-degree lidar, a guard on turning in place, a floor band for things below the lidar, no motion without fresh
-        wheel feedback, and stall detection. ROS's own collision monitor sits in front of it; the robot server has the last word.</li>
-      <li><strong>Who drives is ranked:</strong> stop, then a person, then the brain. A person's Stop locks autonomy out until a new mission starts.</li>
-      <li><strong>Three failsafes for three failures:</strong> a watchdog (no command, motors stop), the mission runner (stuck vision calls),
-        and the brain server (a step that never returns).</li>
+      <li><strong>A person outranks the AI.</strong> Who may drive is ranked: stop, then a person, then the brain. A person's Stop locks the AI out
+        until a new search starts.</li>
+      <li><strong>Three watchdogs, for three kinds of failure.</strong> If commands stop arriving, the motors stop. If the AI gets stuck waiting on a
+        model, the search is stopped. If the brain itself hangs, it is caught too.</li>
     </ul>
 
     <h2>The pieces</h2>
-    <pre><code>{` phone (digital twin) ──HTTP──┐
-                               ▼
- brain  ──────HTTP──────▶  robot server  ──────▶  body: the simulator,
- missions, perception,     safety, who is          or the Rover's ESP32
- behavior trees,           driving, watchdog       motor board and lidar
- local VLM, cloud calls        ▲   │
-                               │   ▼ HTTP
-                       ROS 2 container:
-                       SLAM, routes (nav2),
-                       wheel kinematics`}</code></pre>
-    <p>The body is anything that implements one interface: the simulator or the real Rover. Switching is a configuration change, which is why a
-      search that works in the simulator exercises the same path the robot uses.</p>
+    <pre><code>{`phone app ──┐
+            ▼
+brain ───▶ robot server ───▶ body
+search,    safety, who      simulator
+models     drives,          or the
+           watchdog         real Rover
+              │
+              ▼
+        ROS 2: map,
+        routes, wheels`}</code></pre>
+    <p>The <strong>body</strong> is anything that speaks one interface: the simulator, or the real Rover. Switching between them is a
+      configuration change. That is why a search that works in the simulator exercises the same code the robot will run.</p>
+    <p><strong>The hardware:</strong> an NVIDIA Jetson Orin Nano Super (the robot's computer) on a Waveshare UGV Rover chassis, with a D500 lidar,
+      an OAK-D Lite depth camera and a pan-tilt camera.</p>
 
-    <h2>The hardware</h2>
-    <p>An NVIDIA Jetson Orin Nano Super on a Waveshare UGV Rover chassis (skid-steer, ESP32 motor board), with a D500 lidar, an OAK-D Lite depth
-      camera and a pan-tilt camera. Every part and what it cost is in the repository's bill of materials.</p>
-
-    <h2>How it is built</h2>
-    <ul>
-      <li><strong>Simulation first.</strong> The software cannot tell the simulator from the car: real drive kinematics, sensor noise, moving
-        people and pets, and the robot's motor-board firmware and lidar emulated from their source code and protocol.</li>
-      <li><strong>Data decides.</strong> Every feature has a pass/fail number written down before it is measured, measured through the real path,
-        and pinned in a test.</li>
-      <li><strong>Built with Claude Code</strong> throughout: about 159,000 lines of code, where the tests outweigh the product they test.</li>
-    </ul>
-    <p><a href={`${REPO}/blob/main/docs/ARCHITECTURE.md`}>The whole system on one page →</a></p>
+    <h2>Why it is built this way</h2>
+    <p>Every one of these choices came from something that was tried, measured and sometimes failed: models that were too slow, a cloud model that
+      was too easily fooled, a planner that stalled. <a href={url('/notebook/')}>The story so far</a> tells it in order.
+      The <a href={`${REPO}/blob/main/docs/ARCHITECTURE.md`}>architecture document</a> has the full technical picture.</p>
+    <p><a class="btn primary" href={url('/get-started/')}>Run a search yourself</a></p>
   </article>
 </Base>
 

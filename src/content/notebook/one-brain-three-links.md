@@ -1,10 +1,85 @@
 ---
-title: "One Brain, Three Links"
-description: "Every sensor reaches the Jetson over three cables, and ROS 2 sits behind a wall a test enforces. Where should that wall fall?"
+title: "Three cables and a fence: how the robot's parts were meant to talk"
+description: "Before anything was bought, every sensor was drawn reaching the computer over three cables, and ROS 2 was fenced into one box. The fence cut through the loop that drives the wheels."
 date: 2026-09-24
 tags: [architecture, ros2, hardware]
 sourceArtifact: "00d4ef5f-39d0-4498-9e18-6f6266d144e1"
 ---
+
+A robot that finds things in a house needs its parts to talk to each other. The camera has to show the brain what is in front of it. The laser that measures distance has to report walls and chair legs. The wheels have to say how far they turned. Before a single part was ordered, on 24 September 2026, we drew how all of that would reach the robot's computer, and how the software on it would be divided up.
+
+Two questions shaped the drawing. How many cables does the computer need? And where does ROS 2 fit? ROS 2 is the robotics industry's standard toolkit: free, well-tested programs for drawing maps and planning routes, which we did not want to write ourselves.
+
+The answer on paper: three cables carry everything, and ROS 2 is fenced into one sealed box that the rest of the robot can only ask three simple questions. The drawing also showed the fence cutting through the loop that steers the wheels, and it flagged that as the decision most worth re-opening.
+
+## Every sensor reaches the computer over three cables
+
+The computer is an NVIDIA Jetson, a credit-card-sized board with a graphics chip for running AI models. In this first drawing it had three connections. A ribbon cable went straight to the camera. A USB hub carried the other two: one to the lidar (a spinning laser that measures the distance to everything around it), and one to the motor board.
+
+The motor board is the quiet hero. It carries an ESP32, a small, cheap microcontroller that does all the low-level work: it runs the motors, counts wheel turns, reads a motion sensor and the battery, and moves the servo that pans the camera. Everything it knows comes back to the Jetson as a single stream of short text messages.
+
+```text
+Jetson (the brain)
+ ├─ ribbon ──> camera
+ └─ USB hub
+     ├──> lidar
+     └──> motor board (ESP32)
+           ├─ motors, wheel counters
+           ├─ motion sensor, battery
+           └─ camera pan servo
+```
+
+So there was no tangle of sensors to manage. Three device drivers, nothing to referee between them. The specific lidar and camera in this drawing were the plan at the time; later entries in this chapter describe the robot with a different lidar and a depth camera, but the shape stayed the same.
+
+## ROS 2 is fenced into one box, and a test guards the fence
+
+The usual instinct is to make ROS 2 the backbone of the whole robot, so that every program speaks it. We did the opposite. ROS 2 runs as one service in a container (a sealed software package that can be started, stopped or replaced as a unit). The rest of the robot reaches it with three plain web requests: where am I, what does the map look like, and go to this spot.
+
+Nothing outside that box is allowed to use ROS 2 directly. Only plain numbers, angles in degrees and a simple grid of free, occupied and unknown squares cross the fence. None of ROS 2's own formats leak out.
+
+The reason is written as a warning about how fences fail. They are not knocked down; they wear away, one reasonable shortcut at a time. A ROS lookup here because converting was awkward, a ROS message there because it already had the right shape. Each step looks sensible, and by the end the wall is gone. So the rule became an automated test that scans the source code and fails on the line someone writes, before any ROS code existed at all.
+
+Why protect the rest so carefully? Because the rest is the valuable part: the brain that decides where to search, and the two simple contracts it uses to talk to the robot's body and to the world. A fence keeps them independent of whatever sits behind it.
+
+## Reading a map over the fence is cheap; driving through it is not
+
+Two of the three requests were clearly fine. A map of a house is roughly a hundred thousand squares and changes slowly, so the rest of the robot can ask for it now and then. The robot's position is small enough to ask for freely.
+
+The third, "go to this spot", is different. It is not a question; it starts a control loop. ROS 2's route-planner, nav2, wants laser scans and wheel counts coming in, and speed commands going out, ten to twenty times a second. With the fence in place, every one of those commands has to cross a web request and then a serial cable before it reaches a motor.
+
+The drawing set out the options plainly. Give the fence a fast lane for driving, which is exactly the first crack it warned about. Let the route-planner run in a weakened form. Or move the motor board's cable inside the box, which just moves the fence. The cleanest idea was a read-only fence: the rest of the robot reads the map and position from ROS 2, but planning stays on our side, next to the safety code. The note's advice was to argue the choice on who owns the control loop, not on speed.
+
+## Faster messaging would not have helped
+
+The obvious objection: ROS 2's own messaging, called DDS, is much faster than a web request. True, and it does not matter here. The note lined up every hop a command takes against the time a scan takes.
+
+| Hop | Rough time |
+|---|---:|
+| ROS 2 messaging, same computer | ≈0.3 ms |
+| One web request across the fence | 1–3 ms |
+| Serial cable to the motor board | 5–15 ms |
+| One full lidar sweep | 100 ms |
+
+The fence adds a few milliseconds. The cable that cannot be removed costs more, and the lidar sweep costs far more. Against a reaction budget of 250–300 ms, a 1–3 ms web request is well under one percent. The two figures for messaging and web requests were rough estimates, not measurements on this hardware; the serial and lidar figures were the project's own.
+
+So speed was not the problem. Three real ones were. ROS 2 pushes messages out as they happen, while a web request has to ask, so a twenty-times-a-second controller over the web means asking constantly, mostly for nothing. The fence had no route for speed commands at all, only for destinations. And nothing beyond it spoke ROS 2 anyway: delete the fence and the command still leaves as a text message down a serial cable.
+
+## Everyone builds a fence; ours sat one step lower
+
+Commercial delivery and warehouse robots share two habits. They split the work between a Linux computer for maps and planning and a separate microcontroller for motor loops and the safety interlocks that must fire even when Linux is busy. And they never trust a safety function to ROS 2, which is not certified for it: the emergency stop is separate hardware in every commercial machine.
+
+Where they differ from us is the fence. A typical company lets ROS 2 own everything from the route down to the motor controller, and puts its fence at the cloud, where nobody exposes ROS 2 to the internet. Our fence guarded the brain instead, one step lower, which left the route-planner's speed commands with nowhere to go.
+
+Those companies do not have our problem, because their code is the ROS 2 stack. Ours is not. That pointed to a middle path rather than a reversal: let ROS 2 own the map and route layer completely, all the way down to wheel speeds, and keep the fence read-only for the brain above it.
+
+The note ended with open items, all honest about what was unknown. The motor board needed its own dead-man's switch, so the wheels stop if the link to the Jetson dies. There was no physical emergency stop button on the parts list. Whether a silent computer really stops the motors was marked unverified. And three of the motor board's built-in wheel measurements were wrong for this chassis.
+
+## What it led to
+
+The middle path was taken seriously the very next day. A revised plan moved the speed commands, the driver-ranking and a ROS 2 collision check inside the box, while our own safety code stayed outside it, and it found a way to build all of it before buying anything: let ROS 2 drive the simulator. That plan is the next entry, Letting ROS 2 drive the simulator before buying any hardware.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *Hardware architecture, 24 September 2026. Nothing was ordered when this was written.*
 
@@ -184,3 +259,5 @@ Nothing is ordered. These are the items that touch the interaction between the J
 | C3 | The deadman cannot be drilled pre-hardware: the board is unordered and nothing in the repo simulates a serial peer. Either that half moves to hardware day, or C3 grows a simulated peer first. | Open |
 
 *Sources: `HARDWARE-BOM.md` §2, §4.2; `PLAN-mapping.md` §0, N5–N6; `PLAN-onboard-perception.md` §3.3, 1.16. Nothing ordered.*
+
+</details>

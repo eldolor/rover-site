@@ -1,10 +1,84 @@
 ---
-title: "Can the local models steer the Rover?"
-description: "Local and cloud vision models asked the same steering question on the same frames. Seeing the target is solved; knowing where to search is not."
+title: "Can a vision model tell the robot which way to turn?"
+description: "Small models on the robot and large ones in the cloud, asked the same steering question on the same frames. Turning toward a visible target is solved; knowing where to search is not."
 date: 2026-10-20
 tags: [perception, vision-models, evaluation, jetson]
 sourceArtifact: "433a0a79-8780-4944-9ae5-5830c97658b2"
 ---
+
+With the parts wired together, the robot could map a house and drive to any spot the brain picked. The brain still had to pick. Looking at one camera frame, which way should the robot turn? And if the thing it is looking for is not in the frame, which way should it go to find it?
+
+Vision models, AI models that read pictures and answer questions about them, looked like the natural answer. We had small ones that run on the robot's own Jetson computer, for free and without a network, and large ones in the cloud that cost money per question and take seconds to reply. So in October 2026 we asked them all the same steering question, on the same frames, and scored the answers against labels written down before any model ran.
+
+The answer came in two halves. Turning toward a target the camera can see is solved: the best combination on the robot was right 53 times out of 60. Knowing where to search when the target is out of sight is not solved by any model, on the robot or in the cloud. That answer has to come from the map.
+
+## The test: 60 frames with the target, 42 without
+
+The frames with the target in view were 60 real photos, drawn at random from walks recorded with a phone. One person labelled each before any model ran, by which third of the frame held the target: left third means turn left, centre third means go forward, right third means turn right. The bar, set beforehand, was 80%: 48 of 60. A model that gave no answer counted as wrong. These were scored on a desk; no model drove the real Rover.
+
+The frames without the target were 42 pictures from the simulator, two in each of 21 simulated houses. There, the right answer was the direction of the first metre of the shortest route to the hidden target. Always guessing the most common direction would score 43%, so the bar was 58%.
+
+There was also a mirror test: ask again with the frame flipped left to right. A model that is really looking should swap left and right. One that is guessing will not.
+
+## Asked "left, right or forward?", the small model always said forward
+
+The first local model was Qwen2.5-VL-3B, a small vision-language model running on the Jetson. Asked "left, right or forward?", it said forward on all 142 frames, in two different builds of the engine. Four more small models were tried later, and all four said forward on every frame too. They could tell which side the target was on, faintly, but never enough to outweigh "forward".
+
+Asking a different question changed everything. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered. The best single tier on the robot was not a language model at all: YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered. Neither reached the bar alone, because both sometimes stayed silent.
+
+## The cloud models were better at looking than at deciding
+
+The cloud models had the same test. Opus 4.5, the model the project used in the cloud, read the target's direction right on 46 of 60, and its chosen move on 42. Opus 5.5 was right every time it named a direction, but on 11 frames it said the target was not visible. GPT-6 Astra was the first model of any kind to reach the bar with the target in view: 56 of 60.
+
+But steering is not the cloud's real job in this design. Its job is the final check: "is this really the target?", before the robot reports it found. On that question Astra said yes too readily. On 299 labelled real frames it was right on only 56.1% of its yeses, against Opus 4.5's 67.9%, with a bar of 77.9%. Fifty-seven of its 58 false yeses were the same mistake: a teal bin taken for a blue bottle. Opus 4.5 kept the job.
+
+| With the target in view | Right of 60 |
+|---|---:|
+| Qwen, asked "left, right or forward?" | 28 |
+| Qwen's box | 42 |
+| YOLOE + CLIP | 45 |
+| Opus 4.5, target direction | 46 |
+| Opus 5.5, target direction | 49 |
+| Florence-2 alone | 56 |
+| GPT-6 Astra, target direction | 56 |
+| Gate: YOLOE + CLIP, then Florence-2 | 53 |
+
+Qwen's 28 "right" answers to the direction question are simply the frames where forward happened to be correct; it never chose a side.
+
+## On the robot, a gate of two models reached the bar, and then ran out of memory
+
+One more small model, Florence-2-base, steered better than any other on the robot: 56 of 60, in under a second. The catch was that it drew a box on every frame, including all 40 real frames that had no target in them. A model that always sees something cannot be trusted to say what is there.
+
+So we built a gate. YOLOE plus CLIP runs on every frame. If it sees the target, its own box steers. If it saw the target in one of the last three frames but lost it now, Florence-2 is asked. On the Jetson, the gate was right on 53 of 60, answered on only 2 of the 40 empty frames, and on the frames where Florence-2 was asked, nine answers in ten came within 0.81 s. All three met their bars.
+
+Then the memory test. Qwen's shrunk build is the model that checks identity at arrival on the robot. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request. The robot can hold one or the other: Qwen, which checks identity but steers less well, or Florence-2 behind the gate, which steers better but sends every identity check to the paid cloud.
+
+A second problem showed up when the photos were shrunk toward the size the robot's own camera produces. At 640 pixels wide the gate dropped to 48 of 60, a fail, because YOLOE plus CLIP spotted the target less often. The gate was not adopted. That choice waits for frames from the Rover's own camera.
+
+The test also caught a bug. The robot's client for Qwen had assumed the wrong image size, so on large phone frames every box landed at 0.65 of its true position. It was fixed, pinned by a test, and the scores above use the corrected boxes.
+
+## Out of sight, no model knows where to look
+
+The second half of the test was the one that mattered for a search. With the target hidden, every model scored below simply guessing the most common direction.
+
+| Target out of view | Right of 42 |
+|---|---:|
+| Always guess the most common side | 43% |
+| Opus 4.5 | 16 (38%) |
+| GPT-6 Astra | 12 (29%) |
+| Opus 5.5 | 9 (21%) |
+| Qwen | 7 (17%) |
+
+Under the mirror test, Opus 4.5's answer flipped consistently only 36% of the time. The lesson is that the answer is not in the picture. When the target is out of view, a single frame says nothing about where it is, so every model guesses. Seeing is solved; searching is not a vision question.
+
+So the search does not ask the camera where to go. It drives to frontiers, the edges where the explored part of the map meets the unexplored. Choosing that way was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. The next idea in line was a room prior: common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
+
+## What it led to
+
+This test closed the question of whether a vision model could steer the search, and handed it to the map. Where to look next in a house the robot has never seen, using frontiers, memory of where things were last seen and common sense about rooms, is the subject of the next chapter, Learning to search.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *Steering comparison, updated 20 October 2026, with the newest update first.*
 
@@ -283,3 +357,5 @@ The board's Qwen engines are built for 128 to 512 image tokens, so the model see
 - YOLOE + CLIP is the shipped pipeline (P ≥ 0.8 a detection), run on the laptop CPU with the same models as the board. No frame fell in the uncertain band, so 3.80.F's candidate steer never fired.
 - The mirror test asks every frame again flipped left to right. A consistent tier swaps LEFT and RIGHT and keeps FORWARD. An always-FORWARD answer passes it trivially, so the probability version is shown as well.
 - Opus 4.5: 142 frames, each also mirrored, 284 fresh calls through the deployed /navigate, all answered by Opus 4.5; $2.45 against an estimate of $2.60. An action other than LEFT, FORWARD or RIGHT (11 STOPs, 1 REVERSE) counts as wrong, as written beforehand.
+
+</details>

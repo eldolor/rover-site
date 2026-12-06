@@ -1,10 +1,86 @@
 ---
-title: "MuJoCo for the Rover"
-description: "Why MuJoCo is the physics engine for the Rover's next simulator, how it beat Drake, Genesis and Chrono, and how simulator practice feeds the real robot."
+title: "Which physics engine should the Rover practise in?"
+description: "MuJoCo, with Drake as runner-up: why a robot needs a physics engine, how the contest was decided, and the two loops that carry simulator practice to the real Rover."
 date: 2026-12-06
 tags: [simulator, physics, mujoco, sim-to-real]
 sourceArtifact: "c3b49214-f77f-4b5c-9a6f-00700f6128b1"
 ---
+
+The simulator the Rover's code has grown up in moves the robot exactly as it is told. Ask for 0.3 m/s and it goes exactly 0.3 m/s, on any floor. It has no weight, no grip and no height. A rug edge, a wheel slipping on shag carpet, a balance board that rocks when pushed: none of these exist in it. Each is faked with a hand-written rule and a guessed number, and several of those rules have already failed against the real Rover.
+
+The Rover is in hand now, so the work has moved to what roboticists call sim-to-real: build the Rover's body in a physics simulator, make the code good there, then carry it to the real Rover and check the simulator against it.
+
+That needs a physics engine, the part of a simulator that works out how things move when forces act on them. The answer is MuJoCo, with Drake as runner-up. MuJoCo was the only engine to pass every pass mark in a head-to-head contest, and in a wider comparison across household scenes it was the fastest, the most stable and the best at simulating the Rover's sensors.
+
+## Practice is cheap in a simulator, and the floor is where it is needed
+
+Pilots train in flight simulators because mistakes are cheap there. A crash costs a restart, not an aircraft. For us it costs a few seconds of computer time, not a damaged Rover or a lost test day.
+
+What we most need to practise is contact: what happens where wheels meet the world. The Rover is a skid-steer robot. It has six wheels and no steering, and turns by driving one side faster than the other, so its wheels scrub, sliding sideways, on every turn. Whether it goes where it was told depends on friction, the grip between tyre and floor. In a home that decides four things we care about:
+
+* **Rug and mat edges** a few millimetres high: does the Rover climb a 6 or 12 mm lip, or sit with its wheels spinning?
+* **Soft floors** like shag carpet, where the wheels sink in and slip, so the Rover moves less than its wheels turned.
+* **Braking on slippery hardwood,** where the Rover slides further before it stops, and the safety code must start braking early enough.
+* **Things that move,** like a balance board whose deck rocks and rises when pushed while its base stays below where the lidar (the spinning laser on top that measures distance) can see.
+
+## Every engine failed the first round
+
+We started with ten engines and five practical gates: it runs on an ordinary computer, it can be driven from Python, it installs with one command, it has an open licence, and it has had a release in the past year. Four went through: MuJoCo, Drake, Genesis and Chrono, all free and widely used in robotics research.
+
+Those four met a simple stand-in Rover, a box on six wheels, in four small scenes: a flat floor, a 12 mm lip, a patch of shag and the balance board. Because there was no real Rover data yet, the contest asked whether each engine's physics responds the right way, not whether it is accurate. Nine pass marks were written down before anything ran.
+
+In the first round each engine was set up the way its own documentation recommends, and every one broke at least two pass marks. MuJoCo's default way of shaping friction locked the board's deck against the Rover, so the two slid along as one block. Drake ran at only about half of real time. Genesis's speed controller added phantom weight to each wheel, so it braked in 70 mm whatever the floor. Chrono needed such a tiny time step that it ran at under a third of real time.
+
+## A better friction setting put MuJoCo through
+
+With nobody left standing, a second round took the two engines fast enough to matter, MuJoCo and Genesis. The pass marks stayed the same. Each engine could use only settings its documentation offers, and those were written down before the run.
+
+For MuJoCo the key change was the friction cone. Real friction can push in any direction along the floor, up to a limit that forms a circle. MuJoCo normally approximates that circle with a pyramid, which is fast. For a skid-steer robot pushing a board at a slight angle, that shortcut was what locked the two together. Switching to the exact shape, and making friction firmer, fixed it.
+
+| MuJoCo | Round 1 | Round 2 |
+|---|---|---|
+| Speed (times faster than real time) | 113× | 32× |
+| Board's deck rise when pushed | ≤ 5.2 mm | 16–19 mm |
+| Deepest contact (how far surfaces sank into each other) | 2.08 mm | 1.98 mm |
+
+MuJoCo became about three and a half times slower, still six times faster than its pass mark, and passed everything. Genesis went out: its board rose too little in half the pushes, it ran at 3.25 times real time against a bar of five, and its lidar scan was too slow.
+
+Two caveats travelled with the win. The deepest contact sat at 1.98 mm against a 2 mm limit, a margin of 1 percent. And MuJoCo turned only 10 to 23 degrees of a commanded 90, the least of the four. The realism check in the previous entry later showed both that the turn came from a guessed motor and that some of the contest's tests did not match the real Rover.
+
+## The household comparison could not rank anyone
+
+The next contest was wider: the Rover's real shape, built from the maker's design drawings, in household scenes from our list of fifty hurdles, with every sensor on. The real shape is 245 by 230 by 121 mm and 3.92 kg, on six 80 mm wheels, with the outer four driven and the middle pair free.
+
+It did not rank the engines. Almost every failure, on every engine, came from the same two checks in the shared scoring code, the judge: one for how far things sink into each other, one for recovering after contact. A failure caused by the judge rather than by the engine is a judge artefact, and on MuJoCo's braking scene a separate probe proved exactly that. Because the same faulty checks failed every engine alike, the table could not tell their physics apart. The rule we had written down says a harness fault is fixed and re-run, never counted against an engine, so the sweep stopped there and MuJoCo's contest result stands.
+
+On what it could measure, MuJoCo was again the fastest, the most stable and the one whose simulated sensors worked best. Drake is the runner-up. Chrono got only as far as its setup checks, which it failed.
+
+The real shape also brought a surprise. The drawings put all six wheel bottoms in one plane and the centre of mass just behind the middle axle. So at a hard 6 mm edge the simulated Rover balanced on its free middle wheels like a seesaw while its driven wheels spun, in MuJoCo and in Drake. The real Rover had crossed a mat lip 7 times out of 7. Until the load on each axle is measured on the real Rover, no edge result in any engine counts as evidence.
+
+## Two loops carry practice to the real Rover
+
+The plan runs in two loops.
+
+**The first loop improves the code.** Build a faithful copy of the Rover in MuJoCo, with every unmeasured value marked as a placeholder. Plug it in behind the same fixed set of questions and commands the real robot answers, so the brain, the safety code and the phone app drive it exactly as they will drive the real one. Build the hard scenes the old simulator cannot represent: rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed so any failure can be replayed exactly. Fix what goes wrong, prove the fix with pass marks written beforehand, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
+
+**The second loop keeps the simulator honest.** Write down what the simulator predicts before the real Rover is tested, so it cannot be quietly adjusted to match afterwards. Run the real Rover on the same edges, floors and speeds. Tune the simulator on half of those runs and judge it on the other half, which the tuning never saw. Each situation ends marked "trusted" or "flagged: the simulator is wrong here". We tightened the plan so that a real run measured without a prediction written first can be used for tuning, never for judging.
+
+An early warning already came from the first loop. The prototype simulated Rover turned much less than commanded on a plain floor. The fitted wheel-slip factor was about 4, against an agreed limit of 3, and only 12 of 50 trial runs ended within 2 cm and 2 degrees of where they should. These are prototype numbers, not a recorded result. Either the simulator's slip model is off, or the real Rover also turns less than the code assumes. Only measurements on the Rover can say which, and either answer is useful.
+
+| Part | State |
+|---|---|
+| The Rover's body drives a test house on a scripted route | in progress |
+| Plugged in where the code expects a robot | next |
+| Fixing the judge, then re-running MuJoCo's affected scenes | starting |
+| Hard scenes and their written predictions | after the first drive |
+| The same situations measured on the real Rover | after the predictions |
+
+## What it led to
+
+MuJoCo is now the body the Rover's code practises against, and the work moves towards the real robot. The real Rover has made bring-up drives over rugs and mats, but it has not finished a search, and there are no real-robot search results yet. What comes next is the second loop on the real Rover: the same edges, floors and speeds, measured and compared with predictions written beforehand. After that comes the step this whole notebook has been building towards: the real Rover's first searches in a real home, where we will find out how much of what it learned in simulation carries over.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *The simulator, sim to real. Every result on this page comes from physics simulators; the real Rover has not yet been measured on these situations.*
 
@@ -365,3 +441,5 @@ Every model value is a placeholder until it is measured on the Rover.
 - The re-evaluation: `docs/plans/ros-alignment/3.332-engine-reeval.md`; the CAD Rover: `evaluations/rover-cad-sim/README.md`
 - Companions: Bake-off Bars, Realism Check; Fifty Household Hurdles
 - Series: Teaching a Car to Look; Perception on the Car
+
+</details>

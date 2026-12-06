@@ -1,10 +1,65 @@
 ---
-title: "Microduck Borrowings"
-description: "Six design decisions borrowed from Pollen Robotics' open-source Microduck firmware, applied to vision-picar in the order they pay off."
+title: "Borrowing six ideas from another open-source robot"
+description: "What we took from the design notes of Microduck, a small walking robot: ask the camera only what it can answer, let a person take over, and check health honestly."
 date: 2026-09-02
 tags: [design, safety, open-source]
 sourceArtifact: "47f3f836-e207-4b46-9b67-69d2f91bcb59"
 ---
+
+A good way to avoid a mistake is to read the notes of someone who already made it. In early September 2026 we read the design notes of Microduck, an open-source robot from Pollen Robotics, and took six ideas from them.
+
+That matters for a robot that searches a house, because the hard parts are not only seeing and steering. They are the quiet questions of running a machine: who is in charge when two drivers disagree, what happens when a camera hangs, how you know the robot is healthy, and how you undo a bad software update. Microduck's authors had worked through several of these questions, in writing, while they were still open here.
+
+The answer in one sentence: we borrowed none of Microduck's code and six of its decisions, four of which could be built and tested before we had any hardware.
+
+## A walking duck with lessons for a rover
+
+Microduck is a 25 cm robot that walks on two legs. It runs on a small computer board, uses seven separate programs written in the Rust language, and drives fifteen servo motors fifty times a second. Its walking is learned by trial and error in a physics simulator.
+
+None of that fits our robot, which at the time was planned as a small wheeled car kit on a Raspberry Pi. None of its code runs here, and none should be copied. What carries over is the design record: pages that explain what was decided, and why, often after something went wrong. Each borrowed idea below names the gap it filled.
+
+| What Microduck does | What we had on 2 September 2026 |
+|---|---|
+| The camera gives direction; a depth sensor gives distance | One prompt asked the vision model for both, and the photo tests showed it could not answer the second |
+| Perception runs in its own program, so a stuck camera never stalls the motors | Camera capture would live inside the motor program |
+| A decided order of who may drive | One brain at a time, and nothing governing the arrow pad during a search |
+| A health check that gives a verdict, then a description | Two health pages, no verdict, nothing a deploy could check |
+| Updates swapped in safely, checked, and rolled back if unhealthy | A plan to restart the program if it crashed, and no answer for a bad update |
+
+## Ask the camera only what a camera can answer
+
+This was the most important borrowing, and it came from our own failure. The photo tests had shown that every vision model recognised the backpack. What failed was obstacles and distance. For the same photos, one model said there was an obstacle ahead in every frame and another said there never was. Five wordings of the question later, the notes concluded that the next attempt had to change the shape of the question, not its words.
+
+Microduck's rule was that shape: the camera gives direction, a depth sensor gives distance. Its detector even reduces a box around an object to one number, a bearing from left to right, because "turn towards it" needs a direction, not a box. So we decided to ask the vision model only for the direction and the room, and to let a sensor answer "is the way clear?" The plan also called for a small depth sensor, a grid of 8 by 8 distance readings, so that clearance came from hardware rather than from a question to an AI.
+
+## Say why a move was refused, and let a person take over
+
+Microduck's notes make a point that sounds small: when the robot refuses a move, it must say so, with a reason. A remote control screen that shows the stick pushed forward while the robot sits still is useless if nobody can see why. Here, a refused move showed up only as a line in a log file.
+
+The same notes list, as a question to decide rather than leave to chance, who outranks whom: the physical controls, the app, or the autonomous brain. Here, the phone's arrow pad could talk straight to the robot during a search, and nothing on the robot knew there were two drivers. We wrote the order down: stop first, then a person on the arrow pad, then a remote search, then a brain running in the page. A person always beats automation. Every command would name its driver, every refusal would carry a reason such as the watchdog or the safety distance, and a search interrupted by a person would end as "preempted", with the robot stopped.
+
+## One honest health check, and a start that never moves the robot
+
+"What is wrong with this robot?" cannot be split into hardware and software until after it is answered, so Microduck answers it with one command that fails when the robot is unhealthy or unreachable. The subtle part is what may count. Only conditions a new software release could be blamed for decide the verdict. Their example: a robot updated on a low battery must not roll the update back, then judge the replacement on the same low battery. A low battery is reported, but it is a description, not a verdict.
+
+We copied that split. A process that cannot be reached is unhealthy. So is a control loop running at 60% of its target speed: it is alive and answers every request, and it is still broken, which only its rate reveals. A distance reading of 0 cm with everything else fine is reported, not judged.
+
+Two more of Microduck's rules came across. Starting a program must never move the robot: a restart in the middle of a search leaves a standing robot standing. That rule could be pinned by a test long before any motors existed. And the camera must not be able to block "stop", because bringing a camera up can take seconds and fail, and that retry loop does not belong next to the motors. A stuck camera would return an error, never hang the caller.
+
+## Take the shape of safe updates, not the machinery
+
+Microduck's update notes record three failures: an update killed before its health check ran, a board that quietly came back on a release nobody asked for, and a log kept only in memory that was empty after a power cut. A plain "pull the new code and restart" on a small board invites all three.
+
+We took the shape and left the machinery. Each install goes into its own folder behind a pointer to the current one. After an install, the health check runs, and if it fails the pointer flips back to the previous release. Logs are kept on disk. A check runs a minute after boot and records its answer. Signing releases, release channels and the rest were left out, because they were built for many robots in strangers' homes, and this is one robot on one home network.
+
+We also said no to several things, on purpose: rewriting the brain in Rust, a different way for programs to talk to each other, live video streaming, and Microduck's trained walking models, which walk a biped. One idea was deferred rather than rejected: a target detector running on the robot itself.
+
+## What it led to
+
+Several of these ideas outlived the plan they were written for. By October, the camera answered "which way" and a laser, not an AI, answered "how far"; and a stop beat a person, who beat any automated driver. The deferred detector on the robot itself became its fast first layer of looking. That handed the next chapter, A brain small enough to carry, its question: which computer, and which AI models, can see well enough and fast enough on the robot itself?
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *vision-picar, plan, 2 September 2026.*
 
@@ -167,3 +222,5 @@ In the Microduck repository:
 - `docs/design/robotd-design.md` §1.5 (the five invariants), §2.4 (safety), §3.2 (state must report refusals), §3.4 (what may reach the health verdict).
 - `docs/design/updater-design.md` §8 (health gate and rollback).
 - `docs/project/npu-bringup.md` and `duck-detect/src/lib.rs` (the bearing, and "data is the project").
+
+</details>

@@ -1,10 +1,81 @@
 ---
-title: "Which vision model should drive the robot?"
-description: "Four cloud vision models judged the same 452 camera frames. One was perfect, one never guessed wrong, and the biggest effect wasn't the model."
+title: "Which cloud model should the robot ask when it is unsure?"
+description: "Four cloud vision models judged the same 452 recorded frames, and later a robotics model joined. The biggest effect was not the model but how the target was described."
 date: 2026-12-05
 tags: [vision-models, evaluation, perception, cost]
 sourceArtifact: "3b0d2a21-ab2f-40de-8369-b00d8ef1d041"
 ---
+
+When the robot's own models cannot settle a question, it asks a large vision language model in the cloud: a model that reads a picture and answers in words. That call costs money and takes seconds, and at the end of a search its answer can decide whether the mission ends "found". So the model behind it matters, and new ones keep arriving.
+
+In September 2026 three new models became available on Amazon Bedrock, the service the robot calls. We asked whether any of them should replace the one in use, Claude Opus 4.5. In December we asked the same of Google's robotics model, against the model in use by then, Claude Opus 5.5.
+
+The short answer both times: no change on this evidence. One new model never missed a target, and another never claimed one that was not there. But the biggest effect we measured was not the model at all. It was how the target was described.
+
+## Replaying the same pictures to every model
+
+Comparing two live searches by two models is not a fair test. The path a search takes is steered by whichever model is answering, so a difference in results mixes the model's skill with where the camera happened to point.
+
+So we replayed recorded pictures instead. The pictures came from recorded walks, not the robot: a person pushing a phone on a low wheeled rig through a room, looking for a named object. Every model saw the same 452 frames, with the same prompt and the same target words, sent through the robot's real cloud service. The question was simple: is the target visible in this frame? No model drove anything, in the simulator or on the robot.
+
+Four walks had the target in view on 212 frames; they measure recall, how often a model finds a target that is there. Two walks had no target at all, 157 frames that we checked by eye; any "yes" there is a real false positive.
+
+We also kept a known flaw out of the score. Most frame labels were proposed by another detector, which loses the target at very close range. A model that correctly says "visible" on such a frame would look wrong, so those disagreements were reported separately and never counted as errors.
+
+## One model never missed, one never invented
+
+All 1,808 calls came back with no errors.
+
+| Model | Recall (212 frames) | False positives (157 empty frames) | Median time | Cost, 452 frames |
+|---|---:|---:|---:|---:|
+| Opus 4.5 (then in use) | 88% | 2 | 2.9 s | $5.31 |
+| Opus 5 | 92% | 0 | 3.0 s | $6.46 |
+| Fable 5.1 | 100% | 1 | 4.2 s | $12.40 |
+| GPT-6 Astra | 99% | 5 | 4.3 s | $7.77 |
+
+Fable 5.1 found the target in all 212 frames, but at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a target that was not there, at the same speed. GPT-6 Astra traded the other way: almost perfect recall, but 5 of the run's 7 false positives were its, and it was the slowest at the 90th percentile, 7.0 seconds, which matters for a robot waiting on an answer. Opus 4.5 was last on both accuracy measures, though cheapest and fastest.
+
+## The worst scores came from the words, not the eyes
+
+The numbers looked like a ranking until we read the models' reasons.
+
+On one walk Opus 4.5 scored 57%. Every miss read the same way: "I see a black backpack on the floor... but I'm searching for a grey backpack which is not visible." It found the bag every time, then rejected it on colour. The bag is charcoal, which is defensibly either. The other three models accepted it. That 57% measured strictness about the word "grey", not blindness.
+
+The false positives told a similar story. All seven, across all four models, were the same object: black luggage on a dresser with a small red tag, just visible at the top edge of the frame. Three models called it "the red backpack". Zooming in confirmed a luggage tag. Only Opus 5 never fell for it.
+
+So two of the four models' worst habits came from how the target was named. Before spending on a better model, spend on better descriptions: an unambiguous colour, or no colour at all.
+
+## The same picture is not the same price
+
+GPT-6 Astra and Fable 5.1 are billed at exactly the same rate per token, the unit in which models count their input and output. Yet Astra cost $7.77 for the run and Fable $12.40. We sent each the same frame twice, once with the image and once without, and subtracted. Astra counted the frame as 610 tokens; every Claude model counted it as about 1,200. Its text counting was also tighter, so overall it read 43% fewer input tokens.
+
+The same effect explained why Opus 5 cost 22% more than Opus 4.5 at an identical rate: its newer text counting made the same prompt longer, and it wrote 150 output tokens per frame against 88. Not a price change; a token-count change.
+
+Shrinking the picture shrinks the bill too. Sent at 640 by 360 pixels instead of 1280 by 720, Fable 5.1's cost per frame fell by 36%. But that was checked only on an easy close-up frame. The frames most likely to break are distant ones, where the target is a handful of pixels, so the saving is untested where it matters.
+
+We did not change the model on this evidence. Six walks in a single room, recorded on one evening, are not enough, and almost the entire spread between models came from two walks with an ambiguous colour word. If a change were wanted anyway, Opus 5 was the defensible one.
+
+## A robotics model, three months later
+
+By December the robot's cloud model was Claude Opus 5.5. Google's Gemini Robotics-ER 2, a model built for robots that reads a scene, points at things and reasons about space, was the obvious challenger. It would only answer the same question; it would never drive the motors.
+
+This time the test frames were labelled entirely by people, and the empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run.
+
+| Pilot, 50 frames | Found the target (of 25) | False positives (of 25) | ...of them the teal bin | Median time |
+|---|---:|---:|---:|---:|
+| Opus 5.5 (in use) | 25 | 4 | 4 | 2.35 s |
+| Gemini Robotics-ER 2 (preview) | 24 | 5 | 5 | 3.17 s |
+
+The same trap caught both: every false positive from either model was the teal bin, and neither invented the target on the other 18 empty frames. Both answered within the robot's 8-second arrival deadline every time. Gemini was cheaper per call, but it wrote about 535 output tokens a frame against Opus 5.5's 129, thinking included, it was a rate-limited preview, and its price was due to double in January.
+
+We had written the bars for the full run before any call. We dropped the full run on 5 December instead: the pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer. Opus 5.5 stays. The question reopens if Gemini leaves preview or the robot starts asking the cloud to steer often.
+
+## What it led to
+
+The cloud model in use stayed, and the clearest lesson was cheap: describe the target well, because the words changed the scores more than the choice of model did. Both tests also showed the same weakness, a model claiming a target that is not there, which is why the robot treats the cloud as a last resort behind its own stricter checks. With the robot's eyes and brain chosen, the next chapter, "Wiring it together", turns to how the parts talk: the phone, the brain, the robot and its navigation software.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *Model evaluation, 22 September 2026, with an update from 5 December 2026.*
 
@@ -247,3 +318,5 @@ Both models got the same 50 frames and the deployed prompt, one call at a time, 
 > **All met:** a follow-up tries ER 2 behind a switch. **Any failed:** the robot keeps Opus 5.5.
 >
 > **Outcome (2026-12-05): the full run was dropped.** Cloud steering is rare under the tiered policy the robot runs, ER 2 is a slower preview whose price doubles in January, and the pilot read as a tie on identity. Nothing was judged; Opus 5.5 stays. Reopen if ER 2 leaves preview or the robot starts asking the cloud to steer often.
+
+</details>

@@ -1,10 +1,97 @@
 ---
-title: "Fifty Household Hurdles"
-description: "Fifty things on a house floor, grouped by the physics they ask of a simulator engine: ten jobs, of which the engine bake-off tested three."
+title: "What can stop a small robot on a house floor?"
+description: "Fifty everyday things on a house floor, sorted by the physics a simulator needs to copy them. Our physics-engine contest had tested three kinds of physics out of ten."
 date: 2026-12-04
 tags: [simulator, physics-engines, hazards, evaluation]
 sourceArtifact: "14944a07-f047-4c49-acb9-7e3cedce7934"
 ---
+
+A robot that searches a house spends its whole working life on the floor, and a house floor is never empty. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door.
+
+Before the Rover drives through a real home looking for something, we want it to practise those encounters in a simulator, a program that pretends to be the robot and the house around it. Practice only helps if the simulator's physics engine (the part that works out how things move when they push on each other) can copy what really happens when a wheel meets a sock or a cable.
+
+We had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and three of them had been knocked out. But the contest tested only a raised lip, a patch of shaggy carpet and a balance board. So we listed fifty things a real house puts in the Rover's way, and asked what kind of physics each one needs.
+
+The answer: the fifty hurdles come down to ten physics jobs, and the contest had tested only three of them. That made the knock-outs look much less final.
+
+## A few centimetres decide everything for a robot this size
+
+Whether an object is trouble depends on its size against three numbers on the Rover. Its wheels are 40 mm in radius. Its belly sits a few centimetres off the floor: at the time we guessed 25 to 40 mm, and the maker's design drawings later put it at 23.4 mm under the centre and 37.6 mm at the nose and tail. And its lidar (a spinning laser that measures distance all around, in one flat slice) sits 12 cm up.
+
+Anything lower than 12 cm is invisible to the lidar. The robot cannot see it coming, so what happens next is pure physics. That splits the household into four bands:
+
+* **Under 10 mm** (tile lips, cables, a pen, paper): the wheels should roll over, unless the thing rolls, slides or wraps.
+* **10 to 25 mm** (thresholds, mat lips, books, toy bricks): near the limit of what a 40 mm wheel can climb. Speed, grip and which wheels are driven decide.
+* **25 to 40 mm** (a balled-up sock, slippers, a chair base): the belly can land on it and lift the drive wheels off the floor. The robot is "high-centred", its wheels spinning in the air.
+* **Over 40 mm but under 12 cm** (shoes, bowls, boxes, pillows): it gets pushed, climbed or wedged against, with the lidar blind to it the whole time.
+
+## The real Rover had already met eight of them
+
+In late November and early December 2026 the real Rover made short drives over rugs and mats as part of bring-up, the first careful tests of a new robot. These were not searches. The Rover has not finished a search yet. But in those drives it met eight of the fifty hurdles, and each left a record:
+
+* A **doormat lip** held the Rover when it crept forward slowly.
+* On a **shag rug** the wheels spun and turns scrubbed (the wheels slid sideways instead of rolling).
+* A **carpet-to-hardwood edge** pitched the nose up 4.8 degrees, enough to trip the tilt guard, a safety check that stops the robot when its body tilts.
+* A **tile lip** lifted one side, rolling the body 1.7 degrees.
+* A **balance board** stalled it, wheels spinning, nose up.
+* It drove up onto a **pair of shoes**.
+* It got wedged among **chair legs**.
+* In a **wall corner with a step below the lidar** it got stuck, and reversing was refused.
+
+Those eight rank first on the list, because they are evidence. The other 42 are ranked by judgement, how common each is and how badly it would stop a robot with 40 mm wheels, and the list says so plainly. They include an extension cord that rolls under a wheel, a charger cable whose loop catches an axle, a water spill, a pen that turns into a roller, a cat or dog lying on the floor, a robot vacuum that pushes back, and stairs going down.
+
+## Fifty hurdles, ten kinds of physics
+
+Sorting the fifty by what an engine must be able to do with them gave ten jobs. A hurdle can need more than one: a bath mat is cloth, a slippery patch and a soft floor all at once.
+
+| Physics job | What it covers | Hurdles that need it |
+|---|---|---:|
+| Rigid steps | Hard edges 3–20 mm: climb or be held; belly strikes. | 14 of 50 |
+| Soft floors and cushions | Sinking, slip and drag on pile, mats and pillows. | 10 of 50 |
+| Free objects | Things that get pushed, climbed, tipped or wedged against. | 20 of 50 |
+| Rollers | Round things that turn under a wheel or roll away. | 5 of 50 |
+| Cloth | Socks, towels, clothes: drape, drag, wrap a wheel. | 6 of 50 |
+| Cables and cords | Thin flexible lines: rolled over, dragged, caught. | 5 of 50 |
+| Slippery patches | Spills, paper, plastic: grip drops suddenly. | 6 of 50 |
+| Caught underneath | High-centring, overhangs, wedging between legs. | 8 of 50 |
+| Drops and tips | Stairs and edges: a wheel over, a fall, a tip. | 2 of 50 |
+| Moving things | Pets, feet, doors, another robot: driven bodies. | 4 of 50 |
+
+The contest had covered the first three rows: a 12 mm lip for rigid steps, a shag patch for soft floors, and the board for free objects. It never asked an engine for cables, cloth, rollers, slippery spills, getting caught underneath, drops or moving pets. Thirty-one of the fifty hurdles need at least one of those.
+
+That gap matters more than it looks. The engines differ most exactly where nobody had looked: cloth, cables, many loose objects at once. We wrote down what each engine's documentation offers for each job, but from memory, and marked every cell unverified until the scene is actually built in each engine.
+
+## Some knock-outs rested on tests that did not match the real Rover
+
+We went back over each engine's exit and held it against what the real Rover had shown.
+
+* **Genesis** went out partly because, when the simulated Rover pushed the balance board, the board's deck did not rise enough. But a board that holds still is what the real Rover saw. It also missed a speed bar of five times faster than real time, when the real need is two.
+* **Chrono** went out for being too slow, at 0.29 times real time. But the tiny time step that made it slow came from how our own test harness drove its motors, from outside the engine's solver. That was our doing, not Chrono's.
+* **Drake** went out for speed too, using its smooth but expensive contact model. Its faster, simpler contact model was never tried.
+* **MuJoCo's** first-round failure on the board looks unfair for the same reason as Genesis's.
+
+None of this proves the knock-outs wrong. It does mean they rested partly on guesses, and a fairer contest should bring all four engines back.
+
+## A fairer re-run, with its pass marks written first
+
+We drafted that contest around one rule: **an engine is out only for a defect that tuning it to real measurements cannot fix later.** Too slow for the real need, unstable, not repeatable, or unable to produce a hurdle's outcome anywhere in a plausible range of settings. Anything else is a setting to fit, not a reason to leave.
+
+* Every engine gets its own best documented settings, and a motor model inside its own solver.
+* One scene per physics job, built from the hurdles: a threshold and a tile lip; shag and a pillow; shoes, a box and the board; a pen and a ball; a sock and a towel; a charger cable and an extension cord; a spill and a sheet of paper; a chair base and the gap under a sofa; a stair down; a walking pet and a swinging door.
+* Where the real Rover has evidence, the engine must reproduce it somewhere in its plausible range: the stall against the board with wheels spinning, the mat lip crossed at 0.3 m/s, the slip on shag, the shoes climbed, the wedge among chair legs. Everywhere else the outcome is recorded, not judged, until the Rover meets that hurdle.
+* Speed in a cluttered house, with 30 small loose objects, two cables and a piece of cloth, and the lidar running ten times a second: at least twice real time.
+* Stable and repeatable in every scene: no blow-ups, runs identical to the last bit, a parked robot drifting no more than 1 mm.
+
+The pass marks were written before a single new scene was built. The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. When this was written its status was plain: proposed, nothing run.
+
+One warning came early. Built from the maker's design drawings, the simulated Rover high-centred on a rigid 6 mm edge in both MuJoCo and Drake, where the real Rover had crossed a mat lip 7 times out of 7. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
+
+## What it led to
+
+The list turned a vague worry, "houses are messy", into ten scenes with written pass marks, and it reopened a contest that had seemed settled. It also raised a sharper question. If some engines were knocked out by tests that did not match the real Rover, were the tests themselves right? The next entry, "Did our physics tests reward what the real Rover does?", holds each pass mark up against the Rover's own logs.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *The simulator, choosing a physics engine, part 3. Last updated 4 December 2026.*
 
@@ -185,3 +272,5 @@ Sources in the repository: 3.74 (floor hazards, `complex_house_hazards`), 3.231 
 - Part 1: Choosing a Physics Engine
 - Part 2: Bake-off Bars, Realism Check
 - The scenes: `docs/plans/ros-alignment/3.332-engine-reeval.md` (branch `plan/3.332-engine-reeval`, 2026-12-04)
+
+</details>

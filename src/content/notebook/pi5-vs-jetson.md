@@ -1,10 +1,82 @@
 ---
-title: "Pi 5 vs Jetson for vision-picar"
-description: "A Raspberry Pi 5 with a Hailo-8L saves roughly $86-250 over the Jetson Orin Nano Super, but costs the detector the project ships."
+title: "Why the robot carries a Jetson, not a Raspberry Pi"
+description: "With the Jetson still in its box, we checked the choice once more. The Raspberry Pi would have saved money and power, but cost the detector the robot already used. One cheap test could change that."
 date: 2026-09-30
 tags: [hardware, jetson, raspberry-pi, hailo]
 sourceArtifact: "3e73c6a1-a25d-46c8-ac7e-8f04b66133c5"
 ---
+
+At the end of September 2026 the robot's computer, an NVIDIA Jetson Orin Nano Super, was delivered and still in its box. It could be returned for about another month. Before opening it, we asked one last time: would a Raspberry Pi 5 with a small Hailo AI chip have done the job for less?
+
+The choice matters more than it looks. The computer decides which vision models the robot can run, how much power it draws from the robot's battery, and how easily we can try a new model next week. Getting it wrong is cheap to fix before the box is opened, and expensive after.
+
+The answer: stay with the Jetson. The Raspberry Pi route saves money, somewhere between about $86 and $250, but it would cost the robot the very detector it already used to recognise things. One test, costing about a dollar, could still change that.
+
+## The Pi was cheaper, by less than it first seems
+
+On a like-for-like build, counting tax and shipping as read on 17 September, the Jetson came out $86 dearer. The Pi needs some things the Jetson already includes: a cooler, a separate accelerator, and a converter to turn the battery's voltage into the Pi's 5 V. The Jetson takes 9 to 20 V directly.
+
+On the Waveshare UGV Rover, the chassis we had just ordered, the gap is probably wider. The Rover's power supply is good for about 5 A. A Jetson running at its full 25 W might need its own battery, around $100 to $110. A Pi draws about 10 to 15 W and might run from the Rover's supply alone. That would put the difference at roughly $200 to $250 in the Pi's favour.
+
+## What the Pi would have given us
+
+The case for the Pi was real, and the note set it down fairly:
+
+* **Money:** at least $86, perhaps about $250 on the Rover.
+* **Power:** about half the draw. That eases the Rover's weakest point. It also removes a worry: a three-cell battery pack runs down to 9.9 V, only 0.9 V above the Jetson's 9 V floor, so the Jetson needs software that shuts it down before the battery sags too far.
+* **Fewer setup risks:** no question over whether the AI libraries install cleanly on the Jetson's own operating system, no first firmware update to get through, and a larger community to ask.
+* **Speed on fixed models:** a Hailo-8L runs a standard detector at about 92 frames a second, far above the 15 to 30 the robot needs.
+
+## What the Pi would have taken away
+
+The losses were heavier, and the first one decided it.
+
+**The detector the robot uses today.** By now the robot recognised things with YOLOE, an open-vocabulary detector: you give it the target's name in words, and it draws a box around it. It ran in PyTorch, a standard AI toolkit. On a Hailo it would first have to be compiled into Hailo's format, then converted to 8-bit integers (INT8), a smaller, faster way of storing its numbers. Neither step had ever been tried. The last model with the same kind of text-matching part, YOLO-World, compiled fine and then fell from 34% to 5% under INT8. If YOLOE failed the same way, the Pi would fall back to an older two-step detector that scored 45% recall, where the open-vocabulary models scored 72% to 91%. Recall here is the share of real sightings a detector catches.
+
+The rest added up:
+
+* **Big models, for good.** OWLv2, Grounding DINO, DINOv2 and SAM cannot run on a Hailo at all. That comes from the chip's design, so no later compiler setting fixes it. The Pi's own processor manages only 5 to 13 frames a second.
+* **Quick experiments.** On the Jetson, trying a new model means installing it and running it. On the Pi, every new model means a compile on a rented computer, $1 to $5 each, and it may still fail.
+* **A proper drive.** The Hailo takes the Pi's only fast expansion slot, so the Pi would boot from an SD card. SD cards can corrupt when the battery dips.
+* **Spare processing.** The Pi's four cores must cover image preparation plus the mapping and route-planning software, whose load was the biggest unknown. The Jetson has six cores plus a graphics processor.
+* **The part we had specified.** The plan called for the removable Hailo module. It was sold out everywhere. Only the soldered version was in stock.
+
+| | Raspberry Pi 5 + Hailo-8L | Jetson Orin Nano Super |
+|---|---|---|
+| Recognition, measured | about 45-50% (fallback), or unknown if YOLOE survives | 82-91%, the setup the robot runs |
+| Trying a new model | compile each one; may fail | install and run |
+| Power on the Rover | about 10-15 W, probably fits the kit's supply | up to 25 W, needs a second battery |
+| Storage | SD card only | solid-state drive available |
+| Availability | only the soldered board in stock | in hand, unopened |
+
+## One cheap test could still change the answer
+
+The note did not pretend the matter was closed for good. It named the one measurement that would change it: compile YOLOE for the Hailo-8L and convert it to INT8. That is a single run of a test we had already built, for about $1.
+
+* If YOLOE kept its accuracy, the best model we had measured would run on a $77 part, and the Pi would be a real contender.
+* If it collapsed the way YOLO-World did, the Pi's only advantage would be the $86 to $250.
+
+The Hailo road had been closed on 19 September, so the test would run only if someone chose to reopen it. The note's advice was to run it before opening the Jetson's box, while it could still go back.
+
+## Running the Jetson at 15 W
+
+The note then turned to power, which was the Pi's strongest card. The Jetson has four power modes: 7 W, 15 W, 25 W and an uncapped top mode. A lower mode breaks nothing; it slows some jobs down. The clock speeds behind each mode were recalled, not checked on a board, and the slowdowns were estimates from clock speed, not measurements.
+
+The recommendation was to run at 15 W by default:
+
+* **Safety does not change.** The lidar (a spinning laser that measures distance) is what stops the robot, not the camera. A slower camera makes the robot slower to find things, not slower to stop.
+* **Recognition gets a little slower.** At 15 W the detector was estimated at about 1.3 to 1.5 times slower, roughly 3 to 4 frames a second. The robot moves one short step or turn at a time and needs only a few frames per decision, so missions should take a little longer without changing their outcome.
+* **Power is where it pays.** At 15 W the Jetson draws about 1.4 A from an 11 V pack instead of about 2.3 A. With motors, lidar, camera and servos, the robot's total comes to about 40 W, around 3.6 A, under the roughly 5 A the Rover's supply was quoted for. If that holds, most of the Pi's power advantage disappears, and so might the separate battery.
+* **The 9 V floor still matters.** Lower current means less sag, but a dying pack can still pull the board under, so the software cutoff stays.
+
+7 W was treated as a battery saver, not a mode for driving on its own: its four slower cores could make the wheel-control loop run late. The plan was to test 15 W on the Rover's own supply under a mission load, logging the voltage, before buying a second battery.
+
+## What it led to
+
+The Jetson stayed. The decision was not that the Pi was bad, but that the Jetson kept the model the robot already relied on, and left room to try new ones by installing them rather than compiling them. With the computer settled, the next question was which AI models could run on it alongside the rest of the robot, and how well they could name what the camera saw.
+
+<details class="notes">
+<summary>Full technical notes, as recorded</summary>
 
 *Decision note, 30 September 2026. The Hailo / Raspberry Pi path had been closed on 19 September 2026; this note checks that choice. Prices are as read on 17 September 2026 and have not been re-checked.*
 
@@ -121,3 +193,5 @@ All from the vision-picar repo:
     - P6/P17: OWLv2 compile failures
     - P21-P24: YOLOE results and the untried compile
 - Repo copy: `PI-VS-JETSON.md`
+
+</details>

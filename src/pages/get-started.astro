@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { REPO } from '../lib';
+import { url, REPO } from '../lib';
 ---
 <Base title="Get started" description="Run Rover's simulator in five minutes. No robot, no GPU and no API key needed.">
   <article class="wrap prose">
     <p class="eyebrow">Five minutes</p>
-    <h1>Try Rover</h1>
-    <p class="lede">No robot, no GPU and no API key needed. You need Python 3 and git.</p>
+    <h1>Watch Rover search, on your own computer</h1>
+    <p class="lede">The simulator runs the same software the robot does, so in five minutes you can watch a full search: Rover dropped into a
+      house it has never seen, asked to find a red backpack. No robot, no GPU and no API key needed; just Python 3 and git.</p>
     <pre><code>{`git clone --depth 1 ${REPO}.git
 cd physical-ai-rover
 python3 -m venv .venv && source .venv/bin/activate
@@ -21,6 +22,15 @@ uvicorn control.brain_server:app --port 8001 &`}</code></pre>
         the map it draws as it goes.</li>
     </ol>
     <p>To run it again from the start, restart the robot server.</p>
+
+    <h2>What to watch for</h2>
+    <ul>
+      <li><strong>The map growing.</strong> The house starts blank and fills in as the lidar sweeps each room.</li>
+      <li><strong>Where it chooses to go.</strong> It heads for doorways and rooms it has not seen, not in a fixed pattern.</li>
+      <li><strong>The pause before “found”.</strong> It drives close and checks before it calls the search done.</li>
+      <li><strong>Your Stop wins.</strong> Press Stop at any moment: the robot halts and the AI stays locked out until you start again.</li>
+    </ul>
+    <p><a href={url('/how-it-works/')}>Follow one search step by step</a> to see what is happening under each of these.</p>
 
     <h2>Start a mission without the page</h2>
     <pre><code>{`curl -X POST localhost:8001/mission/start -H 'content-type: application/json' \\
