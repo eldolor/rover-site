@@ -44,7 +44,7 @@ const posts = (await getCollection('notebook', ({ data }) => !data.draft))
     <h2>Measured, not promised</h2>
     <p class="prose">Every figure was held to a pass mark written down <em>before</em> it was measured. Failed marks are recorded as failed.
       The harnesses that produced these numbers are in the repository.</p>
-    <Results client:visible />
+    <Results client:load />
   </section>
 
   <section class="wrap">
@@ -106,9 +106,9 @@ const posts = (await getCollection('notebook', ({ data }) => !data.draft))
   :global(.filters) { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
   :global(.filters button) { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-dim); font: inherit; font-size: 0.9rem; cursor: pointer; }
   :global(.filters button[aria-pressed='true']) { background: var(--tint-primary-20); color: var(--text); border-color: var(--accent-primary); }
-  :global(.tiles) { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  :global(.tiles) { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
   :global(.tile) { display: flex; flex-direction: column; gap: 6px; }
-  :global(.tile .big) { font-size: 1.9rem; letter-spacing: -0.02em; }
+  :global(.tile .big) { font-size: 1.6rem; letter-spacing: -0.02em; }
   :global(.tile .small) { font-size: 0.82rem; }
   :global(.tile .pill) { align-self: flex-start; }
 </style>
