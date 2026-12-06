@@ -35,6 +35,10 @@ or say which article to drop or change. Any entry can be held back with
 - [ ] **Simulator media:** the home recording (twin, simulator) and the three
       MuJoCo clips each carry their label in the frame.
 
+- [x] **The home page's Rover video** (`media/rover-reel.mp4`, Meet the
+      robot): made with an AI video generator from the owner's footage; shown
+      with no label (the owner, 2026-12-06).
+
 ## 3. Facts to verify
 
 - [ ] *Learning When to Ask*: the citation arXiv 2603.04445.

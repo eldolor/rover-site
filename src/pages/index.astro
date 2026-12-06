@@ -26,8 +26,8 @@ import { CHAPTERS } from '../chapters';
 
   <section class="wrap band meet">
     <figure class="art">
-      <img src={url('media/rover-path.jpg')} width="1200" height="800" loading="lazy"
-        alt="Photo of the Rover: a black six-wheeled chassis with a lidar, a depth camera, a pan-tilt camera and an antenna" />
+      <video src={url('media/rover-reel.mp4')} poster={url('media/rover-reel.jpg')} width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
+        aria-label="The Rover, a black six-wheeled robot with a lidar and a pan-tilt camera, in a field, a forest and a factory"></video>
     </figure>
     <div>
       <h2>Meet the robot</h2>
@@ -128,6 +128,7 @@ import { CHAPTERS } from '../chapters';
   @media (max-width: 760px) { .meet { grid-template-columns: 1fr; gap: 0; } }
   .art { margin: 1.5em 0; }
   .art img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); }
+  .art video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
   .art figcaption { color: var(--text-dim); font-size: 0.85rem; margin-top: 6px; }
 
   .sim-clip { margin: 20px 0 8px; max-width: 640px; }
