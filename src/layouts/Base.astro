@@ -9,7 +9,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
 }
-const { title, description, image = 'twin-found.png', type = 'website' } = Astro.props;
+const { title, description, image = 'og-rover.jpg', type = 'website' } = Astro.props;
 const fullTitle = title === 'Rover' ? 'Rover: the open-source robot that finds things in your home' : `${title} | Rover`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(image), Astro.site);

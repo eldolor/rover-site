@@ -65,6 +65,11 @@ import Pieces from '../components/diagrams/Pieces.astro';
       configuration change. That is why a search that works in the simulator exercises the same code the robot will run.</p>
     <p><strong>The hardware:</strong> an NVIDIA Jetson Orin Nano Super (the robot's computer) on a Waveshare UGV Rover chassis, with a D500 lidar,
       an OAK-D Lite depth camera and a pan-tilt camera.</p>
+    <figure class="art">
+      <img src={url('media/rover-trail.jpg')} width="1200" height="800" loading="lazy"
+        alt="Illustration of the Rover from the front: the depth camera between two lamps, the lidar on top and the pan-tilt camera above it" />
+      <figcaption>Illustration of the Rover's hardware. Rover is built to search indoors.</figcaption>
+    </figure>
 
     <h2>Why it is built this way</h2>
     <p>Every one of these choices came from something that was tried, measured and sometimes failed: models that were too slow, a cloud model that
@@ -75,6 +80,10 @@ import Pieces from '../components/diagrams/Pieces.astro';
 </Base>
 
 <style>
+  .art { margin: 1.5em 0; }
+  .art img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); }
+  .art figcaption { color: var(--text-dim); font-size: 0.85rem; margin-top: 6px; }
+
   article { padding-top: 48px; }
   .lede { font-size: 1.15rem; }
   li { margin-bottom: 0.5em; }
