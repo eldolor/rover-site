@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { url, REPO } from '../lib';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Social-preview image, a path under public/. */
+  image?: string;
+  type?: 'website' | 'article';
+}
+const { title, description, image = 'twin-found.png', type = 'website' } = Astro.props;
+const fullTitle = title === 'Rover' ? 'Rover: the open-source robot that finds things in your home' : `${title} | Rover`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(image), Astro.site);
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/how-it-works/', label: 'How it works' },
+  { href: '/notebook/', label: 'Lab notebook' },
+  { href: '/get-started/', label: 'Get started' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Rover" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#12151A" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={url('/')} aria-label="Rover home">
+          <img src={url('favicon.svg')} alt="" width="28" height="28" />
+          <span>Rover</span>
+        </a>
+        <nav aria-label="Main">
+          {nav.map((n) => (
+            <a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="gh" href={REPO}>GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>Rover</strong>, the open-source robot that finds things in your home. Code under the
+          <a href={`${REPO}/blob/main/LICENSE`}>GNU AGPL-3.0</a>; the firmware patch is GPL-3.0.</p>
+        <p class="dim">Results on this site come from the simulator unless they say "Jetson", meaning they
+          were measured on the robot's own computer. The real Rover has not finished a search yet; when it does,
+          it will be here, on video.</p>
+        <p class="dim">Waveshare, NVIDIA, Jetson and other names are their owners' trademarks, used here only to
+          name the parts; no endorsement is implied.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 10; background: var(--surface); padding: 8px 12px; }
+  .site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 -8px; }
+  nav a { color: var(--text-dim); text-decoration: none; font-size: 0.92rem; padding: 10px 8px; border-radius: 8px; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--text); }
+  nav a[aria-current='page'] { background: var(--surface); }
+  nav .gh { color: var(--accent-primary); }
+  @media (max-width: 560px) {
+    .bar { padding-top: 6px; }
+    nav { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    nav a { white-space: nowrap; font-size: 0.88rem; }
+  }
+  .site-footer { margin-top: 96px; border-top: 1px solid var(--border); padding: 32px 0 48px; font-size: 0.88rem; }
+  .site-footer p { max-width: 72ch; }
+</style>

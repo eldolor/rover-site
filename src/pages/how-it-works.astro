@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../lib';
+---
+<Base title="How it works" description="Three tiers of perception, cheapest first; search with no map; behavior trees; and one safety layer every movement passes through.">
+  <article class="wrap prose">
+    <p class="eyebrow">Under the hood</p>
+    <h1>How Rover works</h1>
+    <p class="lede">Finding a named object in a home it has never seen stacks four hard problems. Here is each one, and what Rover does about it.</p>
+
+    <h2>Why this is hard</h2>
+    <ul>
+      <li><strong>Recognising anything you name, on a small computer.</strong> The target is free text, not a trained class, and homes are full of
+        near-misses: a teal bin pulls large cloud vision models to 68% precision on our identity set. The models that tell things apart well are
+        big, and the Jetson has 8 GB of memory shared with detection, mapping, route planning and the safety loop.</li>
+      <li><strong>Search with no map.</strong> With the target out of view, no vision model we measured, local or cloud, predicts its direction
+        better than a base-rate guess. Where to look has to come from the map the robot is still building.</li>
+      <li><strong>Real time beside heavy computing.</strong> The wheel loop runs 20 times a second, next to everything else the robot does.</li>
+      <li><strong>Safety that does not trust the planner.</strong> The route planner, the brain and a person on the D-pad all issue motion. None of
+        them may be trusted to be right about clearance.</li>
+    </ul>
+
+    <h2>Perception: three tiers, cheapest first</h2>
+    <ol>
+      <li><strong>Every frame, on board.</strong> YOLOE-11s-seg proposes crops of anything that could be an object; CLIP RN50 scores each against
+        the target's words and passes only confident matches. 61 ms typical, 110 ms at the 90th percentile, a frame on the Jetson.</li>
+      <li><strong>Identity, on board.</strong> A candidate goes to a small vision-language model, Qwen2.5-VL-3B, compressed to fit and run with
+        NVIDIA TensorRT Edge-LLM. 97.2% precision on the 299-frame identity set (the cloud model scored 67.9%).</li>
+      <li><strong>The cloud, as a last resort.</strong> Claude on Amazon Bedrock is asked only when the local model repeatedly cannot answer, or
+        is down. A lower tier never overrides a higher one's answer.</li>
+    </ol>
+    <p>Across 21 simulated houses, this ladder took paid cloud calls from 765 to 6. Arrival is geometric as well as visual: the target centred and
+      the lidar under 40 cm for two frames before identity is asked. With the cloud unreachable, an arrival the local tier cannot settle ends
+      <code>arrived_unconfirmed</code>, never <code>found</code>.</p>
+
+    <h2>Search: a map, a route planner, and a learned sense of where to look</h2>
+    <p>The lidar feeds <strong>slam_toolbox</strong>, which builds the map, and <strong>nav2</strong> plans and follows routes. All of ROS 2
+      lives in one container, and the rest of the system talks to it through one small HTTP bridge.</p>
+    <p><strong>Where to look next is learned.</strong> The candidates are the edges of the known map that the chassis can actually reach. A small
+      network ranks them on room structure (rooms not yet entered, doorways, which rooms an object tends to be in), travel distance and the robot's
+      own trail. It first copied an oracle that knew where the target was, then improved with reinforcement learning over 1,000 imported floor plans
+      (ProcTHOR-10K). On 588 held-out simulated houses it chose 14–22% fewer goals than the hand-written rule, with finds within 1%.</p>
+
+    <h2>Decisions: behavior trees</h2>
+    <p>What to do this frame, when to ask, and whom to ask are <strong>behavior trees</strong>, under a millisecond a frame on the Jetson. Some
+      things stay outside the trees on purpose: safety, a person's Stop, the arrival rule, and who may declare “found”.</p>
+
+    <h2>Safety: in one place, on every path</h2>
+    <ul>
+      <li><strong>Every motion passes one safety layer</strong> in the robot server: the depth camera's view ahead, the chassis' swept path
+        checked against the 360-degree lidar, a guard on turning in place, a floor band for things below the lidar, no motion without fresh
+        wheel feedback, and stall detection. ROS's own collision monitor sits in front of it; the robot server has the last word.</li>
+      <li><strong>Who drives is ranked:</strong> stop, then a person, then the brain. A person's Stop locks autonomy out until a new mission starts.</li>
+      <li><strong>Three failsafes for three failures:</strong> a watchdog (no command, motors stop), the mission runner (stuck vision calls),
+        and the brain server (a step that never returns).</li>
+    </ul>
+
+    <h2>The pieces</h2>
+    <pre><code>{` phone (digital twin) ──HTTP──┐
+                               ▼
+ brain  ──────HTTP──────▶  robot server  ──────▶  body: the simulator,
+ missions, perception,     safety, who is          or the Rover's ESP32
+ behavior trees,           driving, watchdog       motor board and lidar
+ local VLM, cloud calls        ▲   │
+                               │   ▼ HTTP
+                       ROS 2 container:
+                       SLAM, routes (nav2),
+                       wheel kinematics`}</code></pre>
+    <p>The body is anything that implements one interface: the simulator or the real Rover. Switching is a configuration change, which is why a
+      search that works in the simulator exercises the same path the robot uses.</p>
+
+    <h2>The hardware</h2>
+    <p>An NVIDIA Jetson Orin Nano Super on a Waveshare UGV Rover chassis (skid-steer, ESP32 motor board), with a D500 lidar, an OAK-D Lite depth
+      camera and a pan-tilt camera. Every part and what it cost is in the repository's bill of materials.</p>
+
+    <h2>How it is built</h2>
+    <ul>
+      <li><strong>Simulation first.</strong> The software cannot tell the simulator from the car: real drive kinematics, sensor noise, moving
+        people and pets, and the robot's motor-board firmware and lidar emulated from their source code and protocol.</li>
+      <li><strong>Data decides.</strong> Every feature has a pass/fail number written down before it is measured, measured through the real path,
+        and pinned in a test.</li>
+      <li><strong>Built with Claude Code</strong> throughout: about 159,000 lines of code, where the tests outweigh the product they test.</li>
+    </ul>
+    <p><a href={`${REPO}/blob/main/docs/ARCHITECTURE.md`}>The whole system on one page →</a></p>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: 48px; }
+  .lede { font-size: 1.15rem; }
+  li { margin-bottom: 0.5em; }
+</style>

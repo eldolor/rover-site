@@ -1,0 +1,87 @@
+/* Colours and type come from the Rover app's own tokens (web-shared/ui.css
+   in the main repo), so the site and the phone app look like one product. */
+:root {
+  --bg: #12151A;
+  --surface: #1C2129;
+  --surface-raised: #232A33;
+  --border: #262C35;
+  --border-strong: #333B47;
+  --text: #E8ECEF;
+  --text-dim: #8A93A0;
+  --accent-primary: #5B9DF5;
+  --accent-primary-hover: #6FA9F6;
+  --accent-safe: #3ECF8E;
+  --accent-alert: #FF6B35;
+  --accent-warn: #F2C94C;
+  --map-free: #35505F;
+  --map-wall: #8FA0B8;
+  --tint-primary-20: rgba(91,157,245,0.20);
+  --tint-safe-14: rgba(62,207,142,0.14);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.25), 0 4px 14px rgba(0,0,0,0.22);
+  --measure: 68ch;
+  --page: 1080px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-raised: #EEF1F4;
+    --border: #DDE2E8;
+    --border-strong: #C6CDD6;
+    --text: #14181F;
+    --text-dim: #55606D;
+    --accent-primary: #1F6FD8;
+    --accent-primary-hover: #185FBA;
+    --accent-safe: #12875A;
+    --accent-warn: #8A6A00;
+    --tint-primary-20: rgba(31,111,216,0.12);
+    --tint-safe-14: rgba(18,135,90,0.10);
+    --shadow-1: 0 1px 2px rgba(0,0,0,0.06), 0 4px 14px rgba(0,0,0,0.06);
+    color-scheme: light;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-primary); text-underline-offset: 3px; }
+a:hover { color: var(--accent-primary-hover); }
+:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 0.5em; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); margin: 2em 0 0.6em; }
+h3 { font-size: 1.2rem; margin: 1.6em 0 0.4em; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-raised); padding: 0.1em 0.35em; border-radius: 5px; }
+pre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1em; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 0.55em 0.7em; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-dim); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 20px; }
+.prose { max-width: var(--measure); }
+.prose table { display: block; overflow-x: auto; }
+.dim { color: var(--text-dim); }
+.eyebrow { font: 600 0.78rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-safe); }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; padding: 0 1.1em; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); }
+.btn:hover { color: var(--text); background: var(--surface-raised); }
+.btn.primary { background: var(--accent-primary); border-color: transparent; color: #071223; }
+.btn.primary:hover { background: var(--accent-primary-hover); color: #071223; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; box-shadow: var(--shadow-1); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pill { display: inline-block; font-size: 0.75rem; padding: 0.15em 0.6em; border-radius: 999px; background: var(--surface-raised); color: var(--text-dim); border: 1px solid var(--border); }
+.pill.sim { color: var(--accent-warn); }
+.pill.jetson { color: var(--accent-safe); }

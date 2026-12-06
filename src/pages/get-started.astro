@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO } from '../lib';
+---
+<Base title="Get started" description="Run Rover's simulator in five minutes. No robot, no GPU and no API key needed.">
+  <article class="wrap prose">
+    <p class="eyebrow">Five minutes</p>
+    <h1>Try Rover</h1>
+    <p class="lede">No robot, no GPU and no API key needed. You need Python 3 and git.</p>
+    <pre><code>{`git clone --depth 1 ${REPO}.git
+cd physical-ai-rover
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+uvicorn robot.server:app --port 8000 &
+uvicorn control.brain_server:app --port 8001 &`}</code></pre>
+    <ol>
+      <li>Open <code>http://127.0.0.1:8000/</code> in a browser, narrowed to phone width.</li>
+      <li>Press <strong>Connect</strong>, then <strong>Start</strong>.</li>
+      <li>Rover searches the simulated house and finds the red backpack in about 30 seconds. The <strong>Drive</strong> tab shows its camera and
+        the map it draws as it goes.</li>
+    </ol>
+    <p>To run it again from the start, restart the robot server.</p>
+
+    <h2>Start a mission without the page</h2>
+    <pre><code>{`curl -X POST localhost:8001/mission/start -H 'content-type: application/json' \\
+     -d '{"target_object": "red backpack"}'
+curl localhost:8001/mission/status
+curl -X POST localhost:8001/mission/stop`}</code></pre>
+
+    <h2>Try another house</h2>
+    <p>Set <code>SIM_MAP</code> before starting the robot server: <code>scaled_house</code>, <code>home_first_floor</code>,
+      <code>complex_house</code>, or any of 1,000 imported floor plans with <code>procthor:val:&lt;0-999&gt;</code>.</p>
+
+    <h2>Get involved</h2>
+    <ul>
+      <li><strong>Tell us how it went.</strong> <a href={`${REPO}/issues`}>Open an issue</a> with a question, a bug or an idea.</li>
+      <li><strong>Star the repository</strong> to follow along to the first real-home finds.</li>
+      <li><strong>Send a fix.</strong> <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> says how contributions are licensed.</li>
+    </ul>
+    <p>Engineers: the <a href={`${REPO}#for-developers`}>developer section of the README</a> covers the test suite, ROS 2, and running on the Jetson.</p>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: 48px; }
+  .lede { font-size: 1.15rem; }
+</style>

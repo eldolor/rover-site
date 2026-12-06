@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Results from '../components/Results.tsx';
+import { getCollection } from 'astro:content';
+import { url, REPO, fmtDate } from '../lib';
+
+const posts = (await getCollection('notebook', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base title="Rover" description="Tell it what to find, and it searches your home for it. An open-source robot on an NVIDIA Jetson that works with the internet unplugged.">
+  <section class="hero wrap">
+    <div class="copy">
+      <p class="eyebrow">Open source · Physical AI</p>
+      <h1>Tell it what to find.<br />It searches your home for it.</h1>
+      <p class="lede">Rover is an open-source robot that finds things in your home. Say <em>“find my red backpack”</em>:
+        it drives off, maps the house as it goes, recognises the backpack when it sees it, and stops in front of it.
+        All of it runs on one NVIDIA Jetson, with the internet unplugged.</p>
+      <div class="ctas">
+        <a class="btn primary" href={url('/get-started/')}>Try it in five minutes</a>
+        <a class="btn" href={REPO}>Star on GitHub</a>
+      </div>
+      <p class="dim small">No robot, GPU or API key needed to try it: the simulator drives the same software the robot does.</p>
+    </div>
+    <figure class="phone">
+      <img src={url('twin-found.png')} width="390" height="844" alt="Rover's phone app after finding a red backpack in the simulator" />
+      <figcaption class="dim small">The phone app, driving the simulator.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap">
+    <h2>What Rover does</h2>
+    <div class="grid features">
+      <div class="card"><h3>Finds what you name</h3><p>The target is plain words, not a fixed list of objects it was trained on.</p></div>
+      <div class="card"><h3>Needs no floor plan</h3><p>It maps the house as it drives and decides for itself where to look next.</p></div>
+      <div class="card"><h3>Works offline</h3><p>Seeing, recognising, mapping and planning all run on the robot. The cloud is a last resort, not a requirement.</p></div>
+      <div class="card"><h3>Tells the truth</h3><p>It confirms the object before it says “found”. When it cannot confirm, it says so.</p></div>
+      <div class="card"><h3>Stops when you say stop</h3><p>Every movement passes one safety layer, and a person’s Stop overrides everything else.</p></div>
+      <div class="card"><h3>Open, all of it</h3><p>The code, the simulator and every measurement are public, on hardware you can buy.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Measured, not promised</h2>
+    <p class="prose">Every figure was held to a pass mark written down <em>before</em> it was measured. Failed marks are recorded as failed.
+      The harnesses that produced these numbers are in the repository.</p>
+    <Results client:visible />
+  </section>
+
+  <section class="wrap">
+    <h2>How Rover is different</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Other robots</th><th>What they do</th><th>What Rover does</th></tr></thead>
+        <tbody>
+          <tr><td>Robot vacuums with cameras</td><td>Notice some objects they pass while cleaning</td><td>Goes looking for the one thing you name</td></tr>
+          <tr><td>Home security robots</td><td>Patrol and send video to your phone</td><td>Searches for a thing, and works offline</td></tr>
+          <tr><td>Research systems for object search</td><td>Run on research robots that cost tens of thousands of dollars</td><td>Runs on a hobby chassis and a single-board computer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>From the lab notebook</h2>
+    <p class="prose dim">Dated write-ups of what we tried, what we measured, and what did not work.</p>
+    <div class="grid">
+      {posts.map((p) => (
+        <a class="card post" href={url(`/notebook/${p.id}/`)}>
+          <span class="dim small">{fmtDate(p.data.date)}</span>
+          <h3>{p.data.title}</h3>
+          <p class="dim">{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+    <p><a href={url('/notebook/')}>All entries →</a></p>
+  </section>
+
+  <section class="wrap next card">
+    <h2>What is next</h2>
+    <p class="prose">The first finds in a real home, on the Waveshare UGV Rover chassis, on video. Until then, every search result on this site
+      comes from the simulator. Star the repository to see it when it lands.</p>
+    <a class="btn primary" href={REPO}>Follow on GitHub</a>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-top: 56px; }
+  .lede { font-size: 1.15rem; max-width: 60ch; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 12px; }
+  .small { font-size: 0.85rem; }
+  .phone { margin: 0; text-align: center; }
+  .phone img { width: min(300px, 100%); border-radius: 28px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-1); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 32px; }
+    .phone img { width: min(240px, 70%); }
+  }
+  .features h3 { margin-top: 0; }
+  .features p { margin-bottom: 0; color: var(--text-dim); }
+  .post { text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+  .post:hover { border-color: var(--accent-primary); }
+  .post h3 { margin: 4px 0; }
+  .post p { margin: 0; font-size: 0.93rem; }
+  .next { margin-top: 64px; padding: 28px; }
+  .next h2 { margin-top: 0; }
+  :global(.filters) { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+  :global(.filters button) { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-dim); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  :global(.filters button[aria-pressed='true']) { background: var(--tint-primary-20); color: var(--text); border-color: var(--accent-primary); }
+  :global(.tiles) { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  :global(.tile) { display: flex; flex-direction: column; gap: 6px; }
+  :global(.tile .big) { font-size: 1.9rem; letter-spacing: -0.02em; }
+  :global(.tile .small) { font-size: 0.82rem; }
+  :global(.tile .pill) { align-self: flex-start; }
+</style>
