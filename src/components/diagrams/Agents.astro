@@ -1,0 +1,64 @@
+---
+// How it was built: one written plan, several agent sessions each claiming one task,
+// then review in two passes, then merge.
+const label = 'One written plan in the middle, several agent sessions each holding a claim on one task, and finished work going through review in two passes and then merge: one plan, many sessions, one rule per collision.';
+const sessions = [80, 180, 280];
+---
+<svg class="dg" viewBox="0 0 360 386" role="img" aria-label={label}>
+  <title>{label}</title>
+  <defs>
+    <marker id="dg-agents-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" class="head" />
+    </marker>
+  </defs>
+
+  <text x="180" y="22" class="s" text-anchor="middle">Agent sessions</text>
+
+  <!-- the plan: a page holding the tasks -->
+  <path d="M30 104 H316 L330 118 V218 H30 Z" class="plan" />
+  <path d="M316 104 V118 H330" class="fold" />
+  <text x="180" y="206" class="t" text-anchor="middle">The plan</text>
+
+  {sessions.map((cx) => (
+    <g>
+      <rect x={cx - 36} y="32" width="72" height="34" rx="8" class="sess" />
+      <path d={`M${cx - 14} 43 L${cx - 7} 49 L${cx - 14} 55 M${cx - 3} 56 H${cx + 12}`} class="prompt" />
+      <path d={`M${cx} 66 V116`} class="wire" />
+      <rect x={cx - 38} y="127" width="76" height="54" rx="6" class="task" />
+      <rect x={cx - 28} y="142" width="56" height="5" rx="2.5" class="line" />
+      <rect x={cx - 28} y="154" width="44" height="5" rx="2.5" class="line" />
+      <rect x={cx - 28} y="166" width="50" height="5" rx="2.5" class="line" />
+      <rect x={cx - 27} y="116" width="54" height="22" rx="11" class="claim" />
+      <text x={cx} y="132" class="ct" text-anchor="middle">claim</text>
+    </g>
+  ))}
+
+  <path d="M180 218 V238" class="flow" marker-end="url(#dg-agents-arrow)" />
+  <rect x="80" y="242" width="200" height="40" rx="10" class="box" />
+  <text x="180" y="267" class="t" text-anchor="middle">Review (two passes)</text>
+
+  <path d="M180 282 V302" class="flow" marker-end="url(#dg-agents-arrow)" />
+  <rect x="120" y="306" width="120" height="40" rx="10" class="box merge" />
+  <text x="180" y="331" class="t" text-anchor="middle">Merge</text>
+
+  <text x="180" y="374" class="c" text-anchor="middle">One plan, many sessions, one rule per collision</text>
+</svg>
+
+<style>
+  .dg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+  .sess { fill: var(--surface-raised); stroke: var(--border-strong); stroke-width: 1.5; }
+  .prompt { fill: none; stroke: var(--accent-primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .plan { fill: var(--surface-raised); stroke: var(--border-strong); stroke-width: 1.5; stroke-linejoin: round; }
+  .fold { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+  .task { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
+  .line { fill: var(--text-dim); opacity: 0.55; }
+  .claim { fill: var(--surface); stroke: var(--accent-primary); stroke-width: 1.5; }
+  .ct { fill: var(--accent-primary); font-size: 13px; font-weight: 600; }
+  .box { fill: var(--surface-raised); stroke: var(--border-strong); stroke-width: 1.5; }
+  .box.merge { stroke: var(--accent-safe); stroke-width: 2; }
+  .t { fill: var(--text); font-size: 15px; font-weight: 600; }
+  .s { fill: var(--text-dim); font-size: 13px; }
+  .c { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .wire, .flow { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+  .head { fill: var(--text-dim); }
+</style>

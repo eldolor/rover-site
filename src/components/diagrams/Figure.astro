@@ -1,0 +1,28 @@
+---
+interface Props {
+  /** Optional caption shown under the diagram. */
+  caption?: string;
+}
+const { caption } = Astro.props;
+---
+<figure class="diagram-figure">
+  <slot />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .diagram-figure {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    max-width: 760px;
+    margin: 1.5em 0;
+  }
+  .diagram-figure :global(svg) { display: block; width: 100%; height: auto; }
+  figcaption {
+    margin-top: 12px;
+    color: var(--text-dim);
+    font: 0.9rem/1.45 var(--sans);
+  }
+</style>

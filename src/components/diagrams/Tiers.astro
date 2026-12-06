@@ -1,0 +1,45 @@
+---
+// The tiered checker as a funnel: cheap and constant at the top, paid and rare at the bottom.
+const label = 'A funnel of three tiers: a fast detector on the robot checks every frame, a small vision-language model on the robot checks the candidates, and a cloud model is asked only when still unsure, which cut paid cloud calls from 765 to 6 across 21 simulated houses.';
+---
+<svg class="dg" viewBox="0 0 360 336" role="img" aria-label={label}>
+  <title>{label}</title>
+  <defs>
+    <marker id="dg-tiers-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" class="head" />
+    </marker>
+  </defs>
+
+  <path d="M10 10 H350 L330 82 H30 Z" class="tier" />
+  <text x="180" y="40" class="t" text-anchor="middle">Every frame, on the robot</text>
+  <text x="180" y="62" class="s" text-anchor="middle">fast detector, ~61 ms</text>
+
+  <path d="M34 92 H326 L304 182 H56 Z" class="tier" />
+  <text x="180" y="120" class="t" text-anchor="middle">Candidates</text>
+  <text x="180" y="142" class="s" text-anchor="middle">small vision-language model</text>
+  <text x="180" y="160" class="s" text-anchor="middle">on the robot</text>
+
+  <path d="M60 192 H300 L278 254 H82 Z" class="tier cloud" />
+  <text x="180" y="218" class="t" text-anchor="middle">Still unsure</text>
+  <text x="180" y="240" class="s" text-anchor="middle">cloud model</text>
+
+  <path d="M180 254 V272" class="flow" marker-end="url(#dg-tiers-arrow)" />
+
+  <rect x="10" y="276" width="340" height="52" rx="10" class="note" />
+  <rect x="10" y="276" width="5" height="52" class="bar" />
+  <text x="180" y="298" class="b" text-anchor="middle">Paid cloud calls: 765 → 6</text>
+  <text x="180" y="318" class="s" text-anchor="middle">(21 simulated houses)</text>
+</svg>
+
+<style>
+  .dg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+  .tier { fill: var(--surface-raised); stroke: var(--accent-primary); stroke-width: 1.5; stroke-linejoin: round; }
+  .tier.cloud { stroke: var(--accent-warn); }
+  .note { fill: var(--surface-raised); stroke: var(--border-strong); stroke-width: 1; }
+  .bar { fill: var(--accent-warn); }
+  .t { fill: var(--text); font-size: 15px; font-weight: 600; }
+  .b { fill: var(--text); font-size: 15px; font-weight: 600; }
+  .s { fill: var(--text-dim); font-size: 13px; }
+  .flow { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+  .head { fill: var(--text-dim); }
+</style>

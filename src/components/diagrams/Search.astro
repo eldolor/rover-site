@@ -1,0 +1,66 @@
+---
+// One search as a loop: Look -> Explore -> Check -> (not yet: Look again) or Found,
+// all above the safety layer that every move passes through.
+const label = 'One search as a loop: look with the camera, explore with the lidar map, check with the local model and the cloud only if unsure, repeat until found, with every move passing through a safety layer where a person\'s Stop has the last word.';
+---
+<svg class="dg" viewBox="0 0 360 392" role="img" aria-label={label}>
+  <title>{label}</title>
+  <defs>
+    <marker id="dg-search-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="head" />
+    </marker>
+  </defs>
+
+  <!-- Look -->
+  <rect x="10" y="10" width="160" height="78" rx="10" class="box" />
+  <text x="24" y="38" class="t">Look</text>
+  <text x="24" y="60" class="s">camera, every frame</text>
+
+  <!-- Explore -->
+  <rect x="190" y="10" width="160" height="78" rx="10" class="box" />
+  <text x="204" y="38" class="t">Explore</text>
+  <text x="204" y="58" class="s">lidar map, pick</text>
+  <text x="204" y="76" class="s">the next place</text>
+
+  <!-- Check -->
+  <rect x="190" y="120" width="160" height="78" rx="10" class="box" />
+  <text x="204" y="148" class="t">Check</text>
+  <text x="204" y="168" class="s">local model, cloud</text>
+  <text x="204" y="186" class="s">only if unsure</text>
+
+  <!-- Found -->
+  <rect x="10" y="226" width="160" height="78" rx="10" class="box found" />
+  <text x="24" y="254" class="t">Found</text>
+  <text x="24" y="274" class="s">centred, under 40 cm,</text>
+  <text x="24" y="292" class="s">two frames</text>
+
+  <!-- flow -->
+  <path d="M170 49 H186" class="flow" marker-end="url(#dg-search-arrow)" />
+  <path d="M270 88 V116" class="flow" marker-end="url(#dg-search-arrow)" />
+  <path d="M190 159 H90 V92" class="flow loop" marker-end="url(#dg-search-arrow)" />
+  <text x="104" y="151" class="s">not yet</text>
+  <path d="M270 198 V265 H174" class="flow" marker-end="url(#dg-search-arrow)" />
+  <text x="280" y="236" class="s">yes</text>
+
+  <!-- safety layer -->
+  <rect x="10" y="320" width="340" height="64" rx="10" class="band" />
+  <text x="24" y="345" class="b">Safety layer: every move passes here</text>
+  <text x="24" y="370" class="s">Top authority:</text>
+  <rect x="122" y="355" width="118" height="22" rx="11" class="stop" />
+  <text x="181" y="371" class="stopt" text-anchor="middle">a person's Stop</text>
+</svg>
+
+<style>
+  .dg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+  .box { fill: var(--surface-raised); stroke: var(--border-strong); stroke-width: 1.5; }
+  .box.found { stroke: var(--accent-safe); stroke-width: 2; }
+  .band { fill: var(--surface-raised); stroke: var(--accent-safe); stroke-width: 1.5; }
+  .stop { fill: none; stroke: var(--accent-warn); stroke-width: 1.5; }
+  .t { fill: var(--text); font-size: 16px; font-weight: 600; }
+  .b { fill: var(--text); font-size: 14px; font-weight: 600; }
+  .s { fill: var(--text-dim); font-size: 13px; }
+  .stopt { fill: var(--accent-warn); font-size: 13px; font-weight: 600; }
+  .flow { fill: none; stroke: var(--text-dim); stroke-width: 1.5; }
+  .flow.loop { stroke-dasharray: 4 4; }
+  .head { fill: var(--text-dim); }
+</style>

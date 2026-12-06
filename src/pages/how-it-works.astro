@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url, REPO } from '../lib';
+import Figure from '../components/diagrams/Figure.astro';
+import Search from '../components/diagrams/Search.astro';
+import Tiers from '../components/diagrams/Tiers.astro';
+import Frontier from '../components/diagrams/Frontier.astro';
+import Pieces from '../components/diagrams/Pieces.astro';
 ---
 <Base title="How it works" description="Follow one search, from “find my red backpack” to “found”: how Rover looks, explores, double-checks and stays safe, all on one small computer.">
   <article class="wrap prose">
@@ -8,6 +13,7 @@ import { url, REPO } from '../lib';
     <h1>Follow one search</h1>
     <p class="lede">The clearest way to see how Rover works is to follow it through one search, from the moment you ask to the moment it
       stops in front of what you lost.</p>
+    <Figure caption="The loop at the heart of every search. The safety layer sits under all of it."><Search /></Figure>
 
     <h2>1. You ask</h2>
     <p>You open Rover's phone app and type <em>red backpack</em>. The app is only a window: it shows the robot's camera and map and sends your
@@ -19,6 +25,7 @@ import { url, REPO } from '../lib';
       looks like an object. The second, CLIP, scores each box against your words. A box that scores high enough becomes a <em>candidate</em>.</p>
     <p>This takes about 61 milliseconds a frame on the robot's computer, so it can run on every frame. It is fast because it is not careful:
       a red cushion can look like a red backpack. That is fine, because the next step is careful.</p>
+    <Figure caption="Cheap checks on everything, careful checks on a few, paid checks almost never."><Tiers /></Figure>
 
     <h2>3. It explores, without a map</h2>
     <p>At the start, Rover knows nothing about your house. Its <strong>lidar</strong>, a spinning laser that measures the distance to
@@ -29,6 +36,7 @@ import { url, REPO } from '../lib';
       is, where the robot has already been, and which rooms such an object is usually in. That network learned by searching 1,000 floor plans
       in the simulator, many times over. On 588 houses it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it
       replaced, and found the target just as often.</p>
+    <Figure caption="The map grows as Rover drives. Its edges are the places it could look next."><Frontier /></Figure>
 
     <h2>4. It double-checks before it says “found”</h2>
     <p>When a candidate appears, Rover drives toward it and looks closely. Now a slower, smarter model takes over: a small vision-language
@@ -52,16 +60,7 @@ import { url, REPO } from '../lib';
     </ul>
 
     <h2>The pieces</h2>
-    <pre><code>{`phone app ──┐
-            ▼
-brain ───▶ robot server ───▶ body
-search,    safety, who      simulator
-models     drives,          or the
-           watchdog         real Rover
-              │
-              ▼
-        ROS 2: map,
-        routes, wheels`}</code></pre>
+    <Figure><Pieces /></Figure>
     <p>The <strong>body</strong> is anything that speaks one interface: the simulator, or the real Rover. Switching between them is a
       configuration change. That is why a search that works in the simulator exercises the same code the robot will run.</p>
     <p><strong>The hardware:</strong> an NVIDIA Jetson Orin Nano Super (the robot's computer) on a Waveshare UGV Rover chassis, with a D500 lidar,

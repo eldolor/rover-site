@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url, REPO } from '../lib';
+import Figure from '../components/diagrams/Figure.astro';
+import Agents from '../components/diagrams/Agents.astro';
 ---
 <Base title="How it was built" description="One person, 103 days, 160,000 lines of tested code, written by AI coding sessions working side by side. What made that work, what it cost, and what you can copy.">
   <article class="wrap prose">
@@ -33,6 +35,7 @@ import { url, REPO } from '../lib';
     </ul>
     <p>None of these were bugs in the code. They were coordination failures, and they would happen to any team that moves this fast,
       human or not. Four ideas fixed most of them.</p>
+    <Figure><Agents /></Figure>
 
     <h2>Idea 1: a written plan is the shared memory</h2>
     <p>The agents do not remember earlier conversations, and they rarely talk to each other. So everything they need to share lives in

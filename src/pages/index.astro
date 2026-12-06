@@ -18,8 +18,9 @@ import { CHAPTERS } from '../chapters';
       <p class="dim small">Today it does this in a simulator that runs the same software as the robot. The real robot is next.</p>
     </div>
     <figure class="phone">
-      <img src={url('twin-found.png')} width="390" height="844" alt="Rover's phone app after finding a red backpack in the simulator" />
-      <figcaption class="dim small">The phone app, after a find in the simulator.</figcaption>
+      <video src={url('search-sim.mp4')} poster={url('search-sim-poster.jpg')} width="600" height="1298" autoplay muted loop playsinline preload="metadata"
+        aria-label="A recording of a full search in the simulator: the phone app asks for a red backpack, the camera view and the map fill in as the robot explores, and the app reports the backpack found"></video>
+      <figcaption class="dim small">A whole search, recorded in the simulator: ask, explore, found. About 25 seconds.</figcaption>
     </figure>
   </section>
 
@@ -104,8 +105,8 @@ import { CHAPTERS } from '../chapters';
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 12px; }
   .small { font-size: 0.85rem; }
   .phone { margin: 0; text-align: center; }
-  .phone img { width: min(300px, 100%); border-radius: 28px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-1); }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } .phone img { width: min(240px, 70%); } }
+  .phone video { display: block; margin: 0 auto 8px; height: auto; background: var(--surface); width: min(300px, 100%); border-radius: 28px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-1); }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } .phone video { width: min(240px, 70%); } }
   .band { margin-top: 72px; }
   .band > h2 { margin-top: 0; }
   .three { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

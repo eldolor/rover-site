@@ -3,6 +3,14 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../../lib';
 import { CHAPTERS, ORDER } from '../../chapters';
+import Figure from '../../components/diagrams/Figure.astro';
+import Search from '../../components/diagrams/Search.astro';
+import Tiers from '../../components/diagrams/Tiers.astro';
+import Pieces from '../../components/diagrams/Pieces.astro';
+import Frontier from '../../components/diagrams/Frontier.astro';
+import SimToReal from '../../components/diagrams/SimToReal.astro';
+import Agents from '../../components/diagrams/Agents.astro';
+const DIAGRAMS = [Search, Tiers, Pieces, Frontier, SimToReal, Agents];
 
 const posts = await getCollection('notebook', ({ data }) => !data.draft);
 const byId = new Map(posts.map((p) => [p.id, p]));
@@ -26,6 +34,7 @@ const first = byId.get(ORDER[0]);
           <p class="num">Chapter {c.n}</p>
           <h2>{c.title}</h2>
           <p class="intro">{c.intro}</p>
+          {(() => { const D = DIAGRAMS[c.n - 1]; return D ? <Figure><D /></Figure> : null; })()}
           {c.n === 6 && <p><a href={url('/how-it-was-built/')}>Read the short version first →</a></p>}
           <ul class="entries">
             {c.posts.map((p) => (
