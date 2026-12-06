@@ -29,10 +29,10 @@ or say which article to drop or change. Any entry can be held back with
 - [ ] Plan section numbers (3.80.S and so on) and repo paths appear across
       many entries. Fine with the build story's decision?
 
-- [ ] **The three outdoor Rover images** (home, How it works, the story's
-      header, and the link-preview card `og-rover.jpg`) are captioned
-      "Illustration of the Rover's hardware". If they are real photographs,
-      change the captions; if they are renders, keep them.
+- [x] **The three Rover photos** (home, How it works, the story's header,
+      and the link-preview card `og-rover.jpg`): real photos with an
+      AI-made background (the owner, 2026-12-06), captioned "Photo, with
+      the background replaced".
 - [ ] **Simulator media:** the home recording (twin, simulator) and the three
       MuJoCo clips each carry their label in the frame.
 
