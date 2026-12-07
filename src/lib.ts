@@ -14,7 +14,7 @@ export function fmtDate(d: Date): string {
  * Google Analytics 4 measurement ID: the one place it is set.
  * While it is the placeholder, no analytics script is rendered or loaded.
  */
-export const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+export const GA_MEASUREMENT_ID = 'G-26V3X7EH2R';
 const GA_PLACEHOLDER = 'G-XXXXXXXXXX';
 
 /** True once a real measurement ID replaces the placeholder. */
