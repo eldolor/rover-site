@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__claude-artifacts__publish_files|mcp__claude-artifacts__publish_version|mcp__claude-artifacts__edit_version",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR\"/scripts/site_quality.py; [ -f \"$f\" ] || exit 0; python3 \"$f\" hook || true",
+            "timeout": 60,
+            "statusMessage": "Checking the website checklist"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git push*)",
+            "command": "f=\"$CLAUDE_PROJECT_DIR\"/scripts/site_quality.py; [ -f \"$f\" ] || exit 0; python3 \"$f\" hook || true",
+            "timeout": 300,
+            "statusMessage": "Building the site and checking the website checklist"
+          }
+        ]
+      }
+    ]
+  }
+}
