@@ -82,10 +82,9 @@ default" (*Which vision model*); a D-pad Stop bug that may be fixed
 - *Edge AI Hardware Primer*: a general guide, not about the Rover.
 - Personal artifacts: never.
 
-## 7. Going live (when you say go)
+## 7. Going live: done 2026-12-07
 
-1. Make `eldolor/rover-site` public.
-2. Settings -> Pages -> Source: GitHub Actions.
-3. Actions -> Deploy -> Run workflow. The site appears at
-   https://eldolor.github.io/rover-site/.
-4. Add `push: branches: [main]` to the workflow so later edits deploy themselves.
+- [x] `eldolor/rover-site` made public (the owner).
+- [x] Settings -> Pages -> Source: GitHub Actions (the owner).
+- [x] The deploy runs on every push to `main`. The site is at
+      https://eldolor.github.io/rover-site/.

@@ -1,8 +1,10 @@
 # Builds the site and publishes it to GitHub Pages.
-# Manual only (Actions -> Deploy -> Run workflow) until the owner approves
-# going live; then add `push: branches: [main]` under `on:`.
+# Runs on every push to main (live since 2026-12-07, the owner's go), and by
+# hand from Actions -> Deploy -> Run workflow.
 name: Deploy
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

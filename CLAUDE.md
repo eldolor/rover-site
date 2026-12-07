@@ -6,9 +6,10 @@ claims or sessions from it.
 
 ## Rules for anything on this site
 
-1. **Nothing goes live without the owner's yes for that item.** The deploy
-   workflow is manual. Do not add a push trigger, enable Pages, or post
-   links anywhere without being asked.
+1. **The site is live** at https://eldolor.github.io/rover-site/ (the
+   owner's go, 2026-12-07), and every push to `main` deploys it. So nothing
+   reaches `main` without the owner's yes for that change; work on a branch
+   until then. Do not post links anywhere without being asked.
 2. **Say where a number came from.** A search result is from the simulator
    unless it was measured on the Jetson; say which. Since 2026-11-26 the
    real Rover has run autonomous surveys and missions in a real home (the
