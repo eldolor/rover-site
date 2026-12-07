@@ -3,6 +3,35 @@ import Base from '../layouts/Base.astro';
 import Results from '../components/Results.tsx';
 import { url, REPO } from '../lib';
 import { CHAPTERS } from '../chapters';
+
+// The techniques behind Rover, up front. Every number is a recorded result; `where` says where it was measured.
+const INSIDE = [
+  { id: 'rl', tech: 'Reinforcement learning', title: 'It learned where to look',
+    text: 'A small neural network picks the next place to search. It learned on 1,000 simulated floor plans: first by copying a chooser that knows where the target is, then by reinforcement learning (PPO). On 588 houses it had never seen, it visits 14–22% fewer places than the hand-written rule and finds the target as often. The default since 31 October 2026.',
+    where: 'sim', link: '/notebook/a-thousand-houses/' },
+  { id: 'open-vocab', tech: 'Open-vocabulary vision', title: 'Name anything, and it looks for it',
+    text: 'No fixed list of objects. YOLOE proposes what might match your words and CLIP checks each crop, on every camera frame: a median of 61 ms a frame on the Jetson at 15 W. The models were chosen by benchmarks on real photos taken from floor height.',
+    where: 'jetson', link: '/notebook/edge-perception-bench/' },
+  { id: 'vlm', tech: 'Vision-language models', title: 'It double-checks before it says “found”',
+    text: 'A vision-language model confirms the object before the robot claims it. Qwen2.5-VL runs on the Jetson through TensorRT Edge-LLM and was right 97.2% of the times it said yes, against 67.9% for a cloud model on the same 299 recorded frames. It is built and off by default until it is measured on the board; Claude in the cloud answers meanwhile.',
+    where: 'jetson', link: '/notebook/perception-on-the-car/' },
+  { id: 'llm-prior', tech: 'LLM common sense', title: 'It knows where things usually are',
+    text: 'A large language model says which rooms usually hold the target, a prior the search can use. Three cloud models were compared on 40 objects and 588 simulated houses; Claude Opus 5.5 is the chosen model, and Sonnet 5 ties it at half the cost.',
+    where: 'sim', link: '/notebook/room-prior-models/' },
+  { id: 'slam', tech: 'SLAM and nav2 (ROS 2)', title: 'It maps your home as it drives',
+    text: 'The lidar feeds slam_toolbox, which draws the floor plan, and nav2 plans the route. ROS 2 is fenced into one container, and judgement and safety stay outside it. On the real Rover, one autonomous survey mapped 138 m².',
+    where: 'real', link: '/notebook/ros2-for-rover/' },
+  { id: 'sim', tech: 'Sim-to-real', title: 'A simulator that runs the real software',
+    text: 'The simulator drives the same interface as the robot, so a mission that works there exercises the path the real Rover uses. 1,000 imported ProcTHOR floor plans for searching, and MuJoCo, chosen in a contest of physics engines, for rugs, thresholds and chair legs.',
+    where: 'sim', link: '/notebook/mujoco-for-the-rover/' },
+  { id: 'safety', tech: 'A safety layer AI can’t override', title: 'It stops before it hits anything',
+    text: 'Every move, from the AI, from nav2 or from a person, is checked against the lidar’s 360° scan and the chassis’ swept path before the motors turn. A watchdog stops the wheels if commands go quiet, and a person’s Stop beats everything.',
+    where: 'jetson', link: '/notebook/teaching-a-car-to-look/' },
+  { id: 'agents', tech: 'Built by AI agents', title: 'One person and a team of coding agents',
+    text: '160,000 lines of tested code in 103 days, written by Claude Code sessions working side by side, kept apart by claims, locks and a review gate on every push.',
+    where: '', link: '/how-it-was-built/' },
+];
+const WHERE = { sim: ['sim', 'Simulator'], jetson: ['jetson', 'On the Jetson'], real: ['jetson', 'On the real Rover'] };
 ---
 <Base title="Rover" description="Tell it what to find, and it searches your home for it. An open-source robot on an NVIDIA Jetson that works with the internet unplugged.">
   <section class="hero wrap">
@@ -15,6 +44,9 @@ import { CHAPTERS } from '../chapters';
         <a class="btn primary" href={url('/notebook/')}>Read the story</a>
         <a class="btn" href={url('/get-started/')}>Try it in five minutes</a>
       </div>
+      <ul class="chips" aria-label="What's inside">
+        {INSIDE.map((t) => <li><a class="pill" href={`#${t.id}`}>{t.tech}</a></li>)}
+      </ul>
       <p class="dim small">It learned to search in a simulator that runs the same software as the robot. Since late November 2026 the real Rover
         has been running autonomous surveys and missions in a real home.</p>
     </div>
@@ -37,6 +69,21 @@ import { CHAPTERS } from '../chapters';
         for the thing you asked for.</p>
       <p>Everything it needs to search runs on that one board. The internet is only for the rare question it cannot settle itself.</p>
       <p><a href={url('/how-it-works/')}>Follow one search, step by step →</a></p>
+    </div>
+  </section>
+
+  <section class="wrap band" id="inside">
+    <h2>What's inside</h2>
+    <p class="prose">The techniques that make it work, each with the article that measured it. The tag says where the number comes from.</p>
+    <div class="grid inside">
+      {INSIDE.map((t) => (
+        <a class="card tech" id={t.id} href={url(t.link)}>
+          <span class="eyebrow">{t.tech}</span>
+          <strong>{t.title}</strong>
+          <span class="body">{t.text}</span>
+          <span class="foot">{t.where && <span class={`pill ${WHERE[t.where][0]}`}>{WHERE[t.where][1]}</span>}<span class="more">Read more →</span></span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -147,6 +194,17 @@ import { CHAPTERS } from '../chapters';
   .real-run .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
   .real-run iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .real-run figcaption { margin-top: 8px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 14px; }
+  .chips a { text-decoration: none; }
+  .chips a:hover { color: var(--text); border-color: var(--border-strong); }
+  .inside { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  @media (max-width: 760px) { .inside { grid-template-columns: 1fr; } }
+  .tech { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; scroll-margin-top: 80px; }
+  .tech:hover { border-color: var(--border-strong); }
+  .tech strong { font-size: 1.05rem; color: var(--text); }
+  .tech .body { color: var(--text-dim); font-size: 0.92rem; line-height: 1.5; }
+  .tech .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 4px; }
+  .tech .more { font-size: 0.85rem; color: var(--accent-primary); margin-left: auto; }
   .sim-clip { margin: 20px 0 8px; max-width: 640px; }
   .sim-clip video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
   .sim-clip figcaption { margin-top: 8px; }

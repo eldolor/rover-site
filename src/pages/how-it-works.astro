@@ -33,9 +33,10 @@ import Pieces from '../components/diagrams/Pieces.astro';
       where it wants to go.</p>
     <p>The interesting question is <em>where</em> it wants to go. The candidates are the edges of the known map: doorways, unexplored rooms,
       corners it has not seen. A small neural network ranks them using what a person would weigh: rooms not yet entered, how far away each place
-      is, where the robot has already been, and which rooms such an object is usually in. That network learned by searching 1,000 floor plans
-      in the simulator, many times over. On 588 houses it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it
-      replaced, and found the target just as often.</p>
+      is, where the robot has already been, and which rooms such an object is usually in. That network learned on 1,000 imported floor plans
+      in the simulator: first by copying a chooser that is allowed to know where the target is (imitation learning), then by trial and
+      error over many searches (reinforcement learning, with PPO). On 588 houses it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it
+      replaced, and found the target just as often. <a href={url('/notebook/a-thousand-houses/')}>How it learned →</a></p>
     <Figure caption="The map grows as Rover drives. Its edges are the places it could look next."><Frontier /></Figure>
 
     <h2>4. It double-checks before it says “found”</h2>
