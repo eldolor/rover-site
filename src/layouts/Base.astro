@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { url, REPO } from '../lib';
+import { url, REPO, analyticsEnabled } from '../lib';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title: string;
@@ -40,6 +41,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#12151A" />
+    <Analytics />
     <script is:inline>
       // Respect "reduce motion": stop looping videos from playing on their own.
       document.addEventListener('DOMContentLoaded', function () {
@@ -77,6 +79,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           autonomous surveys and missions in a real home; its results will be here as they are measured.</p>
         <p class="dim">Waveshare, NVIDIA, Jetson and other names are their owners' trademarks, used here only to
           name the parts; no endorsement is implied.</p>
+        {analyticsEnabled() && (
+          <p class="dim">This site uses Google Analytics to count visits, with advertising features off. It
+            loads nothing when your browser sends Do Not Track.</p>
+        )}
       </div>
     </footer>
   </body>

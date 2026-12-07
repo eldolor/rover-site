@@ -1,0 +1,85 @@
+---
+// Google Analytics 4, with privacy defaults. Renders nothing while the
+// measurement ID in src/lib.ts is the placeholder.
+//
+// * Do Not Track (or Global Privacy Control) on: gtag.js is never loaded.
+// * No ads: consent mode denies ad storage and ad personalization, Google
+//   signals and ad-personalization signals are off.
+// * IP anonymization: GA4 always anonymizes IPs; `anonymize_ip` is set too,
+//   so the intent is explicit.
+// * Click events (one delegated listener):
+//     click_github_repo  a link to github.com/eldolor/physical-ai-rover or rover-site
+//     click_code         a link to a file or folder in one of them (/blob/, /tree/, ...)
+//     click_video        a link to a video (YouTube, or a video file)
+//     click_roadmap      a link to this site's roadmap page
+//   each with link_url (the target), link_text and, for GitHub, repo.
+import { GA_MEASUREMENT_ID, analyticsEnabled } from '../lib';
+const gaId = GA_MEASUREMENT_ID;
+const enabled = analyticsEnabled(gaId);
+---
+{enabled && (
+  <script is:inline define:vars={{ gaId }}>
+    (function () {
+      var n = navigator;
+      var dnt = n.doNotTrack === '1' || n.doNotTrack === 'yes' || window.doNotTrack === '1' ||
+        n.msDoNotTrack === '1' || n.globalPrivacyControl === true;
+      if (dnt) return;
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted'
+      });
+      gtag('js', new Date());
+      gtag('config', gaId, {
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+
+      var REPOS = /^\/eldolor\/(physical-ai-rover|rover-site)(?:\/|$)(.*)$/i;
+      function classify(a) {
+        var u;
+        try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return null; }
+        var host = u.hostname.replace(/^www\./, '');
+        if (host === 'github.com') {
+          var m = u.pathname.match(REPOS);
+          if (!m) return null;
+          var code = /^(blob|tree|commit|blame|raw)\//.test(m[2]);
+          return { name: code ? 'click_code' : 'click_github_repo', repo: m[1].toLowerCase(), url: u.href };
+        }
+        if (host === 'youtu.be' || /(^|\.)youtube(-nocookie)?\.com$/.test(host) || /\.(mp4|webm|mov)$/i.test(u.pathname)) {
+          return { name: 'click_video', url: u.href };
+        }
+        if (u.origin === location.origin && /\/roadmap\/?$/.test(u.pathname)) {
+          return { name: 'click_roadmap', url: u.href };
+        }
+        return null;
+      }
+      function onClick(e) {
+        if (e.type === 'auxclick' && e.button !== 1) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var c = classify(a);
+        if (!c) return;
+        var params = {
+          link_url: c.url,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+          transport_type: 'beacon'
+        };
+        if (c.repo) params.repo = c.repo;
+        gtag('event', c.name, params);
+      }
+      document.addEventListener('click', onClick, true);
+      document.addEventListener('auxclick', onClick, true);
+    })();
+  </script>
+)}
