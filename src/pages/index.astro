@@ -31,7 +31,7 @@ const INSIDE = [
     text: '160,000 lines of tested code in 103 days, written by Claude Code sessions working side by side, kept apart by claims, locks and a review gate on every push.',
     where: '', link: '/how-it-was-built/' },
 ];
-const WHERE = { sim: ['sim', 'Simulator'], jetson: ['jetson', 'On the Jetson'], real: ['jetson', 'On the real Rover'] };
+const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jetson: ['jetson', 'On the Jetson'], real: ['jetson', 'On the real Rover'] };
 ---
 <Base title="Rover" description="Tell it what to find, and it searches your home for it. An open-source robot on an NVIDIA Jetson that works with the internet unplugged.">
   <section class="hero wrap">
