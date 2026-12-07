@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
-import { url, fmtDate } from '../../lib';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { url, fmtDate, REPO } from '../../lib';
 import { ORDER, chapterOf } from '../../chapters';
 
 export async function getStaticPaths() {
@@ -21,8 +23,10 @@ const i = ORDER.indexOf(post.id);
 const find = (id?: string) => (id ? all.find((p) => p.id === id) : undefined);
 const prev = i > 0 ? find(ORDER[i - 1]) : undefined;
 const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
+// Its own social card when scripts/og_cards.cjs has made one, else the site's.
+const card = existsSync(join(process.cwd(), 'public/og', `${post.id}.jpg`)) ? `og/${post.id}.jpg` : undefined;
 ---
-<Base title={post.data.title} description={post.data.description} type="article">
+<Base title={post.data.title} description={post.data.description} type="article" image={card}>
   <article class="wrap">
     <div class="prose">
       <p class="crumb"><a href={url('/notebook/')}>The story so far</a>
@@ -39,6 +43,10 @@ const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
       <div class="body"><Content /></div>
       <p class="asof">Written {fmtDate(post.data.date)}, and true as of then. Results come from the simulator unless they say they were
         measured on the Jetson, the robot's own computer.</p>
+      <aside class="cta-end" aria-label="Rover is open source">
+        <p><strong>Rover is open source.</strong> The code, the simulator and every measurement in this story are on GitHub.</p>
+        <p class="ctas"><a class="btn primary" href={REPO}>See the code on GitHub</a><a class="btn" href={url('/get-started/')}>Try it in five minutes</a></p>
+      </aside>
       <nav class="pager" aria-label="Continue reading">
         {prev ? <a class="card" href={url(`/notebook/${prev.id}/`)}><span class="dim">← Previous</span><strong>{prev.data.title}</strong></a> : <span />}
         {next ? <a class="card next" href={url(`/notebook/${next.id}/`)}><span class="dim">Next →</span><strong>{next.data.title}</strong></a>
@@ -72,6 +80,9 @@ const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
   .body :global(details.notes[open] > summary) { border-bottom: 1px solid var(--border); }
   .body :global(details.notes > :not(summary)) { margin-left: 16px; margin-right: 16px; }
   .body :global(details.notes) { font-size: 0.95rem; }
+  .cta-end { margin-top: 2em; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .cta-end p { margin: 0 0 12px; }
+  .cta-end .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
   .pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
   .pager a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text); }
   .pager a:hover { border-color: var(--accent-primary); }
