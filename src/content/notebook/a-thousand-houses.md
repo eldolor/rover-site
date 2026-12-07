@@ -10,7 +10,7 @@ Until October 2026, the robot's search had been tested in four houses, each draw
 
 For a robot meant to find things in a home it has never seen, that is the wrong kind of success. Real homes vary endlessly, and the cure is a test set too large to memorise. Drawing hundreds of houses by hand would take months.
 
-So we borrowed a thousand floor plans, checked that our copies were faithful, and sent the robot into them. In the simulator it now finds its target in 99 of 100 houses it has never seen, and a small learned model, not a hand-written rule, chooses where it looks next. Every result in this entry comes from the simulator; the real robot has not yet completed a search.
+So we borrowed a thousand floor plans, checked that our copies were faithful, and sent the robot into them. In the simulator it now finds its target in 99 of 100 houses it has never seen, and a small learned model, not a hand-written rule, chooses where it looks next. Every result in this entry comes from the simulator; the real robot had not yet run a search when this was written.
 
 ## The simulator is a paper map, on purpose
 

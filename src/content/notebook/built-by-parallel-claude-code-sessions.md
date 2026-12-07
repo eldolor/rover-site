@@ -9,7 +9,7 @@ tags: [claude-code, ai-agents, process]
 
 Rover is an open-source robot that searches a house for an object. Its code was written by Claude Code sessions, often several at once, working from one written plan. One person, the owner, set the goals, made the calls only a person can make, and kept the hardware. This entry is about how that worked: the rules the sessions follow, the collisions behind each rule, and what still goes wrong.
 
-**Status, 2026-12-06:** 5,466 commits on `dev` in 103 days · 346 plan sections · 9,757 tests collected · the search works in the simulator · the real Rover has not finished a search yet.
+**Status, 2026-12-06:** 5,466 commits on `dev` in 103 days · 346 plan sections · 9,757 tests collected · the search works in the simulator · the real Rover runs autonomous surveys and missions in a real home.
 
 ## TL;DR
 
@@ -160,7 +160,7 @@ The orchestrator decides almost everything on the evidence and records each deci
 - **Rules accumulate.** `PARALLEL-SESSIONS.md` is 448 lines. Rule 6, on the push gate, is one very long paragraph. Each clause answers a real failure, but a new session has to read a lot before its first commit.
 - **Coordination costs quota.** Handoffs, board reads and review passes are paid for in tokens. The orchestrator's own notes estimate a handoff at about 1.3 million tokens of cached reads.
 - **Advisory controls depend on honesty.** Claims and allowances are not authentication. They keep cooperating sessions apart.
-- **The simulator is not the house.** All of this produced a search that works in the simulator. The real Rover is still in bring-up and has not finished a search.
+- **The simulator is not the house.** All of this produced a search that works in the simulator. The real Rover has been running autonomous surveys and missions in a real home since late November, and its results are still being gathered.
 
 ## Where the numbers come from
 

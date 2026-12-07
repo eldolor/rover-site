@@ -15,7 +15,8 @@ import { CHAPTERS } from '../chapters';
         <a class="btn primary" href={url('/notebook/')}>Read the story</a>
         <a class="btn" href={url('/get-started/')}>Try it in five minutes</a>
       </div>
-      <p class="dim small">Today it does this in a simulator that runs the same software as the robot. The real robot is next.</p>
+      <p class="dim small">It learned to search in a simulator that runs the same software as the robot. Since late November 2026 the real Rover
+        has been running autonomous surveys and missions in a real home.</p>
     </div>
     <figure class="phone">
       <video src={url('search-sim.mp4')} poster={url('search-sim-poster.jpg')} width="600" height="1298" autoplay muted loop playsinline preload="metadata"
@@ -105,8 +106,9 @@ import { CHAPTERS } from '../chapters';
 
   <section class="wrap band next">
     <h2>What happens next</h2>
-    <p class="prose">The first searches in a real home, on the real robot, on video. Until then, every search result on this site comes from the
-      simulator. Follow along, or run it yourself today.</p>
+    <p class="prose">More missions on the real Rover in a real home, measured the same way as everything else here, with the results and
+      the video on this site. Until those numbers are in, the search results on this site come from the simulator. Follow along, or run it
+      yourself today.</p>
     <figure class="sim-clip">
       <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"></video>
       <figcaption class="dim small">Getting ready for real floors: the Rover's model meets a balance board in MuJoCo, a physics simulator.

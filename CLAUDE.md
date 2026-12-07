@@ -10,8 +10,9 @@ claims or sessions from it.
    workflow is manual. Do not add a push trigger, enable Pages, or post
    links anywhere without being asked.
 2. **Say where a number came from.** A search result is from the simulator
-   unless it was measured on the Jetson; say which. The real Rover has not
-   finished a search yet; never imply it has.
+   unless it was measured on the Jetson; say which. Since 2026-11-26 the
+   real Rover has run autonomous surveys and missions in a real home (the
+   owner, 2026-12-07); never claim a result for it that is not recorded.
 3. **No price claim** for the robot.
 4. **Private stays private:** no maps, frames, walks or inventories of the
    owner's home; no names of real people other than vendors; no hostnames,

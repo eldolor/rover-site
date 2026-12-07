@@ -25,7 +25,7 @@ const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
       <p class="meta dim"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time></p>
       <div class="body"><Content /></div>
       <p class="asof">Written {fmtDate(post.data.date)}, and true as of then. Results come from the simulator unless they say they were
-        measured on the Jetson, the robot's own computer. The real Rover has not finished a search yet.</p>
+        measured on the Jetson, the robot's own computer.</p>
       <nav class="pager" aria-label="Continue reading">
         {prev ? <a class="card" href={url(`/notebook/${prev.id}/`)}><span class="dim">← Previous</span><strong>{prev.data.title}</strong></a> : <span />}
         {next ? <a class="card next" href={url(`/notebook/${next.id}/`)}><span class="dim">Next →</span><strong>{next.data.title}</strong></a>

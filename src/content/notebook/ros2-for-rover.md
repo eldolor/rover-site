@@ -10,7 +10,7 @@ A robot is not one program. It is a dozen small programs that pass information t
 
 For most robots that something is ROS 2, the Robot Operating System. Despite the name it is not an operating system. It is the plumbing between robot programs, plus a large library of free, well-tested parts that already plug into it. For a robot that searches a house, two of those parts matter most: one that draws a map of the house as the robot drives, and one that plans and drives routes across that map. Writing either from scratch would take a small team years.
 
-So we use ROS 2. But we keep it in one sealed box, reached through one small door, and we keep the robot's judgement and its safety outside the box. This entry, written in November 2026, explains what ROS 2 is from nothing, and why it was fenced in. The search and mapping results in it come from the simulator; the real Rover has not finished a search.
+So we use ROS 2. But we keep it in one sealed box, reached through one small door, and we keep the robot's judgement and its safety outside the box. This entry, written in November 2026, explains what ROS 2 is from nothing, and why it was fenced in. The search and mapping results in it come from the simulator; the real Rover had not yet run a search when it was written.
 
 ## ROS 2 is a group chat for robot programs
 

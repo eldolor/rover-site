@@ -85,7 +85,7 @@ An early warning already came from the first loop. The prototype simulated Rover
 
 ## What it led to
 
-MuJoCo is now the body the Rover's code practises against, and the work moves towards the real robot. The real Rover has made bring-up drives over rugs and mats, but it has not finished a search, and there are no real-robot search results yet. What comes next is the second loop on the real Rover: the same edges, floors and speeds, measured and compared with predictions written beforehand. After that comes the step this whole notebook has been building towards: the real Rover's first searches in a real home, where we will find out how much of what it learned in simulation carries over.
+MuJoCo is now the body the Rover's code practises against, and the work moves towards the real robot. Since late November the real Rover has been running autonomous surveys and missions in a real home, and its results are still being gathered. What comes next is the second loop on the real Rover: the same edges, floors and speeds, measured and compared with predictions written beforehand. After that comes the step this whole notebook has been building towards: the real Rover's searches in a real home, measured, where we will find out how much of what it learned in simulation carries over.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

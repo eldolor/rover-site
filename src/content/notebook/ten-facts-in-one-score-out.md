@@ -10,7 +10,7 @@ A robot searching a house it has never seen keeps meeting the same small questio
 
 Every choice costs time, and a poor one sends the robot back across the house for nothing. So the robot needs a way to give each candidate place a score and drive to the best. This entry takes that scorer apart, piece by piece, using the robot's own numbers.
 
-The short answer: the scorer is a tiny neural network of 1,441 numbers, about 6 KB, that turns ten facts about a place into one score, and its size was never the problem. What made it better was better facts and more houses to learn from. Every search result here comes from the simulator, not the real Rover, which has not yet finished a search. Times marked as Jetson times were measured on the Jetson, the robot's on-board computer.
+The short answer: the scorer is a tiny neural network of 1,441 numbers, about 6 KB, that turns ten facts about a place into one score, and its size was never the problem. What made it better was better facts and more houses to learn from. Every search result here comes from the simulator, not the real Rover, which had not yet run a search when this was written. Times marked as Jetson times were measured on the Jetson, the robot's on-board computer.
 
 ## The simplest scorer is one weighted sum
 

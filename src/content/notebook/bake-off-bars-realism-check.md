@@ -8,7 +8,7 @@ sourceArtifact: "2eb06a55-c09b-4833-8920-bd17b77af326"
 
 To choose a physics engine for the Rover's simulator, we had set nine pass marks. They asked how fast an engine runs, whether it stays stable, whether a run repeats exactly, and whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
 
-The pass marks were written before anything was measured, as they should be. But they were also written before the real Rover had driven anywhere, so most of them were judgement. By early December the Rover had made its first short drives over rugs and mats. Not searches: bring-up drives, the first careful tests of a new robot. That gave us a little real evidence, and a fair question. Did our tests ask for what the real robot actually does?
+The pass marks were written before anything was measured, as they should be. But they were also written before the real Rover had driven anywhere, so most of them were judgement. By early December the real Rover had run its first autonomous surveys of a real home, along with careful tests over rugs and mats. That gave us a little real evidence, and a fair question. Did our tests ask for what the real robot actually does?
 
 The answer: three tests stand, three should be tightened, and three rewarded behaviour the Rover has never shown. And one number nobody had measured, how stiff the motors are, decided two of the verdicts on its own.
 

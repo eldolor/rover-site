@@ -18,8 +18,14 @@ or say which article to drop or change. Any entry can be held back with
 - [ ] *Qwen vs Gemma on the Jetson*: frame captions describe rooms in your
       home (a living room, a home gym; "basement hallway" is already cut to
       "hallway"). No pictures.
-- [ ] *Fifty Household Hurdles*: mentions eight real bring-up drives of the
-      Rover (mat lip, shag, board). Labelled as drives, not searches.
+- [ ] *Fifty Household Hurdles*: eight hurdles the real Rover met (mat lip,
+      shag, board) during its first autonomous surveys and missions.
+- [x] **The real Rover's status** (the owner, 2026-12-07): the site says it
+      has run autonomous surveys and missions in a real home since late
+      November 2026. It claims no result for it: the repo's logs record no
+      find on the Rover ending `found` (one find, 2026-11-29, ended on the
+      battery floor). Articles written before 2026-11-26 say it "had not yet
+      run a search when this was written". Notes blocks are unchanged.
 - [ ] *UGV Rover vs TurtleBot3/RoboClaw*: encoder claims credited to
       "Hiwonder, Sep 30", from a private email. Keep the credit, or drop it?
 - [ ] *Edge Perception Bench*: an old robot budget ($555-620) was removed

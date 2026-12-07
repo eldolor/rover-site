@@ -27,7 +27,7 @@ Anything lower than 12 cm is invisible to the lidar. The robot cannot see it com
 
 ## The real Rover had already met eight of them
 
-In late November and early December 2026 the real Rover made short drives over rugs and mats as part of bring-up, the first careful tests of a new robot. These were not searches. The Rover has not finished a search yet. But in those drives it met eight of the fifty hurdles, and each left a record:
+In late November and early December 2026 the real Rover ran its first autonomous surveys and missions in a real home, along with careful tests over rugs and mats. In those runs it met eight of the fifty hurdles, and each left a record:
 
 * A **doormat lip** held the Rover when it crept forward slowly.
 * On a **shag rug** the wheels spun and turns scrubbed (the wheels slid sideways instead of rolling).
