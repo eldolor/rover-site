@@ -27,7 +27,7 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 5, title: 'Getting ready for the real world',
     intro: 'Choosing the body that will carry it all, listing what a real home will throw at it, and making the simulator honest about those things.',
-    entries: ['jetson-rover-kits-compared', 'ugv-rover-vs-turtlebot3', 'ugv-rover-vs-roboclaw', 'fifty-household-hurdles', 'bake-off-bars-realism-check', 'mujoco-for-the-rover'],
+    entries: ['jetson-rover-kits-compared', 'ugv-rover-vs-turtlebot3', 'ugv-rover-vs-roboclaw', 'fifty-household-hurdles', 'bake-off-bars-realism-check', 'mujoco-for-the-rover', 'two-simulators-two-jobs'],
   },
   {
     n: 6, title: 'How it was built',

@@ -9,7 +9,13 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { id: post.id }, props: { post, all: posts } }));
 }
 const { post, all } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+// The story is the part before the verbatim notes; its reading time and its
+// sections are what a newcomer scans (STORY-GUIDE.md).
+const story = (post.body ?? '').split('<details class="notes">')[0];
+const minutes = Math.max(1, Math.round(story.split(/\s+/).filter(Boolean).length / 230));
+const storyH2 = (story.match(/^## /gm) ?? []).length;
+const sections = headings.filter((h) => h.depth === 2).slice(0, storyH2);
 const chapter = chapterOf(post.id);
 const i = ORDER.indexOf(post.id);
 const find = (id?: string) => (id ? all.find((p) => p.id === id) : undefined);
@@ -22,7 +28,14 @@ const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
       <p class="crumb"><a href={url('/notebook/')}>The story so far</a>
         {chapter && <> · <a href={url(`/notebook/#chapter-${chapter.n}`)}>Chapter {chapter.n}: {chapter.title}</a></>}</p>
       <h1>{post.data.title}</h1>
-      <p class="meta dim"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time></p>
+      <p class="meta dim"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time> · {minutes} min read</p>
+      <aside class="tldr" aria-label="In short"><strong>In short:</strong> {post.data.description}</aside>
+      {sections.length >= 3 && (
+        <details class="toc">
+          <summary>On this page: {sections.length} sections</summary>
+          <ol>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </details>
+      )}
       <div class="body"><Content /></div>
       <p class="asof">Written {fmtDate(post.data.date)}, and true as of then. Results come from the simulator unless they say they were
         measured on the Jetson, the robot's own computer.</p>
@@ -39,6 +52,13 @@ const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
   article { padding-top: 32px; }
   .crumb { font-size: 0.9rem; }
   .meta { font-size: 0.9rem; margin-top: -0.4em; }
+  .tldr { display: block; margin: 20px 0 8px; padding: 14px 16px; border-left: 3px solid var(--accent-primary); background: var(--surface); border-radius: var(--radius-md); line-height: 1.55; }
+  .tldr strong { color: var(--text); }
+  .toc { margin: 12px 0 28px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .toc summary { cursor: pointer; font-weight: 600; padding: 4px 0; min-height: 32px; }
+  .toc ol { margin: 8px 0 6px; padding-left: 1.4em; line-height: 1.5; }
+  .toc li { margin: 4px 0; }
+  .body :global(h2[id]) { scroll-margin-top: 90px; }
   .asof { font-size: 0.85rem; color: var(--text-dim); border-left: 3px solid var(--accent-warn); padding: 6px 12px; background: var(--surface); border-radius: 0 8px 8px 0; margin-top: 2.5em; }
   .body :global(a) { overflow-wrap: anywhere; }
   .body :global(table) { font-size: 0.88rem; margin: 1em 0; }

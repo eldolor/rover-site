@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { url } from '../../lib';
+import { url, fmtDate } from '../../lib';
 import { CHAPTERS, ORDER } from '../../chapters';
 import Figure from '../../components/diagrams/Figure.astro';
 import Search from '../../components/diagrams/Search.astro';
@@ -24,7 +24,8 @@ const first = byId.get(ORDER[0]);
       <p class="eyebrow">The story so far</p>
       <h1>From a question to a robot that searches</h1>
       <figure class="art">
-        <img src={url('media/rover-field.jpg')} width="1200" height="800"
+        <img src={url('media/rover-field.jpg')} srcset={`${url('media/rover-field-800.jpg')} 800w, ${url('media/rover-field.jpg')} 1200w`}
+          sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" fetchpriority="high" decoding="async"
           alt="Photo of the Rover, a black six-wheeled robot with a lidar and a pan-tilt camera" />
       </figure>
       <p class="lede">Could a small, affordable robot find something you lost, in a home it has never seen? These are the notes from trying,
@@ -43,6 +44,7 @@ const first = byId.get(ORDER[0]);
           <ul class="entries">
             {c.posts.map((p) => (
               <li><a class="card entry" href={url(`/notebook/${p.id}/`)}>
+                <span class="entry-date dim">{fmtDate(p.data.date)}</span>
                 <h3>{p.data.title}</h3>
                 <p class="dim">{p.data.description}</p>
               </a></li>
@@ -57,7 +59,7 @@ const first = byId.get(ORDER[0]);
         <h2>More from the notebook</h2>
         <ul class="entries">
           {loose.map((p) => (
-            <li><a class="card entry" href={url(`/notebook/${p.id}/`)}><h3>{p.data.title}</h3><p class="dim">{p.data.description}</p></a></li>
+            <li><a class="card entry" href={url(`/notebook/${p.id}/`)}><span class="entry-date dim">{fmtDate(p.data.date)}</span><h3>{p.data.title}</h3><p class="dim">{p.data.description}</p></a></li>
           ))}
         </ul>
       </section>
@@ -80,6 +82,7 @@ const first = byId.get(ORDER[0]);
   .entries { list-style: none; padding: 0; display: grid; gap: 10px; }
   .entry { display: block; text-decoration: none; color: var(--text); padding: 14px 16px; }
   .entry:hover { border-color: var(--accent-primary); }
+  .entry-date { display: block; margin-bottom: 4px; font-size: 0.82rem; }
   .entry h3 { margin: 0 0 4px; font-size: 1.05rem; }
   .entry p { margin: 0; font-size: 0.92rem; }
 </style>

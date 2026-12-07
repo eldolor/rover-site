@@ -51,7 +51,7 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
         has been running autonomous surveys and missions in a real home.</p>
     </div>
     <figure class="phone">
-      <video src={url('search-sim.mp4')} poster={url('search-sim-poster.jpg')} width="600" height="1298" autoplay muted loop playsinline preload="metadata"
+      <video src={url('search-sim.mp4')} poster={url('search-sim-poster.jpg')} width="600" height="1298" autoplay muted loop playsinline controls preload="metadata"
         aria-label="A recording of a full search in the simulator: the phone app asks for a red backpack, the camera view and the map fill in as the robot explores, and the app reports the backpack found"></video>
       <figcaption class="dim small">A whole search, recorded in the simulator: ask, explore, found. About 25 seconds.</figcaption>
     </figure>
@@ -167,9 +167,11 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
         <a href="https://youtu.be/8ObxvHJPgYs">Watch on YouTube →</a></figcaption>
     </figure>
     <figure class="sim-clip">
-      <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"></video>
+      <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"
+        aria-label="The Rover's simulated model drives over a balance board in MuJoCo, a scripted test drive"></video>
       <figcaption class="dim small">Getting ready for real floors: the Rover's model meets a balance board in MuJoCo, a physics simulator.
-        A scripted test drive, not the real Rover. <a href={url('/notebook/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
+        A scripted test drive, not the real Rover. MuJoCo checks contact and safety beside the grid simulator that trains the robot’s
+        decisions, and is planned to become the gym for contact skills once it is calibrated on the real Rover. <a href={url('/notebook/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
     </figure>
     <div class="ctas">
       <a class="btn primary" href={REPO}>Follow on GitHub</a>

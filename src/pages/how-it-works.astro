@@ -64,10 +64,16 @@ import Pieces from '../components/diagrams/Pieces.astro';
     <Figure><Pieces /></Figure>
     <p>The <strong>body</strong> is anything that speaks one interface: the simulator, or the real Rover. Switching between them is a
       configuration change. That is why a search that works in the simulator exercises the same code the robot will run.</p>
+    <p>There are two simulators, with different jobs. The grid simulator is where decisions are learned and tested: a whole mission in about a
+      second, in 1,000 floor plans. MuJoCo, a physics simulator, checks what happens where the wheels meet the floor, such as braking, rug
+      edges and a rocking balance board. Once it has been calibrated against the real Rover it is planned to become the place where contact
+      skills are learned; even then, the safety layer checks every move.
+      <a href={url('/notebook/two-simulators-two-jobs/')}>Two simulators, two jobs →</a></p>
     <p><strong>The hardware:</strong> an NVIDIA Jetson Orin Nano Super (the robot's computer) on a Waveshare UGV Rover chassis, with a D500 lidar,
       an OAK-D Lite depth camera and a pan-tilt camera.</p>
     <figure class="art">
-      <img src={url('media/rover-trail.jpg')} width="1200" height="800" loading="lazy"
+      <img src={url('media/rover-trail.jpg')} srcset={`${url('media/rover-trail-800.jpg')} 800w, ${url('media/rover-trail.jpg')} 1200w`}
+        sizes="(max-width: 760px) 100vw, 720px" width="1200" height="800" loading="lazy" decoding="async"
         alt="Photo of the Rover from the front: the depth camera between two lamps, the lidar on top and the pan-tilt camera above it" />
     </figure>
 
