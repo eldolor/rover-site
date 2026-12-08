@@ -18,6 +18,10 @@ robots must be able to follow any page, and want to read the next one.
 
 ## Shape of every notebook entry
 
+**The model entry is `a-thousand-houses.md`** (the owner, 2026-12-08): structure every
+article like it. It opens with where the project stood plus an everyday comparison, and keeps
+its honest caveats in the body, not in a footnote. A newcomer must be able to follow it start to end.
+
 Front matter keeps its fields. You may change `title` and `description`;
 never change `date`, `tags` or `sourceArtifact`.
 
