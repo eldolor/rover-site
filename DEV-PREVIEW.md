@@ -30,4 +30,4 @@ links to relative `index.html` links, because an artifact serves files by
 relative path only, and strips the Google Analytics tag so preview visits are
 never counted. `preview-dist/` is not committed.
 
-Preview artifact slug: (set at first publish)
+Preview artifact slug: `82c01827-8468-4743-8c69-8774a61bcd06` (https://claude.ai/artifact/H9Sqq8fXbfss1Zb1SLXZTb). Publish from a copy of preview-dist/ in the session scratchpad (publish_files reads only files the session may send). The YouTube embed on the home page does not play in the preview (the viewer blocks frames from other sites); everything else does.
