@@ -54,6 +54,8 @@ def main(src, dst):
             if name.endswith(".html"):
                 s = open(p, encoding="utf-8").read()
                 s = GTAG.sub("", s)
+                if root == dst and name == "index.html" and "claude:search" not in s:
+                    s = re.sub(r"(</title>)", r'\1<meta name="claude:search" content="A private preview of the Rover project website from its dev branch, for reading changes before they go public. The same pages as the live site: home, how it works, roadmap and the lab notebook of articles about an indoor object-search robot.">', s, count=1)
                 s = ATTR.sub(lambda m: m.group(1) + (rel(m.group(2), prefix) if m.group(1).startswith(("href", "src", "poster", "data-src", "component-url", "renderer-url", "before-hydration-url")) or m.group(2).startswith(BASE) else m.group(2)) + m.group(3), s)
                 s = SRCSET.sub(lambda m: m.group(1) + ", ".join(rel(part.strip().split(" ")[0], prefix) + "".join(" " + x for x in part.strip().split(" ")[1:]) for part in m.group(2).split(",")) + m.group(3), s)
                 s = CSSURL.sub(lambda m: m.group(1) + rel(m.group(2), prefix) + m.group(3), s)
