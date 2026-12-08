@@ -46,11 +46,18 @@ def main(src, dst):
     if os.path.exists(dst):
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
+    # Artifacts reserve names that start with "_": Astro's _astro/ becomes astro-assets/.
+    if os.path.isdir(os.path.join(dst, "_astro")):
+        os.rename(os.path.join(dst, "_astro"), os.path.join(dst, "astro-assets"))
     for root, _, files in os.walk(dst):
         depth = os.path.relpath(root, dst).count(os.sep) + (0 if root == dst else 1)
         prefix = "../" * depth
         for name in files:
             p = os.path.join(root, name)
+            if name.endswith((".html", ".css", ".js")):
+                t = open(p, encoding="utf-8").read()
+                if "_astro/" in t:
+                    open(p, "w", encoding="utf-8").write(t.replace("_astro/", "astro-assets/"))
             if name.endswith(".html"):
                 s = open(p, encoding="utf-8").read()
                 s = GTAG.sub("", s)
