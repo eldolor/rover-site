@@ -8,35 +8,33 @@ sourceArtifact: "7c0a892f-fb3e-4e59-bdf9-12c70f47144d"
 
 "Go find my red backpack."
 
-You say that sentence, and a small robot drives off into a house it has never seen, looks for a backpack it has never seen, and stops in front of it without hitting a chair leg on the way. That is the whole project.
+You say that sentence, and a small robot drives off into a house it has never seen, looks for a backpack it has never seen, and stops in front of it without hitting a chair leg on the way. That is the goal, and it is the whole project.
 
 Each part of that sentence is hard. There is no floor plan to start from, so the robot has to explore. There is no photo of the backpack, so it has to recognise "a red backpack" from the words alone. And it is on wheels, among door frames, furniture and perhaps a cat, so a wrong guess can hit something.
 
-The short answer, as of 7 October 2026: a camera tells the robot what a thing is and which way it lies, a laser tells it how far, a small AI on board does the watching, a large AI in the cloud is asked only when it matters, and a separate safety layer can refuse any move. All of it works in a simulator, the robot's computer has been tested, and the robot's body is still on its way.
+The short answer, as of 7 October 2026: a camera tells the robot what a thing is and which way it lies, a laser tells it how far, a small AI on board does the watching, a large AI in the cloud is asked only when it matters, and a separate safety layer can refuse any move. All of it works in a simulator, the robot's computer has been tested, and, as of early October, the robot's body was still on its way.
 
 ## The first idea was wrong, and real photos proved it
 
 The project began with a bold bet: no map at all. The robot would take one photo, ask a vision model (an AI that looks at an image and answers a question about it in words) which way the backpack was, make one move, and repeat.
 
-Before any robot was bought, that bet was tested on real photos, taken by a phone on a small wheeled cart at floor height, where a robot's camera would sit. Two things came out of it.
+Before any robot was bought, that bet was tested on real photos, taken by a phone on a small wheeled cart at floor height, where a robot's camera would sit.
 
 Recognition was never the problem: every vision model tried could pick out a red backpack.
 
 Distance was. No model could reliably say how far away something was from a single photo. Five different wordings of the question were measured, and all failed the same way. A flat photo does not contain that information, and no wording can put it back.
 
-So the robot gained a lidar, a spinning laser that measures the distance to the nearest thing in every direction, many times a second. The camera now answers "what is it, and which way?" The lidar answers "how far?" Once a robot can measure a room, drawing a map becomes easy, so the project adopted ROS 2, a widely used toolkit for robot mapping and route planning. The "no map" premise was tested, lost, and replaced.
+So the robot gained a lidar, a spinning laser that measures distance in every direction, many times a second. The camera now answers "what is it, and which way?" The lidar answers "how far?" Once a robot can measure a room, drawing a map becomes easy, so the project adopted ROS 2, a widely used toolkit for robot mapping and route planning.
 
 ## It searches the way a person scans a room
 
-Think of how you look for your keys: you scan quickly, and look carefully only when something catches your eye. The robot looks in three layers that work the same way.
+Think of how you look for your keys: you scan quickly, and look carefully only when something catches your eye. The robot works the same way, in three layers.
 
-1. **Spot.** A small, fast AI on the robot checks every camera frame for anything that might be the target. It costs nothing per frame.
+1. **Spot.** A small, fast AI on the robot checks every camera frame for anything that might be the target, at no cost per frame.
 2. **Measure.** The lidar says how far away it is.
 3. **Ask.** A large AI model in the cloud (Claude, on Amazon Bedrock) is consulted only at key moments: at the start of a search, when the on-board layer first sights a likely candidate, and when the search has gone cold for a while. Each question costs money and a second or two.
 
 On board, one model draws boxes around anything that might be an object, and a second scores how well each box matches the words "red backpack". A box counts as a sighting when that score reaches 0.8 out of 1, and a sighting must hold for two frames in a row before it triggers a cloud call, so one noisy frame cannot cost money.
-
-One lesson from the photo tests was a surprise: the wording of the target matters a great deal. "Red backpack" was detected far more often than a bare noun like "bottle", because the colour gives the matching model something specific to hold on to.
 
 | What was measured | Result |
 |---|---|
@@ -48,15 +46,15 @@ One lesson from the photo tests was a surprise: the wording of the target matter
 
 ## "Found" needs three witnesses, and a door frame taught us why
 
-The robot declares "found" only when three things agree. It sees the target within 3 degrees of straight ahead. The lidar, never the camera, reads the target within 0.40 m, and both hold for two frames running. Then one call to the cloud model must confirm it is the right object and not a look-alike. Each check guards against a different mistake.
+The robot declares "found" only when three things agree. It sees the target within 3 degrees of straight ahead. The lidar, never the camera, reads the target within 0.40 m, and both hold for two frames running. Then a vision model confirms it is the right object, not a look-alike: since mid-October a small model on the robot is asked first, and the cloud only if it cannot decide.
 
-The rule has one more detail, and it came from a failure. An early version trusted the single nearest laser beam, and it declared "found" 95 cm away, against a door frame. The test written before the work caught it. Now the robot takes the middle reading of five beams around the target, and if those beams disagree by more than 10 cm, it refuses to judge, because it is probably looking at the edge of a door frame.
+One detail came from a failure. An early version trusted the single nearest laser beam and declared "found" 95 cm away, against a door frame; the test written before the work caught it. Now the robot takes the middle reading of five beams around the target, and if those beams disagree by more than 10 cm, it refuses to judge, because it is probably looking at the edge of a door frame.
 
 In the simulator, with the detector made to miss 10-20% of frames on purpose, 676 of 678 arrivals ended "found", and none was judged from more than 0.386 m away. Before this rule existed, every one of those missions ended "blocked" or ran out of steps.
 
 ## The AI only suggests; a separate layer decides
 
-The AI never drives the wheels. It suggests a move, and a safety layer on the robot can refuse it. A vision model can be wrong about a glass door. With this design, the worst result is a robot that stops when it did not need to.
+The AI never drives the wheels. It suggests a move, and a safety layer on the robot can refuse it. A vision model can be wrong about a glass door. The worst result is then a robot that stops when it did not need to.
 
 Four guards each catch a failure the others cannot see:
 
@@ -77,17 +75,17 @@ Safety is judged against the simulator's ground truth, where things really are, 
 
 ## Built in a simulator first, with a body that can be swapped
 
-Almost everything was built and tested against a simulated house before any robot was bought. The trick is that the robot's brain talks to its body through one fixed set of commands: move, turn, take a photo, read the laser. Anything that answers those commands can be the body: a simulated robot in a make-believe house, a software copy of the real robot's motor controller built from its source code, or, next, the real robot. Switching between them is a settings change.
+The robot's brain talks to its body through one fixed set of commands: move, turn, take a photo, read the laser. Anything that answers those commands can be the body: a simulated robot, a software copy of the real robot's motor controller, or, next, the real robot. Switching between them is a settings change.
 
-One of those bodies is a person. In the phone app's Guide mode, the phone's camera is the robot's eyes and an arrow shows the move the robot would make. You walk where it points; your legs are its wheels. That made it possible to test the idea in real rooms with no hardware at all.
+One of those bodies is a person: in the phone app's Guide mode, the phone's camera is the robot's eyes, an arrow shows the move, and you walk where it points, testing the idea in real rooms with no hardware.
 
-As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). Wheels alone are a poor guide: they slip, and small errors pile up. In the simulator, with one wheel sensor made 3% wrong on purpose, the position from wheel counts alone was off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm. On a tour of a furnished model house the robot reached 8 of 9 rooms. The one it missed was a dining room: the route planner treats the robot as a circle and found a gap between chairs that the driving controller, which knows the robot is a rectangle, refused to enter.
+As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). In the simulator, with one wheel sensor made 3% wrong on purpose, the position from wheel counts alone was off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm. On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room: the route planner, treating the robot as a circle, found a gap between chairs that the driving controller, which knows it is a rectangle, refused.
 
-"Done" is decided by numbers written down first. Before a feature is built, the measure and the passing score are recorded. Then it runs hundreds of times the way the robot will run it, because one good run can hide the one attempt in ten that drives into a door frame. A missed mark is recorded as missed.
+"Done" is decided by numbers written down first: the measure and the passing score are recorded before a feature is built. Then it runs hundreds of times, because one good run can hide the one attempt in ten that drives into a door frame. A missed mark stays missed.
 
 ## The robot's parts, and what is still hard
 
-The robot is two purchases. The NVIDIA Jetson Orin Nano Super is a palm-sized computer with a graphics chip that runs the AI on board. On the Jetson, at its 15-watt power setting, the on-board AI takes a median of 61 ms per frame, and the robot's control loop missed zero of 14,289 deadlines with mapping, route planning and the AI all running together. The Waveshare UGV Rover is a wheeled base that turns on the spot, with a laser scanner, a depth camera and a camera that pans and tilts. In early October it had not yet arrived.
+The NVIDIA Jetson Orin Nano Super is a palm-sized computer with a graphics chip that runs the AI on board. On the Jetson, at its 15-watt power setting, the on-board AI takes a median of 61 ms per frame, and the robot's control loop missed zero of 14,289 deadlines with mapping, route planning and the AI all running together. The Waveshare UGV Rover is a wheeled base that turns on the spot, with a laser scanner, a depth camera and a camera that pans and tilts. As of early October it had not yet arrived.
 
 A simulator is kinder than a real floor, and the project already knows where:
 
@@ -98,7 +96,9 @@ A simulator is kinder than a real floor, and the project already knows where:
 
 ## What it led to
 
-This overview is the map for the rest of the notebook. Its first lesson, that a photo can name a thing but cannot measure it, reshaped the robot around a laser and a map, and its open problems became the work that followed. The next entry goes back to before there was any robot to drive: The first version ran on a phone, with a person as the wheels.
+This overview's first lesson, that a photo can name a thing but cannot measure it, reshaped the robot around a laser and a map, and its open problems became the work that followed. The next entry goes back to before there was any robot to drive: The first version ran on a phone, with a person as the wheels.
+
+Update, December 2026: the real Rover has since begun autonomous surveys of a real home; it has not yet found an object.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

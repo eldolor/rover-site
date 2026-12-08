@@ -8,7 +8,7 @@ sourceArtifact: "29e395d4-35f8-44a3-8cbf-e2d945ba3c0f"
 
 Until October 2026, the robot's search had been tested in four houses, each drawn by hand to test one thing. A search strategy can pass four houses and still fail in the fifth. Every time it is adjusted to fix a failure in one of them, it learns a little more about those four houses and a little less about houses in general, like a student who has seen the exam questions in advance.
 
-For a robot meant to find things in a home it has never seen, that is the wrong kind of success. Real homes vary endlessly, and the cure is a test set too large to memorise. Drawing hundreds of houses by hand would take months.
+For a robot meant to find things in a home it has never seen, that is the wrong kind of success. Real homes vary endlessly, and the cure is a test set too large to memorise.
 
 So we borrowed a thousand floor plans, checked that our copies were faithful, and sent the robot into them. In the simulator it now finds its target in 99 of 100 houses it has never seen, and a small learned model, not a hand-written rule, chooses where it looks next. Every result in this entry comes from the simulator; the real robot had not yet run a search when this was written.
 
@@ -16,11 +16,11 @@ So we borrowed a thousand floor plans, checked that our copies were faithful, an
 
 A simulator is a house made of software. The robot's brain drives it exactly as it will drive the real robot, and the simulator answers with what the sensors would see. Ours is deliberately simple: a top-down map of 30 cm squares, like a floor plan on graph paper. It models walls, furniture, doors, sensor noise, and people and pets walking past. It does not model physics such as wheel slip or braking, and its camera images look like cartoons.
 
-That simplicity is what makes a thousand houses possible: it runs hundreds of searches in minutes. Gazebo, the best-known robot simulator, with full 3D physics, was turned down twice. Its physics answers how the wheels behave, not where the robot chooses to go, and it runs at roughly real-world speed, so the same check would take days.
+It runs hundreds of searches in minutes. Gazebo, the best-known robot simulator, with full 3D physics, was turned down twice: its physics answers how the wheels behave, not where the robot goes, and at roughly real-world speed the same check would take days.
 
 ## A thousand floor plans, checked before they were trusted
 
-The houses came from ProcTHOR, a collection of 10,000 computer-generated furnished houses from the Allen Institute for AI. We took only their floor plans: rooms, walls, doors and what stands on the floor. Each house is redrawn onto our own 30 cm squares, in 6 ms a house, so it runs through the same sensors and safety rules as every other house. The target, a red backpack, is hidden in a room the robot does not start in.
+The houses came from ProcTHOR, a collection of 10,000 computer-generated furnished houses from the Allen Institute for AI. We took only their floor plans: rooms, walls, doors and what stands on the floor. Each house is redrawn onto our own 30 cm squares, so it runs through the same sensors and safety rules as every other house. The target, a red backpack, is hidden in a room the robot does not start in.
 
 Before trusting any result, we checked the copies against the originals, so that a copying mistake, such as a door bricked up by accident, could not pass for a robot mistake. The goals were written down before anything was built.
 
@@ -35,9 +35,9 @@ Two of those passes took detective work. The first furniture count came out at 8
 
 ## The first test failed, and the failures were the useful part
 
-The first sweep sent the robot into 100 new houses, chosen by a rule rather than by hand. It found the backpack in 84. The goal was 90, so the test was recorded as failed. The goal stayed at 90, and 84 was locked into the automated tests as a floor, so a later change that made things worse would fail.
+The first sweep sent the robot into 100 new houses, chosen by a rule rather than by hand. It found the backpack in 84. The goal was 90, so the test was recorded as failed, and 84 was locked into the automated tests as a floor.
 
-None of the 16 misses was a copying mistake. All were the search strategy's own, in four kinds the hand-drawn houses had never set up:
+All 16 misses were the search strategy's own, not copying mistakes, in four kinds the hand-drawn houses had never set up:
 
 - **Seen only while looking sideways (8).** The robot glimpsed the backpack while its camera was turned aside, ignored those glimpses, and never turned back to look.
 - **Close, but never arrived (4).** Furniture left only the far side open, and the robot stopped about 60 cm away, outside the 40 cm it needs to call the target found.
@@ -62,21 +62,21 @@ We spent two weeks teaching a model to make that one choice instead. Only the ch
 | 6 | Four network shapes | −43% | met, but no better than round 3 |
 | 7 | The candidates compare each other first | −43% | met, but no better than round 3 |
 
-The turning point was round 2. The network looked like a clear win on its 200 test houses, but on 613 fresh houses it saved 11%, the same as the ten weights, finding the same houses. The learning method was not the limit; the ten facts were. Round 3 gave the model facts about rooms (has the robot entered it, how big is it, is this kind of object usually found there), trained it on 5,464 houses instead of 270, and first had it copy the choices of an "oracle", a cheat that knows where the target is. It was the first model to clear the goal, by more than double.
+The turning point was round 2. The network looked like a clear win on its 200 test houses, but on 613 fresh houses it saved 11%, the same as the ten weights. The learning method was not the limit; the ten facts were. Round 3 gave the model facts about rooms (has the robot entered it, how big is it, is this kind of object usually found there), trained it on 5,464 houses instead of 270, and first had it copy the choices of an "oracle", a cheat that knows where the target is. It was the first model to clear the goal, by more than double.
 
-After that, nothing moved the needle. More facts, other network shapes, and letting the candidates see each other before scoring all landed level. The oracle shows what is left: it scores 0.78 where the best real model scores 0.56, and almost all of that gap is extra driving, not missed houses. What the models lack is information about where the target is likely to be, not a better way of using what they have. Six more experiments tried to close the gap and did not, and that line of work was closed until the real robot supplies data.
+After that, nothing moved the needle. The oracle shows what is left: it scores 0.78 where the best real model scores 0.56, and almost all of that gap is extra driving, not missed houses. What the models lack is information about where the target is likely to be, not a better way of using what they have. Six more experiments failed to close the gap, and that work now waits for real robot data.
 
 ## The learned chooser became the default
 
-On the robot, a search usually has no room names, so on 31 October the round 3 model ran once on the 588 unseen simulated houses with no room names at all, against the rule, with the pass marks written first. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack, finding as many within 1%. The same day it replaced the rule as the default.
+A search on the robot usually has no room names, so on 31 October the round 3 model ran once on the 588 unseen simulated houses without them, against the rule, pass marks written first. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack, finding as many within 1%. The same day it replaced the rule as the default.
 
-A choice must also take under 0.1 s on the Jetson, the robot's on-board computer. The model first took about 0.31 s there; after the map work behind it was rewritten, 0.095 s. One full search through the live software stack, in the simulator's furnished test house, found its target in 354 s with no contact. One cost is carried in: on average, not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
+A choice must also take under 0.1 s on the Jetson, the robot's on-board computer. The model first took about 0.31 s there; after the map work behind it was rewritten, 0.095 s. One cost is carried in: on average, not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
 
 ## Room knowledge runs out, and a cloud model can fill it in
 
 The model's most useful room fact is whether a kind of object is usually found in a kind of room. The robot answers it from a table counted from ProcTHOR's own houses, which leave only ten kinds of thing on the floor. Ask for anything else, and the table is empty.
 
-So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving; a deliberately wrong table cost a little, not a search. The feature is built and switched off by default. In its two live searches in the simulator, the robot found the target with no contact, but did not go to the likeliest room first: the learned chooser still weighs distance and size, and a near doorway can outrank a likely room.
+So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving; a deliberately wrong table cost a little, not a search. The feature is built and switched off by default. In two live searches in the simulator it found the target with no contact, but did not go to the likeliest room first: the learned chooser still weighs distance and size, and a near doorway can outrank a likely room.
 
 ## What it led to
 

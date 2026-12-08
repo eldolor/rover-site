@@ -20,19 +20,15 @@ Picture the robot as a small company where each employee has one job. ROS 2 work
 - Nodes post to named **topics**: channels. The laser posts its readings to a channel called /scan ten times a second, and anyone who needs them subscribes. The poster never knows who is listening.
 - Every channel has a fixed **message** format, so a laser reading looks the same whoever wrote the program.
 
-That shared format is why ROS 2 was adopted. The free mapper (slam_toolbox) and the free route planner (nav2) plug together because they speak it. Without it, we would invent every format and write all the glue by hand.
-
-We use Humble, the long-term ROS 2 release that matches the Linux NVIDIA ships for the robot's Jetson computer.
+That shared format is why ROS 2 was adopted. The free mapper (slam_toolbox) and the free route planner (nav2) plug together because they speak it.
 
 ## A robot never knows exactly where it is
 
 The cheapest answer is to count wheel turns. Both sides turned ten times, each wheel is 25 cm round, so the robot moved 2.5 m. This is **odometry**. It is instant and smooth, but small errors add up and never go away. In the simulator we made one wheel counter over-read by 3%. After a single lap of the house, odometry was up to 99 cm and 54 degrees off.
 
-The fix is **SLAM**, which stands for simultaneous localisation and mapping: drawing a map and working out where you are on it, both at once, from the laser. It is like walking a dark house with a torch and recognising a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices, and spreads the built-up error around the whole loop so the map snaps straight. On the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
+The fix is **SLAM**, which stands for simultaneous localisation and mapping: drawing a map and working out where you are on it, both at once, from the laser. It is like walking a dark house with a torch and recognising a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices, and spreads the built-up error around the whole loop so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
 
-The project's shorthand for the two answers: odometry is what the body says about itself; position on the map is what the world says about the body.
-
-With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot. That is also why narrow doors matter: grow both sides of a doorway that is too tight, and it closes on the planner's map, which then reports no route.
+With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot. That is why narrow doors matter: grow both sides of a tight doorway, and it closes on the planner's map.
 
 ## The fence: ROS 2 lives in one box with one small door
 
@@ -54,7 +50,7 @@ All the ROS 2 programs run together in one container, a sealed software package 
   or motors)
 ```
 
-The main reason is change. The ROS 2 side is where this robot will change most: new packages, newer releases, NVIDIA's GPU-accelerated parts if they earn a place. Behind a fence it can be upgraded, replaced or switched off without touching anything else, because the rest only sees the bridge's fixed routes. The simulator also runs without it, so the phone app works on a laptop with no container at all, and the rest of the code is tested in minutes without ROS 2 installed.
+The main reason is change. The ROS 2 side is where this robot will change most: new packages, newer releases, NVIDIA's GPU-accelerated parts if they earn a place. Behind a fence it can be upgraded, replaced or switched off without touching anything else, because the rest only sees the bridge's fixed routes. The simulator also runs without it, so the phone app works on a laptop, and the rest of the code is tested in minutes without ROS 2.
 
 The fence has costs, and they are paid on purpose. Some facts must exist on both sides, such as the wheel size, the robot's outline and the driver rankings, so a test checks every such pair agrees. The bridge has a fixed list of routes and no "send anything anywhere" back door, so it cannot grow into a second copy of ROS 2. Speed is not one of the costs: a web request across the fence takes a few milliseconds, far inside the 50 ms a twenty-times-a-second control loop allows.
 
@@ -69,13 +65,13 @@ The rule for what goes in the box is short. Solved problems, where ROS 2's parts
 | Deciding where to search, asking an AI model | No |
 | Safety checks, watchdog, who is driving | No, never |
 
-**Safety stays out** because a safety check is only useful if it works when everything else has failed. If ROS 2 hangs, a check inside it hangs too. The robot server is a small, separate program with nothing else to do.
+**Safety stays out** because a safety check is only useful if it works when everything else has failed. If ROS 2 hangs, a check inside it hangs too.
 
-**The motor board's cable stays out too.** The usual ROS 2 arrangement hands it to a ROS plug-in. Here it belongs to the robot server, and ROS 2 sends its wheel speeds there like any other driver. Think of the motor board as a bank vault and the safety check as the teller: ROS 2 is a customer like any other, and queues at the counter instead of holding its own key. If ROS 2 fails, a person can still drive the robot by hand.
+**The motor board's cable stays out too.** The usual ROS 2 arrangement hands it to a ROS plug-in. Here it belongs to the robot server, and ROS 2 sends its wheel speeds there like any other driver. Think of the motor board as a building's locked plant room and the safety check as the one engineer who holds its key: ROS 2 asks the engineer to go in, like everyone else, instead of holding a key of its own. If ROS 2 fails, a person can still drive the robot by hand.
 
-**The brain stays out** because ROS 2 offers it nothing. There is no standard ROS 2 part for "decide where to search next and ask an AI model". The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help. ROS 2 even ships a ready-made explorer, but it maps a house as completely as it can, rather than searching for a target, and it would stop only when it ran out of places, not when the backpack was found.
+**The brain stays out** because ROS 2 offers it nothing. There is no standard ROS 2 part for "decide where to search next and ask an AI model". The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help. ROS 2 even ships a ready-made explorer, but it maps the whole house and stops when it runs out of places, not when the backpack is found.
 
-So in a search the brain decides where to go, and ROS 2 works out how to get there. The brain reads the map through the bridge, picks the next unexplored edge, and sends it to nav2 as a goal. nav2 drives that leg. On arrival the robot looks around, and the loop repeats.
+So in a search the brain decides where to go, and ROS 2 works out how to get there: the brain picks the next unexplored edge from the map, and nav2 drives that leg.
 
 ## Two safety checks in a row, and silence means stop
 
@@ -83,7 +79,7 @@ Every speed ROS 2 sends to the wheels passes two separate checks. First, ROS 2's
 
 One lesson from testing applies to both: a safety check must leave the way out open. An early version blocked every motion near a wall, including turning away from it, and the robot froze beside a door frame.
 
-Silence is treated as danger at every layer, so a crashed program can never leave the motors running:
+Silence is treated as danger at every layer, so a crashed program can never leave the motors running. The times below are design settings, tested in the simulator:
 
 | Layer | Stops the wheels after |
 |---|---:|
@@ -92,13 +88,15 @@ Silence is treated as danger at every layer, so a crashed program can never leav
 | Robot server's watchdog, when no command arrives | 1 s |
 | Motor board's own heartbeat | 1.5 s |
 
+Update, December 2026: the motor board's heartbeat has since been shortened to 0.2 s.
+
 If ROS 2 stops answering altogether, only a person may drive until it returns.
 
 ## What the simulator proved, and what it cannot
 
 The simulator knows exactly where the robot is, so every estimate can be graded. That is how the hardest problem so far was found. In a furnished test house in the simulator, the map bent 2.5 to 6 degrees in the open rooms, where chair legs show up as rows of dots and few long walls give the mapper something to match. The cause was one setting: the mapper blurred every scan point by 10 cm before matching. Cutting it to 3 cm made two tours of the house agree within 4.2 cm.
 
-Four hand-drawn houses were not enough, either. A search can pass in all four and fail in a fifth. So 1,000 generated floor plans from a public research set were converted into the simulator. On the first 100, the search found the target in 84 against a bar of 90: a failure. All 16 misses were situations the four houses never set up. After a fix, it found 99 of 100, and did as well on two more sets of 100 it was never tuned on.
+Four hand-drawn houses were not enough either; how 1,000 imported floor plans exposed what they missed is told in [A thousand practice houses](../a-thousand-houses/).
 
 What the simulator cannot judge is physics and optics: the laser on glass, mirrors and dark surfaces; tyres scrubbing sideways on real floors; camera-based mapping, since the simulated walls have no texture. Those wait for the real car.
 
@@ -582,7 +580,7 @@ Nothing outside the ROS container may use ROS directly; an automated test fails 
 
 The robot has one cable to its motor board, and only one program can hold it. The usual ROS arrangement gives it to a ROS plug-in. Here it belongs to the robot server, and ROS sends its wheel speeds there like any other driver.
 
-**Why.** Every command, from ROS or from a person, then passes one safety check on its way to one owner. And if ROS fails, a person can still drive the robot by hand, because the cable is not trapped inside the failed component. An analogy: the motor board is a bank vault and the safety check is the teller. ROS is a customer like any other; it queues at the counter instead of holding its own key.
+**Why.** Every command, from ROS or from a person, then passes one safety check on its way to one owner. And if ROS fails, a person can still drive the robot by hand, because the cable is not trapped inside the failed component. An analogy: the motor board is a building's locked plant room and the safety check is the one engineer who holds its key. ROS asks the engineer like everyone else, instead of holding a key of its own.
 
 ### 4.4 The robot always builds its own map
 
