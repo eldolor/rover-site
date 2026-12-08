@@ -1,6 +1,6 @@
 ---
 title: "Would TurtleBot3, the classroom favourite, have been the better body?"
-description: "TurtleBot3 has the best ROS 2 support and the finest wheel sensing we found, but fewer sensors, a fifth of the speed and a higher price than the Waveshare UGV Rover."
+description: "TurtleBot3 has the best ROS 2 support and the finest wheel sensing we found, but fewer sensors and a fifth of the speed of the Waveshare UGV Rover."
 date: 2026-12-04
 tags: [hardware, chassis, turtlebot3, ros2]
 sourceArtifact: "7943dcf4-e684-414f-86d9-15a08f2b7767"
@@ -10,7 +10,7 @@ Ask anyone who teaches robotics which small robot to start with, and many will s
 
 That makes it the strongest challenger to our choice of body, the Waveshare UGV Rover. If a robot is going to search a home, it needs good wheel sensing to know where it has been, and good software support so that mapping works the first time. TurtleBot3 is strong on both.
 
-So we put the two side by side in December 2026, using sellers' pages. The answer: TurtleBot3 has the best software support and the finest wheel sensing of any option we looked at, but it arrives with fewer of the sensors a search needs, it is several times slower, and once built up for this project it costs more.
+So we put the two side by side in December 2026, using sellers' pages. The answer: TurtleBot3 has the best software support and the finest wheel sensing of any option we looked at, but it arrives with fewer of the sensors a search needs, it is several times slower, and it would need a bigger battery and extra parts to carry this project's computer and sensors.
 
 ## TurtleBot3 wins on software and wheel sensing
 
@@ -50,19 +50,19 @@ Speed first. TurtleBot3 tops out at about a fifth of the Waveshare kit's speed. 
 
 Then power. The robot's brain, a Jetson Orin Nano Super, can draw 25 watts. TurtleBot3's battery holds 20 watt-hours, which by our own estimate would last well under an hour at that draw. Its battery type suits the Jetson, but the board's 12-volt output gives only one amp, so we would wire the computer to the battery ourselves and add a bigger pack. The Waveshare kit already feeds the Jetson from its battery through a built-in UPS, a power module that keeps it running while it charges.
 
-Then room. The Burger's deck is 138 by 178 millimetres, so the Jetson would take a whole layer, with the lidar and a camera stacked on top. The Waffle Pi has plenty of room, at about twice the price. Both are built from stacked plastic plates rather than the aluminium deck the owner prefers.
+Then room. The Burger's deck is 138 by 178 millimetres, so the Jetson would take a whole layer, with the lidar and a camera stacked on top. The Waffle Pi has plenty of room, at about twice the Burger's price. Both are built from stacked plastic plates; the Waveshare kit has an aluminium shell.
 
-## Building it up costs more than the kit
+## Matching the kit means adding parts and leaving others unused
 
-TurtleBot3 is sold with a Raspberry Pi 4 as its computer and the LDS-02 lidar. This project would use neither, so part of its price pays for parts that would sit in a drawer or be resold.
+TurtleBot3 is sold with a Raspberry Pi 4 as its computer and the LDS-02 lidar. This project would use neither, so both would sit in a drawer or be resold.
 
-To match the Waveshare kit, each TurtleBot3 would need servos for a pan or pan-tilt, a bigger battery for the Jetson, mounts and leads, and, for the full match, an OAK-D Lite depth camera. Partly from sellers' prices and partly from our own estimates, the four builds came to between about $875 (a Burger with a pan servo and no depth camera) and about $2,025 (a Waffle Pi with pan-tilt and depth camera). Every one came out dearer than the Waveshare kit, and every one still needed a servo adapter and a bracket on top.
+To match the Waveshare kit, each TurtleBot3 would need servos for a pan or pan-tilt, a bigger battery for the Jetson, mounts and leads, and, for the full match, an OAK-D Lite depth camera. We worked out four such builds, from a Burger with one pan servo and no depth camera to a Waffle Pi with a pan-tilt and a depth camera. Every one still needed a servo adapter and a bracket on top, and the wiring from battery to computer would be ours to do.
 
-None of TurtleBot3's differences breaks one of the project's hard rules outright. Its wheel sensors are servo encoders rather than the usual kind, and they are better for odometry, not worse. It loses on what it carries, how fast it moves and what it costs, not on a rule.
+None of TurtleBot3's differences breaks one of the project's hard rules outright. Its wheel sensors are servo encoders rather than the usual kind, and they are better for odometry, not worse. It loses on what it carries and how fast it moves, not on a rule.
 
 ## What it led to
 
-TurtleBot3 showed what we were giving up: the best ROS 2 support and finer wheel sensing. It did not show a reason to switch: it loses on the sensors a search uses, on speed and on cost. That left the last alternative, the one with no kit at all: build a matching body from parts. The next entry, "Could we build an equal body ourselves, for less?", prices it.
+TurtleBot3 showed what we were giving up: the best ROS 2 support and finer wheel sensing. It did not show a reason to switch: it loses on the sensors a search uses and on speed. That left the last alternative, the one with no kit at all: build a matching body from parts. The next entry, "Could we build an equal body ourselves?", looks at what that would take.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
@@ -71,7 +71,7 @@ TurtleBot3 showed what we were giving up: the best ROS 2 support and finer wheel
 
 ## Summary
 
-TurtleBot3 has the best ROS 2 support and the best wheel odometry of the options so far, and both models are in stock at ROBOTIS US. But it comes with fewer sensors than the Waveshare kit: no depth camera, no pan-tilt, and a weaker lidar. It is much slower, and it costs more. You'd also be paying for a Raspberry Pi 4 and an LDS-02 lidar that this project won't use.
+TurtleBot3 has the best ROS 2 support and the best wheel odometry of the options so far, and both models are in stock at ROBOTIS US. But it comes with fewer sensors than the Waveshare kit: no depth camera, no pan-tilt, and a weaker lidar. It is much slower. You'd also be paying for a Raspberry Pi 4 and an LDS-02 lidar that this project won't use.
 
 ## Four questions
 
@@ -84,7 +84,7 @@ TurtleBot3 has the best ROS 2 support and the best wheel odometry of the options
 
 | Feature | Waveshare UGV Rover PT Acce (SKU 29227) | TurtleBot3 Burger | TurtleBot3 Waffle Pi |
 |---|---|---|---|
-| Price | $744.99 on Waveshare's site for SKU 29227, read Dec 4, 2026 (it was $539.99 earlier); 18650 cells extra | $783.50 with Raspberry Pi 4 4GB, available at ROBOTIS US | $1,642.80 on sale with Pi 4 2GB ($1,933.61 with 4GB), available at ROBOTIS US |
+| Price | 18650 cells extra | $783.50 with Raspberry Pi 4 4GB, available at ROBOTIS US | $1,642.80 on sale with Pi 4 2GB ($1,933.61 with 4GB), available at ROBOTIS US |
 | Chassis | 6 wheels, 4 driven, aluminum shell, 253 x 231 x 289 mm, about 2.6 kg | Stacked plastic waffle plates, 138 x 178 x 192 mm, 1 kg | Stacked plastic waffle plates, 281 x 306 x 141 mm, 1.8 kg |
 | Drive | 4WD skid steer, 1.3 m/s max | 2 wheels and a ball caster, differential, 0.22 m/s max | 2 wheels and 2 ball casters, differential, 0.26 m/s max |
 | Payload | Not stated | 15 kg | 30 kg |
@@ -112,7 +112,7 @@ TurtleBot3 has the best ROS 2 support and the best wheel odometry of the options
 | OAK-D Lite (Luxonis) | None | $269 | None | $269 |
 | **Total** | about $875 | about $1,165 | about $1,735 | about $2,025 |
 
-All totals also need a USB bus servo adapter (Waveshare Bus Servo Adapter A, price not shown on its page) and a servo bracket. Compare with the Waveshare kit at $744.99, or the RoboClaw build at about $350 to $640.
+All totals also need a USB bus servo adapter (Waveshare Bus Servo Adapter A, price not shown on its page) and a servo bracket.
 
 ## Strengths
 
@@ -127,7 +127,7 @@ All totals also need a USB bus servo adapter (Waveshare Bus Servo Adapter A, pri
 - **Paying for unused parts:** you get a Raspberry Pi 4 and an LDS-02 lidar the project won't use (they could be resold).
 - **Battery:** 1800 mAh is too small for a 25 W Jetson, so you'd add a pack and wire it yourself.
 - **Burger is cramped:** the Jetson, the C1 on top and a pan camera need careful stacking. The Waffle Pi has room but costs about twice as much.
-- **Frame:** plastic waffle plates, not the aluminum deck the owner prefers.
+- **Frame:** plastic waffle plates, where the kit has an aluminum shell.
 - **No hard constraint fails outright,** except that the encoders are servo encoders rather than quadrature. They are better for odometry.
 
 ## Sources

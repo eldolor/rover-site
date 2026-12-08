@@ -72,7 +72,7 @@ Where they differ from us is the fence. A typical company lets ROS 2 own everyth
 
 Those companies do not have our problem, because their code is the ROS 2 stack. Ours is not. That pointed to a middle path rather than a reversal: let ROS 2 own the map and route layer completely, all the way down to wheel speeds, and keep the fence read-only for the brain above it.
 
-The note ended with open items, all honest about what was unknown. The motor board needed its own dead-man's switch, so the wheels stop if the link to the Jetson dies. There was no physical emergency stop button on the parts list. Whether a silent computer really stops the motors was marked unverified. And three of the motor board's built-in wheel measurements were wrong for this chassis.
+The note ended with open items, all honest about what was unknown. The motor board needed its own dead-man's switch, so the wheels stop if the link to the Jetson dies. There was no physical emergency stop button on the parts list. Whether a silent computer really stops the motors was marked unverified. And the motor board needed some settings changed for this chassis.
 
 ## What it led to
 
@@ -253,10 +253,9 @@ Nothing is ordered. These are the items that touch the interaction between the J
 | 1.16 #6 | The ESP32 needs its own deadman, a fourth failsafe. B3.1/2/3 cover the watchdog, the vision budget and a hung tick; none covers the link dying while the ESP32 holds a velocity. It is the only guard that survives the Jetson locking up. | Open |
 | 1.16 #19 | No physical emergency stop. A latching button in the motor rail is about $3 and is absent from the bill entirely. | Open |
 | §4.2 | No explicit e-stop command exists in the firmware. Zero speed plus the heartbeat is the fallback, and the belief that silence stops the motors is marked unverified. | Verify |
-| §4.2 | IMU discrepancy: the stock firmware depends on ICM-20948 libraries while the product page lists QMI8658C + AK09918C. Check the delivered board revision before writing IMU code. | Verify |
-| §4.2 | Firmware defaults are Waveshare's own UGV: wheel 0.080 m, 1650 pulses/rev, track 0.172 m. All three are wrong for this chassis, and track width is unpublished: measure it. | Replace |
+| §4.2 | The motor board's firmware settings need changing for this chassis. | Replace |
 | §8 | Where the VL53L1X pair and bumper switches connect: ESP32 I²C expansion (shares the bus, needs GPL firmware changes) or the Jetson 40-pin header. | Undecided |
-| C3 | The deadman cannot be drilled pre-hardware: the board is unordered and nothing in the repo simulates a serial peer. Either that half moves to hardware day, or C3 grows a simulated peer first. | Open |
+| C3 | The deadman cannot be drilled pre-hardware: the board was not yet ordered and nothing in the repo simulates a serial peer. Either that half moves to hardware day, or C3 grows a simulated peer first. | Open |
 
 *Sources: `HARDWARE-BOM.md` §2, §4.2; `PLAN-mapping.md` §0, N5–N6; `PLAN-onboard-perception.md` §3.3, 1.16. Nothing ordered.*
 

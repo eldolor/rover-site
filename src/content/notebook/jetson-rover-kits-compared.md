@@ -10,7 +10,7 @@ The robot's brain is a Jetson Orin Nano Super, a palm-sized computer from NVIDIA
 
 A body is easy to buy and hard to change later. Every part of a robot that searches a house leans on it. The robot has to know how far its wheels have turned, carry its sensors where they can see, and keep the computer powered for a whole search. A body that gets any of that wrong undermines everything built on top.
 
-So in December 2026 we asked the question again, from scratch: if we were choosing today, which complete kit should carry the Jetson? We checked eight others against the same rules. The answer: none beats the Waveshare kit on our rules at anything near its price, and we would pick the same kit again.
+So in December 2026 we asked the question again, from scratch: if we were choosing today, which complete kit should carry the Jetson? We checked eight others against the same rules. The answer: none beats the Waveshare kit on our rules, and we would pick the same kit again.
 
 ## Five rules decided the question before any shopping
 
@@ -34,19 +34,19 @@ Other kits failed elsewhere. Several drive on tracks rather than wheels. Hiwonde
 |---|---|---|---|
 | Waveshare UGV Rover (our kit) | 6 wheels, 4 driven, skid steer | Yes on paper: 660 pulses per wheel turn | None on paper |
 | Waveshare UGV Beast | Tracks | Not stated | Tracks |
-| AgileX LIMO Pro | 4WD differential | Yes: left and right wheel odometry | Price; pack voltage not published |
+| AgileX LIMO Pro | 4WD differential | Yes: left and right wheel odometry | Sold only with its own Jetson; pack voltage not published |
 | Yahboom ROSMASTER X3 | Mecanum | Yes: four counts | Drive type |
 | Hiwonder JetRover (tank) | Tracks | No | Encoders; tracks; deck space |
 | Hiwonder ROSOrin | Differential | No | Encoders; Jetson power |
 | Wheeltec R550 4WD | 4WD differential | No: speeds only | Encoders; Pi 5 in the version on sale |
-| Roboworks Trackbot | Tracks | Not stated | Price; tracks; encoders unknown |
+| Roboworks Trackbot | Tracks | Not stated | Tracks; encoders unknown |
 | TurtleBot 4 Lite | Differential | Yes | Jetson; low speed |
 
 Of the eight, only two others send per-wheel encoder data to the host computer: the AgileX LIMO Pro and the Yahboom ROSMASTER X3.
 
 ## Two kits passed the hard part, each with a catch
 
-**The AgileX LIMO Pro** is the only other complete kit that drives as a four-wheel differential robot and reports odometry for each side. Its catch is cost and duplication. It costs about four times as much as the Waveshare kit, and it is not sold without its own Orin Nano, so we would be paying for a second Jetson we do not need. It also does not publish its battery voltage, which matters for rule three.
+**The AgileX LIMO Pro** is the only other complete kit that drives as a four-wheel differential robot and reports odometry for each side. Its catch is duplication. It is sold only with its own Orin Nano, so we would be paying for a second Jetson we do not need. It also does not publish its battery voltage, which matters for rule three.
 
 **The Yahboom ROSMASTER X3** has the most open wheel sensing of the lot: its control board reports four raw encoder counts, one per wheel, and it can be bought without a Jetson. Its catch is the wheels themselves. It drives on mecanum wheels, which have small angled rollers around the rim so the robot can slide sideways. That breaks rule two, so it stays a fallback for anyone willing to accept that kind of drive.
 
@@ -74,9 +74,9 @@ The choice stood: the Waveshare UGV Rover stays as the body. But a comparison of
 
 ## The short answer
 
-No complete kit beats the Waveshare kit on the project's rules at anything near its price. Only two other kits send per-wheel encoder data to the host: AgileX LIMO Pro and Yahboom ROSMASTER X3. LIMO Pro costs about four times as much and comes with its own Orin Nano. ROSMASTER X3 drives on mecanum wheels.
+No complete kit beats the Waveshare kit on the project's rules. Only two other kits send per-wheel encoder data to the host: AgileX LIMO Pro and Yahboom ROSMASTER X3. LIMO Pro is sold only with its own Orin Nano. ROSMASTER X3 drives on mecanum wheels.
 
-- **Pick: the same Waveshare kit again ($744.99).** It meets every hard rule on paper.
+- **Pick: the same Waveshare kit again.** It meets every hard rule on paper.
 - **Runner-up: AgileX LIMO Pro (about $3,200 US, €2,729 at OpenELAB).** It's the only other complete kit that drives as a 4WD differential and reports per-wheel odometry. You'd be paying for a second Orin Nano.
 - **If you'll accept mecanum wheels: Yahboom ROSMASTER X3.** Its control board reports four raw encoder counts, and you can buy it without a Jetson.
 
@@ -92,21 +92,20 @@ No complete kit beats the Waveshare kit on the project's rules at anything near 
 
 | Kit | Price | Drive | Raw encoder counts | Jetson | Rules it breaks |
 |---|---|---|---|---|---|
-| **Waveshare UGV Rover PT Jetson Kit Acce** (the current kit) | $744.99, no Jetson; stock not shown | 6 wheels, 4 driven, skid steer | Yes on paper: 660 pulses per wheel turn, 2 channels | Orin Nano mount, 3S UPS | None on paper |
+| **Waveshare UGV Rover PT Jetson Kit Acce** (the current kit) | No Jetson; stock not shown | 6 wheels, 4 driven, skid steer | Yes on paper: 660 pulses per wheel turn, 2 channels | Orin Nano mount, 3S UPS | None on paper |
 | **Waveshare UGV Beast PT Jetson kit** | €1,299 at OpenELAB; sold out | Tracks | Not stated; same ESP32 board family | Orin Nano, 3S UPS | Tracks |
-| **AgileX LIMO Pro** | About $3,200 (RobotLAB), €2,729 (OpenELAB); ships from China in 5 to 10 working days | 4WD differential, plus mecanum and track modes | Yes: base sends left and right cumulative wheel odometry (stock ROS 2 driver reads but doesn't use it) | Orin Nano included, not optional | Price; pack voltage not published |
+| **AgileX LIMO Pro** | About $3,200 (RobotLAB), €2,729 (OpenELAB); ships from China in 5 to 10 working days | 4WD differential, plus mecanum and track modes | Yes: base sends left and right cumulative wheel odometry (stock ROS 2 driver reads but doesn't use it) | Orin Nano included, not optional | Sold only with its own Jetson; pack voltage not published |
 | **Yahboom ROSMASTER X3** | From $659 on Yahboom's store; Orin Nano Super kit without board C$1,093.75 at RobotShop Canada | Mecanum | Yes: Yahboom board reports four 32-bit counts | Orin Nano Super kit, with or without board | Drive type |
 | **Hiwonder JetRover, tank chassis** | From $779.99, in stock at Hiwonder | Tracks | No: Hiwonder's board doesn't report encoder data (Hiwonder, Sep 30, about the same board family) | Orin Nano Super option | Encoders; tracks; arm and screen take the deck |
 | **Hiwonder ROSOrin, differential mode** | From $299.99 at Hiwonder; €718 Advanced at OpenELAB, sold out | Differential | No (Hiwonder, Sep 30) | Orin Nano Super version, but can't power it at 25 W | Encoders; Jetson power |
 | **Wheeltec R550 4WD** | $1,479.88 at OpenELAB (Pi 5 version); swing-suspension Orin Nano version €2,199, sold out | 4WD differential | No: board sends robot speeds only | Orin Nano only in the sold-out version | Encoders; Pi 5 in the version you can buy |
-| **Roboworks Trackbot Orin Nano** | $3,171 at RobotShop, 50 in stock | Tracks | Not stated; STM32 board | Orin Nano included | Price; tracks; encoder reporting unknown |
+| **Roboworks Trackbot Orin Nano** | $3,171 at RobotShop, 50 in stock | Tracks | Not stated; STM32 board | Orin Nano included | Tracks; encoder reporting unknown |
 | **TurtleBot 4 Lite** | €1,699 at Elektor, pre-order | Differential (iRobot Create 3) | Yes: Create 3 publishes wheel ticks | No: ships with a Raspberry Pi 4, Jetson only as a swap | Jetson; low speed (0.46 m/s max) |
 
 ## Feature by feature against the Waveshare kit
 
 | Feature | Waveshare kit | LIMO Pro | ROSMASTER X3 |
 |---|---|---|---|
-| Price without Jetson | $744.99 | Not sold without | From $659 |
 | Drive | 4WD skid steer, 6 wheels | 4WD differential (switchable) | Mecanum |
 | Encoder data to host | Per wheel side | Left and right cumulative odometry | Four raw counts |
 | Lidar | D500 | EAI T-mini Pro | SLAMTEC A1 or S2L (by kit) |

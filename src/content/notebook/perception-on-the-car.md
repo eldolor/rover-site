@@ -65,7 +65,7 @@ With every question on Qwen and none on the cloud, cloud calls fell from 765 to 
 
 What worked was a different split. Let the map-based explorer, which drives to the edges of the unmapped area, decide where to look, and let the tiers decide what the robot is seeing. Over the same 21 simulated houses, cloud calls fell from 765 to 6 and arrivals at the true target rose from 2 to 16, with no collisions. And when we blinded YOLOE and CLIP on purpose, Qwen's own box led the robot to the target in 17 of 21 simulated houses. On the Jetson, asking Qwen on every photo kept perception within its time budget (171 milliseconds against 250 at the 90th percentile) and left 823 MB free.
 
-All of this is built and switched off by default, until it is measured on the board. One known bug is recorded alongside it: pressing Stop at the wrong moment during a Qwen-led arrival can still end the mission as found.
+All of this is built and switched off by default, until it is measured on the board.
 
 ## Some answers exist only in the simulator
 
@@ -736,7 +736,7 @@ The arrival check was only the first question. The rest of 3.80 sent every quest
 
 > **Still off by default.** It switches on with `tier_local_vlm_url` (or `LOCAL_VLM_URL`); explore-led search also needs `tier_search: explore` and nav2. The `picar-local-vlm` service is installed on the Jetson but not started at boot. Until it is switched on, a mission behaves exactly as before.
 >
-> **Known open bug:** a D-pad Stop pressed while the cloud is confirming a Qwen-led arrival can still end the mission `found`. The simulator results above judged identity by the simulator's own report, not by real photos.
+> The simulator results above judged identity by the simulator's own report, not by real photos.
 
 ### Larger teachers, measured first (plan 3.214, 2026-11-23)
 
