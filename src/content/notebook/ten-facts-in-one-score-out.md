@@ -37,9 +37,9 @@ This is exactly what one unit of a neural network does (units are also called ne
 
 A weighted sum has a blind spot. Each fact pushes the score up or down by a fixed amount, whatever the other facts say. Distance always costs 11.9 for every 10 m, even when a huge unexplored room waits at the end of the drive. The model cannot express "far is fine if the area there is big and unmapped".
 
-A neural network fixes this with a bend after each sum, called an activation. The usual one, ReLU, passes a positive total through unchanged and turns a negative one into zero. That small rule turns a unit into a switch. Give a unit positive weights on opening size and unmapped space, plus a negative starting offset (its bias), and it fires only when both facts are high. A unit in the next layer can then use that signal to cancel the distance penalty. That is an "if", built out of sums and bends. Nobody writes these conditions; training finds weights that make them useful.
+A neural network fixes this with a bend after each sum, called an activation. The usual one, ReLU, is a simple rule: keep a positive total, turn a negative one into zero. That makes each unit a switch. A unit that weighs opening size and unmapped space, and starts from a small negative offset (its bias), stays at zero unless both facts are high. A unit in the next layer can use that signal to cancel the distance penalty: an "if", built from sums and bends. Nobody writes these conditions; training finds them.
 
-Stacking layers is where the power comes from. Without the bends, ten layers of sums collapse into one sum. With them, each layer builds ideas out of the previous layer's ideas: "wide opening" and "unknown beyond" can become "doorway into the unknown", which can become "worth the drive, even if far". Width, the number of units side by side, decides how many ideas a layer can hold at once. Depth, the number of layers, decides how many steps of combining there are.
+Stacking layers is where the power comes from. Without the bends, any number of layers of sums collapses into one sum. With them, each layer combines the ideas of the layer before: "wide opening" and "unknown beyond" become "doorway into the unknown", then "worth the drive, even if far". Width, the number of units side by side, is how many ideas a layer can hold at once. Depth, the number of layers, is how many steps of combining there are.
 
 ## The robot's network is tiny
 
@@ -68,7 +68,7 @@ Round 4 then added 25 more facts, 42 in all. The score rose by 0.010 against a g
 
 ## The time goes into the facts, not the network
 
-On the robot, each choice has a budget of 0.1 s. Even with 42 facts, the network's arithmetic is about 50,000 multiply-adds per choice, well under a millisecond even on the Jetson's ordinary processor. Yet the room-facts model took about 0.31 s per choice on the Jetson.
+On the robot, each choice has a budget of 0.1 s. Even with 42 facts, the network's arithmetic is about 50,000 multiply-adds per choice, well under a millisecond even on the Jetson's ordinary processor. Yet at the time of this entry the room-facts model took about 0.31 s per choice on the Jetson. Update, December 2026: on 31 October, after the map work behind it was rewritten, a Jetson benchmark with the full system running put nine in ten whole choices at about 0.095 s or less; real missions, which carry more map state, can run past 0.1 s.
 
 So the network was not where the time went. Two clues pointed at working out the facts. The hand-written rule, which has no network at all, took 1.4 s per choice on the Jetson. And computing round 4's extra facts, which includes casting rays across the map, doubled the time per choice. The lesson recorded: measure where the time goes before shrinking anything.
 
@@ -76,7 +76,7 @@ Network size does matter on the Jetson, just not for this scorer. A camera's obj
 
 ## What it led to
 
-Three things were settled by the date of this entry: the network's shape is not the lever, better facts beat more numbers, and speed on the board depends on the work done before the network runs. One idea was still untried. Every model so far scored each place alone, so none could say "this doorway is good, but that one is better". The next step in the plan was to let the candidates look at each other before being scored, with a kind of layer called attention. How that turned out, and where the thousands of practice houses came from, is the next entry: A thousand practice houses: how the robot learned where to look.
+Three things were settled by the date of this entry: the network's shape is not the lever, better facts beat more numbers, and speed on the board depends on the work done before the network runs. One idea was still untried. Every model so far scored each place alone, so none could say "this doorway is good, but that one is better". The next step in the plan was to let the candidates look at each other before being scored, with a kind of layer called attention. It was tried in round 7 and landed level with the room-facts model, no better. How that turned out in full, and where the thousands of practice houses came from, is the next entry: A thousand practice houses: how the robot learned where to look.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

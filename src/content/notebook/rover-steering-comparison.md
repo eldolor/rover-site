@@ -10,7 +10,7 @@ With the parts wired together, the robot could map a house and drive to any spot
 
 Vision models, AI models that read pictures and answer questions about them, looked like the natural answer. We had small ones that run on the robot's own Jetson computer, for free and without a network, and large ones in the cloud that cost money per question and take seconds to reply. So in October 2026 we asked them all the same steering question, on the same frames, and scored the answers against labels written down before any model ran.
 
-The answer came in two halves. Turning toward a target the camera can see is solved: the best combination on the robot was right 53 times out of 60. Knowing where to search when the target is out of sight is not solved by any model, on the robot or in the cloud. That answer has to come from the map.
+The answer came in two halves. Turning toward a target the camera can see is solved: the best combination on the Jetson, the robot's computer, was right 53 times out of 60 on recorded phone frames. Knowing where to search when the target is out of sight is not solved by any model, on the robot or in the cloud. That answer has to come from the map.
 
 ## The test: 60 frames with the target, 42 without
 
@@ -24,7 +24,7 @@ There was also a mirror test: ask again with the frame flipped left to right. A 
 
 The first local model was Qwen2.5-VL-3B, a small vision-language model running on the Jetson. Asked "left, right or forward?", it said forward on all 142 frames, in two different builds of the engine. Four more small models were tried later, and all four said forward on every frame too. They could tell which side the target was on, faintly, but never enough to outweigh "forward".
 
-Asking a different question changed everything. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered. The best single tier on the robot was not a language model at all: YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered. Neither reached the bar alone, because both sometimes stayed silent.
+Asking a different question changed everything. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered. The best single tier on the Jetson was not a language model at all: YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered. Neither reached the bar alone, because both sometimes stayed silent.
 
 ## The cloud models were better at looking than at deciding
 
@@ -45,13 +45,13 @@ But steering is not the cloud's real job in this design. Its job is the final ch
 
 Qwen's 28 "right" answers to the direction question are simply the frames where forward happened to be correct; it never chose a side.
 
-## On the robot, a gate of two models reached the bar, and then ran out of memory
+## On the Jetson, a gate of two models reached the bar, and then ran out of memory
 
-One more small model, Florence-2-base, steered better than any other on the robot: 56 of 60, in under a second. The catch was that it drew a box on every frame, including all 40 real frames that had no target in them. A model that always sees something cannot be trusted to say what is there.
+One more small model, Florence-2-base, steered better than any other on the Jetson: 56 of 60, in under a second. The catch was that it drew a box on every frame, including all 40 real frames that had no target in them. A model that always sees something cannot be trusted to say what is there.
 
 So we built a gate. YOLOE plus CLIP runs on every frame. If it sees the target, its own box steers. If it saw the target in one of the last three frames but lost it now, Florence-2 is asked. On the Jetson, the gate was right on 53 of 60, answered on only 2 of the 40 empty frames, and on the frames where Florence-2 was asked, nine answers in ten came within 0.81 s. All three met their bars.
 
-Then the memory test. Qwen's shrunk build is the model that checks identity at arrival on the robot. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request. The robot can hold one or the other: Qwen, which checks identity but steers less well, or Florence-2 behind the gate, which steers better but sends every identity check to the paid cloud.
+Then the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request. The Jetson can hold one or the other: Qwen, which checks identity but steers less well, or Florence-2 behind the gate, which steers better but sends every identity check to the paid cloud.
 
 A second problem showed up when the photos were shrunk toward the size the robot's own camera produces. At 640 pixels wide the gate dropped to 48 of 60, a fail, because YOLOE plus CLIP spotted the target less often. The gate was not adopted. That choice waits for frames from the Rover's own camera.
 
@@ -71,7 +71,7 @@ The second half of the test was the one that mattered for a search. With the tar
 
 Under the mirror test, Opus 4.5's answer flipped consistently only 36% of the time. The lesson is that the answer is not in the picture. When the target is out of view, a single frame says nothing about where it is, so every model guesses. Seeing is solved; searching is not a vision question.
 
-So the search does not ask the camera where to go. It drives to frontiers, the edges where the explored part of the map meets the unexplored. Choosing that way was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. The next idea in line was a room prior: common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
+So the search does not ask the camera where to go. It drives to frontiers, the edges where the explored part of the map meets the unexplored. Choosing that way was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. Update, December 2026: a later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names; the version without names became the default on 31 October; [A thousand practice houses](../a-thousand-houses/) tells that story. The next idea in line was a room prior: common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
 
 ## What it led to
 

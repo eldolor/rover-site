@@ -70,7 +70,7 @@ After that, nothing moved the needle. The oracle shows what is left: it scores 0
 
 A search on the robot usually has no room names, so on 31 October the round 3 model ran once on the 588 unseen simulated houses without them, against the rule, pass marks written first. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack, finding as many within 1%. The same day it replaced the rule as the default.
 
-A choice must also take under 0.1 s on the Jetson, the robot's on-board computer. The model first took about 0.31 s there; after the map work behind it was rewritten, 0.095 s. One cost is carried in: on average, not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
+A choice must also take under 0.1 s on the Jetson, the robot's on-board computer. The model first took about 0.31 s there; after the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark, though real missions, which carry more map state, can run past 0.1 s. One cost is carried in: on average, not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
 
 ## Room knowledge runs out, and a cloud model can fill it in
 

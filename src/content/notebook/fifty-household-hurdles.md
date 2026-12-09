@@ -6,11 +6,11 @@ tags: [simulator, physics-engines, hazards, evaluation]
 sourceArtifact: "14944a07-f047-4c49-acb9-7e3cedce7934"
 ---
 
-A robot that searches a house spends its whole working life on the floor, and a house floor is never empty. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door.
+A robot that searches a house spends its whole working life on the floor, and a house floor is never empty. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door. An adult steps over all of them without noticing. A toddler trips on the rug edge, and a kerb an adult never sees can stop a wheelchair. A robot a few centimetres tall lives at the toddler's scale.
 
 Before the Rover drives through a real home looking for something, we want it to practise those encounters in a simulator, a program that pretends to be the robot and the house around it. Practice only helps if the simulator's physics engine (the part that works out how things move when they push on each other) can copy what really happens when a wheel meets a sock or a cable.
 
-We had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and three of them had been knocked out. But the contest tested only a raised lip, a patch of shaggy carpet and a balance board. So we listed fifty things a real house puts in the Rover's way, and asked what kind of physics each one needs.
+As of 4 December 2026, we had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and three of them had been knocked out. But the contest tested only a raised lip, a patch of shaggy carpet and a balance board. So we listed fifty things a real house puts in the Rover's way, and asked what kind of physics each one needs.
 
 The answer: the fifty hurdles come down to ten physics jobs, and the contest had tested only three of them. That made the knock-outs look much less final.
 
@@ -31,8 +31,8 @@ In late November and early December 2026 the real Rover ran its first autonomous
 
 * A **doormat lip** held the Rover when it crept forward slowly.
 * On a **shag rug** the wheels spun and turns scrubbed (the wheels slid sideways instead of rolling).
-* A **carpet-to-hardwood edge** pitched the nose up 4.8 degrees, enough to trip the tilt guard, a safety check that stops the robot when its body tilts.
-* A **tile lip** lifted one side, rolling the body 1.7 degrees.
+* A **carpet-to-hardwood edge** pitched the real Rover's nose up 4.8 degrees, enough to trip the tilt guard, a safety check that stops the robot when its body tilts.
+* A **tile lip** lifted one side of the real Rover, rolling its body 1.7 degrees.
 * A **balance board** stalled it, wheels spinning, nose up.
 * It drove up onto a **pair of shoes**.
 * It got wedged among **chair legs**.
@@ -82,9 +82,9 @@ We drafted that contest around one rule: **an engine is out only for a defect th
 * Speed in a cluttered house, with 30 small loose objects, two cables and a piece of cloth, and the lidar running ten times a second: at least twice real time.
 * Stable and repeatable in every scene: no blow-ups, runs identical to the last bit, a parked robot drifting no more than 1 mm.
 
-The pass marks were written before a single new scene was built. The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. When this was written its status was plain: proposed, nothing run.
+The pass marks were written before a single new scene was built. The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. When this was written its status was plain: proposed, nothing run. Update, December 2026: the re-run started on 5 December and was stopped early on 6 December, with MuJoCo the provisional pick and Drake the runner-up; on 7 December fixes to how its scenes are judged were re-run on MuJoCo alone.
 
-One warning came early. Built from the maker's design drawings, the simulated Rover high-centred on a rigid 6 mm edge in both MuJoCo and Drake, where the real Rover had crossed a mat lip 7 times out of 7. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
+One warning came early. Built from the maker's design drawings, the simulated Rover high-centred on a rigid 6 mm edge in both MuJoCo and Drake. That was a modelled edge, not the doormat, but it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
 
 ## What it led to
 
