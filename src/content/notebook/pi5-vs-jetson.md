@@ -146,7 +146,7 @@ Open question: whether Waveshare sells a Pi version of the Rover kit, and at wha
 
 The Hailo path was closed on 2026-09-19, so this test runs only on an explicit decision to re-open it.
 
-**Timing:** the Jetson arrived 2026-09-30 and is still unopened, so it can be returned until about Oct 30. The Rover (Jetson kit) was ordered the evening of 2026-09-30. Run the test before the Jetson box is opened.
+**Timing:** the Jetson arrived 2026-09-30 and is still unopened, so it can be returned until about Oct 30. The Rover (Jetson kit) was ordered on 2026-09-30. Run the test before the Jetson box is opened.
 
 ## Jetson power modes
 

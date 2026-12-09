@@ -54,7 +54,7 @@ That suggested sending a smaller picture, so the picture costs fewer tokens. At 
 Cost per question is one column among several, and these results have limits.
 
 - **Billed rates, one account.** The prices are what this account was charged in September 2026, read from its own billing records, not from a published price list. They will not match every buyer's.
-- **One room.** The 452 pictures come from six walks in one room on one evening. A different prompt or a busier room would change the token counts.
+- **One room.** The 452 pictures come from six walks in one room in one session. A different prompt or a busier room would change the token counts.
 - **Cost is not quality.** Opus 5 was dearer, but it was also the only model that never claimed a target that was not there. Opus 4.5 was the cheapest and the fastest, and last on accuracy.
 
 The same thing showed up again in December 2026, in a 50-picture pilot comparing Google's Gemini Robotics-ER 2 with Claude Opus 5.5, the model chosen to compare it against. At that month's prices Gemini cost less than half as much per call. Yet it wrote about 535 output tokens per picture against Opus 5.5's 129, thinking included. It was cheaper only because its price per token was lower, and that price was due to double in January 2027.

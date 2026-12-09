@@ -380,7 +380,7 @@ F-large is the first model to clear the 20% goal on fresh simulated houses, by m
 
 **+0.010 score over F-large · goal +0.020 · missed**
 
-Since more facts helped, round 4 added 25 more, each worked out only from what the robot itself knows when it chooses: how roundabout the route is, how much unmapped space is visible from the goal (by casting rays across the map), how rooms connect, how much new floor the robot has covered lately, how far into the search it is, and how each goal ranks against the others. Everything else was kept identical to F-large. Because F-large already passes the 20% goal, the bar for F-rich was to **beat F-large**: score at least 0.02 higher, with no fewer houses found and no more trips. It trained overnight on 25 October.
+Since more facts helped, round 4 added 25 more, each worked out only from what the robot itself knows when it chooses: how roundabout the route is, how much unmapped space is visible from the goal (by casting rays across the map), how rooms connect, how much new floor the robot has covered lately, how far into the search it is, and how each goal ranks against the others. Everything else was kept identical to F-large. Because F-large already passes the 20% goal, the bar for F-rich was to **beat F-large**: score at least 0.02 higher, with no fewer houses found and no more trips. It trained on 25 October.
 
 ### F-large and F-rich side by side
 
@@ -762,7 +762,7 @@ Fix the search strategy first, then use other simulators for the questions ours 
 | 13 Oct 2026 | The rule's choice made fast | From 1.4 s to 0.09 s on the Jetson, with exactly the same answers. |
 | 23 Oct 2026 | F-large clears the goal | 7 room facts and 5,464 training houses: 43% fewer trips than the rule on 588 fresh houses, finds level. Too slow on the Jetson so far (0.31 s a choice, limit 0.1 s), and not yet run live. |
 | 25 Oct 2026 | Both methods, same answer | The evolutionary weights, run on the 613 fresh houses for the first time: 11% fewer trips, exactly the network's, with the same houses found and lost. The rule stays; richer facts about each goal come next. |
-| 25 Oct 2026 | 42 facts per goal | 25 new facts on top of F-large's 17, trained the same way overnight: it copies the expert better and wins more houses one by one, but its overall score rose 0.010 against a goal of 0.020. Only the visible-unmapped-space fact clearly helps. |
+| 25 Oct 2026 | 42 facts per goal | 25 new facts on top of F-large's 17, trained the same way: it copies the expert better and wins more houses one by one, but its overall score rose 0.010 against a goal of 0.020. Only the visible-unmapped-space fact clearly helps. |
 | 25 Oct 2026 | Evolution falls behind; the ceiling | The evolutionary method on 17 and 42 facts trails the network on real objects and misses the 20% goal. The oracle scores 0.78 against the best model's 0.56, almost all of the gap in driving. |
 | 26 Oct 2026 | Network shape doesn't matter | Four network sizes copy the expert equally well; the best ends level with F-large, as fast, with the most houses found. |
 | 26 Oct 2026 | Comparing the goals: level too | An attention layer lets every goal see the others before scoring. Three sizes score the same; the smallest ends level with F-large on the 588 unseen houses, with the least driving and no extra time. Every learned model now lands near 0.55 against the cheat's 0.78. |

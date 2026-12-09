@@ -53,7 +53,7 @@ A colour word that was slightly off made one model miss a bag it could see. A co
 
 The scores have limits. We wrote them down with the results.
 
-- **One room, one evening.** All six walks were recorded in a single hotel room on one evening, so nothing here says how the models do in other homes.
+- **One room, one session.** All six walks were recorded in a single hotel room in one session, so nothing here says how the models do in other homes.
 - **Labels from a machine.** Which pictures show the target was mostly proposed by another detector, which loses the target at very close range. Where a model said "visible" and the label said not, we reported it separately and never counted it as an error.
 - **Seeing, not driving.** The walks were all recorded under Opus 4.5, so every model saw the same path. Nothing here says whether a model would reach a target.
 - **Two walks did most of the work.** The two grey-backpack walks account for almost the entire spread between the models, and they are the walks with the ambiguous colour word.

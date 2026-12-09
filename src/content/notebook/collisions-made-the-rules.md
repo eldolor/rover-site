@@ -48,7 +48,7 @@ The Jetson, the small computer that rides on the robot, got its own lock earlier
 
 ## The rules still get things wrong
 
-On 2 December the operating system ran out of memory and killed the Claude desktop app. Four test runs had started that evening and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap, and both were full. The shared lock let any number of shared jobs run at once. I could not reach the desktop from my phone all night. The next day I chose at most two test runs at a time, plus a free-memory check, and test runs are now the first thing killed when memory runs out.
+On 2 December the operating system ran out of memory and killed the Claude desktop app. Four test runs had started that day and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap, and both were full. The shared lock let any number of shared jobs run at once. I could not reach the desktop from my phone until the next day. Then I chose at most two test runs at a time, plus a free-memory check, and test runs are now the first thing killed when memory runs out.
 
 The fences can also be too wide. Before 29 November the busiest shared files sat inside so many open steps that sessions claimed steps they were not working on, just to be allowed to push. Now a file inside a step nobody holds only gets a warning.
 

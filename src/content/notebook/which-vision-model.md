@@ -53,7 +53,7 @@ The same effect explained why Opus 5 cost 22% more than Opus 4.5 at an identical
 
 Shrinking the picture shrinks the bill too. Sent at 640 by 360 pixels instead of 1280 by 720, Fable 5.1's cost per frame fell by 36%. However, that was checked only on an easy close-up frame. The frames most likely to break are distant ones, where the target is a handful of pixels, so the saving is untested where it matters.
 
-We did not change the model on this evidence. Six walks in a single room, recorded on one evening, are not enough, and almost the entire spread between models came from two walks with an ambiguous colour word. If a change were wanted anyway, Opus 5 was the defensible one.
+We did not change the model on this evidence. Six walks in a single room, recorded in one session, are not enough, and almost the entire spread between models came from two walks with an ambiguous colour word. If a change were wanted anyway, Opus 5 was the defensible one.
 
 ## A robotics model, three months later
 
@@ -265,7 +265,7 @@ At 640x360, Fable 5.1 costs $0.0174, close to Astra's full-resolution $0.0161. D
 
 Read every number above against these.
 
-- **One room, one session.** Six walks recorded in a single hotel room on one evening. Nothing here generalises to other environments yet.
+- **One room, one session.** Six walks recorded in a single hotel room in one session. Nothing here generalises to other environments yet.
 - **Ground truth is machine-proposed** and known to fail at close range, so recall is *understated* for all four models.
 - **This measures perception, not navigation.** All six walks were recorded under Opus 4.5, so the path is fixed. No model navigated anywhere.
 - **Two walks carry most of the signal.** The grey-backpack walks account for almost the entire spread between models, and they are the walks with the ambiguous colour term.
