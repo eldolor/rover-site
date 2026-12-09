@@ -8,29 +8,29 @@ sourceArtifact: "433a0a79-8780-4944-9ae5-5830c97658b2"
 
 With the parts wired together, the robot could map a house and drive to any spot the brain picked. The brain still had to pick. Looking at one camera frame, which way should the robot turn? And if the thing it is looking for is not in the frame, which way should it go to find it?
 
-Vision models, AI models that read pictures and answer questions about them, looked like the natural answer. We had small ones that run on the robot's own Jetson computer, for free and without a network, and large ones in the cloud that cost money per question and take seconds to reply. So in October 2026 we asked them all the same steering question, on the same frames, and scored the answers against labels written down before any model ran.
+Vision models, AI models that read pictures and answer questions about them, looked like the obvious tool. We had small ones that run on the robot's own Jetson computer, for free and without a network. We also had large ones in the cloud that cost money per question and take seconds to reply. In October 2026 we asked them all the same steering question, on the same frames, and scored the answers against labels written down before any model ran.
 
-The answer came in two halves. Turning toward a target the camera can see is solved: the best combination on the Jetson, the robot's computer, was right 53 times out of 60 on recorded phone frames. Knowing where to search when the target is out of sight is not solved by any model, on the robot or in the cloud. That answer has to come from the map.
+The answer came in two halves. Turning toward a target the camera can see is solved. The best combination on the Jetson, the robot's computer, was right 53 times out of 60 on recorded phone frames. Knowing where to search when the target is out of sight is not solved by any model, on the robot or in the cloud. That answer has to come from the map.
 
 ## The test: 60 frames with the target, 42 without
 
-The frames with the target in view were 60 real photos, drawn at random from walks recorded with a phone. One person labelled each before any model ran, by which third of the frame held the target: left third means turn left, centre third means go forward, right third means turn right. The bar, set beforehand, was 80%: 48 of 60. A model that gave no answer counted as wrong. These were scored on a desk; no model drove the real Rover.
+The frames with the target in view were 60 real photos, drawn at random from walks recorded with a phone. I labelled each one before any model ran, by which third of the frame held the target. Left third means turn left, centre third means go forward, right third means turn right. The bar, set beforehand, was 80%, or 48 of 60. A model that gave no answer counted as wrong. These were scored on a desk; no model drove the real Rover.
 
 The frames without the target were 42 pictures from the simulator, two in each of 21 simulated houses. There, the right answer was the direction of the first metre of the shortest route to the hidden target. Always guessing the most common direction would score 43%, so the bar was 58%.
 
-There was also a mirror test: ask again with the frame flipped left to right. A model that is really looking should swap left and right. One that is guessing will not.
+There was also a mirror test. We asked again with the frame flipped left to right. A model that is really looking should swap left and right, and one that is guessing will not.
 
 ## Asked "left, right or forward?", the small model always said forward
 
-The first local model was Qwen2.5-VL-3B, a small vision-language model running on the Jetson. Asked "left, right or forward?", it said forward on all 142 frames, in two different builds of the engine. Four more small models were tried later, and all four said forward on every frame too. They could tell which side the target was on, faintly, but never enough to outweigh "forward".
+The first local model was Qwen2.5-VL-3B, a small vision-language model running on the Jetson. Asked "left, right or forward?", it said forward on all 142 frames, in two different builds of the engine. Four more small models were tried later. All four also said forward on every frame. They could tell which side the target was on, faintly, but never enough to outweigh "forward".
 
-Asking a different question changed everything. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered. The best single tier on the Jetson was not a language model at all: YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered. Neither reached the bar alone, because both sometimes stayed silent.
+A different question worked much better. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered. The best single tier on the Jetson was not a language model at all. It was YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered. Neither reached the bar alone, because both sometimes stayed silent.
 
 ## The cloud models were better at looking than at deciding
 
-The cloud models had the same test. Opus 4.5, the model the project used in the cloud, read the target's direction right on 46 of 60, and its chosen move on 42. Opus 5.5 was right every time it named a direction, but on 11 frames it said the target was not visible. GPT-6 Astra was the first model of any kind to reach the bar with the target in view: 56 of 60.
+The cloud models had the same test. Opus 4.5, the model the project used in the cloud, read the target's direction right on 46 of 60, and its chosen move on 42. Opus 5.5 was right every time it named a direction, but on 11 frames it said the target was not visible. GPT-6 Astra was the first model of any kind to reach the bar with the target in view, with 56 of 60.
 
-But steering is not the cloud's real job in this design. Its job is the final check: "is this really the target?", before the robot reports it found. On that question Astra said yes too readily. On 299 labelled real frames it was right on only 56.1% of its yeses, against Opus 4.5's 67.9%, with a bar of 77.9%. Fifty-seven of its 58 false yeses were the same mistake: a teal bin taken for a blue bottle. Opus 4.5 kept the job.
+In this design the cloud's job is not steering. Its job is the final check before the robot reports it found something ("is this really the target?"). On that question Astra said yes too readily. On 299 labelled real frames it was right on only 56.1% of its yeses, against Opus 4.5's 67.9%, with a bar of 77.9%. Fifty-seven of its 58 false yeses were the same mistake, a teal bin taken for a blue bottle. Opus 4.5 kept the job.
 
 | With the target in view | Right of 60 |
 |---|---:|
@@ -43,19 +43,19 @@ But steering is not the cloud's real job in this design. Its job is the final ch
 | GPT-6 Astra, target direction | 56 |
 | Gate: YOLOE + CLIP, then Florence-2 | 53 |
 
-Qwen's 28 "right" answers to the direction question are simply the frames where forward happened to be correct; it never chose a side.
+Qwen's 28 "right" answers to the direction question are simply the frames where forward happened to be correct. It never chose a side.
 
 ## On the Jetson, a gate of two models reached the bar, and then ran out of memory
 
-One more small model, Florence-2-base, steered better than any other on the Jetson: 56 of 60, in under a second. The catch was that it drew a box on every frame, including all 40 real frames that had no target in them. A model that always sees something cannot be trusted to say what is there.
+One more small model, Florence-2-base, steered better than any other on the Jetson, with 56 of 60 in under a second. However, it drew a box on every frame, including all 40 real frames that had no target in them. Its boxes alone could not be trusted.
 
-So we built a gate. YOLOE plus CLIP runs on every frame. If it sees the target, its own box steers. If it saw the target in one of the last three frames but lost it now, Florence-2 is asked. On the Jetson, the gate was right on 53 of 60, answered on only 2 of the 40 empty frames, and on the frames where Florence-2 was asked, nine answers in ten came within 0.81 s. All three met their bars.
+So we built a gate. YOLOE plus CLIP runs on every frame. If it sees the target, its own box steers. If it saw the target in one of the last three frames but has lost it now, Florence-2 is asked. On the Jetson, the gate was right on 53 of 60 and answered on only 2 of the 40 empty frames. On the frames where Florence-2 was asked, nine answers in ten came within 0.81 s. All three met their bars.
 
-Then the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request. The Jetson can hold one or the other: Qwen, which checks identity but steers less well, or Florence-2 behind the gate, which steers better but sends every identity check to the paid cloud.
+Then came the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request. The Jetson can hold one or the other. Qwen checks identity but steers less well. Florence-2 behind the gate steers better but sends every identity check to the paid cloud.
 
 A second problem showed up when the photos were shrunk toward the size the robot's own camera produces. At 640 pixels wide the gate dropped to 48 of 60, a fail, because YOLOE plus CLIP spotted the target less often. The gate was not adopted. That choice waits for frames from the Rover's own camera.
 
-The test also caught a bug. The robot's client for Qwen had assumed the wrong image size, so on large phone frames every box landed at 0.65 of its true position. It was fixed, pinned by a test, and the scores above use the corrected boxes.
+The test also caught a bug. The robot's client for Qwen had assumed the wrong image size, so on large phone frames every box landed at 0.65 of its true position. It was fixed and pinned by a test, and the scores above use the corrected boxes.
 
 ## Out of sight, no model knows where to look
 
@@ -69,9 +69,9 @@ The second half of the test was the one that mattered for a search. With the tar
 | Opus 5.5 | 9 (21%) |
 | Qwen | 7 (17%) |
 
-Under the mirror test, Opus 4.5's answer flipped consistently only 36% of the time. The lesson is that the answer is not in the picture. When the target is out of view, a single frame says nothing about where it is, so every model guesses. Seeing is solved; searching is not a vision question.
+Under the mirror test, Opus 4.5's answer flipped consistently only 36% of the time. When the target is out of view, a single frame says nothing about where it is, so every model guesses. With the target in view, the best combination on the Jetson steered well. Where to search has to come from somewhere other than the picture.
 
-So the search does not ask the camera where to go. It drives to frontiers, the edges where the explored part of the map meets the unexplored. Choosing that way was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. Update, December 2026: a later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names; the version without names became the default on 31 October; [A thousand practice houses](../a-thousand-houses/) tells that story. The next idea in line was a room prior: common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
+So the search does not ask the camera where to go. It drives to frontiers, the edges where the explored part of the map meets the unexplored. That was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. Update, December 2026: a later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names. The version without names became the default on 31 October; [A thousand practice houses](../a-thousand-houses/) tells that story. The next idea in line was a room prior, common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
 
 ## What it led to
 

@@ -8,15 +8,15 @@ sourceArtifact: "47f3f836-e207-4b46-9b67-69d2f91bcb59"
 
 A good way to avoid a mistake is to read the notes of someone who already made it. In early September 2026 we read the design notes of Microduck, an open-source robot from Pollen Robotics, and took six ideas from them.
 
-That matters for a robot that searches a house, because the hard parts are not only seeing and steering. They are the quiet questions of running a machine: who is in charge when two drivers disagree, what happens when a camera hangs, how you know the robot is healthy, and how you undo a bad software update. Microduck's authors had worked through several of these questions, in writing, while they were still open here.
+That matters for a robot that searches a house. Seeing and steering are hard, and so are the quiet questions of running a machine. Who is in charge when two drivers disagree? What happens when a camera hangs? How do you know the robot is healthy? How do you undo a bad software update? Microduck's authors had worked through several of these questions, in writing, while they were still open here.
 
-The answer in one sentence: we borrowed none of Microduck's code and six of its decisions, four of which could be built and tested before we had any hardware.
+In short, we borrowed none of Microduck's code and six of its decisions. Four of them could be built and tested before we had any hardware.
 
 ## A walking duck with lessons for a rover
 
 Microduck is a 25 cm robot that walks on two legs. It runs on a small computer board, uses seven separate programs written in the Rust language, and drives fifteen servo motors fifty times a second. Its walking is learned by trial and error in a physics simulator.
 
-None of that fits our robot, which at the time was planned as a small wheeled car kit on a Raspberry Pi. None of its code runs here, and none should be copied. What carries over is the design record: pages that explain what was decided, and why, often after something went wrong. Each borrowed idea below names the gap it filled.
+None of that fits our robot, which at the time was planned as a small wheeled car kit on a Raspberry Pi. None of its code runs here, and none should be copied. What carries over is the design record. Its pages explain what was decided, and why, often after something went wrong. Each borrowed idea below names the gap it filled.
 
 | What Microduck does | What we had on 2 September 2026 |
 |---|---|
@@ -30,21 +30,21 @@ None of that fits our robot, which at the time was planned as a small wheeled ca
 
 This was the most important borrowing, and it came from our own failure. The photo tests had shown that every vision model recognised the backpack. What failed was obstacles and distance. For the same photos, one model said there was an obstacle ahead in every frame and another said there never was. Five wordings of the question later, the notes concluded that the next attempt had to change the shape of the question, not its words.
 
-Microduck's rule was that shape: the camera gives direction, a depth sensor gives distance. Its detector even reduces a box around an object to one number, a bearing from left to right, because "turn towards it" needs a direction, not a box. So we decided to ask the vision model only for the direction and the room, and to let a sensor answer "is the way clear?" The plan also called for a small depth sensor, a grid of 8 by 8 distance readings, so that clearance came from hardware rather than from a question to an AI.
+Microduck's rule supplied that shape. The camera gives direction and a depth sensor gives distance. Its detector even reduces a box around an object to one number, a bearing from left to right, because "turn towards it" needs a direction, not a box. So we decided to ask the vision model only for the direction and the room, and to let a sensor answer "is the way clear?" The plan also called for a small depth sensor, a grid of 8 by 8 distance readings, so that clearance came from hardware rather than from a question to an AI.
 
 ## Say why a move was refused, and let a person take over
 
-Microduck's notes make a point that sounds small: when the robot refuses a move, it must say so, with a reason. A remote control screen that shows the stick pushed forward while the robot sits still is useless if nobody can see why. Here, a refused move showed up only as a line in a log file.
+Microduck's notes make a point that sounds small. When the robot refuses a move, it must say so, with a reason. A remote control screen that shows the stick pushed forward while the robot sits still is useless if nobody can see why. Here, a refused move showed up only as a line in a log file.
 
-The same notes list, as a question to decide rather than leave to chance, who outranks whom: the physical controls, the app, or the autonomous brain. Here, the phone's arrow pad could talk straight to the robot during a search, and nothing on the robot knew there were two drivers. We wrote the order down: stop first, then a person on the arrow pad, then a remote search, then a brain running in the page. A person always beats automation. Every command would name its driver, every refusal would carry a reason such as the watchdog or the safety distance, and a search interrupted by a person would end as "preempted", with the robot stopped.
+The same notes list, as a question to decide rather than leave to chance, who outranks whom: the physical controls, the app, or the autonomous brain. Here, the phone's arrow pad could talk straight to the robot during a search, and nothing on the robot knew there were two drivers. We wrote the order down. Stop comes first, then a person on the arrow pad, then a remote search, then a brain running in the page. A person always beats automation. Every command would name its driver, every refusal would carry a reason such as the watchdog or the safety distance, and a search interrupted by a person would end as "preempted", with the robot stopped.
 
 ## One honest health check, and a start that never moves the robot
 
-"What is wrong with this robot?" cannot be split into hardware and software until after it is answered, so Microduck answers it with one command that fails when the robot is unhealthy or unreachable. The subtle part is what may count. Only conditions a new software release could be blamed for decide the verdict. Their example: a robot updated on a low battery must not roll the update back, then judge the replacement on the same low battery. A low battery is reported, but it is a description, not a verdict.
+"What is wrong with this robot?" cannot be split into hardware and software until after it is answered, so Microduck answers it with one command that fails when the robot is unhealthy or unreachable. The subtle part is what may count. Only conditions a new software release could be blamed for decide the verdict. In their example, a robot updated on a low battery must not roll the update back, then judge the replacement on the same low battery. A low battery is reported as a description. It does not decide the verdict.
 
-We copied that split. A process that cannot be reached is unhealthy. So is a control loop running at 60% of its target speed: it is alive and answers every request, and it is still broken, which only its rate reveals. A distance reading of 0 cm with everything else fine is reported, not judged.
+We copied that split. A process that cannot be reached is unhealthy. So is a control loop running at 60% of its target speed. It is alive and answers every request, yet it is broken, and only its rate shows it. A distance reading of 0 cm with everything else fine is reported, not judged.
 
-Two more of Microduck's rules came across. Starting a program must never move the robot: a restart in the middle of a search leaves a standing robot standing. That rule could be pinned by a test long before any motors existed. And the camera must not be able to block "stop", because bringing a camera up can take seconds and fail, and that retry loop does not belong next to the motors. A stuck camera would return an error, never hang the caller.
+Two more of Microduck's rules came across. Starting a program must never move the robot. A restart in the middle of a search leaves a standing robot standing. That rule could be pinned by a test long before any motors existed. And the camera must not be able to block "stop", because bringing a camera up can take seconds and fail, and that retry loop does not belong next to the motors. A stuck camera would return an error, never hang the caller.
 
 ## Take the shape of safe updates, not the machinery
 
@@ -56,7 +56,7 @@ We also said no to several things, on purpose: rewriting the brain in Rust, a di
 
 ## What it led to
 
-Several of these ideas outlived the plan they were written for. By October, the camera answered "which way" and a laser, not an AI, answered "how far"; and a stop beat a person, who beat any automated driver. The deferred detector on the robot itself became its fast first layer of looking. That handed the next chapter, A brain small enough to carry, its question: which computer, and which AI models, can see well enough and fast enough on the robot itself?
+Several of these ideas outlived the plan they were written for. By October, the camera answered "which way" and a laser, not an AI, answered "how far". A stop beat a person, who beat any automated driver. The deferred detector on the robot itself became its fast first layer of looking. That handed the next chapter, A brain small enough to carry, its question: which computer, and which AI models, can see well enough and fast enough on the robot itself?
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

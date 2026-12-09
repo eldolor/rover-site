@@ -6,29 +6,29 @@ tags: [ros2, explainer, architecture, simulator]
 sourceArtifact: "8b0fac3b-89fa-4c7c-b2dc-22697a29a53e"
 ---
 
-A robot is not one program. It is a dozen small programs that pass information to each other many times a second: one reads the laser, one turns the wheels, one draws a map, one plans a route, one checks that nothing is about to be hit. Something has to carry all those messages, in formats every program agrees on.
+A robot is made of a dozen small programs that pass information to each other many times a second. One reads the laser, one turns the wheels, one draws a map, one plans a route, one checks that nothing is about to be hit. Something has to carry all those messages, in formats every program agrees on.
 
-For most robots that something is ROS 2, the Robot Operating System. Despite the name it is not an operating system. It is the plumbing between robot programs, plus a large library of free, well-tested parts that already plug into it. For a robot that searches a house, two of those parts matter most: one that draws a map of the house as the robot drives, and one that plans and drives routes across that map. Writing either from scratch would take a small team years.
+For most robots that something is ROS 2, the Robot Operating System. Despite the name, it is not an operating system. It is the plumbing between robot programs, plus a large library of free, well-tested parts that already plug into it. For a robot that searches a house, two of those parts matter most. One draws a map of the house as the robot drives, and one plans and drives routes across that map. Writing either from scratch would take a small team years.
 
-So we use ROS 2. But we keep it in one sealed box, reached through one small door, and we keep the robot's judgement and its safety outside the box. This entry, written in November 2026, explains what ROS 2 is from nothing, and why it was fenced in. The search and mapping results in it come from the simulator; the real Rover had not yet run a search when it was written.
+So we use ROS 2. But we keep it in one sealed box, reached through one small door, and we keep the robot's judgement and its safety outside the box. This entry, written in November 2026, explains what ROS 2 is from nothing, and why it was fenced in. The search and mapping results in it come from the simulator. The real Rover had not yet run a search when it was written.
 
 ## ROS 2 is a group chat for robot programs
 
-Picture the robot as a small company where each employee has one job. ROS 2 works like the company's chat app:
+Picture the robot as a small company where each employee has one job. ROS 2 works like the company's chat app.
 
-- Each program is a **node**: an employee.
-- Nodes post to named **topics**: channels. The laser posts its readings to a channel called /scan ten times a second, and anyone who needs them subscribes. The poster never knows who is listening.
-- Every channel has a fixed **message** format, so a laser reading looks the same whoever wrote the program.
+- Each program is a node, an employee.
+- Nodes post to named topics, the channels. The laser posts its readings to a channel called /scan ten times a second, and anyone who needs them subscribes. The poster never knows who is listening.
+- Every channel has a fixed message format, so a laser reading looks the same whoever wrote the program.
 
 That shared format is why ROS 2 was adopted. The free mapper (slam_toolbox) and the free route planner (nav2) plug together because they speak it.
 
 ## A robot never knows exactly where it is
 
-The cheapest answer is to count wheel turns. Both sides turned ten times, each wheel is 25 cm round, so the robot moved 2.5 m. This is **odometry**. It is instant and smooth, but small errors add up and never go away. In the simulator we made one wheel counter over-read by 3%. After a single lap of the house, odometry was up to 99 cm and 54 degrees off.
+The cheapest way to track position is to count wheel turns. Both sides turned ten times, each wheel is 25 cm round, so the robot moved 2.5 m. This is odometry. It is instant and smooth, but small errors add up and never go away. In the simulator we made one wheel counter over-read by 3%. After a single lap of the house, odometry was up to 99 cm and 54 degrees off.
 
-The fix is **SLAM**, which stands for simultaneous localisation and mapping: drawing a map and working out where you are on it, both at once, from the laser. It is like walking a dark house with a torch and recognising a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices, and spreads the built-up error around the whole loop so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
+The fix is SLAM, which stands for simultaneous localisation and mapping. It draws a map and works out where the robot is on it, both at once, from the laser. It is like walking a dark house with a torch and recognising a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices and spreads the built-up error around the whole loop, so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
 
-With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot. That is why narrow doors matter: grow both sides of a tight doorway, and it closes on the planner's map.
+With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot. That is why narrow doors matter. Grow both sides of a tight doorway, and it closes on the planner's map.
 
 ## The fence: ROS 2 lives in one box with one small door
 
@@ -50,9 +50,9 @@ All the ROS 2 programs run together in one container, a sealed software package 
   or motors)
 ```
 
-The main reason is change. The ROS 2 side is where this robot will change most: new packages, newer releases, NVIDIA's GPU-accelerated parts if they earn a place. Behind a fence it can be upgraded, replaced or switched off without touching anything else, because the rest only sees the bridge's fixed routes. The simulator also runs without it, so the phone app works on a laptop, and the rest of the code is tested in minutes without ROS 2.
+The main reason is change. The ROS 2 side is where this robot will change most: new packages, newer releases, NVIDIA's GPU-accelerated parts if they earn a place. Behind a fence it can be upgraded, replaced or switched off without touching anything else, because the rest only sees the bridge's fixed routes. The simulator also runs without it. So the phone app works on a laptop, and the rest of the code is tested in minutes without ROS 2.
 
-The fence has costs, and they are paid on purpose. Some facts must exist on both sides, such as the wheel size, the robot's outline and the driver rankings, so a test checks every such pair agrees. The bridge has a fixed list of routes and no "send anything anywhere" back door, so it cannot grow into a second copy of ROS 2. Speed is not one of the costs: a web request across the fence takes a few milliseconds, far inside the 50 ms a twenty-times-a-second control loop allows.
+The fence has costs, and we pay them on purpose. Some facts must exist on both sides, such as the wheel size, the robot's outline and the driver rankings, so a test checks that every such pair agrees. The bridge has a fixed list of routes and no "send anything anywhere" back door, so it cannot grow into a second copy of ROS 2. Speed is not one of the costs. A web request across the fence takes a few milliseconds, far inside the 50 ms a twenty-times-a-second control loop allows.
 
 ## Plumbing goes in; judgement and safety stay out
 
@@ -65,21 +65,21 @@ The rule for what goes in the box is short. Solved problems, where ROS 2's parts
 | Deciding where to search, asking an AI model | No |
 | Safety checks, watchdog, who is driving | No, never |
 
-**Safety stays out** because a safety check is only useful if it works when everything else has failed. If ROS 2 hangs, a check inside it hangs too.
+Safety stays out because a safety check is only useful if it works when everything else has failed. If ROS 2 hangs, a check inside it hangs too.
 
-**The motor board's cable stays out too.** The usual ROS 2 arrangement hands it to a ROS plug-in. Here it belongs to the robot server, and ROS 2 sends its wheel speeds there like any other driver. Think of the motor board as a building's locked plant room and the safety check as the one engineer who holds its key: ROS 2 asks the engineer to go in, like everyone else, instead of holding a key of its own. If ROS 2 fails, a person can still drive the robot by hand.
+The motor board's cable stays out too. The usual ROS 2 arrangement hands it to a ROS plug-in. Here it belongs to the robot server, and ROS 2 sends its wheel speeds there like any other driver. Think of the motor board as a building's locked plant room and the safety check as the one engineer who holds its key. ROS 2 asks the engineer to go in, like everyone else, instead of holding a key of its own. If ROS 2 fails, a person can still drive the robot by hand.
 
-**The brain stays out** because ROS 2 offers it nothing. There is no standard ROS 2 part for "decide where to search next and ask an AI model". The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help. ROS 2 even ships a ready-made explorer, but it maps the whole house and stops when it runs out of places, not when the backpack is found.
+The brain stays out because ROS 2 offers it nothing. There is no standard ROS 2 part for "decide where to search next and ask an AI model". The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help. ROS 2 even ships a ready-made explorer, but it maps the whole house and stops when it runs out of places. It does not stop when the backpack is found.
 
-So in a search the brain decides where to go, and ROS 2 works out how to get there: the brain picks the next unexplored edge from the map, and nav2 drives that leg.
+So in a search the brain decides where to go, and ROS 2 works out how to get there. The brain picks the next unexplored edge from the map, and nav2 drives that leg.
 
 ## Two safety checks in a row, and silence means stop
 
 Every speed ROS 2 sends to the wheels passes two separate checks. First, ROS 2's own collision monitor slides the robot's outline along the commanded motion and slows anything that would touch something within one second. Then the robot server refuses to move forward or back with anything inside 20 cm. Each check can only slow or stop a command, so the stricter one always wins.
 
-One lesson from testing applies to both: a safety check must leave the way out open. An early version blocked every motion near a wall, including turning away from it, and the robot froze beside a door frame.
+Testing taught us one lesson that applies to both. A safety check must leave the way out open. An early version blocked every motion near a wall, including turning away from it, and the robot froze beside a door frame.
 
-Silence is treated as danger at every layer, so a crashed program can never leave the motors running. The times below are design settings, tested in the simulator:
+Silence is treated as danger at every layer, so a crashed program can never leave the motors running. The times below are design settings, tested in the simulator.
 
 | Layer | Stops the wheels after |
 |---|---:|
@@ -94,15 +94,15 @@ If ROS 2 stops answering altogether, only a person may drive until it returns.
 
 ## What the simulator proved, and what it cannot
 
-The simulator knows exactly where the robot is, so every estimate can be graded. That is how the hardest problem so far was found. In a furnished test house in the simulator, the map bent 2.5 to 6 degrees in the open rooms, where chair legs show up as rows of dots and few long walls give the mapper something to match. The cause was one setting: the mapper blurred every scan point by 10 cm before matching. Cutting it to 3 cm made two tours of the house agree within 4.2 cm.
+The simulator knows exactly where the robot is, so every estimate can be graded. That is how we found the hardest problem so far. In a furnished test house in the simulator, the map bent 2.5 to 6 degrees in the open rooms. There, chair legs show up as rows of dots, and few long walls give the mapper something to match. The cause was one setting. The mapper blurred every scan point by 10 cm before matching. Cutting it to 3 cm made two tours of the house agree within 4.2 cm.
 
-Four hand-drawn houses were not enough either; how 1,000 imported floor plans exposed what they missed is told in [A thousand practice houses](../a-thousand-houses/).
+Four hand-drawn houses were not enough either. How 1,000 imported floor plans exposed what they missed is told in [A thousand practice houses](../a-thousand-houses/).
 
-What the simulator cannot judge is physics and optics: the laser on glass, mirrors and dark surfaces; tyres scrubbing sideways on real floors; camera-based mapping, since the simulated walls have no texture. Those wait for the real car.
+The simulator cannot judge physics and optics. That means the laser on glass, mirrors and dark surfaces, tyres scrubbing sideways on real floors, and camera-based mapping, since the simulated walls have no texture. Those wait for the real car.
 
 ## What it led to
 
-With ROS 2 in its box, the robot could map a house and drive a route to any spot the brain chose. That left the brain's own question: when the camera sees something, which way should the robot turn, and when it sees nothing, where should it look? The next entry, Can a vision model tell the robot which way to turn?, put that question to the vision models.
+With ROS 2 in its box, the robot could map a house and drive a route to any spot the brain chose. That left the brain's own question. When the camera sees something, which way should the robot turn, and when it sees nothing, where should it look? The next entry, Can a vision model tell the robot which way to turn?, put that question to the vision models.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

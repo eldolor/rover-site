@@ -6,9 +6,9 @@ tags: [simulator, physics, mujoco, sim-to-real]
 sourceArtifact: "c3b49214-f77f-4b5c-9a6f-00700f6128b1"
 ---
 
-The simulator the Rover's code has grown up in moves the robot exactly as it is told. Ask for 0.3 m/s and it goes exactly 0.3 m/s, on any floor. It has no weight, no grip and no height. A rug edge, a wheel slipping on shag carpet, a balance board that rocks when pushed: none of these exist in it. Each is faked with a hand-written rule and a guessed number, and several of those rules have already failed against the real Rover.
+The simulator the Rover's code has grown up in moves the robot exactly as it is told. Ask for 0.3 m/s and it goes exactly 0.3 m/s, on any floor. It has no weight, no grip and no height. There are no rug edges in it, no wheels slipping on shag carpet, no balance board that rocks when pushed. Each is faked with a hand-written rule and a guessed number, and several of those rules have already failed against the real Rover.
 
-The Rover is in hand now, so the work has moved to what roboticists call sim-to-real: build the Rover's body in a physics simulator, make the code good there, then carry it to the real Rover and check the simulator against it.
+The Rover is in hand now, so the work has moved to what roboticists call sim-to-real. We build the Rover's body in a physics simulator and make the code good there. Then we carry it to the real Rover and check the simulator against it.
 
 That needs a physics engine, the part of a simulator that works out how things move when forces act on them. The answer is MuJoCo, with Drake as runner-up. MuJoCo was the only engine to pass every pass mark in a head-to-head contest, and in a wider comparison across household scenes it led on speed, stability and simulated sensors.
 
@@ -16,12 +16,12 @@ That needs a physics engine, the part of a simulator that works out how things m
 
 Pilots train in flight simulators because mistakes are cheap there. A crash costs a restart, not an aircraft. For us it costs seconds of computer time, not a damaged Rover.
 
-What we most need to practise is contact: what happens where wheels meet the world. The Rover is a skid-steer robot. It has six wheels and no steering, and turns by driving one side faster than the other, so its wheels scrub, sliding sideways, on every turn. Whether it goes where it was told depends on friction, the grip between tyre and floor. In a home that decides four things we care about:
+What we most need to practise is contact, where wheels meet the world. The Rover is a skid-steer robot. It has six wheels and no steering, and turns by driving one side faster than the other, so its wheels scrub, sliding sideways, on every turn. Whether it goes where it was told depends on friction, the grip between tyre and floor. In a home that decides four things we care about:
 
-* **Rug and mat edges** a few millimetres high: does the Rover climb a 6 or 12 mm lip, or sit with its wheels spinning?
-* **Soft floors** like shag carpet, where the wheels sink in and slip, so the Rover moves less than its wheels turned.
-* **Braking on slippery hardwood,** where the Rover slides further before it stops, and the safety code must start braking early enough.
-* **Things that move,** like a balance board whose deck rocks and rises when pushed while its base stays below where the lidar (the spinning laser on top that measures distance) can see.
+* Rug and mat edges a few millimetres high. Does the Rover climb a 6 or 12 mm lip, or sit with its wheels spinning?
+* Soft floors like shag carpet, where the wheels sink in and slip, so the Rover moves less than its wheels turned.
+* Braking on slippery hardwood, where the Rover slides further before it stops, and the safety code must start braking early enough.
+* Things that move, like a balance board whose deck rocks and rises when pushed while its base stays below where the lidar (the spinning laser on top that measures distance) can see.
 
 <div class="clips">
 <figure><video src="../../media/mujoco-edge.mp4" poster="../../media/mujoco-edge.jpg" controls muted playsinline preload="none"></video><figcaption>A 12 mm hard edge, like a mat lip.</figcaption></figure>
@@ -41,7 +41,7 @@ In the first round each engine was set up the way its own documentation recommen
 
 ## A better friction setting put MuJoCo through
 
-With nobody left standing, a second round took the two engines fast enough to matter, MuJoCo and Genesis. The pass marks stayed the same. Each engine could use only documented settings, written down before the run.
+All four engines broke pass marks in round one, so a second round took the two fast enough to matter, MuJoCo and Genesis. The pass marks stayed the same. Each engine could use only documented settings, written down before the run.
 
 For MuJoCo the key change was the friction cone. Real friction can push in any direction along the floor, up to a limit that forms a circle. MuJoCo normally approximates that circle with a pyramid, which is fast. For a skid-steer robot pushing a board at a slight angle, that shortcut was what locked the two together. Switching to the exact shape, and making friction firmer, fixed it.
 
@@ -69,11 +69,13 @@ The real shape also brought a surprise. With all six wheel bottoms in one plane 
 
 The plan runs in two loops.
 
-**The first loop improves the code.** Build a faithful copy of the Rover in MuJoCo, every unmeasured value marked as a placeholder, and plug it in behind the same commands the real robot answers, so the brain, the safety code and the phone app drive it as they will drive the real one. Build the hard scenes the old simulator cannot represent: rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
+The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, every unmeasured value marked as a placeholder, and plug it in behind the same commands the real robot answers, so the brain, the safety code and the phone app drive it as they will drive the real one. Build the hard scenes the old simulator cannot represent: rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
 
-**The second loop keeps the simulator honest.** Write down what the simulator predicts before the real Rover is tested, so it cannot be quietly adjusted to match afterwards. Run the real Rover on the same edges, floors and speeds. Tune the simulator on half of those runs and judge it on the other half, which the tuning never saw. Each situation ends marked "trusted" or "flagged: the simulator is wrong here". A real run with no prediction written first may tune the simulator, never judge it.
+The second loop keeps the simulator honest. Write down what the simulator predicts before the real Rover is tested, so it cannot be quietly adjusted to match afterwards. Run the real Rover on the same edges, floors and speeds. Tune the simulator on half of those runs and judge it on the other half, which the tuning never saw. Each situation ends marked "trusted" or "flagged: the simulator is wrong here". A real run with no prediction written first may tune the simulator, never judge it.
 
-An early warning already came from the first loop. The prototype simulated Rover turned much less than commanded on a plain floor. The fitted wheel-slip factor was about 4, against an agreed limit of 3, and only 12 of 50 trial runs ended within 2 cm and 2 degrees of where they should. These are prototype numbers, not a recorded result. Either the simulator's slip model is off, or the real Rover also turns less than the code assumes. Only measurements on the Rover can say which, and either answer is useful. Update, December 2026: the first real Rover measurements for this loop, taken by the lidar on hardwood on 6 and 7 December, turned about 41 to 43 degrees for every 90 commanded, so the real Rover does turn less than assumed; those runs tune the simulator, not judge it.
+An early warning already came from the first loop. The prototype simulated Rover turned much less than commanded on a plain floor. The fitted wheel-slip factor was about 4, against an agreed limit of 3, and only 12 of 50 trial runs ended within 2 cm and 2 degrees of where they should. These are prototype numbers, not a recorded result. Either the simulator's slip model is off, or the real Rover also turns less than the code assumes. Only measurements on the Rover can say which.
+
+Update, December 2026. The first real Rover measurements for this loop were taken by the lidar on hardwood on 6 and 7 December. The Rover turned about 41 to 43 degrees for every 90 commanded, so the real Rover does turn less than assumed. Those runs tune the simulator. They do not judge it.
 
 Where each part stood on 8 December 2026:
 
