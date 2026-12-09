@@ -32,7 +32,7 @@ const card = existsSync(join(process.cwd(), 'public/og', `${post.id}.jpg`)) ? `o
       <p class="crumb"><a href={url('/notebook/')}>The story so far</a>
         {chapter && <> · <a href={url(`/notebook/#chapter-${chapter.n}`)}>Chapter {chapter.n}: {chapter.title}</a></>}</p>
       <h1>{post.data.title}</h1>
-      <p class="meta dim"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time> · {minutes} min read</p>
+      <p class="meta dim"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time> · {minutes} min read</p>
       <aside class="tldr" aria-label="In short"><strong>In short:</strong> {post.data.description}</aside>
       {sections.length >= 3 && (
         <details class="toc">
