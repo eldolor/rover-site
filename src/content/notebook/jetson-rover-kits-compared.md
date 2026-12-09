@@ -8,9 +8,9 @@ sourceArtifact: "85325ced-b6cf-4351-a34f-4a7de7b1a7ab"
 
 The robot's brain is a Jetson Orin Nano Super, a palm-sized computer from NVIDIA that runs the AI models on board. A brain needs a body: wheels, motors, a battery, and the sensors that let it see a room. The body we picked is the Waveshare UGV Rover, a kit designed to carry that computer.
 
-A body is easy to buy and hard to change later. Every part of a robot that searches a house leans on it. The robot has to know how far its wheels have turned, carry its sensors where they can see, and keep the computer powered for a whole search. A body that gets any of that wrong undermines everything built on top.
+A body is easy to buy and hard to change later, like the foundation of a house: choosing it takes an afternoon, but once the walls are up, changing it means starting again. Every part of a robot that searches a house leans on it. The robot has to know how far its wheels have turned, carry its sensors where they can see, and keep the computer powered for a whole search. A body that gets any of that wrong undermines everything built on top.
 
-So in December 2026 we asked the question again, from scratch: if we were choosing today, which complete kit should carry the Jetson? We checked eight others against the same rules. The answer: none beats the Waveshare kit on our rules, and we would pick the same kit again.
+So in December 2026 we asked the question again, from scratch: if we were choosing then, which complete kit should carry the Jetson? We checked eight others against the same rules. The answer: none beats the Waveshare kit on our rules, and we would pick the same kit again. The figures come from makers' and stores' pages read on 5 December 2026, plus one maker's answer of 30 September; none comes from tests on a robot.
 
 ## Five rules decided the question before any shopping
 
@@ -18,7 +18,7 @@ It is tempting to compare robot kits by their spec sheets: more sensors, a bigge
 
 1. **The wheel counts must reach the computer raw.** An encoder is a small sensor on a motor that ticks as the wheel turns. Counting the ticks tells the robot how far it has moved, a measure called odometry. The rule asks for the counts themselves, not a speed the motor board has already worked out from them.
 2. **It must steer like a tank.** That means differential drive (two sides of wheels driven at different speeds) or skid steer (the same idea with four or more driven wheels that slide a little as the robot turns).
-3. **The Jetson must run from the robot's own battery.** The battery is a 3S pack, three lithium cells in a row, which gives the 9 to 20 volts the Jetson accepts.
+3. **The Jetson must run from the robot's own battery.** The battery is a 3S pack, three lithium cells in a row, which gives the 9 to 20 volts the Jetson accepts by NVIDIA's specification.
 4. **The motor board must talk over an ordinary cable,** USB or a plain serial line, with its message format written down. No board that only plugs onto a Raspberry Pi's pins.
 5. **There must be room on top** for the Jetson's board and a clear, all-round view for the lidar (a spinning laser that measures the distance to everything around it).
 
@@ -26,21 +26,23 @@ It is tempting to compare robot kits by their spec sheets: more sensors, a bigge
 
 The first rule did most of the work. It is the kind of thing a product page rarely states, and it decides whether a robot can keep track of where it has been.
 
-Some kits failed it plainly. Hiwonder's boards do not report encoder data at all, according to Hiwonder. The Wheeltec R550's board sends only the robot's overall speed, not the counts behind it. For two more kits, the Roboworks Trackbot and Waveshare's own tracked UGV Beast, the reporting was simply not stated, which under these rules is not a pass.
+Some kits failed it plainly. Hiwonder's boards do not report encoder data at all, according to Hiwonder's answer of 30 September. The Wheeltec R550's board sends only the robot's overall speed, not the counts behind it. For two more kits, the Roboworks Trackbot and Waveshare's own tracked UGV Beast, the reporting was simply not stated, which under these rules is not a pass.
 
-Other kits failed elsewhere. Several drive on tracks rather than wheels. Hiwonder's ROSOrin offers a Jetson version but cannot power the computer at the 25 watts it can draw. The TurtleBot 4 Lite does publish its wheel ticks, but it ships with a Raspberry Pi 4 as its computer, takes a Jetson only as a swap, and tops out at 0.46 metres a second.
+Other kits failed elsewhere. Several drive on tracks rather than wheels. Hiwonder's ROSOrin offers a Jetson version but cannot power the computer at the 25 watts it can draw. The TurtleBot 4 Lite does publish its wheel ticks, but it ships with a Raspberry Pi 4 as its computer, takes a Jetson only as a swap, and tops out at 0.46 metres a second on its maker's figures.
 
-| Kit | How it drives | Raw wheel counts to the computer | Rules it breaks |
-|---|---|---|---|
-| Waveshare UGV Rover (our kit) | 6 wheels, 4 driven, skid steer | Yes on paper: 660 pulses per wheel turn | None on paper |
-| Waveshare UGV Beast | Tracks | Not stated | Tracks |
-| AgileX LIMO Pro | 4WD differential | Yes: left and right wheel odometry | Sold only with its own Jetson; pack voltage not published |
-| Yahboom ROSMASTER X3 | Mecanum | Yes: four counts | Drive type |
-| Hiwonder JetRover (tank) | Tracks | No | Encoders; tracks; deck space |
-| Hiwonder ROSOrin | Differential | No | Encoders; Jetson power |
-| Wheeltec R550 4WD | 4WD differential | No: speeds only | Encoders; Pi 5 in the version on sale |
-| Roboworks Trackbot | Tracks | Not stated | Tracks; encoders unknown |
-| TurtleBot 4 Lite | Differential | Yes | Jetson; low speed |
+The table sums up each kit as its pages described it. "Raw counts" means the per-wheel encoder counts reach the computer; the last column lists the rules a kit breaks.
+
+| Kit | Raw counts | Breaks |
+|---|---|---|
+| Waveshare UGV Rover (ours) | Yes on paper, 660 per wheel turn | None on paper |
+| Waveshare UGV Beast | Not stated | Tracks |
+| AgileX LIMO Pro | Yes, left and right | Own Jetson only; voltage unpublished |
+| Yahboom ROSMASTER X3 | Yes, four counts | Mecanum wheels |
+| Hiwonder JetRover (tank) | No | Counts; tracks; deck space |
+| Hiwonder ROSOrin | No | Counts; Jetson power |
+| Wheeltec R550 4WD | No, speeds only | Counts; Pi 5 on sale |
+| Roboworks Trackbot | Not stated | Tracks; counts unknown |
+| TurtleBot 4 Lite | Yes | Jetson; low speed |
 
 Of the eight, only two others send per-wheel encoder data to the host computer: the AgileX LIMO Pro and the Yahboom ROSMASTER X3.
 
@@ -57,15 +59,15 @@ Side by side, the Waveshare kit carries more of what a searching robot uses. It 
 A comparison built from store pages has gaps, and these are the ones we left open rather than guess at.
 
 * Waveshare's own page for the UGV Beast, and one store's Yahboom pages, stopped at a bot check in the browser, so those figures came from another store and older copies.
-* Yahboom's store shows one price for every version of its kit.
+* Yahboom's store showed one price for all versions of its kit, so per-version prices could not be checked.
 * The LIMO Pro's driver code does not say whether its wheel odometry is in millimetres or encoder ticks.
 * Neither Yahboom nor Hiwonder states how long delivery to the US takes.
 
-The Waveshare kit's own pass is marked "on paper" in the table on purpose. It meets every rule by its specifications. Meeting them on the real robot is a separate test.
+The Waveshare kit's own pass is marked "on paper" in the table on purpose. It meets every rule by its specifications. Meeting them on the real robot is a separate test. Update, December 2026: the Rover is in hand, its bring-up checks have begun, and since 26 November 2026 it has run supervised autonomous surveys of a real home; no search on it has yet ended in a find, and those checks, not this table, will say whether it meets each rule in practice.
 
 ## What it led to
 
-The choice stood: the Waveshare UGV Rover stays as the body. But a comparison of complete kits only tests the choice against other kits. Two stronger alternatives remained: the robot most ROS 2 courses use, and a body we could build ourselves. The next entry, "Would TurtleBot3, the classroom favourite, have been the better body?", takes the first.
+The choice stood: the Waveshare UGV Rover stays as the body. But a comparison of complete kits only tests the choice against other kits. Two stronger alternatives remained: the robot most ROS 2 courses use, and a body we could build ourselves. The next entry, [Would TurtleBot3, the classroom favourite, have been the better body?](../ugv-rover-vs-turtlebot3/), takes the first.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

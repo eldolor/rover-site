@@ -8,7 +8,7 @@ sourceArtifact: "3b0d2a21-ab2f-40de-8369-b00d8ef1d041"
 
 When the robot's own models cannot settle a question, it asks a large vision language model in the cloud: a model that reads a picture and answers in words. That call costs money and takes seconds, and at the end of a search its answer can decide whether the mission ends "found". So the model behind it matters, and new ones keep arriving.
 
-In September 2026 three new models became available on Amazon Bedrock, the service the robot calls. We asked whether any of them should replace the one in use, Claude Opus 4.5. In December we asked the same of Google's robotics model, against the model in use by then, Claude Opus 5.5.
+In September 2026 three new models became available on Amazon Bedrock, the service the robot calls. We asked whether any of them should replace the one in use, Claude Opus 4.5. In December 2026 we asked the same of Google's robotics model. For that test the owner chose Claude Opus 5.5, a newer Anthropic model, as the one to compare against; Opus 4.5 stayed in use on the robot's live route.
 
 The short answer both times: no change on this evidence. One new model never missed a target, and another never claimed one that was not there. But the biggest effect we measured was not the model at all. It was how the target was described.
 
@@ -24,7 +24,7 @@ We also kept a known flaw out of the score. Most frame labels were proposed by a
 
 ## One model never missed, one never invented
 
-All 1,808 calls came back with no errors.
+All 1,808 calls came back with no errors. The costs below are at the rates this account was billed in September 2026.
 
 | Model | Recall (212 frames) | False positives (157 empty frames) | Median time | Cost, 452 frames |
 |---|---:|---:|---:|---:|
@@ -33,7 +33,7 @@ All 1,808 calls came back with no errors.
 | Fable 5.1 | 100% | 1 | 4.2 s | $12.40 |
 | GPT-6 Astra | 99% | 5 | 4.3 s | $7.77 |
 
-Fable 5.1 found the target in all 212 frames, but at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a target that was not there, at the same speed. GPT-6 Astra traded the other way: almost perfect recall, but 5 of the run's 7 false positives were its, and it was the slowest at the 90th percentile, 7.0 seconds, which matters for a robot waiting on an answer. Opus 4.5 was last on both accuracy measures, though cheapest and fastest.
+Fable 5.1 found the target in all 212 frames, but at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a target that was not there, at the same speed. GPT-6 Astra traded the other way: almost perfect recall, but 5 of the run's false positives were its, and it was the slowest at the 90th percentile, 7.0 seconds, which matters for a robot waiting on an answer. Opus 4.5 was last on both accuracy measures, though cheapest and fastest.
 
 ## The worst scores came from the words, not the eyes
 
@@ -41,13 +41,13 @@ The numbers looked like a ranking until we read the models' reasons.
 
 On one walk Opus 4.5 scored 57%. Every miss read the same way: "I see a black backpack on the floor... but I'm searching for a grey backpack which is not visible." It found the bag every time, then rejected it on colour. The bag is charcoal, which is defensibly either. The other three models accepted it. That 57% measured strictness about the word "grey", not blindness.
 
-The false positives told a similar story. All seven, across all four models, were the same object: black luggage on a dresser with a small red tag, just visible at the top edge of the frame. Three models called it "the red backpack". Zooming in confirmed a luggage tag. Only Opus 5 never fell for it.
+The false positives told a similar story. Every one, across all four models, was the same object: black luggage on a dresser with a small red tag, just visible at the top edge of the frame. Three models called it "the red backpack". Zooming in confirmed a luggage tag. Only Opus 5 never fell for it.
 
 So two of the four models' worst habits came from how the target was named. Before spending on a better model, spend on better descriptions: an unambiguous colour, or no colour at all.
 
 ## The same picture is not the same price
 
-GPT-6 Astra and Fable 5.1 are billed at exactly the same rate per token, the unit in which models count their input and output. Yet Astra cost $7.77 for the run and Fable $12.40. We sent each the same frame twice, once with the image and once without, and subtracted. Astra counted the frame as 610 tokens; every Claude model counted it as about 1,200. Its text counting was also tighter, so overall it read 43% fewer input tokens.
+In September 2026, GPT-6 Astra and Fable 5.1 were billed at exactly the same rate per token, the unit in which models count their input and output. Yet Astra cost $7.77 for the run and Fable $12.40. We sent each the same frame twice, once with the image and once without, and subtracted. Astra counted the frame as 610 tokens; every Claude model counted it as about 1,200. Its text counting was also tighter, so overall it read 43% fewer input tokens.
 
 The same effect explained why Opus 5 cost 22% more than Opus 4.5 at an identical rate: its newer text counting made the same prompt longer, and it wrote 150 output tokens per frame against 88. Not a price change; a token-count change.
 
@@ -57,18 +57,18 @@ We did not change the model on this evidence. Six walks in a single room, record
 
 ## A robotics model, three months later
 
-By December the robot's cloud model was Claude Opus 5.5. Google's Gemini Robotics-ER 2, a model built for robots that reads a scene, points at things and reasons about space, was the obvious challenger. It would only answer the same question; it would never drive the motors.
+In December the robot's live route still used Claude Opus 4.5. For this test the owner picked Claude Opus 5.5 as the model to compare against, the model already set for the project's room-naming question. Google's Gemini Robotics-ER 2, a model built for robots that reads a scene, points at things and reasons about space, was the obvious challenger. It would only answer the same question; it would never drive the motors.
 
 This time the test frames were labelled entirely by people, and the empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run.
 
 | Pilot, 50 frames | Found the target (of 25) | False positives (of 25) | ...of them the teal bin | Median time |
 |---|---:|---:|---:|---:|
-| Opus 5.5 (in use) | 25 | 4 | 4 | 2.35 s |
+| Opus 5.5 (comparison) | 25 | 4 | 4 | 2.35 s |
 | Gemini Robotics-ER 2 (preview) | 24 | 5 | 5 | 3.17 s |
 
-The same trap caught both: every false positive from either model was the teal bin, and neither invented the target on the other 18 empty frames. Both answered within the robot's 8-second arrival deadline every time. Gemini was cheaper per call, but it wrote about 535 output tokens a frame against Opus 5.5's 129, thinking included, it was a rate-limited preview, and its price was due to double in January.
+The same trap caught both: every false positive from either model was the teal bin, and neither invented the target on the other 18 empty frames. Both answered within the robot's 8-second arrival deadline every time. At December 2026 prices Gemini was cheaper per call, but it wrote about 535 output tokens a frame against Opus 5.5's 129, thinking included, it was a rate-limited preview, and its price was due to double in January 2027.
 
-We had written the bars for the full run before any call. We dropped the full run on 5 December instead: the pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer. Opus 5.5 stays. The question reopens if Gemini leaves preview or the robot starts asking the cloud to steer often.
+We had written the bars for the full run before any call. We dropped the full run on 5 December instead: the pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer. Nothing was switched, and the live route kept Opus 4.5. The question reopens if Gemini leaves preview or the robot starts asking the cloud to steer often.
 
 ## What it led to
 
@@ -89,12 +89,12 @@ The frames come from recorded walks: a phone pushed on a low wheeled rig, not th
 
 ## Summary
 
-> **Update, 5 December 2026: Opus 5.5 against Gemini Robotics-ER 2.** Opus 4.5 is retired, and the robot's cloud model is now Opus 5.5. A new comparison puts it beside Google's robotics model, Gemini Robotics-ER 2. The first 50 frames are in the last section, [Update: Opus 5.5 against Gemini Robotics-ER 2](#update-opus-55-against-gemini-robotics-er-2). The full run was dropped on 2026-12-05: Opus 5.5 stays.
+> **Update, 5 December 2026: Opus 5.5 against Gemini Robotics-ER 2.** Opus 5.5 was chosen as the comparison model; the live `/navigate` route still runs Opus 4.5. A new comparison puts Opus 5.5 beside Google's robotics model, Gemini Robotics-ER 2. The first 50 frames are in the last section, [Update: Opus 5.5 against Gemini Robotics-ER 2](#update-opus-55-against-gemini-robotics-er-2). The full run was dropped on 2026-12-05: nothing was switched.
 
-- **Fable 5.1 was perfect on recall.** It found the target in all 212 frames where a target was present, and it is the most expensive, at 2.3x the current default.
-- **Opus 5 never produced a false positive.** The only model of the four that never claimed to see a target that wasn't there, at the same latency as today's default.
+- **Fable 5.1 was perfect on recall.** It found the target in all 212 frames where a target was present, and it is the most expensive, at 2.3x the default as of September 2026.
+- **Opus 5 never produced a false positive.** The only model of the four that never claimed to see a target that wasn't there, at the same latency as the default as of September 2026.
 - **GPT-6 Astra trades precision for recall.** 99% recall, but 5 of the 7 false positives in the entire run are its, and it is slowest at the 90th percentile.
-- **Opus 4.5, the current default, is last on both accuracy axes**, though it remains the cheapest and the fastest.
+- **Opus 4.5, the default as of September 2026, is last on both accuracy axes**, though it remains the cheapest and the fastest.
 - **No default change is recommended on this evidence alone.** One room is not enough, and the largest single effect measured was not the model: it was how the target was described.
 
 ## Background
@@ -175,7 +175,7 @@ Opus 5's aggregate recall win over Opus 4.5 is *a trade, not a sweep*: it loses 
 
 ## What I'd actually conclude
 
-**Fable 5.1 got every single visible frame: 212 of 212.** That is the standout result, and it was not expected to come back clean. It costs 2.3x the current default.
+**Fable 5.1 got every single visible frame: 212 of 212.** That is the standout result, and it was not expected to come back clean. It costs 2.3x the default as of September 2026.
 
 **Opus 5 is the interesting one, and not for the reason the aggregate suggests.** It is the only model that never produced a false positive. But its recall advantage is a trade rather than dominance.
 
@@ -292,13 +292,13 @@ Raw per-frame results: 24 JSON files (6 walks x 4 models), one record per frame 
 
 *Pilot, 5 December 2026.*
 
-**Gemini Robotics-ER 2** is Google's model built for robots: it reads a scene, points at things and reasons about space. It never drives the motors here; it would only answer the same question the cloud model answers today. **Opus 5.5** is the current cloud model, on Bedrock at low effort.
+**Gemini Robotics-ER 2** is Google's model built for robots: it reads a scene, points at things and reasons about space. It never drives the motors here; it would only answer the same question the cloud model answers today. **Opus 5.5** is the model chosen to compare against, on Bedrock at low effort; the live `/navigate` route still runs Opus 4.5.
 
 Both models got the same 50 frames and the deployed prompt, one call at a time, with the robot's 8-second arrival deadline. The frames are different from the sections above: every label was settled by a person, and the 25 empty frames include 7 of a **teal storage bin** that an earlier cloud model mistook for a blue bottle 34 times. So these numbers do not line up with the earlier tables.
 
 | Model | Recall | False pos. | ...teal bin | ...other | Median | p95 | Per call |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Opus 5.5 (current) | **25/25** | **4/25** | 4/7 | **0/18** | **2.35s** | 4.86s | $0.0109 |
+| Opus 5.5 (comparison) | **25/25** | **4/25** | 4/7 | **0/18** | **2.35s** | 4.86s | $0.0109 |
 | Robotics-ER 2 (preview) | 24/25 | 5/25 | 5/7 | **0/18** | 3.17s | 4.90s | **$0.0044** |
 
 50 frames: 25 with the target in view, 25 without. A pilot sizes the full run's budget; it decides nothing. One frame either way is noise at this size.
@@ -315,8 +315,8 @@ Both models got the same 50 frames and the deployed prompt, one call at a time, 
 >
 > The bars were written before any call. On 493 identity frames and 373 steering frames, ER 2 must make **no more false confirmations** than Opus 5.5, keep recall within **5 points**, answer in time on 99% of calls (95th percentile within 8 s), score within 5 points on steering, parse 99% of the time, and cost no more per mission.
 >
-> **All met:** a follow-up tries ER 2 behind a switch. **Any failed:** the robot keeps Opus 5.5.
+> **All met:** a follow-up tries ER 2 behind a switch. **Any failed:** nothing is switched.
 >
-> **Outcome (2026-12-05): the full run was dropped.** Cloud steering is rare under the tiered policy the robot runs, ER 2 is a slower preview whose price doubles in January, and the pilot read as a tie on identity. Nothing was judged; Opus 5.5 stays. Reopen if ER 2 leaves preview or the robot starts asking the cloud to steer often.
+> **Outcome (2026-12-05): the full run was dropped.** Cloud steering is rare under the tiered policy the robot runs, ER 2 is a slower preview whose price doubles in January, and the pilot read as a tie on identity. Nothing was judged; nothing was switched, and the live route kept Opus 4.5. Reopen if ER 2 leaves preview or the robot starts asking the cloud to steer often.
 
 </details>

@@ -43,7 +43,7 @@ If the identity check cannot be reached, the robot is parked at the target but t
 
 ## A small model on the robot can answer first
 
-The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first and the cloud only when Qwen cannot decide or is not running.
+The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first and the cloud only when Qwen cannot decide or is not running. It has been switched on by default on the Jetson since 26 October 2026; on the laptop and in the simulator it stays off unless set.
 
 On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud: on the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks, not the robot; the timings and memory are from the Jetson with the whole robot stack running.
 
@@ -55,7 +55,7 @@ On the hardest question, "is this really the target?", Qwen turned out to be mor
 
 The first program we used to run Qwen, llama.cpp, was accurate but too slow and too big beside the rest of the robot. NVIDIA's TensorRT Edge-LLM, with a trimmed version of the model, passed both. One trim was simple: the model's vocabulary of about 150,000 word pieces was cut to 17,920, the ones it actually uses. The trims saved about 0.8 GB and changed no answer's precision. Qwen also runs in its own process, set so that if memory runs out the system kills it first; a missing Qwen simply hands its questions to the cloud.
 
-We also tried nine other small models against it, and then every model of October 2026 that can draw a box around what it is asked about. None replaced it.
+Nine other small models, then every October 2026 model that can draw a box around what it is asked about, were tried against it. None replaced it.
 
 ## The small model can judge, but not search
 
@@ -65,17 +65,17 @@ With every question on Qwen and none on the cloud, cloud calls fell from 765 to 
 
 What worked was a different split. Let the map-based explorer, which drives to the edges of the unmapped area, decide where to look, and let the tiers decide what the robot is seeing. Over the same 21 simulated houses, cloud calls fell from 765 to 6 and arrivals at the true target rose from 2 to 16, with no collisions. And when we blinded YOLOE and CLIP on purpose, Qwen's own box led the robot to the target in 17 of 21 simulated houses. On the Jetson, asking Qwen on every photo kept perception within its time budget (171 milliseconds against 250 at the 90th percentile) and left 823 MB free.
 
-All of this is built and switched off by default, until it is measured on the board.
+The map-led search is built and switched off by default, until it is measured on the board.
 
 ## Some answers exist only in the simulator
 
-The same models also serve the robot's second job, a survey: no target, just drive until the whole house is mapped, naming rooms and objects along the way. In the simulator, surveys mapped 100 of 100 imported houses. But only 46 of 90 rooms were named well enough, against a goal of all of them, and that is recorded as failed.
+The same models serve the robot's second job, a survey: map the whole house, naming rooms and objects. In the simulator, surveys mapped 100 of 100 imported houses. But only 46 of 90 rooms had at least 95% of their floor named correctly, the bar every room had to meet, so that is recorded as failed.
 
-On the real car, some of this has no source yet. The simulator simply knows each room's name and each object's identity; a real camera does not. Room names on the car need a cloud question that is specified but not yet wired in. The object list stays empty, because no small model passed the naming test in the previous entry. And the angle the robot turns toward a sighting depends on the camera's field of view, which has not been measured on the Rover's camera yet.
+On the real car, some of this has no source yet. The simulator simply knows each room's name and each object's identity; a real camera does not. Room names on the car come from a cloud question that was built in October 2026 but is switched off by default. The object list stays empty, because no small model passed the naming test in the previous entry. And the angle the robot turns toward a sighting depends on the camera's field of view, which has not been measured on the Rover's camera yet.
 
 ## What it led to
 
-The tiers gave the robot a clear rule: cheap checks every photo, a free local model next, a paid cloud model only when something has changed, and distance only from the lidar. The next step is measuring the local tier on the board and switching it on. That left one tier to choose carefully, the one that costs money and still has the last word when the others cannot decide. The next entry, "Which cloud model should the robot ask when it is unsure?", compares the candidates.
+The tiers gave the robot a clear rule: cheap checks every photo, a free local model next, a paid cloud model only when something has changed, and distance only from the lidar. The local tier was measured on the board and has been on there by default since 26 October 2026. That left one tier to choose carefully, the one that costs money and still has the last word when the others cannot decide. The next entry, "Which cloud model should the robot ask when it is unsure?", compares the candidates.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
@@ -88,14 +88,14 @@ Four models look at the same camera frame, and each answers a different question
 - Cloud VLM: on triggers and at arrival
 - Local Qwen tier: built, off by default
 - Survey: 100 of 100 houses mapped (simulator)
-- Room names: 46 of 90 rooms in the simulator (goal: all)
+- Room names: 46 of 90 rooms in the simulator (bar: 95% of each room named)
 
 ## TL;DR
 
 - **The design:** four models, each answering one question. YOLOE proposes boxes, CLIP checks them, a cloud VLM is asked only on triggers and at arrival, and a local Qwen gives a free second opinion. Only the lidar judges distance and safety.
 - **Every frame:** YOLOE + CLIP run at 61 ms median on the Jetson; a cloud answer takes about 3 s and costs about a cent.
 - **Local Qwen:** built and asked first at arrival, and more precise than the cloud on the same 299 frames (97.2% vs 67.9%), at 1.32 s with 606 MB to spare on the Jetson. Off by default until measured on the board.
-- **Surveys:** 100 of 100 imported houses mapped in the simulator, but only 46 of 90 rooms named (goal: all), recorded as failed.
+- **Surveys:** 100 of 100 imported houses mapped in the simulator, but only 46 of 90 rooms named (bar: 95% of each room), recorded as failed.
 - **Simulator-only gaps:** on the car, room names have no source yet, the object list stays empty because no namer passed, and the camera's field of view is unmeasured.
 - **Next:** measure Qwen on the board and switch it on; when the Rover arrives, measure its camera, rerun timing and reopen the object namers on its pictures.
 
