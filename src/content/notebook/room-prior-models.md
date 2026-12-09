@@ -6,11 +6,11 @@ tags: [vision-models, evaluation, simulator, cost]
 sourceArtifact: "5a2408ce-910d-47d8-a994-d07128ba1ecd"
 ---
 
-When you ask the robot to find a toothbrush, a person would start in the bathroom. The robot can do something similar. At the start of a search, it asks a cloud AI model one question: which kinds of room usually hold this object, and how likely is each? The answer is a short list of chances, room by room, and the robot uses it to decide where to look first. We call that list a room prior: what the robot believes about the target's room before it has seen anything.
+When you ask the robot to find a toothbrush, a person would start in the bathroom. The robot can be set up to do something similar. At the start of a search, it asks a cloud AI model one question: which kinds of room usually hold this object, and how likely is each? The answer is a short list of chances, room by room, and the robot uses it to decide where to look first. We call that list a room prior: what the robot believes about the target's room before it has seen anything.
 
 It matters because the robot pays for every metre it drives. A good guess sends it to the likeliest rooms first; a poor one sends it the long way round. The question is asked about once per new target, so the choice of model is a small cost but a real effect on every search that uses it.
 
-Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. The answer: Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost, and Fable 5.1 answers just as well on paper but steers the robot measurably worse. All search results here are from the simulator, not the real Rover.
+Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. The answer: Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost, and Fable 5.1 answers just as well on paper but steers the robot measurably worse. All search results here are from the simulator, not the real Rover. Update, December 2026: the room prior itself is switched off by default, because the tests of feeding it into whole searches in the simulator missed their bars, so as of December 2026 nothing from it is in use; this comparison only says which model would answer if it were switched on.
 
 ## Two tests: answers on paper, then searches in simulated houses
 
@@ -24,7 +24,7 @@ The second test asked what really matters: does a model's guess make the robot s
 
 ## Every model passed the first test, so it could not pick a winner
 
-| Model | Valid (of 40) | Right room (of 20) | Informative (of 40) | Found (of 588) | Mean reward | Cost per call |
+| Model | Valid (of 40) | Right room (of 20) | Informative (of 40) | Found (of 588) | Mean reward | Cost per call, Nov 2026 |
 |---|---:|---:|---:|---:|---:|---:|
 | Opus 5.5 (default) | 40 | 20 | 39 | 574 | 0.524 | $0.0018 |
 | Fable 5.1 | 40 | 20 | 40 | 576 | 0.495 | $0.0046 |
@@ -53,17 +53,17 @@ The lesson is about how to test. Answer quality on a list of targets did not sep
 
 ## Cheaper is possible, but it is not the default yet
 
-Sonnet 5 ties Opus at about half the cost per call, $0.00096 against $0.0018. That looks like an easy switch, but the saving is under a tenth of a cent a call, and the call is made about once per new target. Switching the default would need its own bars, written before a new run, and the owner's decision. Until then, Opus 5.5 stays.
+Sonnet 5 ties Opus at about half the cost per call, $0.00096 against $0.0018 (prices as of November 2026). That looks like an easy switch, but the saving is under a tenth of a cent a call, and the call is made about once per new target. Switching the default would need its own bars, written before a new run, and the owner's decision. Until then, Opus 5.5 stays.
 
-Fable 5.1 costs about 2.5 times as much as Opus per call and steers worse, so it is out. Two newer models, Sonnet 5.5 and Fable 5.2, could not be tested: each answered one trial call through Amazon Bedrock, the cloud service the robot uses, and refused the next, so they were not yet available to us there.
+Fable 5.1 costs about 2.5 times as much as Opus per call (as of November 2026) and steers worse, so it is out. Two newer models, Sonnet 5.5 and Fable 5.2, could not be tested: each answered one trial call through Amazon Bedrock, the cloud service the robot uses, and refused the next, so, as of November 2026, they were not yet available to us there.
 
-The whole comparison cost $0.36 against a cap of $2 set for this work, most of it Fable 5.1's calls.
+In November 2026 the whole comparison cost $0.36 against a cap of $2 set for this work, most of it Fable 5.1's calls.
 
 One caveat is on the record. The 40 targets and their expected rooms were written by a Claude session, and they were scored against Claude models. A model from another family might read the same targets differently.
 
 ## What it led to
 
-The room question is settled for now: Opus 5.5 keeps the job, with a cheaper model known to tie it if cost ever matters more. The comparison also made a broader point that runs through the robot's design. A paid cloud model is worth calling only where its answer changes what the robot does, and the robot already makes that trade-off throughout a search, when it decides whether to trust its own eyes or pay to ask. How it could learn to make that call, instead of following hand-written rules, is the next entry: When should the robot pay to ask a cloud model?
+The model question is settled for now: Opus 5.5 keeps the job if the room prior is switched on, with a cheaper model known to tie it if cost ever matters more. The comparison also made a broader point that runs through the robot's design. A paid cloud model is worth calling only where its answer changes what the robot does, and the robot already makes that trade-off throughout a search, when it decides whether to trust its own eyes or pay to ask. How it could learn to make that call, instead of following hand-written rules, is the next entry: When should the robot pay to ask a cloud model?
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

@@ -6,15 +6,15 @@ tags: [vision-models, jetson, inventory, evaluation]
 sourceArtifact: "27895554-568b-497d-b08c-0f509c2c6dc5"
 ---
 
-While the robot searches a house for one thing, it drives past dozens of others: a shoe by the door, a basket in the corner, a backpack under a table. Today it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterwards what it saw.
+While the robot searches a house for one thing, it drives past dozens of others: a shoe by the door, a basket in the corner, a backpack under a table. As of October 2026, it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterwards what it saw.
 
-That memory needs a model on the robot that can look at a picture and name every object in it, quickly, and without crowding out the rest of the robot's software on a small computer. We tested three small vision models for the job, and measured the one that looked most likely to fit on the robot's own computer, an NVIDIA Jetson, while the whole robot ran beside it.
+That memory needs a model on the robot that can look at a picture and name every object in it, quickly, and without crowding out the rest of the robot's software on a small computer. We tested three small vision models for the job, and measured the one that looked most likely to fit on the robot's own computer, an NVIDIA Jetson, while the robot's whole software ran beside it in simulation.
 
 The answer, in October 2026: one model fits, but none names well enough yet. The best of the three got about 64% of its names right, against a bar of 75% we set beforehand. Along the way we learned that, for the robot's main job of finding one named thing, the simple detector it already carries is the better tool.
 
 ## Remembering everything means naming everything
 
-The memory we wanted, which we call the object inventory, already works in the simulator, because the simulator knows what every object is. A real camera does not. On the car, the detector looks only for the target you asked for, so the inventory stays empty.
+The memory we wanted, which we call the object inventory, already works in the simulator, because the simulator knows what every object is. A real camera does not. On the car, as of October 2026, the detector looks only for the target you asked for, so the inventory holds nothing else.
 
 The job we needed done is narrow. For each object in a frame, the model must say what it is ("sneaker") and draw a box around it in the picture. It does not need to judge distance. The robot's lidar (a spinning laser that measures distance) does that: the box's left-to-right position gives a direction, and the lidar reads how far away something is in that direction. So the box only has to point the right way. The name is what has to be right, because a wrong name puts the wrong thing in the memory.
 
@@ -36,16 +36,16 @@ So we moved to small vision language models: language models that also take pict
 
 The three were Qwen3.5-4B, from Alibaba, and two sizes of Google's Gemma 4, called E2B and E4B. To make Qwen fit, we stored its numbers at 3 bits each instead of 16, which saves memory and can cost accuracy. Gemma has a trick of its own: much of its size is lookup tables, and Google's own runtime (the program that runs the model) leaves those tables on the disk and reads only the rows it needs. The public record said this runtime crashed on the Jetson's graphics chip when given images. On our board it ran.
 
-We then measured memory the honest way: the whole robot stack running on the Jetson, with the simulator driving it around a house, and the naming model started on the same board.
+We then measured memory the honest way: the whole robot stack running on the Jetson, with the simulator driving it around a house, and the naming model started on the same board. In the table, the naming scores were graded on the recorded walks; memory and speed were measured on the Jetson, the robot's computer.
 
 | | Qwen3.5-4B (3-bit) | Gemma 4 E2B | Gemma 4 E4B |
 |---|---|---|---|
 | Names right, original prompt | 64.1% | 41.0% | not graded |
 | Names right, prompt with no object words (40-frame pilot) | not run | 60.0% | 63.5% |
 | Memory beside the running robot, on the Jetson (budget 3.25 GB) | not measured; 2.91 GB of files | 2.67 GB, fits | 4.07 GB, doesn't |
-| Seconds a frame on the Jetson, median | not measured | 8-10 | 17 |
+| Seconds a frame on the Jetson, median | not measured | 9.3 | 15.5 |
 
-Gemma E2B fits with room to spare, and naming did not disturb the robot: no late wheel-control ticks, and all 48 navigation goals reached. But it names the worst. Gemma E4B names better and finds the most objects, but it left the board with only 474 MB free. Qwen fits on paper only, and it never reached the bar either.
+Gemma E2B fits with room to spare, and naming did not disturb the simulated robot running beside it on the Jetson: no late wheel-control ticks, and all 48 navigation goals reached. But it names the worst. Gemma E4B names better and finds the most objects, but it left the board with only 474 MB free. Qwen fits on paper only, and it never reached the bar either.
 
 ## The prompt was putting words in their mouths
 
@@ -67,11 +67,11 @@ We ran both on the Jetson over six recorded walks, 685 frames, each marked by a 
 
 Stepping back, the inventory exists to answer one question: "where did I last see X?" That does not need names. So we tried storing each object the detector boxes as CLIP's numerical fingerprint of its picture, and comparing your words against those fingerprints later.
 
-Finding the right object worked well. The best match showed the target for all 6 targets on the six walks, and for all 5 on 15 walks the method had never seen, each lookup taking 7 to 15 milliseconds. But frame by frame it fell short: on the unseen walks the memory caught 64% of target frames, against 78% for a live search that already knew what to look for. Our rule needed both, so nothing was built. Accepting the lookup alone would mean choosing the test after seeing the result.
+Finding the right object worked well. The best match showed the target for all 6 targets on the six walks, and for all 5 on 15 walks the method had never seen. But frame by frame it fell short: on the unseen walks the memory caught 64% of target frames, against 78% for a live search that already knew what to look for. Our rule needed both, so nothing was built. Accepting the lookup alone would mean choosing the test after seeing the result.
 
 ## What it led to
 
-No small model on the robot names objects well enough yet, so the inventory on the real car stays empty, and we recorded that as a failure. The work settled two things the robot still relies on: the cheap detector stays in charge of spotting the target, and any model we add is measured beside the whole running robot, not on its own. That raised the next question, answered in the next entry, "How the robot's models share the work": with a fast cheap check, a slower local model and a paid cloud model, who gets asked what, and when?
+No small model on the robot names objects well enough yet, so, as of October 2026, the robot's on-board detector looks only for the target, and its inventory of real camera frames can name nothing else. We recorded that as a failure. The work settled two things the robot still relies on: the cheap detector stays in charge of spotting the target, and any model we add is measured beside the whole running robot, not on its own. That raised the next question, answered in the next entry, "How the robot's models share the work": with a fast cheap check, a slower local model and a paid cloud model, who gets asked what, and when?
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

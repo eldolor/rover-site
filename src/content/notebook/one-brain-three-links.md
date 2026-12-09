@@ -18,16 +18,11 @@ The computer is an NVIDIA Jetson, a credit-card-sized board with a graphics chip
 
 The motor board is the quiet hero. It carries an ESP32, a small, cheap microcontroller that does all the low-level work: it runs the motors, counts wheel turns, reads a motion sensor and the battery, and moves the servo that pans the camera. Everything it knows comes back to the Jetson as a single stream of short text messages.
 
-```text
-Jetson (the brain)
- ├─ ribbon ──> camera
- └─ USB hub
-     ├──> lidar
-     └──> motor board (ESP32)
-           ├─ motors, wheel counters
-           ├─ motion sensor, battery
-           └─ camera pan servo
-```
+In short, from the Jetson:
+
+* **Ribbon cable:** the camera.
+* **USB hub, first link:** the lidar.
+* **USB hub, second link:** the motor board, which looks after the motors, wheel counters, motion sensor, battery and the camera's pan servo.
 
 So there was no tangle of sensors to manage. Three device drivers, nothing to referee between them. The specific lidar and camera in this drawing were the plan at the time; later entries in this chapter describe the robot with a different lidar and a depth camera, but the shape stayed the same.
 
@@ -72,7 +67,7 @@ Where they differ from us is the fence. A typical company lets ROS 2 own everyth
 
 Those companies do not have our problem, because their code is the ROS 2 stack. Ours is not. That pointed to a middle path rather than a reversal: let ROS 2 own the map and route layer completely, all the way down to wheel speeds, and keep the fence read-only for the brain above it.
 
-The note ended with open items, all honest about what was unknown. The motor board needed its own dead-man's switch, so the wheels stop if the link to the Jetson dies. There was no physical emergency stop button on the parts list. Whether a silent computer really stops the motors was marked unverified. And the motor board needed some settings changed for this chassis.
+The note ended with open items, all honest about what was unknown. The motor board needed its own dead-man's switch, so the wheels stop if the link to the Jetson dies. There was no physical emergency stop button on the parts list. Whether a silent computer really stops the motors was marked unverified. And some low-level setup of the motor board was still to do. Update, December 2026: the board now stops the wheels within 200 milliseconds of silence from the computer (it was 1.5 seconds until late November 2026), beside a watchdog in the robot's server software that stops the motors when commands stop arriving. The 200 ms stop has been checked in the simulator, whose copy of the board runs the board's own program, but not yet confirmed on the real board, so that question is only half answered.
 
 ## What it led to
 

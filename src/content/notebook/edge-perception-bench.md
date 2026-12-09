@@ -6,7 +6,7 @@ tags: [perception, benchmark, hardware, owlv2]
 sourceArtifact: "f3dd0506-0e26-4cd2-aea9-e64998966380"
 ---
 
-A robot that searches a house for one object has to recognise that object in its own camera, frame after frame, using a computer small enough to ride on it. In September 2026, before we had bought a robot, we asked the obvious first question: which small computer, and which AI model, can do that well enough?
+A robot that searches a house for one object has to recognise that object in its own camera, frame after frame, using a computer small enough to ride on it. In September 2026, before we had bought a robot, we asked the obvious first question: which small computer, and which AI model, can do that well enough? Think of looking for your keys while walking through the house: you must recognise them across a room, at a glance, without stopping.
 
 It matters because the easy alternative, sending every camera frame to a large AI model in the cloud, is too slow to steer by and too costly to run all the time. And, as this test showed, the cloud model can be confidently wrong in a way that only a second, independent pair of eyes on board can catch.
 
@@ -34,7 +34,7 @@ That last point turned on-board vision from a way to save money into a requireme
 
 A detector has to see real pixels, so this is one test the simulator could not do. We pushed a phone on a wheeled rig across a real floor, 10 to 13 cm up, and labelled every frame by hand: is the target visible here or not. The targets were a red backpack, a blue bottle, blue shoes and a woven laundry basket. Two of those are everyday categories a standard detector already knows. Two deliberately are not.
 
-An earlier set of 39 walks was deleted on purpose. Looking at the pictures, not just the numbers, showed the camera had been at standing height, looking down at targets on furniture. A floor robot will never see that view, so every score from it answered the wrong question.
+An earlier set of 39 walks was deleted on purpose: the pictures showed the camera at standing height, looking down at furniture, a view a floor robot never gets.
 
 Three rules for scoring each came from a number we had believed and then had to take back:
 
@@ -48,7 +48,7 @@ We tested two kinds of model. Open-vocabulary detectors take the target's name i
 
 Our first report scored only four of the eight labelled walks, and said OWLv2 caught 96%. On 11 September we re-ran every model on all eight walks, 610 frames with the target visible in 159. Every headline moved:
 
-| Setup | Recall at 0 false alarms | Recall at 3 false alarms | Time per frame |
+| Setup | Recall at 0 false alarms | Recall at 3 false alarms | Time, rented GPU |
 |---|---:|---:|---:|
 | OWLv2-large | 8% | 86% | 717 ms |
 | OWLv2-base, half precision | 12% | 82% | 111 ms |
@@ -58,9 +58,9 @@ Our first report scored only four of the eight labelled walks, and said OWLv2 ca
 | Grounding DINO | 50% | 55% | 226 ms |
 | YOLO-World | 47% | 53% | 16 ms |
 
-*Times measured on a rented GPU, model against model, not on the robot.*
+*Times measured on a rented cloud GPU, to compare the models with each other. They are not Jetson times.*
 
-OWLv2 fell from 96% to 82%. Our old detector fell further, from 85% to 58%, so OWLv2's lead widened from 11 points to 24, at about a ninth of the time. The four walks we had missed were the hard ones. Grounding DINO earned a different kind of credit: it was the best when no false alarm at all was allowed, which makes it a good second opinion.
+OWLv2 fell from 96% to 82%. Our old detector fell further, from 85% to 58%, so OWLv2's lead widened from 11 points to 24, at about a ninth of the time. Grounding DINO earned a different kind of credit: it was the best when no false alarm at all was allowed, which makes it a good second opinion.
 
 On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no box on any bin. Real sightings scored 0.73 to 0.76; the bins topped out at 0.035. The cloud model, on the same frames, found all 10 too, but with 23% precision.
 
@@ -68,32 +68,32 @@ On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no
 
 The plan then was a Raspberry Pi 5 with a Hailo-8L, a small accelerator chip that runs vision models very fast once they have been compiled into its own format. The chip's maker said models like OWLv2, built on a design called a transformer, would not fit.
 
-We tested that rather than taking it on trust. Only the image half of OWLv2 had to run on the chip; the text half runs once per target on the main processor. We checked that the split gave the same answers as the whole model, then rented a computer to run Hailo's compiler. It took 3.1 hours and cost $3.20.
+We tested that rather than taking it on trust. Only the image half of OWLv2 had to run on the chip; the text half runs once per target on the main processor. We checked that the split gave the same answers as the whole model, then rented a computer to run Hailo's compiler. It took 3.1 hours and, in September 2026, cost $3.20.
 
-The first three attempts all failed on one layer, the step that cuts the image into small patches. We rewrote that step by hand into an exact equivalent, and that error went away. Behind it was the real wall: 73 layer-normalisation steps and 38 softmax steps, every place where the transformer combines numbers across a whole row. The compiler could not place any of them on the chip. That is a limit of the chip's design, not of size, so no smaller image or setting would help. A newer compiler might, and the test can be re-run with one command.
+The first three attempts all failed on one layer, the step that cuts the image into small patches. We rewrote that step by hand into an exact equivalent, and that error went away. Behind it was the real wall: 73 layer-normalisation steps and 38 softmax steps, every place where the transformer combines numbers across a whole row. The compiler could not place any of them on the chip. That is a limit of the chip's design, not of size, so no smaller image or setting would help.
 
-| | Raspberry Pi 5 + Hailo-8L | Jetson Orin Nano |
+| | Raspberry Pi 5 + Hailo-8L | Jetson (expected) |
 |---|---|---|
 | Fast detector for steering | compiles, runs | runs |
 | OWLv2, the search model | does not fit on the chip | runs |
-| Search recall on the test walks | 4% | 74-100% |
+| Search recall, recorded photos | 4% | 74-100% |
 | What happens | the robot can drive past its target | memory left for mapping and route planning |
 
-The difference came down to one link: a model that can say "the target might be here" and so decide when to ask the cloud. Without it, the cloud is called on a timer.
+*Recall was scored on recorded photos. The Jetson column is what we expected; none of it had run on a Jetson.*
+
+The difference came down to one link: a model that can say "the target might be here" and so decide when to ask the cloud.
 
 ## A bigger board brings its own problems
 
-The Jetson is a small NVIDIA computer with a graphics processor (GPU) built in. Earlier plans had it running a vision-language model with billions of parameters, which raised a fair worry: its 8 GB of shared memory could not hold that model and the software that builds the map and plans routes. OWLv2 has about 150 million parameters, so that worry went away.
+The Jetson is a small NVIDIA computer with a graphics processor (GPU) built in. Earlier plans had it running a vision-language model with billions of parameters, too big to share its 8 GB of memory with the mapping and route-planning software. OWLv2 has about 150 million parameters, so that worry went away.
 
-New ones arrived. OWLv2 took 2.1 seconds a frame on a laptop. At 0.3 metres a second, that is 63 cm of travel between looks, far too slow to steer by. So a fast detector, YOLO, keeps the steering job, 15 to 30 times a second. It stays because it is fast, not because it is more accurate. On the Jetson both models must then share one GPU, and one OWLv2 look lasts as long as 63 steering frames. We had no answer to that yet, and said so.
+New ones arrived. OWLv2 took 2.1 seconds a frame on a laptop. At 0.3 metres a second, that is 63 cm of travel between looks, far too slow to steer by. So a fast detector, YOLO, keeps the steering job, 15 to 30 times a second. On the Jetson both models must then share one GPU, and one OWLv2 look lasts as long as 63 steering frames.
 
-A rented GPU run filled in more. Half precision cost no accuracy and ran 1.8 times faster. The 8-bit version the Jetson would use had not been measured. A projection for the Jetson moved from 51 ms to 124 ms a frame once we measured instead of assumed. Most of that time was spent not detecting but resizing the photo: 36 ms detecting, 229 ms resizing. These Jetson figures were projections, not runs on a board.
-
-It also showed that the robot's "I have arrived" came from the cloud and landed about 5.6 seconds late: 1.7 metres past the target. Arrival should be judged by the lidar (a spinning laser that measures distance), aimed where OWLv2 saw the target.
+A rented GPU run filled in more. Half precision cost no accuracy and ran 1.8 times faster. A projection for the Jetson, worked out from the rented-GPU measurements, moved from 51 ms to 124 ms a frame once we measured its parts instead of assuming them; for a large photo, resizing cost more than detecting (229 ms against 36 ms). The 124 ms assumed an 8-bit version of OWLv2. Measured on 12 September 2026, that version's recall at three false alarms fell from 82% to 7%, so the 124 ms was withdrawn and the half-precision projection, 205 ms a frame, replaced it. All these Jetson figures were projections, not runs on a board. Update, December 2026: the on-board check the project went on to use (a faster detector, YOLOE, plus CLIP) measured 61 ms a frame at the median and 110 ms at the 90th percentile on the Jetson, the robot's computer, at 15 watts, in October 2026.
 
 ## What it led to
 
-The recommendation was a Jetson Orin Nano, sized for a small search model rather than a large language model. It left open how two models share one GPU, and whether the 8-bit model keeps its accuracy. One road was still worth a last look before the money was spent: a newer Hailo chip with its own memory. The next entry, "The road not taken: a Raspberry Pi with a Hailo chip", prices it.
+The recommendation was a Jetson Orin Nano, sized for a small search model rather than a large language model. It left open how two models share one GPU. One road was still worth a last look before the money was spent: a newer Hailo chip with its own memory. The next entry, "The road not taken: a Raspberry Pi with a Hailo chip", prices it. That road, and the whole Hailo path, was closed on 19 September 2026.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
@@ -114,7 +114,7 @@ None of this ran on the robot. Accuracy was scored in PyTorch on recorded photog
 
 It does **not** compile to a Hailo-8L. The image tower translates and quantizes cleanly; it fails at hardware allocation on 73 layernorm and 38 softmax layers: every per-token reduction in the transformer. That is an allocator limit, not a capacity limit, so no smaller input and no compiler flag moves it.
 
-The upside: this is a far cheaper Jetson than previously costed. The board was going to be bought to run a 2–4B VLM at INT4 in 8 GB. It is now bought to run a **150M ViT**, which leaves the memory for SLAM and nav2, removing the main objection to the Jetson rather than paying for it.
+The upside: this is a much lighter job for the Jetson than previously planned. The board was going to be bought to run a 2–4B VLM at INT4 in 8 GB. It is now bought to run a **150M ViT**, which leaves the memory for SLAM and nav2, removing the main objection to the Jetson rather than paying for it.
 
 ## Orientation: the system this was measured for
 
