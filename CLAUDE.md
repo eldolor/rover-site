@@ -28,6 +28,11 @@ claims or sessions from it.
    they record. Do not "update" an old entry's claims; write a new entry.
    Reading order and chapters live in `src/chapters.ts`.
 7. **Check pages at phone width (390 px)** before asking for review.
+8. **No specific time of day on any page** (the owner, 2026-12-09, standing
+   rule for the site and every campaign). No clock times, no timestamps with
+   a time, no time zones tied to an event, not even a made-up example time.
+   Dates and durations are fine. This overrides rule 6's "never edit the
+   record": strip a time from a notes block, keeping the date.
 
 ## Decisions (the owner, 2026-12-06)
 

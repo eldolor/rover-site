@@ -40,7 +40,7 @@ A claim is advisory. It keeps honest sessions apart and proves nothing about who
 
 Many of Rover's pass marks are timing numbers, such as how many ticks of the 20-times-a-second wheel loop run late. Those numbers mean something only on a machine doing nothing else.
 
-On 31 October one session's test suite, on six parallel workers, ran during another session's live simulator run on my 12-core desktop. From 08:23 to 08:26 the load, a count of the jobs waiting for the processor, read 3.7 to 5.8. The project's bar is about 4, so the run was over it for about three minutes, with the processor clock at 2.8 to 3.2 GHz instead of about 4.0. The run had to be redone.
+On 31 October one session's test suite, on six parallel workers, ran during another session's live simulator run on my 12-core desktop. During that run the load, a count of the jobs waiting for the processor, read 3.7 to 5.8. The project's bar is about 4, so the run was over it for about three minutes, with the processor clock at 2.8 to 3.2 GHz instead of about 4.0. The run had to be redone.
 
 I asked that jobs whose results depend on timing get the machine alone, and that other heavy work share it. The answer was one lock with two ways to hold it. A timed run holds it alone. Test suites, training and builds hold it together. A timed run waiting in line goes before any new shared job, so a stream of test runs cannot keep it waiting for ever.
 
@@ -48,7 +48,7 @@ The Jetson, the small computer that rides on the robot, got its own lock earlier
 
 ## The rules still get things wrong
 
-On 2 December at 22:55 the operating system ran out of memory and killed the Claude desktop app. Four test runs had started over the evening and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap, and both were full. The shared lock let any number of shared jobs run at once. I could not reach the desktop from my phone all night. The next day I chose at most two test runs at a time, plus a free-memory check, and test runs are now the first thing killed when memory runs out.
+On 2 December the operating system ran out of memory and killed the Claude desktop app. Four test runs had started that evening and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap, and both were full. The shared lock let any number of shared jobs run at once. I could not reach the desktop from my phone all night. The next day I chose at most two test runs at a time, plus a free-memory check, and test runs are now the first thing killed when memory runs out.
 
 The fences can also be too wide. Before 29 November the busiest shared files sat inside so many open steps that sessions claimed steps they were not working on, just to be allowed to push. Now a file inside a step nobody holds only gets a warning.
 
@@ -67,9 +67,9 @@ From the main repository (eldolor/physical-ai-rover), branch `dev`, read 2026-12
 - `docs/plans/ros-alignment/3.75-session-claims.md`:5-20 (the claim steps, 2026-10-12).
 - `docs/plans/ros-alignment/3.139-claim-on-dev.md`:5-15 (claims on origin; four other sessions' claims released), :19-28 (create-only push).
 - `docs/plans/ros-alignment/3.179-claim-host-cloud.md`:5-20 (one host name in every cloud container; four claimed steps listed free, 2026-11-14).
-- `docs/plans/ros-alignment/3.128-desktop-lock.md`:5-19 (2026-10-31: load 3.7-5.8, 08:23-08:26, about 3 minutes above the ~4 bar, 2.8-3.2 GHz instead of ~4.0, 12 cores, 6 workers), :21-35 (the design).
+- `docs/plans/ros-alignment/3.128-desktop-lock.md`:5-19 (2026-10-31: load 3.7-5.8, about 3 minutes above the ~4 bar, 2.8-3.2 GHz instead of ~4.0, 12 cores, 6 workers), :21-35 (the design).
 - `docs/plans/ros-alignment/3.93-board-lock.md`:5-20 (2026-10-22, the hand-made lock), :27-33 (20 s heartbeat, 90 s, 4 h).
-- `docs/plans/ros-alignment/3.326-suite-memory-cap.md`:5-15 (2026-12-02 at 22:55: 13.5 GB, 15 GB RAM, 4 GB swap), :24 (the 2026-12-03 decision).
+- `docs/plans/ros-alignment/3.326-suite-memory-cap.md`:5-15 (2026-12-02: 13.5 GB, 15 GB RAM, 4 GB swap), :24 (the 2026-12-03 decision).
 - `.claude/skills/orchestrate/REFERENCE.md`:96 (ten workers on 2026-11-21).
 
 </details>

@@ -274,7 +274,7 @@ Stopping distance from 0.5 m/s (mm). The physical floor is v²/2μg. The robot s
 > - **The board's edge:** H3 gives it a 30° ramp to the deck, a placeholder until D6 and the 12-02 photo.
 > - **The lip hold:** H1's judged bar, and the CAD seesaw finding: both engines balance on the free middle wheels at a rigid 6 mm edge. D7's per-axle loads decide it.
 
-> **Not edited:** `3.329-mujoco-contact-body.md`. Section 3.329 is held by another session (claimed 2026-12-04 13:36). The proposals above are for that session, or for the owner, to adopt as an amendment written before D.
+> **Not edited:** `3.329-mujoco-contact-body.md`. Section 3.329 is held by another session (claimed 2026-12-04). The proposals above are for that session, or for the owner, to adopt as an amendment written before D.
 
 ## Sources
 

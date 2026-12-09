@@ -204,7 +204,7 @@ map
 
 Each link has exactly one owner. The URDF (the robot's description file) owns the fixed parts. diff_drive_controller publishes odom → base_footprint. SLAM publishes map → odom. The gap between map and odom is exactly the drift SLAM has corrected.
 
-Every transform carries a timestamp, because the robot moves. "Where was the laser relative to the map at 12:00:03.250?" is a normal question, and TF answers it by interpolating between stored transforms. Keep this in mind: timing is behind many of the hardest robot bugs (section 2.11).
+Every transform carries a timestamp, because the robot moves. "Where was the laser relative to the map a quarter of a second ago?" is a normal question, and TF answers it by interpolating between stored transforms. Keep this in mind: timing is behind many of the hardest robot bugs (section 2.11).
 
 ### 2.3 Odometry: counting wheel turns, and why it drifts
 
