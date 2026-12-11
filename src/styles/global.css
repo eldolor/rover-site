@@ -85,3 +85,14 @@ th { color: var(--text-dim); font-weight: 600; font-size: 0.82rem; text-transfor
 .pill { display: inline-block; font-size: 0.75rem; padding: 0.15em 0.6em; border-radius: 999px; background: var(--surface-raised); color: var(--text-dim); border: 1px solid var(--border); }
 .pill.sim { color: var(--accent-warn); }
 .pill.jetson { color: var(--accent-safe); }
+
+/* YouTube facade: src/components/YouTube.astro and src/rehype-youtube.mjs */
+  .yt-facade { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface); }
+  .yt-facade img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%);
+    border-radius: 14px; background: rgba(0, 0, 0, 0.72); transition: background 0.15s; }
+  .yt-play::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid;
+    border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
+  .yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { background: #e00; }
+  .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }

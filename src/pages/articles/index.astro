@@ -10,9 +10,7 @@ const posts = (await getCollection('articles', ({ data }) => !data.draft))
   <section class="wrap">
     <div class="prose head">
       <p class="eyebrow">Articles</p>
-      <h1>Articles in plain words</h1>
-      <p class="lede">Each article explains one part of Rover as it stood on its date, in plain words. The notebook has the detail and
-        the record behind each number. Start with <a href={url('/notebook/')}>the story so far</a>.</p>
+      <h1>What I have written about Rover</h1>
     </div>
     <ul class="entries">
       {posts.map((p) => (
