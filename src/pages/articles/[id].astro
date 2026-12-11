@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { url, fmtDate, REPO } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('articles', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 230));
+const sections = headings.filter((h) => h.depth === 2);
+const day = fmtDate(post.data.date);
+---
+<Base title={post.data.title} description={post.data.description} type="article">
+  <article class="wrap">
+    <div class="prose">
+      <p class="crumb"><a href={url('/articles/')}>Articles</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="meta dim"><time datetime={post.data.date.toISOString().slice(0, 10)}>{day}</time> · {minutes} min read</p>
+      <aside class="tldr" aria-label="In short"><strong>In short:</strong> {post.data.description}</aside>
+      {sections.length >= 3 && (
+        <details class="toc">
+          <summary>On this page: {sections.length} sections</summary>
+          <ol>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </details>
+      )}
+      <div class="body"><Content /></div>
+      <p class="asof">Written {day}, and true as of then.{post.data.alsoOn && <> Also posted on <a href={post.data.alsoOn.url}>{post.data.alsoOn.name}</a>.</>}
+        More detail on the results is in <a href={url('/notebook/')}>the story so far</a>.</p>
+      <aside class="cta-end" aria-label="Rover is open source">
+        <p><strong>Rover is open source.</strong> The code and the measurements are on GitHub.</p>
+        <p class="ctas"><a class="btn primary" href={REPO}>See the code on GitHub</a><a class="btn" href={url('/get-started/')}>Try it in five minutes</a></p>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: 32px; }
+  .crumb { font-size: 0.9rem; }
+  .meta { font-size: 0.9rem; margin-top: -0.4em; }
+  .tldr { display: block; margin: 20px 0 8px; padding: 14px 16px; border-left: 3px solid var(--accent-primary); background: var(--surface); border-radius: var(--radius-md); line-height: 1.55; }
+  .tldr strong { color: var(--text); }
+  .toc { margin: 12px 0 28px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .toc summary { cursor: pointer; font-weight: 600; padding: 4px 0; min-height: 32px; }
+  .toc ol { margin: 8px 0 6px; padding-left: 1.4em; line-height: 1.5; }
+  .toc li { margin: 4px 0; }
+  .body :global(h2[id]) { scroll-margin-top: 90px; }
+  .body :global(a) { overflow-wrap: anywhere; }
+  .asof { font-size: 0.85rem; color: var(--text-dim); border-left: 3px solid var(--accent-warn); padding: 6px 12px; background: var(--surface); border-radius: 0 8px 8px 0; margin-top: 2.5em; }
+  .cta-end { margin-top: 2em; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .cta-end p { margin: 0 0 12px; }
+  .cta-end .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+</style>
