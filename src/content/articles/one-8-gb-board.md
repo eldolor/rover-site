@@ -45,9 +45,9 @@ Safety sits outside ROS. The robot server reads the lidar directly and checks ev
 
 The robot server, the mission brain, the language model and the ROS container share the board. Each runs as its own program, so a stuck brain cannot block the watchdog, a timer that stops the motors when no command arrives in time.
 
-A loop drives the wheels 20 times a second. With the whole stack on the Jetson, 0 of 14,289 loop cycles ran late. On the real Rover, 1 of 12,632 did.
+A loop drives the wheels 20 times a second. On the Jetson in October, with nav2, SLAM and perception running and before the language model was added, 0 of 14,289 loop cycles ran late. On the real Rover, 1 of 12,632 did.
 
-When free memory falls below a 0.5 GB floor, the language model shuts down first. The robot then asks the cloud for the verdict instead.
+I keep at least 0.5 GB of memory free. If memory runs out anyway, the language model is the first thing the system stops. The robot then asks the cloud for the verdict instead.
 
 ## On the bench it runs warm but under its limit
 
