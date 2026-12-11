@@ -11,65 +11,67 @@ import Pieces from '../components/diagrams/Pieces.astro';
   <article class="wrap prose">
     <p class="eyebrow">How it works</p>
     <h1>Follow one search</h1>
-    <p class="lede">The clearest way to see how Rover works is to follow it through one search, from the moment you ask to the moment it
+    <p class="lede">The clearest way to see how Rover works is to follow one search. It starts when you ask, and ends when the robot
       stops in front of what you lost.</p>
     <Figure caption="The loop at the heart of every search. The safety layer sits under all of it."><Search /></Figure>
 
     <h2>1. You ask</h2>
-    <p>You open Rover's phone app and type <em>red backpack</em>. The app is only a window: it shows the robot's camera and map and sends your
-      request, but it decides nothing. The request goes to Rover's <strong>brain</strong>, the program that runs the search. The brain does not move
-      the wheels itself. It asks the <strong>robot server</strong> to, and the robot server can say no (more on that below).</p>
+    <p>You open Rover's phone app and type <em>red backpack</em>. The app is a window. It shows the robot's camera and map, and sends your
+      request on. The request goes to Rover's brain, the program that runs the search and makes the decisions.</p>
+    <p>The brain asks the robot server to move the wheels. The robot server can say no. More on that below.</p>
 
     <h2>2. It looks at everything, cheaply</h2>
     <p>As Rover drives, every camera frame goes through a fast pair of models on the robot. The first, YOLOE, draws boxes around anything that
       looks like an object. The second, CLIP, scores each box against your words. A box that scores high enough becomes a <em>candidate</em>.</p>
-    <p>This takes about 61 milliseconds a frame on the robot's computer, so it can run on every frame. It is fast because it is not careful:
-      a red cushion can look like a red backpack. That is fine, because the next step is careful.</p>
+    <p>This takes about 61 milliseconds a frame on the robot's computer, so it runs on every frame. The speed comes from being rough.
+      A red cushion can pass for a red backpack. The next step is the careful one.</p>
     <Figure caption="Cheap checks on everything, careful checks on a few, paid checks almost never."><Tiers /></Figure>
 
-    <h2>3. It explores, without a map</h2>
-    <p>At the start, Rover knows nothing about your house. Its <strong>lidar</strong>, a spinning laser that measures the distance to
-      everything around it, feeds a mapping program that draws the floor plan as the robot drives. A route planner then gets it from where it is to
+    <h2>3. It explores and maps as it goes</h2>
+    <p>Rover starts with no map of your house. Its lidar, a spinning laser that measures the distance to everything around it, feeds a
+      mapping program. That program draws the floor plan as the robot drives. A route planner then takes the robot from where it is to
       where it wants to go.</p>
-    <p>The interesting question is <em>where</em> it wants to go. The candidates are the edges of the known map: doorways, unexplored rooms,
-      corners it has not seen. A small neural network ranks them using what a person would weigh: rooms not yet entered, how far away each place
-      is, where the robot has already been, and which rooms such an object is usually in. That network learned on 1,000 imported floor plans
-      in the simulator: first by copying a chooser that is allowed to know where the target is (imitation learning), then by trial and
-      error over many searches (reinforcement learning, with PPO). On 588 houses it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it
-      replaced, and found the target just as often. <a href={url('/notebook/a-thousand-houses/')}>How it learned →</a></p>
+    <p>The interesting question is <em>where</em> it wants to go. The choices are the edges of the known map, such as doorways, unexplored
+      rooms and corners it has not seen. A small neural network ranks them on what a person would weigh. It looks at rooms not yet entered,
+      how far away each place is, where the robot has already been, and which rooms usually hold such an object.</p>
+    <p>That network learned on 1,000 imported floor plans in the simulator. First it copied a chooser that is allowed to know where the
+      target is (imitation learning). Then it learned by trial and error over many searches (reinforcement learning, with PPO). On 588 houses
+      it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it replaced, and found the target just as often.
+      <a href={url('/notebook/a-thousand-houses/')}>How it learned →</a></p>
     <Figure caption="The map grows as Rover drives. Its edges are the places it could look next."><Frontier /></Figure>
 
     <h2>4. It double-checks before it says “found”</h2>
-    <p>When a candidate appears, Rover drives toward it and looks closely. Now a slower, smarter model takes over: a small vision-language
-      model (Qwen2.5-VL-3B, compressed to fit) that runs on the robot and answers the question “is this a red backpack?”. On a test set of 299
-      camera frames, it was right 97.2% of the time when it said yes. A large cloud model scored 67.9% on the same set.</p>
-    <p>Only if the local model repeatedly cannot decide does Rover pay to ask a large model in the cloud. Across 21 simulated houses, that
+    <p>When a candidate appears, Rover drives toward it and looks closely. A slower, smarter model takes over here. It is a small
+      vision-language model (Qwen2.5-VL-3B, compressed to fit) that runs on the robot and answers “is this a red backpack?”. On a test set
+      of 299 camera frames, it was right 97.2% of the time when it said yes. A large cloud model scored 67.9% on the same set.</p>
+    <p>Rover pays to ask a large model in the cloud only when the local model repeatedly cannot decide. Across 21 simulated houses, that
       order of asking cut paid cloud calls from 765 to 6.</p>
-    <p>Even a confident “yes” is not enough. Rover says <strong>found</strong> only when the object is centred in view and the lidar says it is
+    <p>A confident “yes” still needs proof. Rover says <em>found</em> only when the object is centred in view and the lidar puts it
       less than 40 cm away, for two frames in a row. If the internet is down and the local model cannot settle it, the search ends as
-      <em>arrived, unconfirmed</em>, never as “found”.</p>
+      <em>arrived, unconfirmed</em>. It never ends as “found” that way.</p>
 
     <h2>5. All along, one safety layer has the last word</h2>
-    <p>Every movement, whether it comes from the brain, the route planner or a person on the phone's D-pad, passes through the same safety layer in
-      the robot server. It checks the depth camera's view ahead, sweeps the robot's full outline along its path against the 360-degree lidar,
-      watches for things too low for the lidar to see, refuses to move without fresh word from the wheels, and stops if they stall.</p>
+    <p>Every movement passes through the same safety layer in the robot server. That holds whether it comes from the brain, the route
+      planner or a person on the phone's D-pad.</p>
+    <p>The layer checks the depth camera's view ahead. It sweeps the robot's full outline along its path against the 360-degree lidar, and
+      watches for things too low for the lidar to see. It holds the robot still until the wheels report in fresh, and stops it if they stall.</p>
     <ul>
-      <li><strong>A person outranks the AI.</strong> Who may drive is ranked: stop, then a person, then the brain. A person's Stop locks the AI out
+      <li>A person outranks the AI. The order of who may drive is stop, then a person, then the brain. A person's Stop locks the AI out
         until a new search starts.</li>
-      <li><strong>Three watchdogs, for three kinds of failure.</strong> If commands stop arriving, the motors stop. If the AI gets stuck waiting on a
-        model, the search is stopped. If the brain itself hangs, it is caught too.</li>
+      <li>Three watchdogs cover three kinds of failure. If commands stop arriving, the motors stop. If the AI gets stuck waiting on a
+        model, the search stops. If the brain itself hangs, the third one catches it.</li>
     </ul>
 
     <h2>The pieces</h2>
     <Figure><Pieces /></Figure>
-    <p>The <strong>body</strong> is anything that speaks one interface: the simulator, or the real Rover. Switching between them is a
-      configuration change. That is why a search that works in the simulator exercises the same code the robot will run.</p>
-    <p>There are two simulators, with different jobs. The grid simulator is where decisions are learned and tested: a whole mission in about a
-      second, in 1,000 floor plans. MuJoCo, a physics simulator, checks what happens where the wheels meet the floor, such as braking, rug
-      edges and a rocking balance board. Once it has been calibrated against the real Rover it is planned to become the place where contact
-      skills are learned; even then, the safety layer checks every move.
-      <a href={url('/notebook/two-simulators-two-jobs/')}>Two simulators, two jobs →</a></p>
-    <p><strong>The hardware:</strong> an NVIDIA Jetson Orin Nano Super (the robot's computer) on a Waveshare UGV Rover chassis, with a D500 lidar,
+    <p>The body is anything that speaks one interface, the simulator or the real Rover. Switching between them is a configuration change.
+      So a search that works in the simulator runs the same code the robot will run.</p>
+    <p>There are two simulators, with different jobs. The grid simulator is where decisions are learned and tested. It runs a whole mission
+      in about a second, in 1,000 floor plans. MuJoCo, a physics simulator, checks what happens where the wheels meet the floor, such as
+      braking, rug edges and a rocking balance board.</p>
+    <p>Once I have calibrated MuJoCo against the real Rover, I plan to make it the place where contact skills are learned. Even then, the
+      safety layer checks every move. <a href={url('/notebook/two-simulators-two-jobs/')}>Two simulators, two jobs →</a></p>
+    <p>The hardware is an NVIDIA Jetson Orin Nano Super, the robot's computer, on a Waveshare UGV Rover chassis. It carries a D500 lidar,
       an OAK-D Lite depth camera and a pan-tilt camera.</p>
     <figure class="art">
       <img src={url('media/rover-trail.jpg')} srcset={`${url('media/rover-trail-800.jpg')} 800w, ${url('media/rover-trail.jpg')} 1200w`}
@@ -78,8 +80,8 @@ import Pieces from '../components/diagrams/Pieces.astro';
     </figure>
 
     <h2>Why it is built this way</h2>
-    <p>Every one of these choices came from something that was tried, measured and sometimes failed: models that were too slow, a cloud model that
-      was too easily fooled, a planner that stalled. <a href={url('/notebook/')}>The story so far</a> tells it in order.
+    <p>Every one of these choices came from something we tried and measured. Some of it failed. Models ran too slow, a cloud model was too
+      easily fooled, and a planner stalled. <a href={url('/notebook/')}>The story so far</a> tells it in order.
       The <a href={`${REPO}/blob/main/docs/ARCHITECTURE.md`}>architecture document</a> has the full technical picture.</p>
     <p><a class="btn primary" href={url('/get-started/')}>Run a search yourself</a></p>
   </article>
