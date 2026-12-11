@@ -181,12 +181,14 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
         <a href="https://youtu.be/8ObxvHJPgYs">Watch on YouTube →</a></figcaption>
     </figure>
     <figure class="real-run">
-      <video poster={url('media/rover-blue-shoes.jpg')} width="910" height="512" controls muted playsinline preload="none"
-        aria-label="The real Rover on a mission to find the blue running shoes: it drives itself between dumbbells and a chair toward a pair of blue running shoes on the floor">
-        <source src={url('media/rover-blue-shoes.mp4')} type="video/mp4" />
-      </video>
+      <div class="yt">
+        <iframe src="https://www.youtube-nocookie.com/embed/YV2kXwWJZT4" loading="lazy"
+          title="Rover: find the blue running shoes (autonomous, real-time)"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
       <figcaption class="dim small">Mission: find the blue running shoes. The real Rover drives itself past the obstacles and approaches the
-        shoes. Original footage, in real time, 30 seconds.</figcaption>
+        shoes. Original footage, in real time, 30 seconds. <a href="https://youtu.be/YV2kXwWJZT4">Watch on YouTube →</a></figcaption>
     </figure>
     <figure class="sim-clip">
       <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"
@@ -217,7 +219,6 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
   .real-run { margin: 20px 0 8px; max-width: 760px; }
   .real-run .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
   .real-run iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .real-run video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
   .real-run figcaption { margin-top: 8px; }
   .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 14px; }
   .chips a { text-decoration: none; }
