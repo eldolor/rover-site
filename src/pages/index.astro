@@ -8,28 +8,28 @@ import { CHAPTERS } from '../chapters';
 // The techniques behind Rover, up front. Every number is a recorded result; `where` says where it was measured.
 const INSIDE = [
   { id: 'rl', tech: 'Reinforcement learning', title: 'It learned where to look',
-    text: 'A small neural network picks the next place to search. It learned on 1,000 simulated floor plans: first by copying a chooser that knows where the target is, then by reinforcement learning (PPO). On 588 houses it had never seen, it visits 14–22% fewer places than the hand-written rule and finds the target as often. The default since 31 October 2026.',
+    text: 'A small neural network picks the next place to search. It learned on 1,000 simulated floor plans, first by copying a chooser that knows where the target is, then by reinforcement learning (PPO). On 588 houses it had never seen, it visits 14–22% fewer places than the hand-written rule and finds the target just as often. It has been the default since 31 October 2026.',
     where: 'sim', link: '/notebook/a-thousand-houses/' },
   { id: 'open-vocab', tech: 'Open-vocabulary vision', title: 'Name anything, and it looks for it',
-    text: 'No fixed list of objects. YOLOE proposes what might match your words and CLIP checks each crop, on every camera frame: a median of 61 ms a frame on the Jetson at 15 W. The models were chosen by benchmarks on real photos taken from floor height.',
+    text: 'You name the object in your own words. On every camera frame, YOLOE proposes what might match and CLIP checks each crop. On the Jetson at 15 W that takes a median of 61 ms a frame. I picked the models by benchmarking them on real photos taken from floor height.',
     where: 'jetson', link: '/notebook/edge-perception-bench/' },
   { id: 'vlm', tech: 'Vision-language models', title: 'It double-checks before it says “found”',
-    text: 'A vision-language model confirms the object before the robot claims it. Qwen2.5-VL runs on the Jetson through TensorRT Edge-LLM and was right 97.2% of the times it said yes, against 67.9% for a cloud model on the same 299 recorded frames. It is built and off by default until it is measured on the board; Claude in the cloud answers meanwhile.',
+    text: 'Before the robot claims an object, a vision-language model confirms it. Qwen2.5-VL runs on the Jetson through TensorRT Edge-LLM. On the same 299 recorded frames it was right 97.2% of the times it said yes, and a cloud model 67.9%. It is built, and stays off by default until I measure it on the board. Meanwhile Claude in the cloud answers.',
     where: 'jetson', link: '/notebook/perception-on-the-car/' },
   { id: 'llm-prior', tech: 'LLM common sense', title: 'It knows where things usually are',
-    text: 'A large language model says which rooms usually hold the target, a prior the search can use. Three cloud models were compared on 40 objects and 588 simulated houses; Claude Opus 5.5 is the chosen model, and Sonnet 5 ties it at half the cost.',
+    text: 'A large language model says which rooms usually hold the target, and the search uses that as a prior. I compared three cloud models on 40 objects and 588 simulated houses. Claude Opus 5.5 is my pick. Sonnet 5 ties it at half the cost.',
     where: 'sim', link: '/notebook/room-prior-models/' },
   { id: 'slam', tech: 'SLAM and nav2 (ROS 2)', title: 'It maps your home as it drives',
-    text: 'The lidar feeds slam_toolbox, which draws the floor plan, and nav2 plans the route. ROS 2 is fenced into one container, and judgement and safety stay outside it. On the real Rover, one autonomous survey mapped 138 m².',
+    text: 'The lidar feeds slam_toolbox, which draws the floor plan, and nav2 plans the route. ROS 2 lives in one container. Judgement and safety stay outside it. On the real Rover, one autonomous survey mapped 138 m².',
     where: 'real', link: '/notebook/ros2-for-rover/' },
   { id: 'sim', tech: 'Sim-to-real', title: 'A simulator that runs the real software',
-    text: 'The simulator drives the same interface as the robot, so a mission that works there exercises the path the real Rover uses. 1,000 imported ProcTHOR floor plans for searching, and MuJoCo, chosen in a contest of physics engines, for rugs, thresholds and chair legs.',
+    text: 'The simulator drives the same interface as the robot, so a mission that works there runs the path the real Rover uses. Search runs on 1,000 imported ProcTHOR floor plans. Rugs, thresholds and chair legs run in MuJoCo, which won a contest of physics engines.',
     where: 'sim', link: '/notebook/mujoco-for-the-rover/' },
   { id: 'safety', tech: 'A safety layer AI can’t override', title: 'It stops before it hits anything',
-    text: 'Every move, from the AI, from nav2 or from a person, is checked against the lidar’s 360° scan and the chassis’ swept path before the motors turn. A watchdog stops the wheels if commands go quiet, and a person’s Stop beats everything.',
+    text: 'Every move is checked against the lidar’s 360° scan and the chassis’ swept path before the motors turn, whether it comes from the AI, from nav2 or from a person. A watchdog stops the wheels when commands go quiet. A person’s Stop beats everything.',
     where: 'jetson', link: '/notebook/teaching-a-car-to-look/' },
   { id: 'agents', tech: 'Built by AI agents', title: 'One person and a team of coding agents',
-    text: '160,000 lines of tested code in 103 days, written by Claude Code sessions working side by side, kept apart by claims, locks and a review gate on every push.',
+    text: 'Claude Code sessions working side by side wrote 160,000 lines of tested code in 103 days. Claims, locks and a review gate on every push keep them apart.',
     where: '', link: '/how-it-was-built/' },
 ];
 const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jetson: ['jetson', 'On the Jetson'], real: ['jetson', 'On the real Rover'] };
@@ -41,10 +41,10 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
       <h1>Tell it what to find.<br />It searches your home for it.</h1>
       <figure class="hero-robot">
         <YouTube id="YV2kXwWJZT4" title="Rover: find the blue running shoes (autonomous, real-time)" poster="media/blue-shoes-poster.jpg" />
-        <figcaption class="dim small">The real Rover on a mission: find the blue running shoes. It drives itself past the obstacles and
+        <figcaption class="dim small">The real Rover on a mission to find the blue running shoes. It drives itself past the obstacles and
           approaches the shoes. Original footage, in real time.</figcaption>
       </figure>
-      <p class="lede">You have lost your keys, a backpack, a remote. Rover is a small open-source robot you can ask to find it. Say
+      <p class="lede">You have lost your keys again. Rover is a small open-source robot I am building to find things like that. Say
         <em>“find my red backpack”</em> and it drives off, maps the house as it goes, recognises the backpack when it sees it, and stops in front of it.</p>
       <div class="ctas">
         <a class="btn primary" href={url('/notebook/')}>Read the story</a>
@@ -55,7 +55,7 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
         {INSIDE.map((t) => <li><a class="pill" href={`#${t.id}`}>{t.tech}</a></li>)}
       </ul>
       <p class="dim small">It learned to search in a simulator that runs the same software as the robot. Since late November 2026 the real Rover
-        has been running autonomous surveys and missions in a real home.</p>
+        has run autonomous surveys and missions in a real home.</p>
     </div>
     <figure class="phone">
       <video poster={url('search-sim-poster.jpg')} width="600" height="1298" autoplay muted loop playsinline controls preload="metadata"
@@ -63,28 +63,28 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
         <source src={url('search-sim-360.mp4')} type="video/mp4" media="(max-width: 760px)" />
         <source src={url('search-sim.mp4')} type="video/mp4" />
       </video>
-      <figcaption class="dim small">A whole search, recorded in the simulator: ask, explore, found. About 25 seconds.</figcaption>
+      <figcaption class="dim small">A whole search in the simulator, from the request to the find. About 25 seconds.</figcaption>
     </figure>
   </section>
 
   <section class="wrap band meet">
     <figure class="art">
       <YouTube id="8ObxvHJPgYs" title="Rover: an open-source robot driving itself in a real home (autonomous, real-time)" poster="media/real-run-poster.jpg" />
-      <figcaption>The real Rover driving itself in a real home: an autonomous run, original footage, in real time.</figcaption>
+      <figcaption>The real Rover driving itself in a real home. An autonomous run, original footage, in real time.</figcaption>
     </figure>
     <div>
       <h2>Meet the robot</h2>
-      <p>A six-wheeled Waveshare UGV Rover chassis carrying an NVIDIA Jetson Orin Nano Super, the palm-sized computer that runs Rover's AI.
-        A D500 lidar on top maps the room as it drives, an OAK-D Lite depth camera watches the floor ahead, and a pan-tilt camera looks around
+      <p>A six-wheeled Waveshare UGV Rover chassis carries an NVIDIA Jetson Orin Nano Super, the palm-sized computer that runs Rover's AI.
+        A D500 lidar on top maps the room as it drives. An OAK-D Lite depth camera watches the floor ahead, and a pan-tilt camera looks around
         for the thing you asked for.</p>
-      <p>Everything it needs to search runs on that one board. The internet is only for the rare question it cannot settle itself.</p>
+      <p>Everything it needs to search runs on that one board. It goes to the internet only for the rare question it cannot settle itself.</p>
       <p><a href={url('/how-it-works/')}>Follow one search, step by step →</a></p>
     </div>
   </section>
 
   <section class="wrap band" id="inside">
     <h2>What's inside</h2>
-    <p class="prose">The techniques that make it work, each with the article that measured it. The tag says where the number comes from.</p>
+    <p class="prose">The techniques that make it work, each linked to the article where I measured it. The tag says where each number comes from.</p>
     <div class="grid inside">
       {INSIDE.map((t) => (
         <a class="card tech" id={t.id} href={url(t.link)}>
@@ -100,10 +100,10 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
   <section class="wrap band">
     <h2>Why this is harder than it sounds</h2>
     <div class="grid three">
-      <div class="card"><h3>It has never seen your house</h3><p>No floor plan, no map. It has to explore, and decide for itself where the thing is likely to be.</p></div>
-      <div class="card"><h3>It has never seen your thing</h3><p>You name the object in plain words. It was not trained on a fixed list, and homes are full of near-misses.</p></div>
-      <div class="card"><h3>It has to think on a small computer</h3><p>Everything runs on a palm-sized board the robot carries, without needing the internet.</p></div>
-      <div class="card"><h3>It must never be a hazard</h3><p>Pets, people, stairs and table legs. Whatever the AI decides, the robot must stop before it hits something, and stop when you say so.</p></div>
+      <div class="card"><h3>It has never seen your house</h3><p>It starts with no floor plan and no map. It explores, and decides for itself where the thing is likely to be.</p></div>
+      <div class="card"><h3>It has never seen your thing</h3><p>You name the object in plain words. Nobody gave it a fixed list to learn, and homes are full of near-misses.</p></div>
+      <div class="card"><h3>It has to think on a small computer</h3><p>Everything runs on a palm-sized board the robot carries, and it keeps working with the internet unplugged.</p></div>
+      <div class="card"><h3>It has to be safe at home</h3><p>Pets, people, stairs and table legs. Whatever the AI decides, the robot must stop before it hits something, and stop when you say so.</p></div>
     </div>
   </section>
 
@@ -112,20 +112,20 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
     <ol class="steps">
       <li><strong>It looks at everything, cheaply.</strong> A fast model on the robot checks every camera frame for anything that could match your words.</li>
       <li><strong>It double-checks before it gets excited.</strong> A small vision-language model, also on the robot, looks closely at each candidate.
-        Only when that model cannot decide does Rover ask a larger model in the cloud.</li>
-      <li><strong>It explores like a person would.</strong> It builds a map as it drives, and picks the next place to look from what it has seen:
-        rooms it has not entered, doorways, where such things usually are.</li>
-      <li><strong>It proves it before it says “found”.</strong> The object has to be centred and close for two frames in a row. If it cannot confirm,
-        it says so instead of guessing.</li>
-      <li><strong>One safety layer has the last word.</strong> Every movement, from the AI or from a person, passes the same checks, and a person's Stop overrides everything.</li>
+        Rover asks a larger model in the cloud only when that one cannot decide.</li>
+      <li><strong>It explores like a person would.</strong> It builds a map as it drives. It picks the next place to look from what it has seen,
+        such as rooms it has not entered, doorways, and where such things usually are.</li>
+      <li><strong>It proves it before it says “found”.</strong> The object has to be centred and close for two frames in a row. When it cannot confirm,
+        it says so.</li>
+      <li><strong>One safety layer has the last word.</strong> Every movement, from the AI or from a person, passes the same checks. A person's Stop overrides everything.</li>
     </ol>
     <p><a href={url('/how-it-works/')}>How it works, in more detail →</a></p>
   </section>
 
   <section class="wrap band">
-    <h2>Measured, not promised</h2>
-    <p class="prose">Every number below was held to a pass mark written down <em>before</em> it was measured. Some come from the robot's own computer,
-      the rest from the simulator; the filter shows which.</p>
+    <h2>Measured against a pass mark</h2>
+    <p class="prose">Every number below had its pass mark written down <em>before</em> the measurement. Some come from the robot's own computer,
+      the rest from the simulator. The filter shows which.</p>
     <Results client:load />
     <div class="table-wrap compare">
       <table>
@@ -156,22 +156,22 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
   <section class="wrap band built card">
     <p class="eyebrow">How it was built</p>
     <h2>One person, and a team of AI coding agents</h2>
-    <p class="prose">160,000 lines of tested code in 103 days, written by AI coding sessions working side by side. The hard part was not
-      getting good code from one agent. It was keeping several from colliding.</p>
+    <p class="prose">AI coding sessions working side by side wrote 160,000 lines of tested code in 103 days. One agent writes good code
+      readily. The hard part was keeping several from colliding.</p>
     <a class="btn" href={url('/how-it-was-built/')}>Read how it was built</a>
   </section>
 
   <section class="wrap band next">
     <h2>What happens next</h2>
-    <p class="prose">The real Rover now drives itself in a real home. Next is a real search that ends with it finding the thing, measured
-      the same way as everything else here. Until those numbers are in, the search results on this site come from the simulator. Follow
+    <p class="prose">The real Rover drives itself in a real home now. Next is a real search that ends with the find, measured the same
+      way as everything else here. Until I have those numbers, the search results on this site come from the simulator. You can follow
       along, or run it yourself today.</p>
     <figure class="sim-clip">
       <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"
         aria-label="The Rover's simulated model drives over a balance board in MuJoCo, a scripted test drive"></video>
-      <figcaption class="dim small">Getting ready for real floors: the Rover's model meets a balance board in MuJoCo, a physics simulator.
-        A scripted test drive, not the real Rover. MuJoCo checks contact and safety beside the grid simulator that trains the robot’s
-        decisions, and is planned to become the gym for contact skills once it is calibrated on the real Rover. <a href={url('/notebook/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
+      <figcaption class="dim small">The Rover's model meets a balance board in MuJoCo, a physics simulator. This is a scripted test
+        drive in simulation. MuJoCo checks contact and safety next to the grid simulator that trains the robot’s decisions. Once I
+        calibrate it against the real Rover, I plan to make it the gym for contact skills. <a href={url('/notebook/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
     </figure>
     <div class="ctas">
       <a class="btn primary" href={REPO}>Follow on GitHub</a>
