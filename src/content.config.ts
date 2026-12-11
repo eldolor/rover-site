@@ -15,4 +15,17 @@ const notebook = defineCollection({
   }),
 });
 
-export const collections = { notebook };
+// Articles: whole-project write-ups in the author's voice, each also posted
+// elsewhere (LinkedIn). Not part of the notebook's chapters or reading order.
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().max(200),
+    date: z.coerce.date(),
+    alsoOn: z.object({ name: z.string(), url: z.string().url() }).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { notebook, articles };
