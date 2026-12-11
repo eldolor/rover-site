@@ -4,13 +4,13 @@ import { url, REPO } from '../lib';
 import Figure from '../components/diagrams/Figure.astro';
 import Agents from '../components/diagrams/Agents.astro';
 ---
-<Base title="How it was built" description="One person, 103 days, 160,000 lines of tested code, written by AI coding sessions working side by side. What made that work, what it cost, and what you can copy.">
+<Base title="How it was built" description="I built Rover in 103 days with AI coding sessions working side by side: 160,000 lines of tested code. What made that work, what it cost, and what you can copy.">
   <article class="wrap prose">
     <p class="eyebrow">How it was built</p>
-    <h1>One person, a team of AI coding agents, and the rules that kept them from colliding</h1>
+    <h1>How I built Rover with a team of AI coding agents, and the rules that kept them from colliding</h1>
 
-    <p class="lede">Rover was built in 103 days by one person and Claude Code, an AI coding agent. Not one agent at a time: often several
-      sessions at once, each working on its own part of the robot.</p>
+    <p class="lede">I built Rover in 103 days with Claude Code, an AI coding agent. Often several sessions ran at once, each on its own
+      part of the robot.</p>
 
     <div class="stats">
       <div><strong>5,466</strong><span>commits</span></div>
@@ -19,48 +19,47 @@ import Agents from '../components/diagrams/Agents.astro';
       <div><strong>103</strong><span>days</span></div>
     </div>
 
-    <p>The person set the goals, made the decisions only a person can make, and handled the hardware. The agents wrote the code, the tests,
+    <p>I set the goals, made the decisions only a person can make, and handled the hardware. The agents wrote the code, the tests,
       the documentation and the measurements. There are more lines of tests than of the robot software itself.</p>
-    <p>Getting one AI agent to write good code is now routine. Getting several to work on the same project at once, without breaking each
-      other's work, is not. This page is about that part.</p>
+    <p>One AI agent writing good code is routine now. Several agents on one project at once, each leaving the others' work intact, is the
+      hard part. This page is about that.</p>
 
-    <h2>The problem: contractors with no foreman</h2>
-    <p>Picture several contractors renovating one house, each given a room, none of them talking to the others. They do good work in their
-      own room, and they still wreck the project: two of them rewire the same circuit, one paints a wall another is about to knock down.</p>
-    <p>That is what happened here, early on:</p>
+    <h2>The problem was contractors with no foreman</h2>
+    <p>Picture several contractors renovating one house. Each gets a room, and none of them talk to each other. Each does good work in
+      their own room, and together they still wreck the project. Two rewire the same circuit. One paints a wall another is about to knock down.</p>
+    <p>That happened here, early on.</p>
     <ul>
       <li>Two sessions both started “section 42” of the plan, with different contents.</li>
       <li>Two sessions changed the robot's safety code at the same time, each unaware of the other.</li>
-      <li>One session ran the test suite while another was timing the robot's control loop. The timings came out wrong and had to be redone.</li>
+      <li>One session ran the test suite while another was timing the robot's control loop. The timings came out wrong, and we had to redo them.</li>
     </ul>
-    <p>None of these were bugs in the code. They were coordination failures, and they would happen to any team that moves this fast,
-      human or not. Four ideas fixed most of them.</p>
+    <p>The code in each case was fine. The sessions failed to coordinate, as any team that moves this fast would, human or AI. Four ideas fixed most of it.</p>
     <Figure><Agents /></Figure>
 
     <h2>Idea 1: a written plan is the shared memory</h2>
-    <p>The agents do not remember earlier conversations, and they rarely talk to each other. So everything they need to share lives in
-      writing, in the repository: a plan split into small numbered sections (346 so far), each with its goal, its steps and its results, and one
-      orientation file that every session reads first. It says what is built, what is open, and the rules.</p>
-    <p>That file has a size limit, enforced by a test. Every session reads it, so every extra paragraph costs every session. At one point a
+    <p>The agents forget earlier conversations, and they rarely talk to each other. So everything they share lives in writing, in the
+      repository. There is a plan split into small numbered sections (346 so far), each with its goal, its steps and its results. There is
+      also one orientation file that every session reads first. It says what is built, what is open, and the rules.</p>
+    <p>A test enforces a size limit on that file. Every session reads it, so every extra paragraph costs every session. At one point a
       brand-new session had used 13% of its memory before doing any work.</p>
 
     <h2>Idea 2: claim a task before you start it</h2>
-    <p>Before an agent works on a step of the plan, it claims it on the shared server. If two agents race for the same step, the server
-      accepts exactly one claim and refuses the other, and the refused agent stops and reports instead of working around it.</p>
-    <p>This came from the day two sessions did the same work: one had claimed the step in a way only its own computer could see.
-      The same idea now covers anything two agents could fight over: the files they edit, the desktop computer when timing matters,
+    <p>Before an agent works on a step of the plan, it claims the step on the shared server. If two agents race for the same step, the server
+      accepts exactly one claim and refuses the other. The refused agent stops and reports. It does not work around the refusal.</p>
+    <p>This came from the day two sessions did the same work. One had claimed the step in a way only its own computer could see.
+      The same idea now covers anything two agents could fight over, such as the files they edit, the desktop computer when timing matters,
       and the robot's computer.</p>
 
     <h2>Idea 3: a second reviewer, with a different method</h2>
-    <p>Every change is reviewed by another AI pass before it is merged, and changes that touch safety, stored data or paid services get a
-      second, independent review. The project measured whether that was worth it. On six changes with 18 real bugs between them, one review
-      found 17 and the other found 15. Neither found everything; together they found all 18.</p>
-    <p>The rule became enforced after an agent pushed three changes with no review at all. The fix was deliberately mild: a warning first,
-      a hard block only if warnings get ignored.</p>
+    <p>Another AI pass reviews every change before it is merged. Changes that touch safety, stored data or paid services get a second,
+      independent review. We measured whether that was worth it. On six changes with 18 real bugs between them, one review found 17 and the
+      other found 15. Together they found all 18.</p>
+    <p>I made the rule enforced after an agent pushed three changes with no review at all. I kept the fix mild on purpose. It warns first,
+      and blocks only if warnings get ignored.</p>
 
     <h2>Idea 4: write down what “done” means before measuring</h2>
-    <p>Every piece of work states its pass mark before anyone runs it, then it is measured against that mark. A result that misses is
-      recorded as failed, not reworded until it passes.</p>
+    <p>Every piece of work states its pass mark before anyone runs it. Then it is measured against that mark. A result that misses is
+      recorded as failed, and stays failed.</p>
     <p>This matters even more for AI agents than for people. An agent is very good at finding a framing in which its work looks finished. A
       number written down beforehand takes that option away. Of the 346 plan sections, 158 record at least one failed or unmet criterion,
       and they stay that way. For example, labelling rooms automatically gets 46 of 90 right against a pass mark of 95%, and the record says
@@ -68,31 +67,31 @@ import Agents from '../components/diagrams/Agents.astro';
 
     <h2>What it cost, and what still goes wrong</h2>
     <ul>
-      <li><strong>Coordination is paid for.</strong> Reading the plan, handing work between sessions and reviewing it all use the agents'
+      <li>Coordination costs quota. Reading the plan, handing work between sessions and reviewing it all use the agents'
         budget. On one day, ten agents running at once used up the week's limit. A coordinating session now adds agents only while the
         week's usage is on pace.</li>
-      <li><strong>Rules pile up.</strong> Each rule answers a real failure, but the rulebook for running sessions in parallel is now 13 rules
+      <li>Rules pile up. Each rule answers a real failure. However, the rulebook for running sessions in parallel is now 13 rules
         long, and a new session has a lot to read before its first change.</li>
-      <li><strong>The rules are trust, not security.</strong> A claim tells cooperating agents apart. It does not stop one that ignores it.</li>
-      <li><strong>The real world is the next test.</strong> All of this produced a robot that searches well in simulation. Since late
-        November the real Rover has been running autonomous surveys and missions in a real home, and its results are still being gathered.</li>
+      <li>The rules work on trust. A claim keeps cooperating agents apart. An agent that ignores it can still go ahead.</li>
+      <li>The real world is the next test. All of this produced a robot that searches well in simulation. Since late
+        November the real Rover has run autonomous surveys and missions in a real home, and I am still gathering its results.</li>
     </ul>
 
     <h2>What you can copy</h2>
     <ol>
-      <li><strong>Put the shared memory in files, not in the conversation.</strong> A plan that agents read and update is what lets them work
-        apart. Keep the file everyone reads short.</li>
-      <li><strong>Make “who is doing what” impossible to get wrong.</strong> One claim per task, recorded where every agent can see it, and
+      <li>Keep the shared memory in files. A plan that agents read and update lets them work apart. Keep the file everyone
+        reads short.</li>
+      <li>Make “who is doing what” impossible to get wrong. One claim per task, recorded where every agent can see it, and
         an agent that stops when its claim is refused.</li>
-      <li><strong>Turn each collision into a rule a tool enforces.</strong> Agents follow a check that fails better than a sentence asking
+      <li>Turn each collision into a rule a tool enforces. Agents follow a check that fails better than a sentence asking
         them to be careful.</li>
-      <li><strong>Review with two different methods.</strong> They miss different things.</li>
-      <li><strong>Write the pass mark down first.</strong> Then let failures stay failures.</li>
+      <li>Review with two different methods. They miss different things.</li>
+      <li>Write the pass mark down first. Then let failures stay failures.</li>
     </ol>
 
-    <p class="more">Want the mechanics, with the tools, the incidents and their dates?
+    <p class="more">The mechanics, with the tools, the incidents and their dates, are in
       <a href={url('/notebook/built-by-parallel-claude-code-sessions/')}>The rules that keep parallel sessions apart →</a><br />
-      Everything is in the open: <a href={REPO}>the repository on GitHub</a>.</p>
+      Everything is in the open, in <a href={REPO}>the repository on GitHub</a>.</p>
   </article>
 </Base>
 
