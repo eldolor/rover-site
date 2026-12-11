@@ -12,27 +12,27 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 2, title: 'A brain small enough to carry',
     intro: 'The robot has to see for itself. Which computer can ride on it, and which AI models are good enough, fast enough, on that computer?',
-    entries: ['edge-perception-bench', 'hailo-10h-pricing-notes', 'pi5-vs-jetson', 'qwen-vs-gemma-on-the-jetson', 'perception-on-the-car', 'which-vision-model'],
+    entries: ['edge-perception-bench', 'hailo-10h-pricing-notes', 'pi5-vs-jetson', 'qwen-vs-gemma-on-the-jetson', 'perception-on-the-car', 'ask-the-cloud-sometimes', 'small-model-yes-no', 'which-vision-model', 'the-word-grey', 'same-price-two-bills'],
   },
   {
     n: 3, title: 'Wiring it together',
     intro: 'A phone, a brain, a robot body and a robotics framework have to talk to each other without any one of them being able to make the robot unsafe.',
-    entries: ['one-brain-three-links', 'the-twin-drives-the-nav-stack', 'ros2-for-rover', 'rover-steering-comparison'],
+    entries: ['one-brain-three-links', 'two-processes-three-failsafes', 'never-trust-obstacle-ahead', 'the-twin-drives-the-nav-stack', 'ros2-for-rover', 'rover-steering-comparison'],
   },
   {
     n: 4, title: 'Learning to search',
     intro: 'Seeing the object is half the job. The other half is deciding where to look next in a house the robot has never seen.',
-    entries: ['ten-facts-in-one-score-out', 'a-thousand-houses', 'room-prior-models', 'learning-when-to-ask'],
+    entries: ['ten-facts-in-one-score-out', 'a-thousand-houses', 'room-prior-models', 'learning-when-to-ask', 'wrong-bag'],
   },
   {
     n: 5, title: 'Getting ready for the real world',
     intro: 'Choosing the body that will carry it all, listing what a real home will throw at it, and making the simulator honest about those things.',
-    entries: ['jetson-rover-kits-compared', 'ugv-rover-vs-turtlebot3', 'ugv-rover-vs-roboclaw', 'fifty-household-hurdles', 'bake-off-bars-realism-check', 'mujoco-for-the-rover', 'two-simulators-two-jobs'],
+    entries: ['jetson-rover-kits-compared', 'ugv-rover-vs-turtlebot3', 'ugv-rover-vs-roboclaw', 'fifty-household-hurdles', 'bake-off-bars-realism-check', 'mujoco-for-the-rover', 'two-simulators-two-jobs', 'judge-safety-on-ground-truth'],
   },
   {
     n: 6, title: 'How it was built',
     intro: 'One person and a team of AI coding agents working side by side. The short version is its own page; this is the detail.',
-    entries: ['built-by-parallel-claude-code-sessions'],
+    entries: ['built-by-parallel-claude-code-sessions', 'the-bar-before-the-test', 'collisions-made-the-rules', 'two-reviewers-more-bugs'],
   },
 ];
 
