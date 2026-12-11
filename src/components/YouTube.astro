@@ -1,0 +1,47 @@
+---
+// A YouTube video that costs nothing until it is played: a link to the video
+// showing a local poster, swapped for the player on a click. Without
+// JavaScript the link opens the video on YouTube. Nothing loads from YouTube
+// before the click, so a video near the top of a page does not slow it.
+import { url } from '../lib';
+
+interface Props {
+  id: string;      // the YouTube video id
+  title: string;   // the video's title on YouTube; the player's title and the button's label
+  poster: string;  // a 16:9 image under public/, e.g. 'media/real-run-poster.jpg'
+}
+const { id, title, poster } = Astro.props;
+---
+<a class="yt-facade" href={`https://youtu.be/${id}`} data-yt={id} data-title={title} aria-label={`Play video: ${title}`}>
+  <img src={url(poster)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+  <span class="yt-play" aria-hidden="true"></span>
+</a>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a.yt-facade') as HTMLAnchorElement | null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+    f.title = a.dataset.title || 'YouTube video';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    f.className = 'yt-frame';
+    a.replaceWith(f);
+    f.focus();
+  });
+</script>
+
+<style>
+  .yt-facade { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface); }
+  .yt-facade img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%);
+    border-radius: 14px; background: rgba(0, 0, 0, 0.72); transition: background 0.15s; }
+  .yt-play::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid;
+    border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
+  .yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { background: #e00; }
+  :global(.yt-frame) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+</style>

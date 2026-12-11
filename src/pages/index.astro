@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Results from '../components/Results.tsx';
+import YouTube from '../components/YouTube.astro';
 import { url, REPO } from '../lib';
 import { CHAPTERS } from '../chapters';
 
@@ -39,11 +40,9 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
       <p class="eyebrow">Open source · Physical AI</p>
       <h1>Tell it what to find.<br />It searches your home for it.</h1>
       <figure class="hero-robot">
-        <!-- Phones only: no source matches a wider screen, so desktops download nothing. -->
-        <video poster={url('media/rover-reel-640.jpg')} width="640" height="360" autoplay muted loop playsinline controls preload="none"
-          aria-label="The Rover, a black six-wheeled robot with a lidar and a pan-tilt camera, driving outdoors">
-          <source src={url('media/rover-reel-640.mp4')} type="video/mp4" media="(max-width: 760px)" />
-        </video>
+        <YouTube id="YV2kXwWJZT4" title="Rover: find the blue running shoes (autonomous, real-time)" poster="media/blue-shoes-poster.jpg" />
+        <figcaption class="dim small">The real Rover on a mission: find the blue running shoes. It drives itself past the obstacles and
+          approaches the shoes. Original footage, in real time.</figcaption>
       </figure>
       <p class="lede">You have lost your keys, a backpack, a remote. Rover is a small open-source robot you can ask to find it. Say
         <em>“find my red backpack”</em> and it drives off, maps the house as it goes, recognises the backpack when it sees it, and stops in front of it.</p>
@@ -69,12 +68,9 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
   </section>
 
   <section class="wrap band meet">
-    <figure class="art desktop-only">
-      <video poster={url('media/rover-reel.jpg')} width="1280" height="720" autoplay muted loop playsinline controls preload="metadata"
-        aria-label="The Rover, a black six-wheeled robot with a lidar and a pan-tilt camera, in a field, a forest and a factory">
-        <!-- Desktop only: on phones the same robot plays under the headline, and this copy downloads nothing. -->
-        <source src={url('media/rover-reel.mp4')} type="video/mp4" media="(min-width: 761px)" />
-      </video>
+    <figure class="art">
+      <YouTube id="8ObxvHJPgYs" title="Rover: an open-source robot driving itself in a real home (autonomous, real-time)" poster="media/real-run-poster.jpg" />
+      <figcaption>The real Rover driving itself in a real home: an autonomous run, original footage, in real time.</figcaption>
     </figure>
     <div>
       <h2>Meet the robot</h2>
@@ -170,26 +166,6 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
     <p class="prose">The real Rover now drives itself in a real home. Next is a real search that ends with it finding the thing, measured
       the same way as everything else here. Until those numbers are in, the search results on this site come from the simulator. Follow
       along, or run it yourself today.</p>
-    <figure class="real-run">
-      <div class="yt">
-        <iframe src="https://www.youtube-nocookie.com/embed/8ObxvHJPgYs" loading="lazy"
-          title="Rover: an open-source robot driving itself in a real home (autonomous, real-time)"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <figcaption class="dim small">The real Rover driving itself in a real home: an autonomous run, original footage, in real time.
-        <a href="https://youtu.be/8ObxvHJPgYs">Watch on YouTube →</a></figcaption>
-    </figure>
-    <figure class="real-run">
-      <div class="yt">
-        <iframe src="https://www.youtube-nocookie.com/embed/YV2kXwWJZT4" loading="lazy"
-          title="Rover: find the blue running shoes (autonomous, real-time)"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <figcaption class="dim small">Mission: find the blue running shoes. The real Rover drives itself past the obstacles and approaches the
-        shoes. Original footage, in real time, 30 seconds. <a href="https://youtu.be/YV2kXwWJZT4">Watch on YouTube →</a></figcaption>
-    </figure>
     <figure class="sim-clip">
       <video src={url('media/mujoco-board.mp4')} poster={url('media/mujoco-board.jpg')} width="960" height="540" controls muted playsinline preload="none"
         aria-label="The Rover's simulated model drives over a balance board in MuJoCo, a scripted test drive"></video>
@@ -216,10 +192,6 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
   .art video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
   .art figcaption { color: var(--text-dim); font-size: 0.85rem; margin-top: 6px; }
 
-  .real-run { margin: 20px 0 8px; max-width: 760px; }
-  .real-run .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
-  .real-run iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .real-run figcaption { margin-top: 8px; }
   .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 14px; }
   .chips a { text-decoration: none; }
   .chips a:hover { color: var(--text); border-color: var(--border-strong); }
@@ -237,10 +209,9 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
   .phone { margin: 0; text-align: center; }
   .phone video { display: block; margin: 0 auto 8px; height: auto; background: var(--surface); width: min(300px, 100%); border-radius: 28px; border: 1px solid var(--border-strong); box-shadow: var(--shadow-1); }
   @media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } .phone video { width: min(240px, 70%); } }
-  /* The robot under the headline, on phones only (the desktop hero shows the app beside the copy). */
-  .hero-robot { display: none; margin: 0 0 20px; }
-  .hero-robot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); }
-  @media (max-width: 760px) { .hero-robot { display: block; } .desktop-only { display: none; } }
+  /* The real Rover under the headline; the simulator recording sits beside the copy (below it on phones). */
+  .hero-robot { margin: 4px 0 20px; }
+  .hero-robot figcaption { margin-top: 8px; }
   .band { margin-top: 72px; }
   .band > h2 { margin-top: 0; }
   .three { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
