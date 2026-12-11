@@ -54,21 +54,7 @@ never change `date`, `tags` or `sourceArtifact`.
 
 ## Voice
 
-* Plain English. Short sentences. Explain every term the first time, in a
-  clause: "lidar (a spinning laser that measures distance)". Then use it.
-* No internal plan numbers (3.80.S), file paths, command lines, or jargon
-  in the story part. They stay in the technical notes.
-* Concrete before abstract: an example, then the rule.
-* Honest: say "in the simulator" for simulator results and "on the Jetson"
-  for board measurements. Since 2026-11-26 the real Rover has run autonomous surveys and missions in a
-  real home; say so, and never claim a result for it that is not recorded (no find on it has ended
-  `found` as of 2026-12-07).
-  Keep failures as failures.
-* No hype words (revolutionary, game-changing, cutting-edge), no emoji, no
-  exclamation marks.
-* "We" for the project. The human is "the owner" only where it matters.
-* Never invent a number, quote, result or event. If the original does not
-  say it, the story does not either.
+Follow "Write as me" in `CLAUDE.md`.
 
 ## Privacy (unchanged from CLAUDE.md)
 
