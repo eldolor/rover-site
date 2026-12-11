@@ -6,17 +6,17 @@ export interface Chapter { n: number; title: string; intro: string; entries: str
 export const CHAPTERS: Chapter[] = [
   {
     n: 1, title: 'Where it started',
-    intro: 'A small car with a camera, a question about whether it could find a backpack, and the first answers.',
+    intro: 'I started with a small car, a camera and one question. Could it find a backpack? These are the first answers.',
     entries: ['teaching-a-car-to-look', 'early-features', 'microduck-borrowings'],
   },
   {
     n: 2, title: 'A brain small enough to carry',
-    intro: 'The robot has to see for itself. Which computer can ride on it, and which AI models are good enough, fast enough, on that computer?',
+    intro: 'The robot has to see for itself. I had to find a computer it could carry, and AI models good enough and fast enough on that computer.',
     entries: ['edge-perception-bench', 'hailo-10h-pricing-notes', 'pi5-vs-jetson', 'qwen-vs-gemma-on-the-jetson', 'perception-on-the-car', 'ask-the-cloud-sometimes', 'small-model-yes-no', 'which-vision-model', 'the-word-grey', 'same-price-two-bills'],
   },
   {
     n: 3, title: 'Wiring it together',
-    intro: 'A phone, a brain, a robot body and a robotics framework have to talk to each other without any one of them being able to make the robot unsafe.',
+    intro: 'A phone, a brain, a robot body and a robotics framework have to talk to each other. None of them may be able to make the robot unsafe.',
     entries: ['one-brain-three-links', 'two-processes-three-failsafes', 'never-trust-obstacle-ahead', 'the-twin-drives-the-nav-stack', 'ros2-for-rover', 'rover-steering-comparison'],
   },
   {
@@ -26,12 +26,12 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     n: 5, title: 'Getting ready for the real world',
-    intro: 'Choosing the body that will carry it all, listing what a real home will throw at it, and making the simulator honest about those things.',
+    intro: 'I chose the body that carries it all and listed what a real home will throw at it. Then I made the simulator honest about those things.',
     entries: ['jetson-rover-kits-compared', 'ugv-rover-vs-turtlebot3', 'ugv-rover-vs-roboclaw', 'fifty-household-hurdles', 'bake-off-bars-realism-check', 'mujoco-for-the-rover', 'two-simulators-two-jobs', 'judge-safety-on-ground-truth'],
   },
   {
     n: 6, title: 'How it was built',
-    intro: 'One person and a team of AI coding agents working side by side. The short version is its own page; this is the detail.',
+    intro: 'I built Rover with a team of AI coding agents working side by side. The short version has its own page. This is the detail.',
     entries: ['built-by-parallel-claude-code-sessions', 'the-bar-before-the-test', 'collisions-made-the-rules', 'two-reviewers-more-bugs'],
   },
 ];
