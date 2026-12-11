@@ -45,17 +45,17 @@ Safety sits outside ROS. The robot server reads the lidar directly and checks ev
 
 The robot server, the mission brain, the language model and the ROS container share the board. Each runs as its own program, so a stuck brain cannot block the watchdog, a timer that stops the motors when no command arrives in time.
 
-A loop drives the wheels 20 times a second. On the Jetson in October, with nav2, SLAM and perception running and before the language model was added, 0 of 14,289 loop cycles ran late. On the real Rover, 1 of 12,632 did.
+A loop drives the wheels 20 times a second. In long bench runs with everything loaded on the Jetson, the language model included, 9 of 12 had between 1 and 7 late cycles. The longest was 150 ms late. In the runs that counted only while the wheels moved, none were late (0 of 125,762 in one). On the real Rover, over one session of supervised surveys, 1 of 12,632 was late.
 
-I keep at least 0.5 GB of memory free. If memory runs out anyway, the language model is the first thing the system stops. The robot then asks the cloud for the verdict instead.
+I budgeted 0.5 GB of free memory. On the bench it has dipped to 358 MB with nothing stopped. If memory runs out, the language model is the first thing the system stops. The robot then asks the cloud for the verdict instead.
 
 ## On the bench it runs warm but under its limit
 
-All the heat numbers so far come from the Jetson on my bench, on its own power supply, off the Rover. In these tests the board runs at 15 W with the whole stack loaded: the robot server, the brain running search missions in the simulator, the ROS container, the vision models and the language model. The temperature is logged once a second.
+These heat numbers come from the Jetson on my bench, on its own power supply, off the Rover. In these tests the board runs at 15 W with the whole stack loaded: the robot server, the brain running search missions in the simulator, the ROS container, the vision models and the language model. The temperature is logged once a second.
 
 The hottest reading was 68.8 °C, on 4 December, in a run that sent the language model the camera's full 1280x720 picture. The longest run, nearly three hours of simulated missions on 1 December, peaked at 65.1 °C. The board's own limit is 70 °C, so the hottest run had a little over one degree to spare. With everything running, nine frames in ten took 148 ms or less, against 110 ms on an idle board.
 
-I did not record the room temperature, and I did not score these runs on whether the processor kept its full speed as it warmed. The next test is an hour of back-to-back missions on the Rover itself, with the processor speed watched. I also plan a 15 W stress test with the motors running on a stand.
+I did not record the room temperature, and I did not score these runs on whether the processor kept its full speed as it warmed. On the Rover itself I have one reading, taken by hand during a real run on 9 December: 52.6 °C, with no throttling. That was a single reading, not a test. The next test is an hour of back-to-back missions on the Rover, with the processor speed watched. I also plan a 15 W stress test with the motors running on a stand.
 
 ## A second sighting in a new room adds a new place, and an empty look demotes the old one
 
