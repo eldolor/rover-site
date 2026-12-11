@@ -11,7 +11,9 @@ Rover is an open-source indoor robot and a personal project. You name an object 
 
 The body is a Waveshare UGV Rover, a small skid-steer chassis (it turns by driving its left and right wheels at different speeds). It carries a lidar (a spinning laser that measures the distance to everything around it), an OAK-D Lite depth camera and a pan-tilt camera. The brain is one NVIDIA Jetson Orin Nano Super with 8 GB of memory, in its 15 W power mode. Perception, the map and the safety checks all run on that one board.
 
-Here is [a video of it driving itself through our home](https://youtu.be/8ObxvHJPgYs). Nobody is steering it.
+Here it is driving itself through our home. Nobody is steering it.
+
+https://youtu.be/8ObxvHJPgYs
 
 The numbers below come from the Jetson, from the simulator (a software copy of a house that the robot drives in) or from the real Rover. Each one says which.
 
