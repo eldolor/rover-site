@@ -22,7 +22,7 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 4, title: 'Learning to search',
     intro: 'Seeing the object is half the job. The other half is deciding where to look next in a house the robot has never seen.',
-    entries: ['ten-facts-in-one-score-out', 'a-thousand-houses', 'room-prior-models', 'learning-when-to-ask', 'wrong-bag'],
+    entries: ['ten-facts-in-one-score-out', 'a-thousand-houses', 'room-prior-models', 'learning-when-to-ask', 'wrong-bag', 'remembering-where-things-were'],
   },
   {
     n: 5, title: 'Getting ready for the real world',
