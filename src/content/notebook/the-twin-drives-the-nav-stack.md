@@ -6,15 +6,15 @@ tags: [ros2, simulator, build-plan]
 sourceArtifact: "84171205-caed-458f-a509-aa1b0a72ac67"
 ---
 
-The day before, we had fenced ROS 2 into one box and found that the fence cut through the loop that drives the wheels. ROS 2 is the robotics industry's standard toolkit; its free parts for drawing maps and planning routes were the reason to use it at all. So on 25 September 2026 the question became: can we adopt those parts properly, without giving up the twin?
+The day before, we had fenced ROS 2 into one box and found that the fence cut through the loop that drives the wheels. ROS 2 is the robotics industry's standard toolkit. Its free parts for drawing maps and planning routes were the reason to use it at all. So on 25 September 2026 the question became simple. Could we adopt those parts properly and keep the twin?
 
-The twin is the page on a phone that shows the simulated robot: its map, its camera view, and a D-pad to drive it by hand. Everything in this project is built and proven in the simulator first, so anything that only worked on real hardware would have to wait for parts that had not been ordered.
+The twin is the page on a phone that shows the simulated robot. It has the map, the camera view and a D-pad to drive by hand. Everything in this project is built and proven in the simulator first. Anything that only worked on real hardware would have to wait for parts I had yet to order.
 
-The answer was yes. ROS 2 already has a standard socket where a robot's motors plug in. Plug the simulator into that socket today, plug the real motor board in on hardware day, and nothing above the socket ever changes.
+The answer was yes. ROS 2 already has a standard socket where a robot's motors plug in. Plug the simulator into that socket today and the real motor board in on hardware day. Everything above the socket stays the same.
 
 ## ROS 2 already has a socket for the body
 
-ROS 2's motor framework, ros2_control, talks to a robot's body through a small plug-in with two jobs: read the state (how far each wheel has turned) and write the commands (how fast each wheel should spin). Nothing about that socket requires the hardware to be real. It was the same idea as the contract our own code already used to talk to the robot's body, under another name.
+ROS 2's motor framework, ros2_control, talks to a robot's body through a small plug-in with two jobs. It reads the state (how far each wheel has turned) and writes the commands (how fast each wheel should spin). The socket works the same whether the hardware is real or simulated. It was the same idea as the contract our own code already used to talk to the robot's body, under another name.
 
 So the plan was to write two plug-ins. One talks to the simulator over the network. The other talks to the real motor board down a serial cable. Everything above them, the map, the route planner, the collision check, the ranking of who is allowed to drive, is written once.
 
@@ -33,11 +33,11 @@ So the plan was to write two plug-ins. One talks to the simulator over the netwo
    (today)      (hardware day)
 ```
 
-We decided against Gazebo, the usual robot simulator for ROS. The simulator we already had would become the robot ROS 2 drives. A second simulator would be a second thing to disagree with the first.
+I decided against Gazebo, the usual robot simulator for ROS. The simulator we already had would become the robot ROS 2 drives. A second simulator would be a second thing to disagree with the first.
 
-## The simulator knows the answer; a real house does not
+## The simulator knows the answer, and a real house keeps it hidden
 
-This was the part that made the plan better, not just equal. On real hardware you can watch the robot draw a map and judge whether it looks like your house. You cannot measure how wrong it is, because nothing in the room knows where the robot really is.
+This part made the plan better than the alternative. On real hardware you can watch the robot draw a map and judge whether it looks like your house. You cannot measure how wrong it is, because nothing in the room knows where the robot really is.
 
 The simulator does. So the twin can draw the robot's estimated position next to its true position, plot the error, and show it collapsing at the moment the mapper recognises a place it has seen before and corrects itself. Add a deliberate error to the simulated wheel counts, and the mapper has real drift to fix. Every setting in the route planner can then be tuned against a number instead of an impression.
 
@@ -45,48 +45,48 @@ The simulator does. So the twin can draw the robot's estimated position next to 
 |---|---|---|
 | Is the map right? | Looks about right | Error in metres, every frame |
 | Did the loop close? | The map stopped looking doubled | The position jumped and the error fell |
-| Does the lidar survive glass? | Only here | No: the simulated laser is perfect |
+| Does the lidar survive glass? | Only here | Unanswerable: the simulated laser is perfect |
 
-The last row is there on purpose. The simulator gives exact answers to logic questions and none to physics questions.
+The last row is there on purpose. The simulator gives exact answers to logic questions. Physics questions wait for the hardware.
 
 ## Ten phases, and the first eight need no purchase
 
 The plan was a ladder, and every rung had to ship something a person could see working on the phone.
 
-**First, make the simulator move like a real robot.** It was a grid where the robot turned only in steps of 90 degrees, and nav2, ROS 2's route planner and driver, cannot drive that. The simulator needed a smooth position, and it had to take a speed for the left wheels and a speed for the right, the way the real board would. That one change was what everything else waited for.
+First, make the simulator move like a real robot. It was a grid where the robot turned only in steps of 90 degrees, and nav2, ROS 2's route planner and driver, cannot drive that. The simulator needed a smooth position, and it had to take a speed for the left wheels and a speed for the right, the way the real board would. That one change was what everything else waited for.
 
-**Then measure the old way of steering before replacing it.** The brain's own steering flickered left and right around a target. Measuring that first gave a baseline, so the later comparison with nav2 would be a number.
+Then measure the old way of steering before replacing it. The brain's own steering flickered left and right around a target. Measuring that first gave a baseline, so the later comparison with nav2 would be a number.
 
-**Then give ROS 2 something to read.** Three new routes on the robot server: the wheels, the simulated laser's 360 readings, and the true position, sim-only and named so. On real hardware the true position must come back as "unavailable", never a plausible guess.
+Then give ROS 2 something to read. The robot server gets three new routes. They carry the wheels, the simulated laser's 360 readings, and the true position, sim-only and named so. On real hardware the true position must come back as "unavailable", never a plausible guess.
 
-**Then the ROS 2 pieces, one at a time, all inside one container on a laptop:**
+Then add the ROS 2 pieces one at a time, all inside one container on a laptop.
 
-- a description of the robot's body: where the wheels, laser and camera sit, with the camera on a joint that pans;
-- the simulator plug-in, plus twist_mux, a standard part that ranks drivers, set to our existing order: stop beats a person on the D-pad, which beats the brain;
+- a description of the robot's body, with where the wheels, laser and camera sit and the camera on a joint that pans;
+- the simulator plug-in, plus twist_mux, a standard part that ranks drivers, set to our existing order (stop beats a person on the D-pad, who beats the brain);
 - slam_toolbox, which draws the map and corrects drift, graded live against the true position;
-- nav2 and collision_monitor, which slows any command that would hit something. Our own safety code was not deleted; it kept guarding a person's driving and the vision-led moves.
+- nav2 and collision_monitor, which slows any command that would hit something. Our own safety code stayed. It kept guarding a person's driving and the vision-led moves.
 
-**Last before buying anything, a fake motor board.** A program that pretends to be the board on a virtual serial port, speaking its real message format. That lets the real plug-in be written and tested before the board exists, and it lets us check a belief nobody had verified: that if the computer goes silent, the board's own heartbeat stops the motors.
+Last before buying anything, build a fake motor board. It is a program that pretends to be the board on a virtual serial port, speaking its real message format. That lets us write and test the real plug-in before the board exists. It also lets us check a belief nobody had verified, that the board's own heartbeat stops the motors when the computer goes silent.
 
-Only the last two phases needed hardware: order and assemble the robot, then swap the simulator plug-in for the real one and test the laser in real rooms. The plan's point was that on hardware day you test physics (laser returns, wheel slip, the computer's load, the serial cable), because the logic, the parameters and the behaviour were all settled at a desk.
+Only the last two phases needed hardware. Order and assemble the robot, then swap the simulator plug-in for the real one and test the laser in real rooms. On hardware day you test physics (laser returns, wheel slip, the computer's load, the serial cable). The logic, the parameters and the behaviour were all settled at a desk.
 
-## What the twin still cannot tell you
+## What only the hardware can tell you
 
-The plan listed five things no simulator here could answer, all physical:
+The plan listed five physical questions no simulator here could answer.
 
 - how the laser behaves on glass, mirrors and dark matte surfaces;
 - vibration from the mounting;
 - how busy the robot's own computer gets compared with a laptop;
 - how much the real wheels slip;
-- the electrical reality of the serial cable, as opposed to its message format.
+- the electrical behaviour of the serial cable, beyond its message format.
 
-Each one was a hardware-day item, not a gap in the plan.
+Each one went on the hardware-day list.
 
-One practical bonus came with it. The usual way to see inside a ROS 2 robot is a desktop viewer called RViz, which is awkward to run from a container on a Mac. The plan did without it: the twin does that job, on a phone.
+One practical bonus came with it. The usual way to see inside a ROS 2 robot is a desktop viewer called RViz, which is awkward to run from a container on a Mac. The plan did without it. The twin does that job, on a phone.
 
 ## What it led to
 
-This plan became the route the project followed: the simulator plug-in, the driver ranking, the mapper and nav2 all came to run against the simulated house, with our own safety code still holding the last check outside the container. By November there was enough of it to need explaining from the ground up, for someone who has never heard of ROS 2. That explainer is the next entry, What is ROS 2, and why does this robot keep it in a box?
+This plan became the route the project followed. The simulator plug-in, the driver ranking, the mapper and nav2 all came to run against the simulated house. Our own safety code still holds the last check, outside the container. By November there was enough of it to need explaining from the ground up, for someone who has never heard of ROS 2. That explainer is the next entry, What is ROS 2, and why does this robot keep it in a box?
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
