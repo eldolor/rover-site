@@ -8,9 +8,9 @@ sourceArtifact: "7943dcf4-e684-414f-86d9-15a08f2b7767"
 
 Ask anyone who teaches robotics which small robot to start with, and many will say TurtleBot3. It is made by ROBOTIS and is the most widely used ROS 2 teaching robot. ROS 2 is the common software framework that most research robots use for mapping and navigation, and TurtleBot3 is the robot most often used to teach it.
 
-That makes it the strongest challenger to our choice of body, the Waveshare UGV Rover. It is a bit like choosing between the car every driving school uses and a van fitted out for the job you actually have. The school car is well understood and easy to get help with. However, it may not carry what you need. If a robot is going to search a home, it needs good wheel sensing to know where it has been, and good software support so that mapping works the first time. TurtleBot3 is strong on both.
+That makes it the strongest challenger to our choice of body, the Waveshare UGV Rover. It is a bit like choosing between the car every driving school uses and a van fitted out for the job you actually have. The school car is well understood and easy to get help with. However, it might lack room for what you carry. If a robot is going to search a home, it needs good wheel sensing to know where it has been, and good software support so that mapping works the first time. TurtleBot3 is strong on both.
 
-So we put the two side by side in December 2026, using makers' and sellers' pages read on 4 December. No figure here comes from a test on a robot. In short, TurtleBot3 has the best software support and the finest wheel sensing of any option we looked at, but it arrives with fewer of the sensors a search needs, it is several times slower, and it would need a bigger battery and extra parts to carry this project's computer and sensors.
+So in December 2026 I put the two side by side, using makers' and sellers' pages read on 4 December. Every figure here is from those pages, untested on a robot. TurtleBot3 has the best software support and the finest wheel sensing of any option I looked at. However, it arrives with fewer of the sensors a search needs. It is several times slower. It would also need a bigger battery and extra parts to carry this project's computer and sensors.
 
 ## TurtleBot3 wins on software and wheel sensing
 
@@ -20,21 +20,21 @@ Its software is official. ROBOTIS publishes and maintains the ROS 2 packages, an
 
 Its wheel sensing is finer. Each wheel is driven directly by a DYNAMIXEL servo, a motor with its own position sensor built in. That sensor divides one turn of the wheel into 4,096 steps. The Waveshare kit's encoders (sensors on the motor that tick as it turns) count 660 pulses per wheel turn, and only two of its four motors are read, one on each side. TurtleBot3 also drives with two wheels and one or two ball casters, true differential drive. That slips less than the Waveshare kit's skid steer, where four driven wheels have to scrape a little sideways every time it turns.
 
-Its motor board, the OpenCR, plugs in by USB and runs open-source firmware with a documented protocol. And both models, the small Burger and the larger Waffle Pi, were in stock when we looked on 4 December 2026.
+Its motor board, the OpenCR, plugs in by USB and runs open-source firmware with a documented protocol. Both models, the small Burger and the larger Waffle Pi, were in stock when I looked on 4 December 2026.
 
 ## It arrives without the eyes a search needs
 
 A robot that finds things has to see them. This is where TurtleBot3 falls behind.
 
-Neither TurtleBot3 model has a depth camera, a camera that also measures how far away each thing is. Neither has a pan-tilt, the two-motor mount that lets the Waveshare kit's camera look around without turning the whole robot. The Burger has no camera at all. The Waffle Pi has a Raspberry Pi camera on a fixed bracket.
+Both TurtleBot3 models lack a depth camera, a camera that also measures how far away each thing is. Both lack a pan-tilt, the two-motor mount that lets the Waveshare kit's camera look around without turning the whole robot. The Burger has no camera at all. The Waffle Pi has a Raspberry Pi camera on a fixed bracket.
 
 Both ship with a lidar (a spinning laser that measures distance all around), the LDS-02. By ROBOTIS's figures it reaches 8 metres and sweeps about 5 times a second, which is weaker than the D500 lidar in the Waveshare kit, and weaker than the RPLidar C1 the project already had. So the lidar it comes with would be taken off and the C1 mounted instead.
 
-We also looked for any sensor TurtleBot3 has that the Waveshare kit lacks. There was none. TurtleBot3 has an IMU, a motion sensor that feels turns and tilts, on its OpenCR board, though ROBOTIS's own pages disagree on whether it is six-axis or nine-axis. The Waveshare kit has a nine-axis IMU, plus a wide-angle camera, a small status screen, a light and a gamepad.
+I also looked for any sensor TurtleBot3 has that the Waveshare kit lacks. I found none. TurtleBot3 has an IMU, a motion sensor that feels turns and tilts, on its OpenCR board, though ROBOTIS's own pages disagree on whether it is six-axis or nine-axis. The Waveshare kit has a nine-axis IMU, plus a wide-angle camera, a small status screen, a light and a gamepad.
 
 ## It is slow, and its battery is sized for a smaller computer
 
-The numbers that matter most for a searching robot are below: top speed, how finely the wheels are measured, the sensors and the battery. They come from the makers' published specifications, read on 4 December 2026, not from our own tests.
+The table holds the numbers that matter most for a searching robot. They are top speed, how finely the wheels are measured, the sensors and the battery. They come from the makers' published specifications, read on 4 December 2026.
 
 | | Waveshare Rover | Burger | Waffle Pi |
 |---|---|---|---|
@@ -48,7 +48,7 @@ The numbers that matter most for a searching robot are below: top speed, how fin
 
 Speed first. On paper, TurtleBot3 tops out at about a fifth of the Waveshare kit's speed. That is fine for slowly mapping a room, but slow for anything else.
 
-Then power. The robot's brain, a Jetson Orin Nano Super, can draw 25 watts. TurtleBot3's battery holds 20 watt-hours, which by our own estimate would last well under an hour at that draw. Its battery type suits the Jetson, but the board's 12-volt output gives only one amp, so we would wire the computer to the battery ourselves and add a bigger pack. The Waveshare kit already feeds the Jetson from its battery through a built-in UPS, a power module that keeps it running while it charges.
+Then power. The robot's brain, a Jetson Orin Nano Super, can draw 25 watts. TurtleBot3's battery holds 20 watt-hours, which by our own estimate would last well under an hour at that draw. Its battery type suits the Jetson. However, the board's 12-volt output gives only one amp, so we would wire the computer to the battery ourselves and add a bigger pack. The Waveshare kit already feeds the Jetson from its battery through a built-in UPS, a power module that keeps it running while it charges.
 
 Then room. The Burger's deck is 138 by 178 millimetres, so the Jetson would take a whole layer, with the lidar and a camera stacked on top. The Waffle Pi has plenty of room, at about twice the Burger's price as listed on 4 December 2026. Both are built from stacked plastic plates. The Waveshare kit has an aluminium shell.
 
@@ -58,11 +58,11 @@ TurtleBot3 is sold with a Raspberry Pi 4 as its computer and the LDS-02 lidar. T
 
 To match the Waveshare kit, each TurtleBot3 would need servos for a pan or pan-tilt, a bigger battery for the Jetson, mounts and leads, and, for the full match, an OAK-D Lite depth camera. We worked out four such builds, from a Burger with one pan servo and no depth camera to a Waffle Pi with a pan-tilt and a depth camera. Every one still needed a servo adapter and a bracket on top, and the wiring from battery to computer would be ours to do.
 
-None of TurtleBot3's differences breaks one of the project's hard rules outright. Its wheel sensors are servo encoders rather than the usual kind, and they are better for odometry. It loses on what it carries and how fast it moves. Update, December 2026: the Rover is in hand, its bring-up checks have begun, and since 26 November 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find, and the figures above are still the makers', not measurements of our robot.
+TurtleBot3 passes every one of the project's hard rules. Its wheel sensors are servo encoders instead of the usual kind, and they are better for odometry. It loses on what it carries and how fast it moves. Update, December 2026: the Rover is in hand, its bring-up checks have begun, and since 26 November 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. The figures above are still the makers' figures.
 
 ## What it led to
 
-TurtleBot3 showed what we were giving up, which is the best ROS 2 support and finer wheel sensing. It did not show a reason to switch, because it loses on the sensors a search uses and on speed. That left the last alternative, with no kit at all, which is to build a matching body from parts. The next entry, [Could we build an equal body ourselves?](../ugv-rover-vs-roboclaw/), looks at what that would take.
+TurtleBot3 showed what we were giving up, which is the best ROS 2 support and finer wheel sensing. It gave me no reason to switch, because it loses on the sensors a search uses and on speed. That left the last alternative, with no kit at all. We could build a matching body from parts. The next entry, [Could we build an equal body ourselves?](../ugv-rover-vs-roboclaw/), looks at what that would take.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

@@ -6,13 +6,13 @@ tags: [vision-models, evaluation, simulator, cost]
 sourceArtifact: "5a2408ce-910d-47d8-a994-d07128ba1ecd"
 ---
 
-Ask a person to find a toothbrush and they start in the bathroom. The robot can be set up to do something similar. At the start of a search, it asks a cloud AI model one question. Which kinds of room usually hold this object, and how likely is each? The answer is a short list of chances, room by room, and the robot uses it to decide where to look first. We call that list a room prior: what the robot believes about the target's room before it has seen anything.
+Ask a person to find a toothbrush and they start in the bathroom. The robot can be set up to do something similar. At the start of a search, it asks a cloud AI model one question. Which kinds of room usually hold this object, and how likely is each? The answer is a short list of chances, room by room, and the robot uses it to decide where to look first. We call that list a room prior. It is what the robot believes about the target's room before it has seen anything.
 
 The robot pays for every metre it drives. A good guess sends it to the likeliest rooms first, and a poor one sends it the long way round. The question is asked about once per new target, so the choice of model is a small cost, but it has a real effect on every search that uses it.
 
-Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost. Fable 5.1 answers just as well on paper but steers the robot measurably worse. All search results here are from the simulator, not the real Rover.
+Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost. Fable 5.1 answers just as well on paper, and steers the robot measurably worse. All search results here are from the simulator.
 
-Update, December 2026: the room prior itself is switched off by default, because the tests of feeding it into whole searches in the simulator missed their bars. As of December 2026 nothing from it is in use. This comparison only says which model would answer if it were switched on.
+Update, December 2026. The room prior itself is switched off by default, because the tests of feeding it into whole searches in the simulator missed their bars. As of December 2026 the robot uses none of it. This comparison only says which model would answer if it were switched on.
 
 ## Two tests: answers on paper, then searches in simulated houses
 
@@ -20,11 +20,11 @@ The first test looked only at the answers. Each model was given 40 targets and a
 
 - Valid. A usable answer for at least 38 of the 40.
 - Right room. For 20 of the targets, the expected room was written in advance, and the model's likeliest room had to match it for at least 18.
-- Informative. For at least 30 of the 40, the answer had to point somewhere, favouring some rooms over others, rather than give no useful lead.
+- Informative. For at least 30 of the 40, the answer had to favour some rooms over others.
 
-The second test asked whether a model's guess makes the robot search better. Each model's room lists steered searches in 588 simulated houses the robot had never seen. Each search earned a score, called its reward, that is higher when the robot finds the target and lower the more it drives on the way. To replace Opus as the default, a model had to beat it on that reward, house by house, by a margin a statistical check could confirm. The whole 95% range of the difference had to sit above zero. All the models ran on the same version of the code, so nothing but the model changed between them.
+The second test asked whether a model's guess makes the robot search better. Each model's room lists steered searches in 588 simulated houses the robot had never seen. Each search earned a score, called its reward, that is higher when the robot finds the target and lower the more it drives on the way. To replace Opus as the default, a model had to beat it on that reward, house by house, by a margin a statistical check could confirm. The whole 95% range of the difference had to sit above zero. All the models ran on the same version of the code, so only the model changed between them.
 
-## Every model passed the first test, so it could not pick a winner
+## Every model passed the first test, so it picked no winner
 
 | Model | Valid (of 40) | Right room (of 20) | Informative (of 40) | Found (of 588) | Mean reward | Cost per call, Nov 2026 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -51,13 +51,13 @@ Against Opus directly, the two others came out differently. Fable 5.1 scored 0.0
 
 Sonnet 5 scored 0.019 lower than Opus, but its range runs from 0.054 lower to 0.016 higher, crossing zero. That is a tie. The check cannot tell the two apart.
 
-So answer quality on a list of targets did not separate the models. Only the searches did. The paper bars are a floor that every candidate must clear. They do not rank the candidates.
+So answer quality on a list of targets left the models level. Only the searches separated them. The paper bars are a floor that every candidate must clear. The ranking comes from the searches.
 
-## Cheaper is possible, but it is not the default yet
+## A cheaper model ties, and Opus stays the default
 
 Sonnet 5 ties Opus at about half the cost per call, $0.00096 against $0.0018 (prices as of November 2026). However, the saving is under a tenth of a cent a call, and the call is made about once per new target. Switching the default would need its own bars, written before a new run, and my decision. Until then, Opus 5.5 stays.
 
-Fable 5.1 costs about 2.5 times as much as Opus per call (as of November 2026) and steers worse, so it is out. Two newer models, Sonnet 5.5 and Fable 5.2, could not be tested. Each answered one trial call through Amazon Bedrock, the cloud service the robot uses, and refused the next. As of November 2026 they were not yet available to us there.
+Fable 5.1 costs about 2.5 times as much as Opus per call (as of November 2026) and steers worse, so it is out. Two newer models, Sonnet 5.5 and Fable 5.2, could not be tested. Each answered one trial call through Amazon Bedrock, the cloud service the robot uses, and refused the next. As of November 2026 they were still unavailable to us there.
 
 In November 2026 the whole comparison cost $0.36 against a cap of $2 set for this work, most of it Fable 5.1's calls.
 

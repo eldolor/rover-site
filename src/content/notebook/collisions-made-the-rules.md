@@ -6,11 +6,11 @@ tags: [claude-code, ai-agents, process]
 draft: false
 ---
 
-By October 2026 Rover's code was being written by Claude Code sessions, several at the same time. A session is one AI coding agent with its own copy of the code and its own task from a shared written plan. It knows nothing about the other sessions unless something tells it. I set the goals and kept the hardware. On 21 November I ran ten sessions in one day.
+By October 2026 Rover's code was being written by Claude Code sessions, several at the same time. A session is one AI coding agent with its own copy of the code and its own task from a shared written plan. It learns about the other sessions only when something tells it. I set the goals and kept the hardware. On 21 November I ran ten sessions in one day.
 
-Think of a shared house. Nobody means to get in anyone's way, but there is one bathroom and one washing machine. The rota on the fridge and the lock on the bathroom door are not there on the first day. Each one goes up after a particular bad morning.
+Think of a shared house. Nobody means to get in anyone's way. However, there is one bathroom and one washing machine. The rota on the fridge and the lock on the bathroom door go up later, each after a particular bad morning.
 
-Rover's rules came the same way. Almost every rule the sessions follow today answers one collision, with a date, and most of them are enforced by a tool or a test rather than by a session remembering them. Everything here comes from the project's own records, the rule book the sessions read and the plan entries for each fix. None of it is a robot result.
+Rover's rules came the same way. Almost every rule the sessions follow today answers one collision, with a date, and a tool or a test enforces most of them, so no session has to remember them. Everything here comes from the project's own records, the rule book the sessions read and the plan entries for each fix. None of it is a robot result.
 
 ## The first collisions were over files
 
@@ -24,17 +24,17 @@ The next few came quickly.
 
 The later collisions were over things git cannot see, like who was working on what.
 
-## Nobody could tell who was working on what
+## Who was working on what was a guess
 
 On 12 October I asked a session what it could pick up next. It had to guess who was busy from the times of recent commits. When the claim tool built in answer first ran, it found two sessions that had been editing in the last few minutes. Neither showed on the shared branch, and one was changing a file the tool's own work also changed. From then on a step had to be claimed before anyone worked on it.
 
-The first claims were files inside the repository's own .git folder, so only sessions on that one machine could see them. Sessions anywhere else, including cloud sessions, could not. On 1 November two sessions worked the same step. One held a claim only its own machine could see, and the other was working from an old copy of the plan. The same day, one session giving back its claims also dropped four other sessions' claims, because the tool knew a claim's owner only by the Claude program running it, and several sessions shared one.
+The first claims were files inside the repository's own .git folder, so only sessions on that one machine could see them. Sessions anywhere else, including cloud sessions, were blind to them. On 1 November two sessions worked the same step. One held a claim only its own machine could see, and the other was working from an old copy of the plan. The same day, one session giving back its claims also dropped four other sessions' claims, because the tool knew a claim's owner only by the Claude program running it, and several sessions shared one.
 
 That day I asked for every claim to go to the shared remote copy at once. A claim is now a branch there, pushed so that it can only be created, never overwritten. If two sessions race, the server takes exactly one. The other is refused, and it stops and reports.
 
 Two weeks later it broke in a new way. On 14 November every cloud session's container turned out to report the same machine name. Each cloud session read another's claim as one made on its own machine by a program that had ended. The board listed four claimed steps as free. The only thing that held was the server's create-only rule. Claims from the cloud now carry each session's own ID.
 
-A claim is advisory. It keeps honest sessions apart and proves nothing about who made it.
+A claim is advisory. It keeps honest sessions apart. It proves nothing about who made it.
 
 ## Some work needs the machine to itself
 
@@ -50,7 +50,7 @@ The Jetson, the small computer that rides on the robot, got its own lock earlier
 
 On 2 December the operating system ran out of memory and killed the Claude desktop app. Four test runs had started that day and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap, and both were full. The shared lock let any number of shared jobs run at once. I could not reach the desktop from my phone until the next day. Then I chose at most two test runs at a time, plus a free-memory check, and test runs are now the first thing killed when memory runs out.
 
-The fences can also be too wide. Before 29 November the busiest shared files sat inside so many open steps that sessions claimed steps they were not working on, just to be allowed to push. Now a file inside a step nobody holds only gets a warning.
+The fences can also be too wide. Before 29 November the busiest shared files sat inside so many open steps that sessions claimed steps they had no part in, just to be allowed to push. Now a file inside a step nobody holds only gets a warning.
 
 The rule book is now 13 numbered rules over 448 lines. Most clauses answer something that really happened. However, a new session has to read a lot of it before its first commit.
 
