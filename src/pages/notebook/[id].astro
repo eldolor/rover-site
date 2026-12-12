@@ -33,7 +33,7 @@ const card = existsSync(join(process.cwd(), 'public/og', `${post.id}.jpg`)) ? `o
         {chapter && <> · <a href={url(`/notebook/#chapter-${chapter.n}`)}>Chapter {chapter.n}: {chapter.title}</a></>}</p>
       <h1>{post.data.title}</h1>
       <p class="meta dim"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time> · {minutes} min read</p>
-      <aside class="tldr" aria-label="In short"><strong>In short:</strong> {post.data.description}</aside>
+      <aside class="tldr" aria-label="In short">In short: {post.data.description}</aside>
       {sections.length >= 3 && (
         <details class="toc">
           <summary>On this page: {sections.length} sections</summary>
@@ -44,7 +44,7 @@ const card = existsSync(join(process.cwd(), 'public/og', `${post.id}.jpg`)) ? `o
       <p class="asof">Written {fmtDate(post.data.date)}, and true as of then. Results come from the simulator unless they say they were
         measured on the Jetson, the robot's own computer.</p>
       <aside class="cta-end" aria-label="Rover is open source">
-        <p><strong>Rover is open source.</strong> The code, the simulator and every measurement in this story are on GitHub.</p>
+        <p>Rover is open source. The code, the simulator and every measurement in this story are on GitHub.</p>
         <p class="ctas"><a class="btn primary" href={REPO}>See the code on GitHub</a><a class="btn" href={url('/get-started/')}>Try it in five minutes</a></p>
       </aside>
       <nav class="pager" aria-label="Continue reading">
