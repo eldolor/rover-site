@@ -15,13 +15,13 @@ So every test on the robot has its bar, the pass mark, written down before it ru
 
 The definition of done has five parts.
 
-- **Write the measure and its bar down before measuring.** The measure is what you count, such as finds out of 100 or seconds per answer. The bar is the line it must cross.
-- **Measure through the real path.** Use the same chain of software the robot uses, from the brain that decides to the safety check that can refuse a move. No shortcut test that moves the robot by itself.
-- **Record the numbers and pin them in an automated test,** so a later change that makes things worse fails at once.
-- **Pair every stability measure (does it behave steadily?) with a progress measure (did it get closer to finding the thing?).**
-- **The AI coding sessions that build the project run the missions and read the logs.**
+- Write the measure and its bar down before measuring. The measure is what you count, such as finds out of 100 or seconds per answer. The bar is the line it must cross.
+- Measure through the real path. Use the same chain of software the robot uses, from the brain that decides to the safety check that can refuse a move. No shortcut test that moves the robot by itself.
+- Record the numbers and pin them in an automated test, so a later change that makes things worse fails at once.
+- Pair every stability measure (does it behave steadily?) with a progress measure (did it get closer to finding the thing?).
+- The AI coding sessions that build the project run the missions and read the logs.
 
-And a failed criterion (one of the written bars) is recorded as failed, not rewritten until it passes. If a bar must change, the change is written down before the run it affects.
+And a failed criterion (one of the written bars) is recorded as failed. Nobody rewrites it until it passes. If a bar must change, the change is written down before the run it affects.
 
 The spin is why measures come in pairs. A robot that never drives forward never undoes a turn either. In the simulator (its map drawn in 30 cm squares), an early shortcut probe tested a camera that spotted the target only one frame in three. It reported the robot closing 4.7 squares on its target. But the probe sized every turn from the target's true position, even turns made while the camera saw nothing, so it leaked the answer. Run through the real chain, the honest figure was about 0.8.
 
@@ -41,13 +41,13 @@ Each result below is set against the bar written before it ran.
 | Answer time with the service (Jetson) | 1.175 s | 1.169 s | met |
 | Teacher's precision (cloud GPU) | 95% | 94.92% | failed |
 
-We did not round 94.92 up. Once it is close enough, 94.8 is close enough the next time, and the bar drifts toward whatever came out. My view, recorded beside the result, was that "the narrow misses are a pass and not a fail." The verdict still stands as measured. That mattered, because the model also failed a bar that was not narrow. On one object, a laundry basket, it wrongly said yes 8 times on frames where the robot's own model said it 0 times. Of the two jobs it was tested for, I named it the same day a candidate for one, steering. That was a separate decision, and the test's result did not change.
+We did not round 94.92 up. Once it is close enough, 94.8 is close enough the next time, and the bar drifts toward whatever came out. My view, recorded beside the result, was that "the narrow misses are a pass and not a fail." The verdict still stands as measured. That mattered, because the model also failed a bar by a wide margin. On one object, a laundry basket, it wrongly said yes 8 times on frames where the robot's own model said it 0 times. Of the two jobs it was tested for, I named it the same day a candidate for one, steering. That was a separate decision, and the test's result did not change.
 
 A second candidate, built for self-driving cars, failed all three of its bars. The whole test cost about $8.15 on a rented cloud GPU, under a $12 stop also written down first.
 
 ## A failure decides what gets built next
 
-Good bars also say in advance what happens when they fail. In December we asked how fast the on-board model answers pictures the size of the real robot's camera; until then it had mostly been timed on the simulator's small pictures. The test ran on the Jetson. The simulator draws a sharp-edged 320-column picture and stretches it to full size, so the test measures size and not picture detail. Before any run we wrote down three bars, and the promise that if they failed, we would try sending the model a smaller copy of each frame, the size of the phone pictures its accuracy had been judged on.
+Good bars also say in advance what happens when they fail. In December we asked how fast the on-board model answers pictures the size of the real robot's camera. Until then it had mostly been timed on the simulator's small pictures. The test ran on the Jetson. The simulator draws a sharp-edged 320-column picture and stretches it to full size, so the test measures size alone. Before any run we wrote down three bars, and the promise that if they failed, we would try sending the model a smaller copy of each frame, the size of the phone pictures its accuracy had been judged on.
 
 One question is how long the model takes to answer one camera picture. Arrival to verdict is the time from reaching a candidate object to a yes-or-no. Both are p90 times. Memory is the lowest free memory seen. The smaller copy's 2.39 s comes from a disturbed run.
 
@@ -65,13 +65,13 @@ We expected each answer to get much faster. It barely moved. The arrival questio
 
 In November we built a way to ask a cloud model which room an object usually lives in, so the robot could look there first. In one live find in a simulated house, the cloud said kitchen. One bar said the robot's first goal (the first place it chose to look) should be in a kitchen. It went first to a spot in the dining room 4.24 metres away along the path, then found the refrigerator in the kitchen with no contact. That bar was recorded as failed.
 
-We chose to measure first, testing more weight on the cloud's guess, with six bars written before the sweep. The weight was picked on 100 practice houses, where a small score (the project's mix of finding the object, trips and driving distance) rose by 0.020. On 583 separate test houses it fell by 0.017. The first goal landed in the likeliest room 46% of the time against 44% before, short of the 10-point gain the bar asked for. Two bars failed, so nothing shipped. The gain on the practice houses did not carry over to houses the setting had never seen. It was tuned to them. One bar that passed did so by 0.0005, and the record says so.
+We chose to measure first, testing more weight on the cloud's guess, with six bars written before the sweep. The weight was picked on 100 practice houses, where a small score (the project's mix of finding the object, trips and driving distance) rose by 0.020. On 583 separate test houses it fell by 0.017. The first goal landed in the likeliest room 46% of the time against 44% before, short of the 10-point gain the bar asked for. Two bars failed, so nothing shipped. The gain on the practice houses vanished on houses the setting had never seen. It was tuned to them. One bar that passed did so by 0.0005, and the record says so.
 
 ## What this costs, and where it is awkward
 
-The method is not free. A bar that later looks wrong cannot be moved. It needs a new test with new bars, which costs time and sometimes money.
+The method has a cost. A bar that later looks wrong cannot be moved. It needs a new test with new bars, which costs time and sometimes money.
 
-It also files good work under "failed". The large teacher model made half as many mistakes as the robot's own model and is still recorded as a failure, because the bars asked for more than fewer mistakes. They asked for precision at 95% and no object doing worse. It cut the misses (frames where the target was in view but it said no, 12 against 53) but not the wrong yeses (28 against 26).
+It also files good work under "failed". The large teacher model made half as many mistakes as the robot's own model and is still recorded as a failure, because the bars asked for more than fewer mistakes. They asked for precision at 95% and no object doing worse. It cut the misses (frames where the target was in view but it said no, 12 against 53) while its wrong yeses came to 28 against 26.
 
 Some bars reuse houses earlier tests used; the records say so. The real robot has driven surveys in a real home, but none of its searches has yet ended in a confirmed find, and none of the results above is from it. Its own tests, with their own bars, are still to come. With AI coding sessions building the project, the rule matters more. Any worker, human or AI, can find a reading of the numbers in which the work looks finished. A bar written earlier takes that reading away.
 

@@ -10,23 +10,23 @@ A robot that searches a house for one object has to recognise that object in its
 
 It matters because the easy alternative, sending every camera frame to a large AI model in the cloud, is too slow to steer by and too costly to run all the time. And, as this test showed, the cloud model can be confidently wrong in a way that only a second, independent pair of eyes on board can catch.
 
-Of the eleven setups we tried, a model called OWLv2 was the best at spotting the target, by a wide margin. However, it would not run on the cheap accelerator chip the plan had been built around. That one result moved the project from a Raspberry Pi to an NVIDIA Jetson.
+Of the eleven setups we tried, a model called OWLv2 was the best at spotting the target, by a wide margin. However, it failed to run on the cheap accelerator chip the plan had been built around. That one result moved the project from a Raspberry Pi to an NVIDIA Jetson.
 
 None of this ran on a robot. Accuracy was scored on recorded photographs, and speeds came from a laptop or a rented cloud computer, as each part below says.
 
 ## The robot was driving past what it was looking for
 
-A camera on this robot has three jobs: don't hit things, steer toward the target, and find the target in the first place. The first two worked. The third did not.
+A camera on this robot has three jobs. It must avoid hitting things, steer toward the target, and find the target in the first place. The first two worked. The third failed.
 
 The detector we had at the time worked in two steps. A standard detector, trained on 80 everyday categories, drew boxes around likely objects. Then CLIP, a model that scores how well a picture matches a phrase such as "blue shoes", checked each box. Close up, it caught 86% of sightings. At a distance, 6%. On the one walk recorded as a genuine search, it found the target in 1 of the 23 frames where the target was in view.
 
 With the on-board search effectively silent, the robot fell back to asking the cloud on a timer. It could drive past its target indefinitely.
 
-We had three measured reasons for not simply asking the cloud about every frame:
+We had three measured reasons to ask the cloud only some of the time.
 
-* **Cost.** A five-minute walk is hundreds of frames. With calls only on triggers, a measured mission spent 4 paid calls over 18 steps.
-* **Speed.** A cloud round trip took about 3.5 seconds. At 0.3 metres a second, the robot covers a metre in that time, so the cloud can suggest a goal but cannot steer.
-* **Being right.** On one walk, a rack of storage bins convinced the cloud model it had found the target. Only 23% of its 44 claims there were correct. The on-board check rejected all 34 bin frames.
+* Cost. A five-minute walk is hundreds of frames. With calls only on triggers, a measured mission spent 4 paid calls over 18 steps.
+* Speed. A cloud round trip took about 3.5 seconds. At 0.3 metres a second, the robot covers a metre in that time, so the cloud can suggest a goal but cannot steer.
+* Being right. On one walk, a rack of storage bins convinced the cloud model it had found the target. Only 23% of its 44 claims there were correct. The on-board check rejected all 34 bin frames.
 
 That last point turned on-board vision from a way to save money into a requirement. The question became whether a small model could search for any named object, and what computer it would need.
 
@@ -38,9 +38,9 @@ An earlier set of 39 walks was deleted on purpose. The pictures showed the camer
 
 Three rules for scoring each came from a number we had believed and then had to take back:
 
-* **Ask the model to point, not to say yes.** One model gave 0.884 odds that a basket was in a frame, then refused to draw a box around it. A yes can be a guess from context. A box is a claim about where, and cannot be bluffed.
-* **Compare models at the same number of false alarms.** Recall is the share of real sightings a model catches. Any model can raise it by flagging more frames, so we compared recall at a fixed number of false positives (frames flagged where the target is not there).
-* **When a model keeps disagreeing with the labels, check the labels.** A model flagged five frames in a row that we had marked empty. When we opened them, the basket was plainly visible through a doorway. Fixing the labels moved the old detector's distant score down, from 6% to 4%.
+* Ask the model to point instead of saying yes. One model gave 0.884 odds that a basket was in a frame, then refused to draw a box around it. A yes can be a guess from context. A box is a claim about where, and cannot be bluffed.
+* Compare models at the same number of false alarms. Recall is the share of real sightings a model catches. Any model can raise it by flagging more frames, so we compared recall at a fixed number of false positives (frames flagged where the target is not there).
+* When a model keeps disagreeing with the labels, check the labels. A model flagged five frames in a row that we had marked empty. When we opened them, the basket was plainly visible through a doorway. Fixing the labels moved the old detector's distant score down, from 6% to 4%.
 
 ## One small model stood out, and a counting mistake hid by how much
 
@@ -58,19 +58,19 @@ Our first report scored only four of the eight labelled walks, and said OWLv2 ca
 | Grounding DINO | 50% | 55% | 226 ms |
 | YOLO-World | 47% | 53% | 16 ms |
 
-*Times measured on a rented cloud GPU, to compare the models with each other. They are not Jetson times.*
+*Times measured on a rented cloud GPU, to compare the models with each other. The Jetson ran none of them.*
 
 OWLv2 fell from 96% to 82%. Our old detector fell further, from 85% to 58%. So OWLv2's lead widened from 11 points to 24, at about a ninth of the time. Grounding DINO earned a different kind of credit. It was the best when no false alarm at all was allowed, which makes it a good second opinion.
 
-On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no box on any bin. Real sightings scored 0.73 to 0.76; the bins topped out at 0.035. The cloud model, on the same frames, found all 10 too, but with 23% precision.
+On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no box on any bin. Real sightings scored 0.73 to 0.76. The bins topped out at 0.035. The cloud model, on the same frames, found all 10 too, but with 23% precision.
 
-## The cheap chip could not run it
+## OWLv2 failed on the cheap chip
 
 The plan then was a Raspberry Pi 5 with a Hailo-8L, a small accelerator chip that runs vision models very fast once they have been compiled into its own format. The chip's maker said models like OWLv2, built on a design called a transformer, would not fit.
 
-We tested that rather than taking it on trust. Only the image half of OWLv2 had to run on the chip; the text half runs once per target on the main processor. We checked that the split gave the same answers as the whole model. Then we rented a computer to run Hailo's compiler. It took 3.1 hours and, in September 2026, cost $3.20.
+We tested that instead of taking it on trust. Only the image half of OWLv2 had to run on the chip. The text half runs once per target on the main processor. We checked that the split gave the same answers as the whole model. Then we rented a computer to run Hailo's compiler. It took 3.1 hours and, in September 2026, cost $3.20.
 
-The first three attempts all failed on one layer, the step that cuts the image into small patches. We rewrote that step by hand into an exact equivalent, and that error went away. Behind it was the real wall. There were 73 layer-normalisation steps and 38 softmax steps, every place where the transformer combines numbers across a whole row. The compiler could not place any of them on the chip. That is a limit of the chip's design rather than of size, so no smaller image or setting would help.
+The first three attempts all failed on one layer, the step that cuts the image into small patches. We rewrote that step by hand into an exact equivalent, and that error went away. Behind it was the real wall. There were 73 layer-normalisation steps and 38 softmax steps, every place where the transformer combines numbers across a whole row. The compiler could not place any of them on the chip. That is a limit of the chip's design, separate from size, so no smaller image or setting would help.
 
 | | Raspberry Pi 5 + Hailo-8L | Jetson (expected) |
 |---|---|---|
@@ -91,13 +91,13 @@ New ones arrived. OWLv2 took 2.1 seconds a frame on a laptop. At 0.3 metres a se
 
 A rented GPU run filled in more. Half precision cost no accuracy and ran 1.8 times faster. A projection for the Jetson, worked out from the rented-GPU measurements, moved from 51 ms to 124 ms a frame once we measured its parts instead of assuming them. For a large photo, resizing cost more than detecting (229 ms against 36 ms).
 
-The 124 ms assumed an 8-bit version of OWLv2. Measured on 12 September 2026, that version's recall at three false alarms fell from 82% to 7%. So the 124 ms was withdrawn, and the half-precision projection, 205 ms a frame, replaced it. All these Jetson figures were projections, not runs on a board.
+The 124 ms assumed an 8-bit version of OWLv2. Measured on 12 September 2026, that version's recall at three false alarms fell from 82% to 7%. So the 124 ms was withdrawn, and the half-precision projection, 205 ms a frame, replaced it. All these Jetson figures were projections. None ran on a board.
 
 Update, December 2026: the on-board check the project went on to use (a faster detector, YOLOE, plus CLIP) measured 61 ms a frame at the median and 110 ms at the 90th percentile on the Jetson, the robot's computer, at 15 watts, in October 2026.
 
 ## What it led to
 
-The recommendation was a Jetson Orin Nano, sized for a small search model rather than a large language model. It left open how two models share one GPU. One road was still worth a last look before the money was spent, a newer Hailo chip with its own memory. The next entry, "The road not taken: a Raspberry Pi with a Hailo chip", prices it. That road, and the whole Hailo path, was closed on 19 September 2026.
+The recommendation was a Jetson Orin Nano, sized for a small search model instead of a large language model. It left open how two models share one GPU. One road was still worth a last look before the money was spent, a newer Hailo chip with its own memory. The next entry, "The road not taken: a Raspberry Pi with a Hailo chip", prices it. That road, and the whole Hailo path, was closed on 19 September 2026.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

@@ -13,13 +13,13 @@ So we made a rule. Every change to safety is judged on ground truth, never on th
 
 ## A ruler that shares nothing with what it measures
 
-The measuring tool is a short program we call the footprint sweep. A footprint is the outline of the robot's body seen from above, here a rectangle the size of the real chassis. The sweep places that rectangle in the simulator's houses and works out, from the house plan alone, one number after every step: travel-to-contact, how far the body could still move straight ahead before it touches anything.
+The measuring tool is a short program we call the footprint sweep. A footprint is the outline of the robot's body seen from above, here a rectangle the size of the real chassis. The sweep places that rectangle in the simulator's houses and works out, from the house plan alone, one number after every step. We call it travel-to-contact, how far the body could still move straight ahead before it touches anything.
 
 The bar is 18 cm. That is the veto's 20 cm line, less the half centimetre the robot travels between two safety checks, less the 1.5 cm the simulator's sensor can over-read in the worst case.
 
 One sweep is thousands of short drives in three houses, forwards and backwards, from random starts with something close by.
 
-What matters most is what the sweep leaves out. The part that measures does not read the robot's sensors, use the safety code's geometry, or trust the simulator's own collision check. Only the loop being tested (ask the veto, then move) is borrowed. Its geometry is written from scratch, so a bug in any of those cannot hide inside the ruler.
+What matters most is what the sweep leaves out. The part that measures ignores the robot's sensors, the safety code's geometry and the simulator's own collision check. Only the loop being tested (ask the veto, then move) is borrowed. Its geometry is written from scratch, so a bug in any of those cannot hide inside the ruler.
 
 ## The sensor said 40 cm while the robot was inside the furniture
 
@@ -33,7 +33,7 @@ The ruler also caught the simulator itself. Its collision check was a single lin
 
 An earlier test drove the robot slowly into a wall and checked that it stopped at least 19.4 cm away. It had passed. Run again five times as part of the full test suite, it read 18.0 cm in three of the five, and did the same on the previous version of the code, so the fault was older than the work that found it. 18.0 is exactly one step of the simulator's distance measurement below 19.5 cm, the usual stopping distance.
 
-We first guessed a late control step. If a step ran late, the robot would travel further than was checked. Before fixing anything we measured it. We added a readout of each step's lateness and repeated the five suite runs. The wall stop read 18.0 cm in two of five runs with not a single late step, and the slowest step took 63 ms. The timing guess was wrong.
+We first guessed a late control step. If a step ran late, the robot would travel further than was checked. Before fixing anything we measured it. We added a readout of each step's lateness and repeated the five suite runs. The wall stop read 18.0 cm in two of five runs with zero late steps, and the slowest step took 63 ms. The timing guess was wrong.
 
 Three more clues followed:
 
@@ -47,7 +47,7 @@ With the camera turned right instead of left, the same drive went on until the s
 
 ## The fix, and what the ruler said afterwards
 
-Two changes went in. The veto gained a second check in series with the cone: the strip of floor the body will sweep through, a little wider than the chassis, tested against the lidar's scan. That check is fixed to the robot's body, not to the camera. And the cone now picks its readings by where the body faces, whatever the camera is doing; if there is no lidar scan and the camera faces away, a forward move is refused.
+Two changes went in. The veto gained a second check in series with the cone. It tests the strip of floor the body will sweep through, a little wider than the chassis, against the lidar's scan. That check is fixed to the robot's body instead of the camera. And the cone now picks its readings by where the body faces, whatever the camera is doing. If there is no lidar scan and the camera faces away, a forward move is refused.
 
 Every goal was confirmed failing on the old code before the fix was written. The fix was checked on a sweep four times larger, so the "before" and "after" totals differ. The numbers below are runs in the simulator that ended closer than the 18 cm bar, or touched something.
 
@@ -64,7 +64,7 @@ The fix also had to keep the robot moving. Of the runs with room to travel, 98.8
 
 The simulator's sensors were instant. Every reading described the world at one moment. A real lidar is not. It spins about ten times a second, so the points in one scan were measured at different instants, and the oldest can be about 150 ms old by the time the veto reads it.
 
-In October we built a fake lidar that sends data exactly as the real one does. It measures every point at its own instant as the simulated robot moves. Then the ruler judged the veto on those scans. We wrote down beforehand that a failure here would be recorded as the finding, not tuned away.
+In October we built a fake lidar that sends data exactly as the real one does. It measures every point at its own instant as the simulated robot moves. Then the ruler judged the veto on those scans. We wrote down beforehand that a failure here would be recorded as the finding and left untuned.
 
 Straight runs passed, with none of 432 under 18 cm and none touching. Turns on the spot did not. 105 of 120 came within 1 cm of furniture, the worst touching it. The same turns on scans measured all at once gave none, so the cause was timing. At about 57 degrees a second, the robot had turned 6 to 9 degrees since the scan was taken, and the turn check never allowed for it. The check now accounts for the turn the scan has missed. After the fix, 0 of 120 came that close.
 
@@ -72,10 +72,10 @@ On the Jetson, the same setup passed all 18 of its tests (two sets of tests). On
 
 ## The ruler is only as true as the simulated house
 
-The ruler knows every wall the simulator drew. It knows nothing the simulator leaves out, and a real home has no perfect map to check against. On the real Rover, how far it slides before stopping on a real floor is not yet measured.
+The ruler knows every wall the simulator drew. It knows nothing the simulator leaves out, and a real home has no perfect map to check against. On the real Rover, how far it slides before stopping on a real floor is still unmeasured.
 
-In December we added a physics simulator, one that models weight and grip, and ran the veto on the same ruler. The plain sweep passed: 0 of 5,760 runs under 18 cm, the closest at 18.78 cm. A harsher version, with readings estimated from the code at 250 to 350 ms old rather than measured, did not: 4 of 5,760 runs under 18 cm, the closest at 17.86 cm, none touching. It is recorded as not met. A follow-up found the bar still held at 150 ms of age, but by 0.01 cm, and put the limit between 150 and 200 ms.
+In December we added a physics simulator, one that models weight and grip, and ran the veto on the same ruler. The plain sweep passed: 0 of 5,760 runs under 18 cm, the closest at 18.78 cm. A harsher version, with readings estimated from the code at 250 to 350 ms old instead of measured, failed with 4 of 5,760 runs under 18 cm, the closest at 17.86 cm, none touching. It is recorded as not met. A follow-up found the bar still held at 150 ms of age, but by 0.01 cm, and put the limit between 150 and 200 ms.
 
 ## What it led to
 
-Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. Later safety work was judged the same way, including the fake lidar and the physics simulator. The work also handed on a question our simple simulator cannot answer: how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)
+Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. Later safety work was judged the same way, including the fake lidar and the physics simulator. The work also handed on a question beyond our simple simulator, how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)
