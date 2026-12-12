@@ -6,49 +6,49 @@ tags: [twin, ui, architecture, history]
 sourceArtifact: "bf48ce7a-24f0-4a35-8166-23fdee2cc77f"
 ---
 
-Before there was a robot, there was a phone app. We built it first to test things the simulator could not.
+Before there was a robot, there was a phone app. I built it first to test things the simulator could not.
 
-The plan was always to test everything before buying hardware. However, a simulator can only prove so much. Its camera draws flat, shaded walls rather than real rooms. So it cannot say whether an AI vision model (an AI that looks at a picture and answers a question about it in words) can read a real kitchen. And nobody wants to break a real robot on purpose to check that its failsafes work.
+The plan was always to test everything before buying hardware. However, a simulator can only prove so much. Its camera draws flat, shaded walls instead of real rooms. So it cannot say whether an AI vision model (an AI that looks at a picture and answers a question about it in words) can read a real kitchen. Nobody wants to break a real robot on purpose to check that its failsafes work, either.
 
-By mid-September 2026 the answer was a "digital twin". It was one web page on a phone that could drive a simulated robot. It could also turn the phone itself into the robot's eyes, with a person walking where the robot would have driven. It had four tabs and talked to three programs behind it: the robot server, the brain, and a vision service in the cloud.
+By mid-September 2026 the answer was a "digital twin". It was one web page on a phone that could drive a simulated robot. It could also turn the phone itself into the robot's eyes, with a person walking where the robot would have driven. It had four tabs and talked to three programs behind it. They were the robot server, the brain and a vision service in the cloud.
 
-## Three ways to test a robot that did not exist yet
+## Three ways to test a robot I did not have yet
 
 The twin's three main modes can look like three copies of the same thing. In fact each answers "does this work?" for a different part of the system.
 
-- **The Sim tab** tests the control logic: the search's memory, the safety layer, the failsafes. It runs against a free, predictable make-believe house drawn on a grid. It is also the only place where it is safe to break things on purpose.
-- **Guide me** has nothing to do with the robot at all. It turns the phone into a sensor and the person into the motor. It answers the one question the simulator cannot: can the vision model read a real room?
-- **Robot view** uses the same real photos, but asks "what would the robot do here?" instead of "where should the person go?" It was the cheapest go-or-no-go test for the navigation idea before spending money on a robot.
+- The Sim tab tests the control logic, such as the search's memory, the safety layer and the failsafes. It runs against a free, predictable make-believe house drawn on a grid. It is also the only place where it is safe to break things on purpose.
+- Guide me leaves the robot out entirely. It turns the phone into a sensor and the person into the motor. It answers the one question the simulator cannot. Can the vision model read a real room?
+- Robot view uses the same real photos, but asks "what would the robot do here?" instead of "where should the person go?" It was the cheapest go-or-no-go test for the navigation idea before spending money on a robot.
 
 The simulator tests the software that will run the robot. The two phone modes test the vision model that software depends on, on real pixels the simulator can never produce.
 
 ## Guide me: the phone looks, and you do the walking
 
-Type a target, say your keys, and point the phone at a room. On a 500 ms timer the app sends a photo to the cloud (in practice about one call every 1.7 seconds). It asks where the target is relative to you and how to get closer. An arrow swings toward the target, the edge of the screen glows on the side to turn to, and the arrow pulses faster as you get near. Left and right tones play through the speaker, because sound works on every phone and vibration does not.
+Type a target, say your keys, and point the phone at a room. On a 500 ms timer the app sends a photo to the cloud (in practice about one call every 1.7 seconds). It asks where the target is relative to you and how to get closer. An arrow swings toward the target, the edge of the screen glows on the side to turn to, and the arrow pulses faster as you get near. Left and right tones play through the speaker, because sound works on every phone and vibration is patchy.
 
-Each call costs money, so the app is careful with them. It shrinks every photo before sending it. It skips a call entirely if the phone's motion sensor says nothing has moved since the last one. It pauses itself after 120 calls in a session. It also stops polling as soon as the target is found, because there is no reason to keep paying once the answer has stopped changing.
+Each call costs money, so the app is careful with them. It shrinks every photo before sending it. It skips a call entirely if the phone's motion sensor says nothing has moved since the last one. It pauses itself after 120 calls in a session. It also stops polling as soon as the target is found, because paying for an answer that has stopped changing is waste.
 
 The rule for "found" changed after testing on a real phone. At first it needed the model to say the object was "near". In practice an object sitting dead centre in the frame was sometimes rated only "medium", and the search never finished. So "found" now also accepts "medium" when the target is in the centre.
 
 ## Robot view: what would the robot do here?
 
-Robot view splits the frame into thirds, left, centre and right. It asks the cloud model which move a robot standing here would make: forward, left, right, reverse or stop. Nothing moves. It is a read-only check that the vision model can steer in a real room.
+Robot view splits the frame into thirds, left, centre and right. It asks the cloud model which move a robot standing here would make, forward, left, right, reverse or stop. Nothing moves. It is a read-only check that the vision model can steer in a real room.
 
-One design choice here carries through the whole project. Arriving is reported in its own field, never as the "stop" move. A robot that stops because something is in the way, and a robot that stops because it found the target, must never look the same. That matters most when a reply cannot be read. The fallback answer is "stop", and a garbled reply must never look like success.
+One design choice here carries through the whole project. Arriving is reported in its own field, never as the "stop" move. A robot that stops because something is in the way must always look different from one that stops because it found the target. That matters most when a reply cannot be read. The fallback answer is "stop", and a garbled reply must never look like success.
 
 Robot view could also record a walk. Every photo and the model's reply were saved. The same walk could later be replayed for free, as many times as needed, while the question to the model was reworded. Robot view was the first step of the plan, and the cheapest, fastest signal of whether a vision model could navigate real rooms at all.
 
 ## Drive via brain: a person becomes the motor, and the real search runs
 
-The phone modes so far proved something about the vision model, and nothing about the brain, the program that actually runs a search. "Drive via brain" closed that gap. The phone streams its photos to the robot server. The brain reads them exactly as it will read the robot's camera, decides a move, and the screen shows it.
+The phone modes so far proved something about the vision model. They left out the brain, the program that actually runs a search. "Drive via brain" closed that gap. The phone streams its photos to the robot server. The brain reads them exactly as it will read the robot's camera, decides a move, and the screen shows it.
 
 The robot's "drive" commands move nothing. The next photo is simply wherever you are standing after you read the instruction and walk. For the first time, a live camera was feeding the real search loop.
 
-That made the failsafes real. Stand still, or point the phone at the ceiling, and after 15 seconds without a fresh photo the search ends as failed. That is a genuine stall, with no staged fault involved. Point the phone at something the model cannot make sense of, and the search uses up its three chances and stops. Leave the page, and the search keeps running, because it lives in the brain rather than the page.
+That made the failsafes real. Stand still, or point the phone at the ceiling, and after 15 seconds without a fresh photo the search ends as failed. That is a genuine stall, with no staged fault. Point the phone at something the model cannot make sense of, and the search uses up its three chances and stops. Leave the page, and the search keeps running, because it lives in the brain.
 
 This mode also shipped a real bug. At first, asking for a photo waited for one newer than the last photo handed out. However, "the last photo handed out" was shared by everyone who asked. So the settings page's own quick connection check could take the current photo. The next search step would then wait the full 15 seconds and fail, with a healthy phone streaming the whole time.
 
-Two reads in a row confirmed it. The second took 15.2 seconds. It was fixed the same day. The server now just checks how old the latest photo is. It returns the photo at once if it is fresh, and reports a stall at once if not. It never waits.
+Two reads in a row confirmed it. The second took 15.2 seconds. It was fixed the same day. The server now just checks how old the latest photo is. It returns the photo at once if it is fresh, and reports a stall at once if it is stale. It never waits.
 
 ## Guards behind every move, and what changed within weeks
 
@@ -61,7 +61,7 @@ Behind all of this sat five guards. Every one ends the same way, with the robot 
 | Safety veto | A move that would collide, whoever or whatever asked for it |
 | Watchdog | Motors left running because the program driving them went quiet |
 | Vision guard | A vision call that times out or keeps failing |
-| Dead-man timer | A search step that starts and never returns: a brain that is alive but stuck |
+| Dead-man timer | A search step that starts and never returns, from a brain that is alive but stuck |
 | Stall check (phone mode) | No fresh photo from the phone within the time limit |
 
 Within weeks, four things in this picture had changed.
@@ -73,7 +73,7 @@ Within weeks, four things in this picture had changed.
 
 ## What it led to
 
-The phone walks did their job. They showed that vision models recognise a target but cannot judge distance from a photo, the finding that later gave the robot a laser. Some of the rules behind them, such as a person on the controls always beating the brain, were not invented here. The next entry shows where they came from: Borrowing six ideas from another open-source robot.
+The phone walks did their job. They showed that vision models recognise a target and fail to judge distance from a photo. That finding later gave the robot a laser. Some of the rules behind them, such as a person on the controls always beating the brain, came from elsewhere. The next entry shows where, in Borrowing six ideas from another open-source robot.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
