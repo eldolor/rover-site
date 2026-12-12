@@ -30,17 +30,17 @@ The bar that mattered most was simple. By the second search after a move, the ro
 
 It went back in 41 of 75 trials. The reason was in the numbers. A thing seen several times reaches a confidence of about 0.98. One empty look leaves it above the 0.8 bar. It takes about three to bring it below. So one wasted trip set up the next wasted trip.
 
-The removed-from-house trials passed every time. The robot never called a moved thing found when it was gone, and it never touched a wall or an object in any run.
+When a thing was gone from the house, the robot never called it found, and it never touched a wall or an object in any run. It still went back to the old spot in some of those trials.
 
 ## Three fixes, and what each cost
 
-The first fix had two parts. One empty look at a remembered spot now drops its confidence to 0.7, below the bar to drive there. And when the robot remembers several spots, it tries the newest sighting first. Return trips fell from 41 to 23.
+The first fix had two parts. One empty look at a remembered spot now drops its confidence to 0.7, below the bar to drive there. And when the robot remembers several spots, it tries the newest sighting first. Return trips fell from 41 to 23. It has a cost. One missed detection on the first look demotes a thing that is still there, until the robot sees it again from somewhere new.
 
 The remaining 23 were stranger. In every one, the robot set off for the old spot once and never looked at it. In the case we traced, the route planner gave up after 11 seconds and about a metre. So the memory never learned the spot was empty.
 
 The second fix sent the robot back to try from a different point. That made things worse. The new attempt started 0.3 m from the first and failed the same way. Return trips rose to 30, and fewer moved things were found. It did not ship.
 
-The third fix counted a trip that never arrived as an empty look. Return trips fell to zero. However, it failed two other bars. Of the 23 things that had not moved, the robot could not reach 11 because the planner gave up, and the fix would have made it forget all 11. And fewer moved things were found.
+The third fix counted a trip that never arrived as an empty look. Return trips fell to zero. However, it failed two other bars. Of the 23 trials where the first search had found the thing, the robot could not reach 11 because the planner gave up, and the fix would have made it forget all 11. And fewer moved things were found.
 
 | Version | Return trips to the old spot (of 75) | Moved thing found on the next search (of 56) | Found on the search after (of 56) |
 |---|---|---|---|
@@ -52,13 +52,13 @@ The third fix counted a trip that never arrived as an empty look. Return trips f
 
 The find rates are low for every version. Most trials are in a test house built to be hard, with a loop, dead ends and 16 small things on the floor. Each search had 20 minutes.
 
-Fix 1 is the one in use. Fixes 2 and 3 failed their bars and stayed off.
+Fix 1 also missed its bars, but it did better than the memory without it, so it is the one in use. Fixes 2 and 3 are off. The 23 trips that never reached the old spot are still open.
 
 ## The old spot was sometimes a good lead
 
-The lost finds under fix 3 surprised me. All four were things moved a short way, within the room or to the next spot. In each, the trip toward the old spot had taken the robot into the right part of the house. It saw the thing in its new place and found it. Without that trip, those searches ran out of places to look.
+Fix 3 lost four finds. All four were things moved to another room or within the room. In each, the trip toward the old spot had taken the robot into the right part of the house. It saw the thing in its new place and found it. Without that trip, those searches ran out of places to look.
 
-So the two bars pull against each other. One counts every trip to the old spot as wasted. The other counts where the trip led. For a thing moved a short way, the old spot is still useful.
+So the two bars pull against each other. One counts every trip to the old spot as wasted. The other counts where the trip led. For some moved things, the old spot is still a useful lead.
 
 There is a caveat. The route planner in these sweeps is a simple stand-in. Whether the real robot's navigation gives up on the same trips is something only the Rover can tell us.
 
