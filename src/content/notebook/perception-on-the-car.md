@@ -6,7 +6,7 @@ tags: [perception, vlm, jetson, simulator]
 sourceArtifact: "cd0e35d4-d08d-4875-a802-ed4ed5a920f9"
 ---
 
-Ask the robot to find your red backpack, and it has to answer three questions over and over. Is it in this picture? Which way is it? Is that really it? No single AI model can answer all three well, fast and cheaply on every picture. A big cloud model is clever, but it is slow and paid for per call. A small model on the robot is free but less sure. And no camera model can be trusted to say how far away something is.
+Ask the robot to find your red backpack, and it has to answer three questions over and over. Is it in this picture? Which way is it? Is that really it? No single AI model can answer all three well, fast and cheaply on every picture. A big cloud model is clever. However, it is slow and paid for per call. A small model on the robot is free and less sure. Every camera model is also untrustworthy on how far away something is.
 
 So the robot splits the work into tiers. Think of a shop where a junior assistant handles most questions, a senior colleague handles the tricky ones, and the expensive specialist is phoned only when both are stuck. Every picture gets a cheap check on the robot. A small local model is asked when that check is unsure. The cloud is the last resort. A separate sensor, the lidar (a spinning laser that measures distance), decides how close things are and whether a move is safe.
 
@@ -14,14 +14,14 @@ That design is built, and much of it is measured on the robot's computer, an NVI
 
 ## The robot takes one photo at a time
 
-The robot does not watch video. It works in a loop. It takes one still photo, looks at it, decides, makes one short move, then takes the next photo. Every loop goes through the same first tier, which runs on every photo, for free, on the Jetson.
+The robot works from still photos, in a loop. It takes one still photo, looks at it, decides, makes one short move, then takes the next photo. Every loop goes through the same first tier, which runs on every photo, for free, on the Jetson.
 
 That tier is two models working as a pair.
 
 1. YOLOE, the spotter. Given your words ("red backpack"), it scans the whole photo once and draws boxes around anything that might match. Its bar for a candidate is very low on purpose, so it rarely misses one.
-2. CLIP, the judge. It looks at each boxed crop and scores how well it matches your words, against six decoys such as "a wall", "a floor" and "a piece of furniture". The decoys give a crop of plain wall somewhere better to go. A crop counts as a sighting only when your words win with 80% or more.
+2. CLIP, the judge. It looks at each boxed crop and scores how well it matches your words, against six decoys such as "a wall", "a floor" and "a piece of furniture". The decoys give a crop of plain wall a better match than your words. A crop counts as a sighting only when your words win with 80% or more.
 
-Each photo ends in one of three states. *Detected* comes with a direction to turn. *Absent* means the photo was fine and the target is not in it. *Unavailable* means there was no usable photo. The last two are kept apart everywhere, because a dead camera must never look like an empty room.
+Each photo ends in one of three states. *Detected* comes with a direction to turn. *Absent* means the photo was fine and the target is missing from it. *Unavailable* means there was no usable photo. The last two are kept apart everywhere, because a dead camera must never look like an empty room.
 
 On the Jetson this pair takes 61 milliseconds per photo at the median, and 83 milliseconds with the whole robot stack running beside it, against a budget of 250. The whole loop, including a short move, takes about a quarter to half a second per photo.
 
@@ -29,16 +29,16 @@ On the Jetson this pair takes 61 milliseconds per photo at the median, and 83 mi
 
 The third tier is a large vision language model in the cloud, a model that reads a picture and answers questions about it in words. When this was written it was Claude Opus 4.5, reached through Amazon Bedrock. It understands rooms, doorways and objects, so it can also suggest where to look next. However, one answer takes about 3 seconds and costs about a cent.
 
-Asking it about every photo would not work. A 20-minute search is over a thousand photos, so cost adds up fast. In 3 seconds the robot can travel about a metre, so a cloud answer is always late. And the cloud guesses when unsure. On one recorded walk it said "blue bottle" on 44 frames, and 34 of them were a teal storage bin in another room. YOLOE and CLIP rejected all 34. So the cheap tier also checks the expensive one.
+Asking it about every photo would fail. A 20-minute search is over a thousand photos, so cost adds up fast. In 3 seconds the robot can travel about a metre, so a cloud answer is always late. The cloud also guesses when unsure. On one recorded walk it said "blue bottle" on 44 frames, and 34 of them were a teal storage bin in another room. YOLOE and CLIP rejected all 34. So the cheap tier also checks the expensive one.
 
-The cloud is asked only on a trigger:
+The cloud is asked only on a trigger.
 
 * at the start of a mission;
 * when YOLOE and CLIP first see the target two photos in a row;
 * after six photos without the target;
 * when its last advice is eight photos old.
 
-Only one question is ever in flight. The robot keeps driving while it waits, and when the answer lands, the suggested direction becomes a standing hint. We chose not to wait after replaying eight recorded walks. Not waiting gave 14 of 15 target sightings a cloud look instead of 12, with fewer calls.
+Only one question is ever in flight. The robot keeps driving while it waits, and when the answer lands, the suggested direction becomes a standing hint. I chose to keep driving after we replayed eight recorded walks. Driving on gave 14 of 15 target sightings a cloud look instead of 12, with fewer calls.
 
 To choose a move, the robot follows a simple order. If it sees the target, it turns toward it. If not, it follows the cloud's last hint. If there is no hint, it pivots 45 degrees on the spot and looks again. The safety layer in the robot server sits after all three and can refuse any move. The cloud never steers the wheels directly. It only shapes where the robot looks next.
 
@@ -46,13 +46,13 @@ To choose a move, the robot follows a simple order. If it sees the target, it tu
 
 A robot that drives up to the wrong bag has found nothing. So arriving takes two separate yes answers. First, YOLOE and CLIP must see the target straight ahead and the lidar must read 0.40 metres or less in that direction, on two photos in a row. Then an identity check looks at that photo, and only a clear "yes" ends the mission as found.
 
-If the identity check cannot be reached, the robot is parked at the target but the mission ends "arrived, unconfirmed", never "found". If it says no, the robot stops trusting that spot and keeps searching.
+If the identity check is out of reach, the robot is parked at the target and the mission ends "arrived, unconfirmed", never "found". If it says no, the robot stops trusting that spot and keeps searching.
 
 ## A small model on the robot can answer first
 
-The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is not running. It has been on by default on the Jetson since 26 October 2026. On the laptop and in the simulator it stays off unless set.
+The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since 26 October 2026. On the laptop and in the simulator it stays off unless set.
 
-On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks, not the robot. The timings and memory are from the Jetson with the whole robot stack running.
+On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running.
 
 | Is this really the target? | Cloud model | Qwen, first try (llama.cpp) | Qwen, trimmed (TensorRT) | Goal |
 |---|---|---|---|---|
@@ -62,13 +62,13 @@ On the hardest question, "is this really the target?", Qwen turned out to be mor
 
 The first program we used to run Qwen, llama.cpp, was accurate but too slow and too big beside the rest of the robot. NVIDIA's TensorRT Edge-LLM, with a trimmed version of the model, passed both. One trim was simple. The model's vocabulary of about 150,000 word pieces was cut to 17,920, the ones it actually uses. The trims saved about 0.8 GB and changed no answer's precision. Qwen also runs in its own process, set so that the system kills it first if memory runs out. A missing Qwen simply hands its questions to the cloud.
 
-We tried nine other small models against it, then every October 2026 model that can draw a box around what it is asked about. None replaced it.
+We tried nine other small models against it, then every October 2026 model that can draw a box around what it is asked about. It kept its place.
 
-## The small model can judge, but not search
+## The small model can judge, and it cannot search
 
 Then we sent every question through Qwen first, and found its limits. These results are from 21 houses in the simulator.
 
-With every question on Qwen and none on the cloud, cloud calls fell from 765 to 0, but successful finds fell from 2 to 0. Neither local tier can say where to go when the target is out of view, so the robot turned in place until time ran out. We asked Qwen "left, right or forward?" on 40 real photos, and it said "forward" every time. That question is now switched off.
+With every question on Qwen and none on the cloud, cloud calls fell from 765 to 0. Successful finds also fell, from 2 to 0. Both local tiers are lost on where to go when the target is out of view, so the robot turned in place until time ran out. We asked Qwen "left, right or forward?" on 40 real photos, and it said "forward" every time. That question is now switched off.
 
 A different split worked. The map-based explorer, which drives to the edges of the unmapped area, decides where to look. The tiers decide what the robot is seeing. Over the same 21 simulated houses, cloud calls fell from 765 to 6 and arrivals at the true target rose from 2 to 16, with no collisions. When we blinded YOLOE and CLIP on purpose, Qwen's own box led the robot to the target in 17 of 21 simulated houses. On the Jetson, asking Qwen on every photo kept perception within its time budget (171 milliseconds against 250 at the 90th percentile) and left 823 MB free.
 
@@ -76,9 +76,9 @@ The map-led search is built and switched off by default, until it is measured on
 
 ## Some answers exist only in the simulator
 
-The same models serve the robot's second job, a survey: map the whole house, naming rooms and objects. In the simulator, surveys mapped 100 of 100 imported houses. However, only 46 of 90 rooms had at least 95% of their floor named correctly, the bar every room had to meet, so that is recorded as failed.
+The same models serve the robot's second job, a survey. It maps the whole house and names rooms and objects. In the simulator, surveys mapped 100 of 100 imported houses. However, only 46 of 90 rooms had at least 95% of their floor named correctly, the bar every room had to meet, so that is recorded as failed.
 
-On the real car, some of this has no source yet. The simulator simply knows each room's name and each object's identity, and a real camera does not. Room names on the car come from a cloud question that was built in October 2026 but is switched off by default. The object list stays empty, because no small model passed the naming test in the previous entry. And the angle the robot turns toward a sighting depends on the camera's field of view, which has not been measured on the Rover's camera yet.
+On the real car, some of this still has no source. The simulator simply knows each room's name and each object's identity. A real camera has to work them out. Room names on the car come from a cloud question that was built in October 2026 but is switched off by default. The object list stays empty, because every small model failed the naming test in the previous entry. The angle the robot turns toward a sighting depends on the camera's field of view, which is still unmeasured on the Rover's camera.
 
 ## What it led to
 
