@@ -73,9 +73,9 @@ The small model took the first word on identity, and the cloud model behind it s
 
 *This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
 
-- Plan section 3.48, local identity: 299 frames; the cloud right on 72 of its 106 yeses (67.9%); Qwen under llama.cpp right on 66 of 68 (97.1%), with 3.64 s at the 90th percentile.
-- Plan section 3.78, TensorRT against llama.cpp: 70 of 72 (97.2%), 1.32 s, 296 MB and 606 MB of free memory, and the vocabulary cut to 17,920.
+- Plan section 3.48, local identity: 299 frames; the cloud right on 72 of its 106 yeses (67.9%); Qwen under llama.cpp right on 66 of 68 (97.1%).
+- Plan section 3.78, TensorRT against llama.cpp: 70 of 72 (97.2%); 3.64 s for llama.cpp and 1.32 s for TensorRT at the 90th percentile, under load; 296 MB and 606 MB of free memory, and the vocabulary cut to 17,920.
 - Plan section 3.80, tiered identity: 21 simulator houses with 0 cloud calls, and GPT-6 Astra at 56.1%.
-- The project's orientation notes and plan section 3.80: the 40 real frames asked the search question.
+- Plan section 3.80: the 40 real frames, at most 4 a walk, asked the search question.
 
 </details>

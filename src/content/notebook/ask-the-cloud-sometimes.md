@@ -82,7 +82,7 @@ It left a narrower question. If a small model on the robot can take the question
 - Plan section 3.56, cloud health: 98 calls, the slowest 6.78 s.
 - Evaluation report, September 22, 2026: a median of 2.9 s for the cloud model in use, on 452 frames, and $5.31 for the run.
 - Plan section 3.48, local identity, and the perception architecture: 44 frames, 34 of them the teal bin.
-- The project's orientation notes: 61 ms a frame on the Jetson, against a 250 ms budget. Plan section 3.33: 83 ms with the whole stack running.
+- The project's orientation notes: a median of 61 ms a frame on the Jetson. Plan section 3.33: the 250 ms budget, and 83 ms with the whole stack running.
 - The policy engineering spec: which frames trigger a cloud call, and that the call runs without stopping the robot.
 
 </details>

@@ -73,7 +73,7 @@ Each blind spot got its own new check. We kept them separate instead of building
 
 - Plan section 3.135, the Jetson failure-mode review: 119.6 cm, 0.95 s and 18.4 cm.
 - Plan section 3.147, a verb that outlives a dead brain: 0.82 to 0.85 s, 23.8 to 24.8 cm.
-- Plan section 3.145, a nav2 goal that outlives the brain: 2.80 to 3.33 s, gaps from 16.9 to 18.5 cm down to 6.47 to 7.83 cm, against bars of 1.1 s and 15 cm.
+- Plan section 3.145, a nav2 goal that outlives the brain: 2.80 to 3.33 s, and 16.9 to 18.5 cm moved after the kill, down to 6.47 to 7.83 cm, against bars of 1.1 s and 15 cm.
 - Plan section 3.216, a stop when the brain is killed mid-move: 34.7 cm, 1.06 s, 1.54 s, 1.48 to 18.23 cm, and 96.6% against a 97% bar.
 - The brain relocation plan: why the brain runs as its own process.
 - The project's orientation notes, section 6: the three failsafes and what each covers.

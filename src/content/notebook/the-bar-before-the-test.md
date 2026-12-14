@@ -89,7 +89,7 @@ Every piece of work now opens with its bars and with what each result will lead 
 - Plan section 3.66, ProcTHOR houses: 84 of 100 against a bar of 90.
 - Plan section 3.80, tiered identity: 1.169 s, a bar met by 6 ms.
 - Plan section 3.214, the teacher probe: 94.92%, and $8.15 of a $12 budget.
-- Plan section 3.308, VLM frame size: the December bars, with 2,357 ms and 2,393 ms at the 90th percentile in the runs ruled invalid.
+- Plan section 3.308, VLM frame size: the December bars; a 90th-percentile time of 2,357 ms in one run, and 2,393 ms in a repeat that was ruled invalid.
 - Plan section 3.190, a prior at the start: the simulator house's first goal and the 4.24 m frontier.
 
 </details>
