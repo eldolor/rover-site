@@ -33,7 +33,7 @@ All 1,808 calls came back with no errors. The costs below are at the rates this 
 | Fable 5.1 | 100% | 1 | 4.2 s | $12.40 |
 | GPT-6 Astra | 99% | 5 | 4.3 s | $7.77 |
 
-Fable 5.1 found the target in all 212 frames, at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a missing target, at the same speed. GPT-6 Astra traded the other way. Its recall was almost perfect. However, 5 of the run's false positives were its, and it was the slowest at the 90th percentile (7.0 seconds), which matters for a robot waiting on an answer. Opus 4.5 was last on both accuracy measures, though cheapest and fastest.
+Fable 5.1 found the target in all 212 frames, at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a missing target, at the same speed. GPT-6 Astra traded the other way. Its recall was almost perfect. However, 5 of the run's false positives were its, and it was the slowest at the 90th percentile (7.0 seconds), which matters for a robot waiting on an answer. Opus 4.5 was last on recall, though cheapest and fastest.
 
 ## The worst scores came from the words
 
