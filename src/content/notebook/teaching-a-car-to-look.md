@@ -77,7 +77,7 @@ The robot's brain talks to its body through one fixed set of commands. It can mo
 
 One of those bodies is a person. In the phone app's Guide mode, the phone's camera is the robot's eyes and an arrow shows the move. You walk where it points, which tests the idea in real rooms with no hardware.
 
-As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). In the simulator, with one wheel sensor made 3% wrong on purpose, the position from wheel counts alone was off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm. On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner treats the robot as a circle, and it found a gap between chairs. The driving controller knows the robot is a rectangle, and refused that gap.
+As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). In the simulator, with one wheel sensor made 3% wrong on purpose, the position from wheel counts alone was off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm. On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner treats the robot as a circle, and it found a gap between chairs. The safety layer checks the robot's full rectangle, corners included, and refused that gap.
 
 "Done" is decided by numbers written down first. The measure and the passing score are recorded before a feature is built. Then it runs hundreds of times, because one good run can hide the one attempt in ten that drives into a door frame. A missed mark stays missed.
 
@@ -96,7 +96,9 @@ A simulator is kinder than a real floor. We already know four ways.
 
 The first lesson here, that a photo can name a thing and cannot measure it, reshaped the robot around a laser and a map. Its open problems became the work that followed. The next entry goes back to before there was any robot to drive: The first version ran on a phone, with a person as the wheels.
 
-Update, December 2026. The real Rover has since begun autonomous surveys of a real home. It has yet to find an object.
+Update, December 2026. The real Rover arrived in November and has since run autonomous surveys and its first searches in a real home. None has reached "found" yet. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why, and the fix.
+
+Correction, December 2026. The notes below say the driving controller refused the gap between the chairs. It was the safety layer.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
