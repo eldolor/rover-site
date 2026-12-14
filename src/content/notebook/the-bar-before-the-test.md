@@ -91,5 +91,9 @@ Every piece of work now opens with its bars and with what each result will lead 
 - Plan section 3.214, the teacher probe: 94.92%, and $8.15 of a $12 budget.
 - Plan section 3.308, VLM frame size: the December bars; a 90th-percentile time of 2,357 ms in one run, and 2,393 ms in a repeat that was ruled invalid.
 - Plan section 3.190, a prior at the start: the simulator house's first goal and the 4.24 m frontier.
+- Plan section 3.3: the probe, 4.7 against about 0.8.
+- Plan section 3.214, the teacher probe: 2,261 frames, 40 mistakes against 79, and the laundry basket 8 against 0.
+- Plan section 3.190: the 583-house run, +0.020 and -0.017, 46% against 44%, and 0.0005.
+- Plan section 3.308 and the board bench record: 447 MB and 407 MB, and medians of 1.55 s and 1.58 s for the identity call.
 
 </details>

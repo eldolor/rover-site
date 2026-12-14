@@ -16,7 +16,7 @@ The on-board model recognized a look-alike bag as the wrong one every time it wa
 
 The robot looks for its target in three layers, each slower and smarter than the one before.
 
-1. Spot. A small detector and a matcher check every camera frame for anything that might be the target, in about a tenth of a second. The matcher scores how well each object fits the words "red backpack".
+1. Spot. A small detector and a matcher check every camera frame for anything that might be the target, in a median of 124 milliseconds a frame on the Jetson when replayed on its own. The matcher scores how well each object fits the words "red backpack".
 2. Ask locally. A small vision-language model (an AI that reads a picture and answers a question about it in words) answers "is this it?" for free, in about 1.1 seconds for a "no" and 2.2 seconds for a "yes".
 3. Ask the cloud. A large model in the cloud is asked only when the local model cannot tell, or is down. Each question costs money.
 
@@ -73,7 +73,7 @@ Some goals were missed and stay missed.
 
 ## What it led to
 
-The memory rule was merged in late October 2026 and is on by default. In the same week, the layers were redrawn as behavior trees (a robot's logic drawn as a tree of small, named steps), with the memory rule kept outside them as a fixed rule. The same replay also started the wider question of which of these rules could be learned instead of written by hand, surveyed in [When should the robot pay to ask a cloud model?](../learning-when-to-ask/). Part of that plan was to train the on-board model by copying a larger one. In November two larger open models were measured as possible teachers. Both missed their goals, so we used neither. The open question is one only the robot can answer. Shown a look-alike in a real room, does it turn away and keep searching?
+The memory rule was merged in late October 2026 and is on by default. In the same days, the layers were redrawn as behavior trees (a robot's logic drawn as a tree of small, named steps), with the memory rule kept outside them as a fixed rule. The same replay also started the wider question of which of these rules could be learned instead of written by hand, surveyed in [When should the robot pay to ask a cloud model?](../learning-when-to-ask/). Part of that plan was to train the on-board model by copying a larger one. In November two larger open models were measured as possible teachers. Both missed their goals, so we used neither. The open question is one only the robot can answer. Shown a look-alike in a real room, does it turn away and keep searching?
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
@@ -472,5 +472,11 @@ reversals. Recorded as failed as written; a stub per walk would be an
 amendment, for the user. Against the round-1 code, 0 frames differ in
 action, cloud or local calls on seven of the eight arms; the eighth is this
 one (12 frames, from seq 257: the cloud's answer, then the held REVERSE).
+
+*Other sources, for numbers in the story that this record does not hold:*
+
+- The project's orientation notes of November 4, 2026: the memory rule merged on October 26, 2026, on by default.
+- Plan section 3.94: the layers redrawn as behavior trees, October 22, 2026.
+- Plan section 3.214, the teacher probe: the November teacher models.
 
 </details>

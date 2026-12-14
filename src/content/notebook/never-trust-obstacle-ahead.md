@@ -299,4 +299,8 @@ before trusting any of it, but this is where it stands:
      not the robot's view" -- the recordings did not follow it. From 10cm
      that ottoman is a wall, and none of these scenes resolve the same way.
 
+*Other sources, for numbers in the story that this record does not hold:*
+
+- The project's orientation notes: a median of 61 ms a frame for the on-board check on the Jetson, and the arrival rule (the target centered and the lidar under 0.40 m for two frames).
+
 </details>

@@ -77,5 +77,7 @@ The small model took the first word on identity, and the cloud model behind it s
 - Plan section 3.78, TensorRT against llama.cpp: 70 of 72 (97.2%); 3.64 s for llama.cpp and 1.32 s for TensorRT at the 90th percentile, under load; 296 MB and 606 MB of free memory, and the vocabulary cut to 17,920.
 - Plan section 3.80, tiered identity: 21 simulator houses with 0 cloud calls, and GPT-6 Astra at 56.1%.
 - Plan section 3.80: the 40 real frames, at most 4 a walk, asked the search question.
+- Plan section 3.80, steps E and F: three of five arrivals on the Jetson ended found, and the search question answered forward on 40 of 40 real frames from 7 walks.
+- Plan section 3.48: the four walks of September 7, 2026. Plan section 3.214: 74 targets in view.
 
 </details>

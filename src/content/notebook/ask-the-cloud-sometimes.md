@@ -84,5 +84,8 @@ It left a narrower question. If a small model on the robot can take the question
 - Plan section 3.48, local identity, and the perception architecture: 44 frames, 34 of them the teal bin.
 - The project's orientation notes: a median of 61 ms a frame on the Jetson. Plan section 3.33: the 250 ms budget, and 83 ms with the whole stack running.
 - The policy engineering spec: which frames trigger a cloud call, and that the call runs without stopping the robot.
+- Plan section 3.187: $0.0121 a call. $12 or more a search is 1,000 photos at that rate.
+- The robot's configuration: the 8-photo trigger (`tier_stale_after: 8`), and a 1,200-second (20-minute) search limit. The brain's tiered policy: the 45-degree spin.
+- Plan section 3.348: the full run stopped early because the cloud is rarely asked to steer under the tiered policy.
 
 </details>

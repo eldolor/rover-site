@@ -82,5 +82,6 @@ A reviewer put the problem well: an object seen in the kitchen on Tuesday is a d
 - Plan section 3.175, memory when things move: 41 of 75, 30 down to 23, 11 of 23, 0.98 with three misses, 47 of 47, 25 of 25, a p95 of 11.1 ms, its bars A1 to A7, and the two fixes.
 - Plan section 3.172, autonomy rehearsal fixes: 6 of 8 in 502 s, then 8 of 8 in 134 s.
 - Plan section 3.205, a carried map with no memory: 12 of 20 runs ended with nowhere left to look, then 20 of 20.
+- Plan section 3.175 also holds the planner giving up after 11.3 s and 1.02 m. The 20 minutes is the robot's 1,200-second search limit.
 
 </details>
