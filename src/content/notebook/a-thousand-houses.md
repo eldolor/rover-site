@@ -8,7 +8,7 @@ sourceArtifact: "29e395d4-35f8-44a3-8cbf-e2d945ba3c0f"
 
 Until October 2026, the robot's search had been tested in four houses, each drawn by hand to test one thing. A search strategy can pass four houses and still fail in the fifth. Every time it is adjusted to fix a failure in one of them, it learns a little more about those four houses and a little less about houses in general. It is like a student who has seen the exam questions in advance.
 
-That is useless for a robot meant to find things in a home it has never seen. Real homes vary endlessly. The cure is a test set too large to memorise.
+That is useless for a robot meant to find things in a home it has never seen. Real homes vary endlessly. The cure is a test set too large to memorize.
 
 So I borrowed a thousand floor plans. We checked that our copies were faithful, then sent the robot into them. In the simulator it now finds its target in 99 of 100 houses it has never seen. A small learned model now chooses where it looks next, where a hand-written rule used to. Every search result in this entry comes from the simulator, and the timings from the Jetson. The real robot had not yet run a search when this was written.
 
@@ -52,7 +52,7 @@ The fixes followed the misses. The robot now turns back to look at sideways glim
 
 With the misses fixed, the next question was how quickly the robot finds things. Each time it reaches one place it must pick the next. A hand-written rule made that choice. It took the nearest big gap in the map first, then patches of floor the camera had missed.
 
-We spent two weeks teaching a model to make that one choice instead. Only the choice is learned. The route planner still drives, and the safety layer can still refuse any move. A search scores +1 for finding the target, minus 0.02 for every place it is sent (a trip) and minus 0.01 for every metre driven. The bar was written before each round. On houses the model never trained on, it had to make at least 20% fewer trips or drive 20% less than the rule, and find the target as often.
+We spent two weeks teaching a model to make that one choice instead. Only the choice is learned. The route planner still drives, and the safety layer can still refuse any move. A search scores +1 for finding the target, minus 0.02 for every place it is sent (a trip) and minus 0.01 for every meter driven. The bar was written before each round. On houses the model never trained on, it had to make at least 20% fewer trips or drive 20% less than the rule, and find the target as often.
 
 | Round | What changed | Trips saved on unseen simulated houses | 20% goal |
 |---|---|---|---|
@@ -72,7 +72,7 @@ After that, every round tied it. The oracle shows what is left. It scores 0.78 w
 
 ## The learned chooser became the default
 
-A search on the robot usually has no room names. So on 31 October the round 3 model ran once on the 588 unseen simulated houses without them, against the rule, with pass marks written first. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack, finding as many within 1%. The same day it replaced the rule as the default.
+A search on the robot usually has no room names. So on October 31 the round 3 model ran once on the 588 unseen simulated houses without them, against the rule, with pass marks written first. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack, finding as many within 1%. The same day it replaced the rule as the default.
 
 A choice must also take under 0.1 s on the Jetson, the robot's on-board computer. The model first took about 0.31 s there. After the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark. Real missions carry more map state and can run past 0.1 s.
 
@@ -115,7 +115,7 @@ A robot that searches homes had been tested in four houses. This is how it got a
 
 > "Go find my red backpack."
 
-vision-picar is a small robot you can ask to find something in your house. It explores rooms it has never seen, recognises the object from your words, and parks beside it without bumping into anything.
+vision-picar is a small robot you can ask to find something in your house. It explores rooms it has never seen, recognizes the object from your words, and parks beside it without bumping into anything.
 
 - **It has never seen your house.** There is no floor plan to start from. It maps as it goes.
 - **It must decide where to look.** Which doorway next, and when a room has been seen well enough.
@@ -129,7 +129,7 @@ A search strategy tested in only four houses can pass all four and still fail in
 
 Think of a student who has seen the exam questions in advance. They can score well without understanding the subject. Every time the strategy is adjusted to fix a failure in one of four houses, it learns a little more about those four houses and a little less about houses in general.
 
-The cure is a test set too large to memorise. Real homes vary endlessly: long corridors, open-plan kitchens, furniture against doorways, rooms within rooms. Drawing hundreds of them by hand would take months.
+The cure is a test set too large to memorize. Real homes vary endlessly: long corridors, open-plan kitchens, furniture against doorways, rooms within rooms. Drawing hundreds of them by hand would take months.
 
 ### The four hand-drawn houses
 
@@ -159,7 +159,7 @@ This project's simulator is deliberately simple: a top-down map of 30 cm squares
 
 Gazebo is the best-known robot simulator, with full 3D physics. It was considered twice and turned down both times. In one line: **it is built for a different question from the one being tested, and it is far too slow for a thousand houses.**
 
-An analogy: you are grading a delivery driver's route choices, not the car's brakes. A paper map lets you try a thousand routes in an afternoon. A full driving simulator is more realistic, but every route takes as long as the real drive, and the extra realism is about brakes and tyres, which isn't what you are grading.
+An analogy: you are grading a delivery driver's route choices, not the car's brakes. A paper map lets you try a thousand routes in an afternoon. A full driving simulator is more realistic, but every route takes as long as the real drive, and the extra realism is about brakes and tires, which isn't what you are grading.
 
 - **Wrong question.** What is being tested is the robot's decisions: which doorway next, when a room is done, never touching anything. A flat map answers that. Gazebo's strength is physics (slip, weight, braking), which affects how the wheels behave, not where the robot chooses to go.
 - **Too slow.** Every change here is judged on hundreds of searches. This simulator does that in minutes. Gazebo runs at roughly real-world speed, so the same check would take days.
@@ -202,11 +202,11 @@ Each simulator is good at one question. The useful way to compare them is by the
 | A phone scan of the real home | The actual house the robot will search | The most custom work of any option. |
 | Flatland, Stage, nav2's test simulator | Nothing this project lacks | Useful only for cross-checks. |
 | NVIDIA Isaac Sim | Almost everything | Needs a high-end graphics card, which can be rented on AWS by the hour. The bigger catch: it is heavy and slow per search, and would be a second referee competing with ours. Worth renting later for the eyes (realistic pictures), not for grading search decisions. |
-| Generated-video "world models" (NVIDIA Cosmos) | Realistic pictures made from the simulator's own output | Looked at on 19 Nov 2026. Needs a data-centre graphics card. A generated picture can drop or invent the small things on the floor that the test is about, so a result would grade the generator as much as the robot. Worth another look once the real robot's pictures exist to check it against. |
+| Generated-video "world models" (NVIDIA Cosmos) | Realistic pictures made from the simulator's own output | Looked at on Nov 19, 2026. Needs a data-center graphics card. A generated picture can drop or invent the small things on the floor that the test is about, so a result would grade the generator as much as the robot. Worth another look once the real robot's pictures exist to check it against. |
 
-One rule shaped the ranking: **give each tool one question it is trusted for**. Habitat would score how well the robot recognises objects, never whether it drives safely. ProcTHOR adds houses without adding a second simulator, which is why it came first.
+One rule shaped the ranking: **give each tool one question it is trusted for**. Habitat would score how well the robot recognizes objects, never whether it drives safely. ProcTHOR adds houses without adding a second simulator, which is why it came first.
 
-**World models, in one paragraph.** The name covers three different things. A model that generates video could repaint simulator scenes as realistic pictures (the row above). A model that predicts the scene and the next action together is a learned driver, and the ones announced so far are built for arms and hands, which this robot does not have. A small vision-language model is the third kind, and NVIDIA's was already tried as the robot's on-board model in October: it said "yes" to the look-alike bin on all 34 test photos. None is adopted. NVIDIA's driving model, Alpamayo 2, was also measured on 23 Nov as a possible teacher for the on-board model. On single indoor photos it made more mistakes than the model it would teach.
+**World models, in one paragraph.** The name covers three different things. A model that generates video could repaint simulator scenes as realistic pictures (the row above). A model that predicts the scene and the next action together is a learned driver, and the ones announced so far are built for arms and hands, which this robot does not have. A small vision-language model is the third kind, and NVIDIA's was already tried as the robot's on-board model in October: it said "yes" to the look-alike bin on all 34 test photos. None is adopted. NVIDIA's driving model, Alpamayo 2, was also measured on Nov 23 as a possible teacher for the on-board model. On single indoor photos it made more mistakes than the model it would teach.
 
 ## How a thousand houses came in
 
@@ -266,7 +266,7 @@ Every one of the 100 searches ended properly, with no crash and no endless loop.
 
 ### How the 100 houses were chosen, and the live run
 
-The houses were chosen by a rule, not by hand: the first 100, in ProcTHOR's own order, that have at least three rooms and where the real robot's footprint, plus its safety margin, can reach every room. Choosing by hand would tend to favour easy houses without anyone meaning to.
+The houses were chosen by a rule, not by hand: the first 100, in ProcTHOR's own order, that have at least three rooms and where the real robot's footprint, plus its safety margin, can reach every room. Choosing by hand would tend to favor easy houses without anyone meaning to.
 
 Each search ran in the simulator with up to 200 decisions. Route planning was replaced by a stand-in that knows the true floor plan, so the test grades the search strategy's choices, not the route planner.
 
@@ -291,7 +291,7 @@ The four hand-drawn houses never set up any of these situations. This is exactly
 
 **Close, but never arrived (houses 98, 101, 132, 165).** The backpack's position was estimated to within 15 cm. The robot aims for a ring 35–60 cm from it. Where furniture blocked the near side of that ring, it stopped 60–67 cm away and never got within the 40 cm the arrival rule requires.
 
-**The laser measured the wall behind (houses 0, 125).** In house 0 the backpack was 29.9° off centre, at the very edge of the camera's 30° half-view. The laser beam at that angle passed 19 cm beside it and hit a wall 4.4 m away, while the backpack was 2.7 m away. The robot drove to the wrong place, looked once, and gave up on that sighting.
+**The laser measured the wall behind (houses 0, 125).** In house 0 the backpack was 29.9° off center, at the very edge of the camera's 30° half-view. The laser beam at that angle passed 19 cm beside it and hit a wall 4.4 m away, while the backpack was 2.7 m away. The robot drove to the wrong place, looked once, and gave up on that sighting.
 
 **Never seen at all (houses 27, 108).** The strategy keeps its own record of which floor it has looked at. It marked the backpack's area as seen, yet no camera frame showed the backpack. The cause is still being investigated.
 
@@ -304,7 +304,7 @@ Today a hand-written **rule** picks: the nearest big gap in the map first, then 
 ### What is being learned
 
 - **The choice: which goal next.** The rules offer a list of allowed goals. The model scores each one from facts about it (in machine-learning terms, *features*), and the robot drives to the top score.
-- **How a search is scored: +1, minus costs.** +1 for finding the target, minus 0.02 for every goal sent, minus 0.01 for every metre driven. A typical search scores 0.3 to 0.6.
+- **How a search is scored: +1, minus costs.** +1 for finding the target, minus 0.02 for every goal sent, minus 0.01 for every meter driven. A typical search scores 0.3 to 0.6.
 - **What it never touches: driving and safety.** The route planner drives and the safety layer can still refuse any move. Approaching the target, escaping a tight spot and deciding when to stop stay hand-written.
 
 ### The bar: 20% fewer trips
@@ -330,13 +330,13 @@ Every round is judged the same way, written down before it runs: on houses the m
 
 | Round | Model | Trips saved on unseen simulated houses | 20% goal |
 |---|---|---|---|
-| 1 · 12 Oct | Evolutionary | −18% (200 test houses), then −11% (613 fresh ones) | missed |
-| 2 · 12 Oct | Network | −27% (200 test houses), then −11% (613 fresh ones) | missed |
-| 3 · 23 Oct | F-large | −43% (588 fresh houses) | met |
-| 4 · 25 Oct | F-rich | −43% (588 fresh houses) | met, but no better than F-large |
-| 5 · 25 Oct | Evolutionary, 17 and 42 facts | 0% to −14% (588 fresh houses) | missed |
-| 6 · 26 Oct | F-lean, four network shapes | −43% (588 fresh houses) | met, but no better than F-large |
-| 7 · 26 Oct | F-pool, the goals compared, three sizes | −43% (588 fresh houses) | met, but no better than F-large |
+| 1 · Oct 12 | Evolutionary | −18% (200 test houses), then −11% (613 fresh ones) | missed |
+| 2 · Oct 12 | Network | −27% (200 test houses), then −11% (613 fresh ones) | missed |
+| 3 · Oct 23 | F-large | −43% (588 fresh houses) | met |
+| 4 · Oct 25 | F-rich | −43% (588 fresh houses) | met, but no better than F-large |
+| 5 · Oct 25 | Evolutionary, 17 and 42 facts | 0% to −14% (588 fresh houses) | missed |
+| 6 · Oct 26 | F-lean, four network shapes | −43% (588 fresh houses) | met, but no better than F-large |
+| 7 · Oct 26 | F-pool, the goals compared, three sizes | −43% (588 fresh houses) | met, but no better than F-large |
 | Ceiling | Oracle | −71% (2 trips against the rule's 7) | not a candidate |
 
 ### Round 1 · the evolutionary model, 10 facts
@@ -360,13 +360,13 @@ Over 2 hours and 19,200 practice searches, it learned to send **18% fewer trips*
 
 Ten weights can only add facts up ("far is bad, big is good"). A small neural network can combine them ("far is fine *if* the area there is big and unmapped"). Trained by a gradient method, it cut trips by 27% on the same 200 test houses and passed. But those houses had now judged two models, so it was checked once more on 613 houses from ProcTHOR's separate test collection that no version had seen. There it saved only **11%**.
 
-On 25 October the evolutionary model was finally run on the same 613 fresh houses. It also saved 11%, and found exactly the same houses. Two very different methods, 10 numbers and about 1,500, landed in the same place. **The learning method wasn't the limit; the 10 facts were.**
+On October 25 the evolutionary model was finally run on the same 613 fresh houses. It also saved 11%, and found exactly the same houses. Two very different methods, 10 numbers and about 1,500, landed in the same place. **The learning method wasn't the limit; the 10 facts were.**
 
 | 613 fresh houses | Rule | Evolutionary | Network | Goal |
 |---|---|---|---|---|
 | Found | 606 | 608 (met) | 608 (met) | at least 602 |
 | Median trips | 9 | 8 (−11%, missed) | 8 (−11%, missed) | 20% fewer |
-| Median metres | 25.8 | 27.0 (+5%, missed) | 28.2 (+9%, missed) | or 20% less |
+| Median meters | 25.8 | 27.0 (+5%, missed) | 28.2 (+9%, missed) | or 20% less |
 
 ### Round 3 · F-large: room facts and 20 times more houses
 
@@ -380,7 +380,7 @@ F-large is the first model to clear the 20% goal on fresh simulated houses, by m
 
 **+0.010 score over F-large · goal +0.020 · missed**
 
-Since more facts helped, round 4 added 25 more, each worked out only from what the robot itself knows when it chooses: how roundabout the route is, how much unmapped space is visible from the goal (by casting rays across the map), how rooms connect, how much new floor the robot has covered lately, how far into the search it is, and how each goal ranks against the others. Everything else was kept identical to F-large. Because F-large already passes the 20% goal, the bar for F-rich was to **beat F-large**: score at least 0.02 higher, with no fewer houses found and no more trips. It trained on 25 October.
+Since more facts helped, round 4 added 25 more, each worked out only from what the robot itself knows when it chooses: how roundabout the route is, how much unmapped space is visible from the goal (by casting rays across the map), how rooms connect, how much new floor the robot has covered lately, how far into the search it is, and how each goal ranks against the others. Everything else was kept identical to F-large. Because F-large already passes the 20% goal, the bar for F-rich was to **beat F-large**: score at least 0.02 higher, with no fewer houses found and no more trips. It trained on October 25.
 
 ### F-large and F-rich side by side
 
@@ -389,10 +389,10 @@ On the 588 unseen simulated houses. Savings are against the rule.
 | 588 unseen houses | Rule | F-large (17 facts) | F-rich (42 facts) | 20% goal |
 |---|---|---|---|---|
 | Real objects: median trips | 7 | 4 (−43%) | 4 (−43%) | both met |
-| Real objects: median metres | 19.7 | 14.7 (−25%) | 14.1 (−28%) | both met |
+| Real objects: median meters | 19.7 | 14.7 (−25%) | 14.1 (−28%) | both met |
 | Real objects: found (of 583) | 570 | 569 | 567 | both met (needs ≥ 564) |
 | Backpack: median trips | 9 | 5 (−44%) | 5 (−44%) | both met |
-| Backpack: median metres | 24.5 | 19.9 (−19%) | 18.9 (−23%) | met on trips; F-rich also on metres |
+| Backpack: median meters | 24.5 | 19.9 (−19%) | 18.9 (−23%) | met on trips; F-rich also on meters |
 | Backpack: found (of 588) | 582 | 583 | 585 | both met (needs ≥ 576) |
 | Overall score, real objects | 0.450 | 0.553 | 0.563 (missed) | round 4's bar: ≥ 0.573 |
 | Overall score, backpack | 0.351 | 0.401 | 0.449 | reported |
@@ -418,7 +418,7 @@ Round 2 found the two learning methods tied on 10 facts. Since then only the net
 |---|---|---|---|---|---|---|
 | Score, real objects | 0.450 | 0.421 | 0.406 | 0.434 | 0.553 | 0.563 |
 | Median trips, real objects | 7 | 7 (0%) | 7 (0%) | 6 (−14%) | 4 (−43%) | 4 (−43%) |
-| Median metres, real objects | 19.7 | 18.3 | 18.0 | 19.5 | 14.7 | 14.1 |
+| Median meters, real objects | 19.7 | 18.3 | 18.0 | 19.5 | 14.7 | 14.1 |
 | Found, real objects (583) | 570 | 572 | 566 | 569 | 569 | 567 |
 | Score, backpack | 0.351 | 0.340 | 0.336 | 0.420 | 0.401 | 0.449 |
 | Median trips, backpack | 9 | 9 | 8 | 7 | 5 | 5 |
@@ -464,7 +464,7 @@ A five-fold range in size moved the result by one point. The two best went throu
 | Found, real objects (583) | 573 (met) | 569 | 567 | at least 563 |
 | Found, backpack (588) | 581 (met) | 583 | 585 | at least 577 |
 | Median trips (objects / backpack) | 4 / 5 (met) | 4 / 5 | 4 / 5 | no more |
-| Median metres (objects / backpack) | 16.8 / 21.0 | 14.7 / 19.9 | 14.1 / 18.9 | reported |
+| Median meters (objects / backpack) | 16.8 / 21.0 | 14.7 / 19.9 | 14.1 / 18.9 | reported |
 | Time per choice (this machine) | 102 ms (met) | 102 ms | 213 ms | no more than 112 ms |
 
 - **Verdict: level, not better.** F-lean scored 0.041 below F-large, inside what luck can produce. It found the most houses of any learned model, but drove a little further.
@@ -475,7 +475,7 @@ A five-fold range in size moved the result by one point. The two best went throu
 
 **+0.043 score over F-lean · level with F-large · not enough to be sure**
 
-Every model up to now scored each candidate goal on its own, without knowing what else was on offer. But choosing is a comparison: a doorway two metres away is a good bet when every other option is across the house, and a poor one when there is another doorway just as close that opens onto more unseen space. Round 7 adds a layer that lets each goal look at all the others before it gets its score. This is called **attention**: each goal asks "which of the others are like me, and what do they offer?", and its score takes the answer into account. The goals are not in any order, and the model gives the same scores however they are listed.
+Every model up to now scored each candidate goal on its own, without knowing what else was on offer. But choosing is a comparison: a doorway two meters away is a good bet when every other option is across the house, and a poor one when there is another doorway just as close that opens onto more unseen space. Round 7 adds a layer that lets each goal look at all the others before it gets its score. This is called **attention**: each goal asks "which of the others are like me, and what do they offer?", and its score takes the answer into account. The goals are not in any order, and the model gives the same scores however they are listed.
 
 The attention layer has a width, the size of the summary each goal passes to the others. Three widths were trained the same way, and the smallest that scored as well as the best on the 100 houses kept for choosing went on to the 588 unseen houses:
 
@@ -493,28 +493,28 @@ A fourteen-fold range in size moved the choosing score by less than 0.01, so wid
 | Found, real objects (583) | 569 (met) | 573 | 569 | 567 | at least 567 |
 | Found, backpack (588) | 580 (met) | 581 | 583 | 585 | at least 575 |
 | Median trips (objects / backpack) | 4 / 5 (met) | 4 / 5 | 4 / 5 | 4 / 5 | no more |
-| Median metres (objects / backpack) | 13.8 / 18.6 | 16.8 / 21.0 | 14.7 / 19.9 | 14.1 / 18.9 | reported |
+| Median meters (objects / backpack) | 13.8 / 18.6 | 16.8 / 21.0 | 14.7 / 19.9 | 14.1 / 18.9 | reported |
 | Time per choice (test machine) | 91 ms (met) | 91 ms | · | · | no more than 101 ms |
 | Gap to the oracle | 0.228 | 0.271 | 0.230 | 0.220 | reported |
 
 - **Verdict: better than F-lean, probably; not proven.** 0.043 above F-lean, but the 95% range runs from −0.007 to +0.091, so luck can't be ruled out. Against F-large it is level (+0.002), and against F-rich too (−0.008).
-- **What did improve: the least driving.** A median of 13.8 m on real objects, the shortest of any learned model, and comparing the goals costs no time at width 32. The gain is all in driving: the share of the gap from extra metres fell from 0.190 to 0.158.
+- **What did improve: the least driving.** A median of 13.8 m on real objects, the shortest of any learned model, and comparing the goals costs no time at width 32. The gain is all in driving: the share of the gap from extra meters fell from 0.190 to 0.158.
 - **What it settles: the network isn't the limit.** 17, 18 or 42 facts, one layer or two, with or without attention, any size: every model since F-large lands near 0.55 against the oracle's 0.78. What is missing is information about where the target is, not a better way of using it.
 
 ### Where it stands
 
 The hand-written rule is still what the robot uses. In simulation, F-large and F-rich both cut trips by more than 40%, well past the goal. What stands between either of them and the real robot is not trip savings:
 
-- **Speed: too slow on the Jetson, then fixed.** A choice must take under 0.1 s on the robot's computer. F-large took about 0.31 s there, and F-rich about twice that. On 31 Oct, after the map work was rewritten, F-large's whole choice took 0.095 s.
+- **Speed: too slow on the Jetson, then fixed.** A choice must take under 0.1 s on the robot's computer. F-large took about 0.31 s there, and F-rich about twice that. On Oct 31, after the map work was rewritten, F-large's whole choice took 0.095 s.
 - **Live runs: not yet on the real stack.** Neither has run a search through the full live system with the real route planner. That check comes before any switch.
 - **Tried and settled: the network is not the lever.** More facts of the same kinds (round 4), other network sizes (round 6) and comparing the goals with each other (round 7) all land level with F-large. Closing the gap to the ceiling needs new kinds of information about where the target is likely to be, not a different model.
 
-(This status was written before 31 October; see "After round 7" below, where the learned chooser became the default.)
+(This status was written before October 31; see "After round 7" below, where the learned chooser became the default.)
 
 ### The 25 facts round 4 added
 
 - **The route (6):** how roundabout the path is compared with a straight line; its rank among the goals; how much longer it is than the shortest; distance to the nearest other goal; how many goals lie within 2 m; distance from the goal to the nearest wall.
-- **What it would reveal (5):** unmapped space visible from the goal within 3 m, found by casting 16 rays across the map; unseen floor the camera could see from there; the unmapped share within 2 m and within 4 m; unmapped space visible per metre of driving.
+- **What it would reveal (5):** unmapped space visible from the goal within 3 m, found by casting 16 rays across the map; unseen floor the camera could see from there; the unmapped share within 2 m and within 4 m; unmapped space visible per meter of driving.
 - **How rooms connect (4):** how many rooms away the goal's room is; whether that room is a dead end; how many rooms it connects to; how much of its floor the camera has seen.
 - **This search so far (4):** how close the robot has already come to the goal; how much of its path passed within 1.5 m; goals sent since it last covered 3 m² of new floor; time since the map last grew.
 - **The budget (3):** time since the search started; how many goals are on offer; how much of the map is known.
@@ -529,7 +529,7 @@ Left out on purpose: half-seen glimpses of the target. The simulator's detector 
 - **Separate houses for each job.** Training: 5,464 houses. Choosing the best version during training: 100 other houses. Final test: 588 houses from a part of ProcTHOR no model trained on, run once.
 - **Two kinds of target.** Real objects from each house (a basketball, a plunger, a laundry hamper), where the room facts can help; and the backpack in a random room, where they can't.
 - **A gate before the test.** F-rich only went to the test houses because its best version beat F-large's on the choosing houses (0.644 against 0.574).
-- **Same code, same numbers.** On 25 October the rule and F-large were rerun on the test houses with that day's code and gave exactly their 23 October results.
+- **Same code, same numbers.** On October 25 the rule and F-large were rerun on the test houses with that day's code and gave exactly their October 23 results.
 - **Checking for luck.** The score gaps were resampled 10,000 times over the houses. F-rich's +0.010 could be anything from −0.045 to +0.065, so it can't be told apart from no difference.
 
 ### How the two learning methods work
@@ -579,7 +579,7 @@ Why roll dice at all? If the robot always took the top score, it would never try
 |---|---|---|---|
 | Found (of 200) | 197 | 196 (met) | at least 196 |
 | Median trips | 11 | 9 (−18%, missed) | 20% fewer |
-| Median metres | 32.1 | 28.7 (−11%, missed) | or 20% less |
+| Median meters | 32.1 | 28.7 (−11%, missed) | or 20% less |
 | Ended cleanly | 200 | 200 (met) | all |
 
 On the 100 houses used to choose between training rounds, the score climbed 0.276 → 0.328 → 0.373 → 0.382 → 0.382, against the rule's 0.327. On the 200 test houses it was level, 0.291 against 0.293. That gap is the classic sign that choosing the best of several rounds flatters the winner a little, which is why the final test uses houses that took no part in choosing.
@@ -631,7 +631,7 @@ The cost: it would struggle with thousands of parameters, because random guesses
 
 Ten weights can only add facts up: "far is bad, big is good". They can't say "far is fine *if* the area there is big and unmapped". A small **neural network** can: the same 10 facts in, two layers of 32 units in between, one score out. That is about 1,500 numbers instead of 10.
 
-It is still not solving the combinatorial problem of the best *order* to visit every opening, the travelling-salesman-like puzzle of the whole search. It scores each possible goal on its own and takes the best one, one step at a time. Training on whole searches teaches it scores whose step-by-step choices add up to a good order, without ever listing the orders.
+It is still not solving the combinatorial problem of the best *order* to visit every opening, the traveling-salesman-like puzzle of the whole search. It scores each possible goal on its own and takes the best one, one step at a time. Training on whole searches teaches it scores whose step-by-step choices add up to a good order, without ever listing the orders.
 
 The network's score is added to the 10-weight score that evolution found, and it starts at zero. So on its first round it chooses exactly as the evolutionary version does (checked on three houses), and training can only add what a weighted sum couldn't express. The 10 weights keep training alongside it.
 
@@ -639,34 +639,34 @@ The bar is unchanged and was written down before this run: at least 196 of the 2
 
 ### Could a person teach it instead?
 
-A question raised on 20 October 2026: could someone driving the robot by hand during a search teach it where to go? Yes, but what they would teach is **imitation**, not reinforcement learning, and they would have to teach the choice, not the driving.
+A question raised on October 20, 2026: could someone driving the robot by hand during a search teach it where to go? Yes, but what they would teach is **imitation**, not reinforcement learning, and they would have to teach the choice, not the driving.
 
 - **What a person records: a tap, not a drive.** The search pauses at each choice, shows the possible next goals on the map, and the person taps one. Each tap stores all ten facts of every goal plus the one chosen, which is exactly what the ranker above already scores.
 - **The limit: a few hundred taps.** A search makes about 10 to 30 choices, so an afternoon gives a few hundred. That is enough to fit the 10 weights, not the 1,500-number network.
 - **What stays: a person's Stop.** Taking the D-pad or pressing Stop still ends the search. A correction is a tap on the map, never a takeover of the wheels.
 
-**Decided 20 October 2026:** a person corrects the search by tapping a goal, never by taking the wheels, and the rule that a person's Stop ends the search stays as it is. Not built, and no goal has been written for it yet. It would pay off most on the real robot in the real house, where practice runs in simulated houses can't reach.
+**Decided October 20, 2026:** a person corrects the search by tapping a goal, never by taking the wheels, and the rule that a person's Stop ends the search stays as it is. Not built, and no goal has been written for it yet. It would pay off most on the real robot in the real house, where practice runs in simulated houses can't reach.
 
 ### After round 7 · the gap stays, and the learned chooser becomes the default
 
 **6 trips against the rule's 7 · 7 against 9 for the backpack · no room names (simulator)**
 
-Between 26 and 29 October six more experiments tried to close the gap to the cheat: adding facts one at a time, copying the cheat's near-ties as ties, training on the model's own mistakes, and giving credit choice by choice. None did. The learned models still land about 0.22 under the cheat, and that line of work is closed until the real robot supplies data.
+Between October 26 and 29 six more experiments tried to close the gap to the cheat: adding facts one at a time, copying the cheat's near-ties as ties, training on the model's own mistakes, and giving credit choice by choice. None did. The learned models still land about 0.22 under the cheat, and that line of work is closed until the real robot supplies data.
 
-A different question was still open. F-large had been tested with room names, and with half of them hidden. On the robot a search usually has none. On 31 October it ran once on the 588 unseen simulated houses with no room names at all, against the rule, with the pass marks written first:
+A different question was still open. F-large had been tested with room names, and with half of them hidden. On the robot a search usually has none. On October 31 it ran once on the 588 unseen simulated houses with no room names at all, against the rule, with the pass marks written first:
 
-| 588 unseen houses | Found, real objects (583) | Trips | Metres | Found, backpack (588) | Trips | Metres |
+| 588 unseen houses | Found, real objects (583) | Trips | Meters | Found, backpack (588) | Trips | Meters |
 |---|---|---|---|---|---|---|
 | The rule | 570 | 7 | 19.65 | 582 | 9 | 24.52 |
 | F-large, no room names | 567 | 6 (met) | 19.5 | 581 | 7 (met) | 22.2 (met) |
 
-Trips and metres are medians over the searches that found the target. All four pass marks were met: finds within 1%, fewer trips, no more driving, no errors. The same day it became the default in place of the rule.
+Trips and meters are medians over the searches that found the target. All four pass marks were met: finds within 1%, fewer trips, no more driving, no errors. The same day it became the default in place of the rule.
 
 One cost is carried in. On average, not at the median, it drives about 10% further than the rule for real objects (33.5 m against 30.4 m), because a few of its searches run long.
 
-- **13 Oct · the rule: 1.4 s to 0.09 s.** The map work behind every choice was rewritten to give exactly the same answers, faster.
-- **31 Oct · F-large: 0.31 s to 0.095 s.** Its whole choice on the Jetson with everything else running. The limit is 0.1 s.
-- **31 Oct · live: found in 354 s.** One full search on the simulator's furnished test house, through the live software stack: 17 trips, 36.6 m, no contact.
+- **Oct 13 · the rule: 1.4 s to 0.09 s.** The map work behind every choice was rewritten to give exactly the same answers, faster.
+- **Oct 31 · F-large: 0.31 s to 0.095 s.** Its whole choice on the Jetson with everything else running. The limit is 0.1 s.
+- **Oct 31 · live: found in 354 s.** One full search on the simulator's furnished test house, through the live software stack: 17 trips, 36.6 m, no contact.
 
 ### Round 8 · asking a cloud model where things are kept
 
@@ -676,9 +676,9 @@ F-large's most useful room fact is "is this kind of object usually found in this
 
 A person can ask for anything. For an object outside the ten, the table is empty and the room fact says nothing.
 
-On 29 October a cloud model was asked the same question the table answers, once per object, and its numbers were put in the table's place for the nine real objects. Both tables then searched the same 588 unseen simulated houses:
+On October 29 a cloud model was asked the same question the table answers, once per object, and its numbers were put in the table's place for the nine real objects. Both tables then searched the same 588 unseen simulated houses:
 
-| Table | Found (of 583) | Trips, median | Metres, median | Score |
+| Table | Found (of 583) | Trips, median | Meters, median | Score |
 |---|---|---|---|---|
 | Counted from ProcTHOR | 570 | 4 | 14.7 | 0.553 |
 | Asked of a cloud model | 573 | 5 | 15.6 | 0.508 |
@@ -696,11 +696,11 @@ For twenty everyday objects ProcTHOR has never placed, the cloud model's answers
 | Remote control | Living room, 0.85 | |
 | Knife | Kitchen, 0.75 | |
 
-#### Against no table at all (19 Nov)
+#### Against no table at all (Nov 19)
 
 This is the real comparison, because an object outside the ten has no table today, not the learned one. Three tables searched the 588 unseen simulated houses: the cloud's, none, and the cloud's with its likeliest and least likely rooms swapped on purpose.
 
-| Table | Found (of 583) | Trips, median | Metres, median | Score |
+| Table | Found (of 583) | Trips, median | Meters, median | Score |
 |---|---|---|---|---|
 | Asked of a cloud model | 573 | 5 | 15.6 | 0.515 |
 | None | 573 | 5 | 19.2 | 0.415 |
@@ -708,13 +708,13 @@ This is the real comparison, because an object outside the ten has no table toda
 
 The cloud's table scored 0.100 higher than none, and the range a statistical check allows is 0.051 to 0.150, all above zero. The gain is in driving, 19% less at the median, not in the number of trips. A wrong table found as many houses and drove 20.7 m against a limit of 24.0 m, so a confident wrong guess costs a little, not a search.
 
-#### Built, and what the live searches showed (20 to 23 Nov)
+#### Built, and what the live searches showed (Nov 20 to 23)
 
-- **20 Nov · fresh objects: 40 of 40 answered.** Forty new everyday objects, written down before the first call. Every reply was usable, 20 of 20 matched the room written in advance, and 39 pointed somewhere. Seven cents.
-- **20 Nov · built: one call, or none.** The robot asks only when the object is outside the ten and the map has named rooms, and keeps the answer. A failed call costs at most its 4-second limit, then the search starts as before. Off by default.
-- **21 Nov · live: found, but not kitchen-first.** Asked for the refrigerator, the model said kitchen, 0.95. Both live searches (through the full software stack, in the simulator) found it with no contact, in 274 s and 432 s. The first trip went to the dining room next door, so that pass mark failed.
+- **Nov 20 · fresh objects: 40 of 40 answered.** Forty new everyday objects, written down before the first call. Every reply was usable, 20 of 20 matched the room written in advance, and 39 pointed somewhere. Seven cents.
+- **Nov 20 · built: one call, or none.** The robot asks only when the object is outside the ten and the map has named rooms, and keeps the answer. A failed call costs at most its 4-second limit, then the search starts as before. Off by default.
+- **Nov 21 · live: found, but not kitchen-first.** Asked for the refrigerator, the model said kitchen, 0.95. Both live searches (through the full software stack, in the simulator) found it with no contact, in 274 s and 432 s. The first trip went to the dining room next door, so that pass mark failed.
 
-The table reorders the trips; it does not choose the first one by itself. The learned chooser still weighs each goal's distance and size, and a near doorway can outrank a likely room. Giving the table more weight was tried on 21 Nov and did not improve the score, so nothing was changed.
+The table reorders the trips; it does not choose the first one by itself. The learned chooser still weighs each goal's distance and size, and a near doorway can outrank a likely room. Giving the table more weight was tried on Nov 21 and did not improve the score, so nothing was changed.
 
 A room the person types is treated as certain and ranks first. The cloud's table still orders the other rooms, so a search with a typed room and a cloud table is not identical to one with the typed room alone. Whether a typed room should switch the cloud's table off is an open decision.
 
@@ -724,11 +724,11 @@ A room the person types is treated as certain and ranks first. The cloud's table
 - **Four kinds of room.** The network was trained on kitchens, living rooms, bedrooms and bathrooms. A guess of "garage" or "hallway" has nowhere to go yet.
 - **Rooms a person names.** A person can name the rooms once on a saved map. In simulation, with every room named correctly, the score rose by 0.18 and finds were unchanged. The one live search with named rooms ran out of time without finding its target, which stood in a room that was not on the saved map.
 - **Saying the room yourself.** A separate feature lets a person type "my water bottle, probably in the kitchen". It is built and uses no model, but is not yet on the live page. The typed room is treated as certain, which is why it outranks the cloud's table.
-- **Which model.** The tables above came from Claude Opus 5.5, the model that already names rooms. On 23 Nov Claude Fable 5.1 answered the same questions: it also beat having no table, but scored a little below Opus 5.5 (0.030 lower, a difference the statistical check confirms), so Opus 5.5 stays.
+- **Which model.** The tables above came from Claude Opus 5.5, the model that already names rooms. On Nov 23 Claude Fable 5.1 answered the same questions: it also beat having no table, but scored a little below Opus 5.5 (0.030 lower, a difference the statistical check confirms), so Opus 5.5 stays.
 
 ### Learning from a person
 
-**Reinforcement versus imitation.** Reinforcement learning learns from a score over many tries: +1 for finding the backpack, minus a little for every trip and metre. Imitation, also called **behaviour cloning**, learns "choose what the expert chose" from examples. A person at the controls gives examples, not a score, so a person's choices feed imitation.
+**Reinforcement versus imitation.** Reinforcement learning learns from a score over many tries: +1 for finding the backpack, minus a little for every trip and meter. Imitation, also called **behavior cloning**, learns "choose what the expert chose" from examples. A person at the controls gives examples, not a score, so a person's choices feed imitation.
 
 **Learn at the level of the decision.** Only the choice of the next goal is learned; the route planner does the driving. So the example worth recording is the person's pick among the same goals the rules allow. A stream of D-pad presses says nothing about "which of these six goals", and copying it would mean learning to drive, which was decided against.
 
@@ -744,7 +744,7 @@ A room the person types is treated as certain and ranks first. The cloud's table
 
 A gradient method's danger is a big step on noisy evidence. One lucky search can make every choice in it look brilliant, and a large nudge in that direction can wreck a policy that was working.
 
-**PPO** (proximal policy optimisation) caps each round's change. If a choice has already become more than 20% more (or less) likely than it was when the searches were played, it stops being pushed further that round. "Proximal" means staying close to the policy that collected the evidence.
+**PPO** (proximal policy optimization) caps each round's change. If a choice has already become more than 20% more (or less) likely than it was when the searches were played, it stops being pushed further that round. "Proximal" means staying close to the policy that collected the evidence.
 
 To make the evidence less noisy, each search is compared with other searches *in the same house*, not with searches in all houses. An easy house where every search does well teaches nothing; only beating the same house's average counts. This is called a **baseline**, and it is why each house gets 8 searches per round.
 
@@ -754,25 +754,25 @@ Fix the search strategy first, then use other simulators for the questions ours 
 
 | When | Step | What happened |
 |---|---|---|
-| 10–11 Oct 2026 | A thousand houses | Imported, checked and swept. 84 of 100 found. |
-| 11 Oct 2026 | The four kinds of miss fixed | Turn back to look at sideways glimpses, approach from wherever furniture allows, distrust laser readings at the picture's edge. The same 100 houses: 99 found (goal 90). Two sets of 100 never used for tuning: 100 and 99. |
-| 12 Oct 2026 | Learn which goal to pick | Trained by evolutionary reinforcement learning on 270 other houses, tested once on 200: 18% fewer trips against a goal of 20%. Recorded as failed; the hand-written rule stays. |
-| 12 Oct 2026 | A small neural network passes | The same choice, trained by a gradient method (PPO): 27% fewer trips on the 200 test houses, and three live searches on the full system found the backpack with no contact. |
-| 12 Oct 2026 | Fresh houses say no | On 613 houses no version had seen, the network saved 11% of trips, not 20%. The hand-written rule stays. Timing on the Jetson found the rule itself takes 1.4 s per choice, which is the next thing to fix. |
-| 13 Oct 2026 | The rule's choice made fast | From 1.4 s to 0.09 s on the Jetson, with exactly the same answers. |
-| 23 Oct 2026 | F-large clears the goal | 7 room facts and 5,464 training houses: 43% fewer trips than the rule on 588 fresh houses, finds level. Too slow on the Jetson so far (0.31 s a choice, limit 0.1 s), and not yet run live. |
-| 25 Oct 2026 | Both methods, same answer | The evolutionary weights, run on the 613 fresh houses for the first time: 11% fewer trips, exactly the network's, with the same houses found and lost. The rule stays; richer facts about each goal come next. |
-| 25 Oct 2026 | 42 facts per goal | 25 new facts on top of F-large's 17, trained the same way: it copies the expert better and wins more houses one by one, but its overall score rose 0.010 against a goal of 0.020. Only the visible-unmapped-space fact clearly helps. |
-| 25 Oct 2026 | Evolution falls behind; the ceiling | The evolutionary method on 17 and 42 facts trails the network on real objects and misses the 20% goal. The oracle scores 0.78 against the best model's 0.56, almost all of the gap in driving. |
-| 26 Oct 2026 | Network shape doesn't matter | Four network sizes copy the expert equally well; the best ends level with F-large, as fast, with the most houses found. |
-| 26 Oct 2026 | Comparing the goals: level too | An attention layer lets every goal see the others before scoring. Three sizes score the same; the smallest ends level with F-large on the 588 unseen houses, with the least driving and no extra time. Every learned model now lands near 0.55 against the cheat's 0.78. |
-| 26–29 Oct 2026 | Six more tries at the gap | More facts one at a time, copying near-ties, learning from its own mistakes, credit per choice. The learned models stay about 0.22 under the cheat; closed until the real robot supplies data. |
-| 29 Oct 2026 | A cloud model's room table | Asked once per object where it is usually kept: 573 found against the learned table's 570, 5 trips against 4. Level, and the test houses favour the learned table. |
-| 31 Oct 2026 | The learned chooser becomes the default | With no room names, on 588 unseen houses: 6 trips against the rule's 7, and 7 against 9 for the backpack, finds within 1%. Its choice takes 0.095 s on the Jetson, and one live search found its target with no contact. |
-| 19–23 Nov 2026 | Asking at the start of a search: built, off by default | Against no table: the same houses found with 19% less driving. Two live searches found the target with no contact, though not by going to the likeliest room first. Its test in a real house waits for the robot. |
-| Closed 21 Oct 2026 | Learn from a person's choices | The tap is built: a person can pick the next goal during a search. But copying even a perfect guide through the ten facts missed its pass mark, so a person's two hours of taps were not asked for. |
-| Raised 22 Oct 2026 (later) | Learn when to ask | Twelve ways the robot could learn when to trust its own eyes and when to pay the cloud, starting with ones that need no training. See *Learning When to Ask*. |
-| On hold since 22 Oct 2026 (later) | Realistic pictures | A realistic simulator for the robot's eyes was costed and put on hold, because the real robot's own pictures will come first. |
+| Oct 10–11, 2026 | A thousand houses | Imported, checked and swept. 84 of 100 found. |
+| Oct 11, 2026 | The four kinds of miss fixed | Turn back to look at sideways glimpses, approach from wherever furniture allows, distrust laser readings at the picture's edge. The same 100 houses: 99 found (goal 90). Two sets of 100 never used for tuning: 100 and 99. |
+| Oct 12, 2026 | Learn which goal to pick | Trained by evolutionary reinforcement learning on 270 other houses, tested once on 200: 18% fewer trips against a goal of 20%. Recorded as failed; the hand-written rule stays. |
+| Oct 12, 2026 | A small neural network passes | The same choice, trained by a gradient method (PPO): 27% fewer trips on the 200 test houses, and three live searches on the full system found the backpack with no contact. |
+| Oct 12, 2026 | Fresh houses say no | On 613 houses no version had seen, the network saved 11% of trips, not 20%. The hand-written rule stays. Timing on the Jetson found the rule itself takes 1.4 s per choice, which is the next thing to fix. |
+| Oct 13, 2026 | The rule's choice made fast | From 1.4 s to 0.09 s on the Jetson, with exactly the same answers. |
+| Oct 23, 2026 | F-large clears the goal | 7 room facts and 5,464 training houses: 43% fewer trips than the rule on 588 fresh houses, finds level. Too slow on the Jetson so far (0.31 s a choice, limit 0.1 s), and not yet run live. |
+| Oct 25, 2026 | Both methods, same answer | The evolutionary weights, run on the 613 fresh houses for the first time: 11% fewer trips, exactly the network's, with the same houses found and lost. The rule stays; richer facts about each goal come next. |
+| Oct 25, 2026 | 42 facts per goal | 25 new facts on top of F-large's 17, trained the same way: it copies the expert better and wins more houses one by one, but its overall score rose 0.010 against a goal of 0.020. Only the visible-unmapped-space fact clearly helps. |
+| Oct 25, 2026 | Evolution falls behind; the ceiling | The evolutionary method on 17 and 42 facts trails the network on real objects and misses the 20% goal. The oracle scores 0.78 against the best model's 0.56, almost all of the gap in driving. |
+| Oct 26, 2026 | Network shape doesn't matter | Four network sizes copy the expert equally well; the best ends level with F-large, as fast, with the most houses found. |
+| Oct 26, 2026 | Comparing the goals: level too | An attention layer lets every goal see the others before scoring. Three sizes score the same; the smallest ends level with F-large on the 588 unseen houses, with the least driving and no extra time. Every learned model now lands near 0.55 against the cheat's 0.78. |
+| Oct 26–29, 2026 | Six more tries at the gap | More facts one at a time, copying near-ties, learning from its own mistakes, credit per choice. The learned models stay about 0.22 under the cheat; closed until the real robot supplies data. |
+| Oct 29, 2026 | A cloud model's room table | Asked once per object where it is usually kept: 573 found against the learned table's 570, 5 trips against 4. Level, and the test houses favor the learned table. |
+| Oct 31, 2026 | The learned chooser becomes the default | With no room names, on 588 unseen houses: 6 trips against the rule's 7, and 7 against 9 for the backpack, finds within 1%. Its choice takes 0.095 s on the Jetson, and one live search found its target with no contact. |
+| Nov 19–23, 2026 | Asking at the start of a search: built, off by default | Against no table: the same houses found with 19% less driving. Two live searches found the target with no contact, though not by going to the likeliest room first. Its test in a real house waits for the robot. |
+| Closed Oct 21, 2026 | Learn from a person's choices | The tap is built: a person can pick the next goal during a search. But copying even a perfect guide through the ten facts missed its pass mark, so a person's two hours of taps were not asked for. |
+| Raised Oct 22, 2026 (later) | Learn when to ask | Twelve ways the robot could learn when to trust its own eyes and when to pay the cloud, starting with ones that need no training. See *Learning When to Ask*. |
+| On hold since Oct 22, 2026 (later) | Realistic pictures | A realistic simulator for the robot's eyes was costed and put on hold, because the real robot's own pictures will come first. |
 | After the robot arrives (later) | Physics from measurements | Measure the real robot's slip and braking, then add those to the simulator. |
 
 ## Lessons that apply to any robot
@@ -802,11 +802,11 @@ Fix the search strategy first, then use other simulators for the questions ours 
 - **Reward:** The score a search earns. The learner's only signal, so it has to be written carefully and before training starts.
 - **Evolutionary search:** Try many random variants, keep the best, and make new variants near them. The cross-entropy method is one kind.
 - **Gradient method:** Learning by repeated small nudges, each in the direction that most improves the score. How neural networks are trained.
-- **PPO:** Proximal policy optimisation: a gradient method for reinforcement learning that caps how far the policy moves each round.
+- **PPO:** Proximal policy optimization: a gradient method for reinforcement learning that caps how far the policy moves each round.
 - **Neural network:** Layers of simple units, each adding up its inputs and bending the result. It can learn combinations a weighted sum can't.
 - **Baseline:** What counts as "usual" for a search, here the same house's average. A search is credited only for beating it.
 - **Credit assignment:** Working out which of many earlier choices earned a later reward. Evolutionary search sidesteps it by scoring whole searches.
-- **Imitation learning:** Learning by copying an expert's choices from examples, rather than from a score. Behaviour cloning is its simplest form.
+- **Imitation learning:** Learning by copying an expert's choices from examples, rather than from a score. Behavior cloning is its simplest form.
 - **Warm start:** Starting training from a policy that is already sensible, such as one copied from a person, instead of from scratch.
 - **Intervention learning:** The robot acts alone and a person corrects it only when it goes wrong; each correction is a training example. DAgger is its textbook form.
 - **Locked-in result:** A measured number written into an automated test, so a later change that makes things worse fails the test.
@@ -819,6 +819,6 @@ Fix the search strategy first, then use other simulators for the questions ours 
 - [ProcTHOR](https://procthor.allenai.org/) (Allen Institute for AI, Apache 2.0) · [Habitat](https://aihabitat.org/) (Meta) · [Gazebo](https://gazebosim.org/) · [MuJoCo](https://mujoco.org/)
 - In the repository: `docs/evaluations/PROCTHOR-HOUSES-2026-10-11.md`; the learning plan is `docs/plans/ros-alignment/3.65-rl-in-the-brain.md`; the room table asked of a cloud model is `3.116-room-prior-in-find.md`, and the plan to ask at a search's start is `3.190-prior-at-start.md`
 
-*vision-picar · updated 23 November 2026*
+*vision-picar · updated November 23, 2026*
 
 </details>

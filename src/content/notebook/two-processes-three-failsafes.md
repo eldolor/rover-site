@@ -39,12 +39,12 @@ The watchdog did its plain job. When a person driving from the phone lost the li
 
 Two cases failed, each at a guard's blind spot:
 
-- The brain died in the middle of a forward step (5 of 5 runs failed). The wheels stopped in 0.82-0.85 seconds, inside the goal, but the robot had travelled 23.8-24.8 cm. A forward step is a fixed move of about 30 cm lasting about a second, and the watchdog deliberately ignores a step in progress, because a busy brain is still talking. Nothing checked that the brain that asked for the step was still alive.
+- The brain died in the middle of a forward step (5 of 5 runs failed). The wheels stopped in 0.82-0.85 seconds, inside the goal, but the robot had traveled 23.8-24.8 cm. A forward step is a fixed move of about 30 cm lasting about a second, and the watchdog deliberately ignores a step in progress, because a busy brain is still talking. Nothing checked that the brain that asked for the step was still alive.
 - The brain died or froze while the navigation software drove (5 of 5 runs failed, each). Here the brain picks a point, and the robot's navigation software, built on ROS 2 (a common toolkit for robot programs), plans a route and drives it. It kept sending wheel commands after the brain had gone, and those commands fed the watchdog. The watchdog guards a silent driver, and the navigation software kept talking.
 
 ## Each fix aimed at one blind spot
 
-For the navigation case the brain now sends an "I am alive" signal four times a second, kept separate so a long cloud call cannot hold it up. If the signal stops for one second, the robot server ends the brain's route and refuses autonomous driving until a new mission starts, so a brain that thaws cannot drive on. Each fault ran five times on the Jetson. The table gives the time until the wheels stopped and the distance travelled.
+For the navigation case the brain now sends an "I am alive" signal four times a second, kept separate so a long cloud call cannot hold it up. If the signal stops for one second, the robot server ends the brain's route and refuses autonomous driving until a new mission starts, so a brain that thaws cannot drive on. Each fault ran five times on the Jetson. The table gives the time until the wheels stopped and the distance traveled.
 
 | Fault | Before | After |
 |---|---|---|

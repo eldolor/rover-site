@@ -28,11 +28,11 @@ Type a target, say your keys, and point the phone at a room. On a 500 ms timer t
 
 Each call costs money, so the app is careful with them. It shrinks every photo before sending it. It skips a call entirely if the phone's motion sensor says nothing has moved since the last one. It pauses itself after 120 calls in a session. It also stops polling as soon as the target is found, because paying for an answer that has stopped changing is waste.
 
-The rule for "found" changed after testing on a real phone. At first it needed the model to say the object was "near". In practice an object sitting dead centre in the frame was sometimes rated only "medium", and the search never finished. So "found" now also accepts "medium" when the target is in the centre.
+The rule for "found" changed after testing on a real phone. At first it needed the model to say the object was "near". In practice an object sitting dead center in the frame was sometimes rated only "medium", and the search never finished. So "found" now also accepts "medium" when the target is in the center.
 
 ## Robot view: what would the robot do here?
 
-Robot view splits the frame into thirds, left, centre and right. It asks the cloud model which move a robot standing here would make, forward, left, right, reverse or stop. Nothing moves. It is a read-only check that the vision model can steer in a real room.
+Robot view splits the frame into thirds, left, center and right. It asks the cloud model which move a robot standing here would make, forward, left, right, reverse or stop. Nothing moves. It is a read-only check that the vision model can steer in a real room.
 
 One design choice here carries through the whole project. Arriving is reported in its own field, never as the "stop" move. A robot that stops because something is in the way must always look different from one that stops because it found the target. That matters most when a reply cannot be read. The fallback answer is "stop", and a garbled reply must never look like success.
 
@@ -66,25 +66,25 @@ Behind all of this sat five guards. Every one ends the same way, with the robot 
 
 Within weeks, four things in this picture had changed.
 
-- The cloud setup it describes, with its load balancers and always-on servers, was deleted on 5 September 2026. A serverless setup replaced it, made of cloud services that run only when called.
+- The cloud setup it describes, with its load balancers and always-on servers, was deleted on September 5, 2026. A serverless setup replaced it, made of cloud services that run only when called.
 - The brain stopped living in the cloud. Its home became the robot itself.
 - The model that picks the robot's moves became Claude Opus 4.5, chosen by replaying one recorded walk's photos through every model available.
 - Holding the phone low by hand was retired. The phone now rides on a wheeled cart at 10-13 cm, because a tiring arm was the single largest source of bad data in the first set of walks.
 
 ## What it led to
 
-The phone walks did their job. They showed that vision models recognise a target and fail to judge distance from a photo. That finding later gave the robot a laser. Some of the rules behind them, such as a person on the controls always beating the brain, came from elsewhere. The next entry shows where, in Borrowing six ideas from another open-source robot.
+The phone walks did their job. They showed that vision models recognize a target and fail to judge distance from a photo. That finding later gave the robot a laser. Some of the rules behind them, such as a person on the controls always beating the brain, came from elsewhere. The next entry shows where, in Borrowing six ideas from another open-source robot.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*vision-picar, UI feature reference. Written against commit `01054a0`, which lands `PLAN-teleop-robot.md`; checked 18 September 2026.*
+*vision-picar, UI feature reference. Written against commit `01054a0`, which lands `PLAN-teleop-robot.md`; checked September 18, 2026.*
 
 How every tab, mode, and cloud service in the web twin actually works, end to end, from a tap on the phone to the Bedrock call it triggers.
 
-> **Still accurate about the app, out of date about the cloud (checked 18 Sep 2026).** Every description of what the twin's tabs and modes *do* still holds. Four things below have since changed:
+> **Still accurate about the app, out of date about the cloud (checked Sep 18, 2026).** Every description of what the twin's tabs and modes *do* still holds. Four things below have since changed:
 >
-> - **Section 6, AWS deployment, describes an estate that no longer exists.** The load balancers, the ECS services and the EFS volume were deleted on 5 September 2026 in favour of a serverless stack (CloudFront + Lambda + S3). Read it as a record of how it ran, not as a map of what is deployed.
+> - **Section 6, AWS deployment, describes an estate that no longer exists.** The load balancers, the ECS services and the EFS volume were deleted on September 5, 2026 in favor of a serverless stack (CloudFront + Lambda + S3). Read it as a record of how it ran, not as a map of what is deployed.
 > - **The brain is not deployed anywhere.** Its home is the robot itself; the deployed copy was part of the same teardown. Anything needing it (Remote brain, recording, Drive via brain) runs from a laptop on the same network.
 > - **`/navigate` runs Claude Opus 4.5**, not Nova Lite as the per-route model table says. It was chosen by replaying one walk's frames through every model on the account.
 > - **"Hold the phone ~10cm, PiCar-X camera height" is retired.** The chassis is no longer a PiCar-X, and the phone should be strapped to a wheeled rig at 10–13cm rather than held: a tiring arm was the single largest source of bad data in the first corpus.
@@ -343,7 +343,7 @@ All five end the same way: the robot is told to stop. B3.2 and B3.3 can't be tri
 
 ## 6. AWS deployment
 
-*As noted at the top, this estate was deleted on 5 September 2026; this section is a record of how it ran.*
+*As noted at the top, this estate was deleted on September 5, 2026; this section is a record of how it ran.*
 
 How the pieces above actually run in the cloud. Everything shares **one NLB, one internal ALB, and one CloudFront distribution**: a new feature gets a new path prefix and a new `ListenerRule` on the existing shared listener, not a new load balancer or port.
 

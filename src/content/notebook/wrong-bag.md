@@ -10,7 +10,7 @@ In October 2026 the robot's search had a new member. Until then, whenever the ro
 
 They did both. Then the same test showed something that surprised me. A passenger says, "That's the wrong turning." The driver hears it, agrees, and turns in anyway, because different people listen and steer and nobody passed the message on. Our robot's software did exactly that, in replay.
 
-The on-board model recognised a look-alike bag as the wrong one every time it was asked. However, nothing connected its "no" to the steering. The steering kept pointing at the bag until we wrote a rule that remembers the answer. Every number here comes from replays of four recorded phone walks. The first replay, with the models running on the Jetson (the robot's on-board computer), measured the answers. The later ones re-played those recorded answers through the new rule. The real Rover played no part.
+The on-board model recognized a look-alike bag as the wrong one every time it was asked. However, nothing connected its "no" to the steering. The steering kept pointing at the bag until we wrote a rule that remembers the answer. Every number here comes from replays of four recorded phone walks. The first replay, with the models running on the Jetson (the robot's on-board computer), measured the answers. The later ones re-played those recorded answers through the new rule. The real Rover played no part.
 
 ## Three layers decide, and only the cheapest one steered
 
@@ -41,15 +41,15 @@ The local model was never unsure, so it never handed a question up to the cloud.
 
 The last row is the surprise. After the local model's first "no" about the taupe bag, the steering pointed the robot toward it on all 54 later frames where the spotter saw it. On the second taupe walk the count was 74 of 74.
 
-The "no" was counted, and it cancelled a forward move being held from earlier. However, the spotter's own steering still pointed at any detection. No rule said "stop chasing a thing you have been told is wrong". A setting could never fix that. It needed a rule.
+The "no" was counted, and it canceled a forward move being held from earlier. However, the spotter's own steering still pointed at any detection. No rule said "stop chasing a thing you have been told is wrong". A setting could never fix that. It needed a rule.
 
 ## Remembering the "no", and a blind spot that kept erasing it
 
 So we wrote that rule, with its test first. After the first local "no" about the bag, zero frames should steer at it.
 
-Under the rule, a "no" about an object is remembered, and the robot stops steering at it and goes back to searching. The memory ends when the object has probably changed. On the robot, that means it has moved half a metre or turned 30 degrees. A phone walk has no wheel counts, so there it means the object was out of sight for three frames, or 20 seconds passed.
+Under the rule, a "no" about an object is remembered, and the robot stops steering at it and goes back to searching. The memory ends when the object has probably changed. On the robot, that means it has moved half a meter or turned 30 degrees. A phone walk has no wheel counts, so there it means the object was out of sight for three frames, or 20 seconds passed.
 
-The first version fell short. The robot still steered at the taupe bag on 14 frames, against a goal of zero. The cause was a blind spot. Very close up, the bag filled the picture and the detector stopped recognising it, for 32 frames on one walk. Three frames without the bag counted as "out of sight", so the memory was wiped while the bag was still right in front of the phone. When the detector found it again, the steering pointed at it for about two frames before the next "no" arrived. That happened seven times.
+The first version fell short. The robot still steered at the taupe bag on 14 frames, against a goal of zero. The cause was a blind spot. Very close up, the bag filled the picture and the detector stopped recognizing it, for 32 frames on one walk. Three frames without the bag counted as "out of sight", so the memory was wiped while the bag was still right in front of the phone. When the detector found it again, the steering pointed at it for about two frames before the next "no" arrived. That happened seven times.
 
 The fix was a probation. An object whose "no" was wiped by losing sight of it, or by time, stays off the steering until some layer says "yes". With that, the count fell to zero.
 
@@ -73,4 +73,4 @@ Some goals were missed and stay missed.
 
 ## What it led to
 
-The memory rule was merged in late October 2026 and is on by default. In the same week, the layers were redrawn as behaviour trees (a robot's logic drawn as a tree of small, named steps), with the memory rule kept outside them as a fixed rule. The same replay also started the wider question of which of these rules could be learned instead of written by hand, surveyed in [When should the robot pay to ask a cloud model?](../learning-when-to-ask/). Part of that plan was to train the on-board model by copying a larger one. In November two larger open models were measured as possible teachers. Both missed their goals, so we used neither. The open question is one only the robot can answer. Shown a look-alike in a real room, does it turn away and keep searching?
+The memory rule was merged in late October 2026 and is on by default. In the same week, the layers were redrawn as behavior trees (a robot's logic drawn as a tree of small, named steps), with the memory rule kept outside them as a fixed rule. The same replay also started the wider question of which of these rules could be learned instead of written by hand, surveyed in [When should the robot pay to ask a cloud model?](../learning-when-to-ask/). Part of that plan was to train the on-board model by copying a larger one. In November two larger open models were measured as possible teachers. Both missed their goals, so we used neither. The open question is one only the robot can answer. Shown a look-alike in a real room, does it turn away and keep searching?

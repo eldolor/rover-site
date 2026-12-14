@@ -18,7 +18,7 @@ Microduck is a 25 cm robot that walks on two legs. It runs on a small computer b
 
 That is a long way from our robot, which at the time was planned as a small wheeled car kit on a Raspberry Pi. Its code stays where it is. What carries over is the design record. Its pages explain what was decided, and why, often after something went wrong. Each borrowed idea below names the gap it filled.
 
-| What Microduck does | What I had on 2 September 2026 |
+| What Microduck does | What I had on September 2, 2026 |
 |---|---|
 | The camera gives direction; a depth sensor gives distance | One prompt asked the vision model for both, and the photo tests showed it could not answer the second |
 | Perception runs in its own program, so a stuck camera never stalls the motors | Camera capture would live inside the motor program |
@@ -28,7 +28,7 @@ That is a long way from our robot, which at the time was planned as a small whee
 
 ## Ask the camera only what a camera can answer
 
-This was the most important borrowing, and it came from our own failure. The photo tests had shown that every vision model recognised the backpack. What failed was obstacles and distance. For the same photos, one model said there was an obstacle ahead in every frame, and another said there never was. After five wordings of the question, the notes concluded that the next attempt had to change the shape of the question. New words would not do it.
+This was the most important borrowing, and it came from our own failure. The photo tests had shown that every vision model recognized the backpack. What failed was obstacles and distance. For the same photos, one model said there was an obstacle ahead in every frame, and another said there never was. After five wordings of the question, the notes concluded that the next attempt had to change the shape of the question. New words would not do it.
 
 Microduck's rule supplied that shape. The camera gives direction and a depth sensor gives distance. Its detector even reduces a box around an object to one number, a bearing from left to right, because "turn towards it" needs a direction, and a box adds nothing. So I decided to ask the vision model only for the direction and the room, and to let a sensor answer "is the way clear?" The plan also called for a small depth sensor, a grid of 8 by 8 distance readings, so that clearance came from hardware instead of a question to an AI.
 
@@ -61,7 +61,7 @@ Several of these ideas outlived the plan they were written for. By October, the 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*vision-picar, plan, 2 September 2026.*
+*vision-picar, plan, September 2, 2026.*
 
 Six design decisions from Pollen Robotics' Microduck firmware, applied to vision-picar in the order they pay off. Four need no hardware. Two go on the hardware-day list.
 
@@ -75,7 +75,7 @@ A 25 cm biped on a Rockchip board: seven Rust daemons, a 50 Hz control loop over
 |---|---|---|
 | `robotd` owns motors, safety, a 500 ms deadman | `robot/server.py`, `robot/safety.py`, the 1.0 s watchdog (B3.1) | Same shape. Refusals carry no reason on the wire. |
 | Camera gives direction, ToF gives distance (ideas doc, fusion note) | The prompt is asked for both. Stage 0 shows it cannot answer the second. | The Stage 0 gate failure, restated as a sensor split. |
-| Perception in its own process; a stall degrades perception, never motor control (architecture §1) | Camera capture will live inside the motor process on the Pi | A wedged capture on hardware has no defined behaviour. |
+| Perception in its own process; a stall degrades perception, never motor control (architecture §1) | Camera capture will live inside the motor process on the Pi | A wedged capture on hardware has no defined behavior. |
 | Authority arbitration: a decided order, not last-writer-wins (architecture §6) | One brain at a time via the 409. Nothing governs the D-pad during a mission. | Open here too, and undecided in writing. |
 | Health is a verdict plus a description; only what a release can be blamed for reaches the verdict (robotd §3.4) | Two `/health` routes, no verdict, nothing exits non-zero | Nothing for B5 to gate a deploy on. |
 | Releases swapped under a symlink, health-gated, rolled back (updater §8) | B5 plans `Restart=on-failure` | No answer for a bad deploy. |
@@ -98,7 +98,7 @@ M1 comes first because it is the cheapest test of the Stage 0 hypothesis and it 
 
 ### M1: Split the question (pre-hardware)
 
-> Stage 0 established that every model recognises the backpack and the failure is obstacle routing: `obstacle_ahead` reads 100% on Opus and 0% on Qwen for the same pixels, and the ordinal distance variant put `within_one_step` at 60% on frames from someone crossing a house. Five prompt wordings later, the gate notes say the next attempt must change the shape of the question.
+> Stage 0 established that every model recognizes the backpack and the failure is obstacle routing: `obstacle_ahead` reads 100% on Opus and 0% on Qwen for the same pixels, and the ordinal distance variant put `within_one_step` at 60% on frames from someone crossing a house. Five prompt wordings later, the gate notes say the next attempt must change the shape of the question.
 >
 > Microduck's fusion rule is the shape: camera gives direction, depth sensor gives distance. Its detector reduces a box to one `bearing()` in -1 to 1, because "turn towards it" needs a bearing, not a box. Ask the model only what it answers well.
 
@@ -113,7 +113,7 @@ M1 comes first because it is the cheapest test of the Stage 0 hypothesis and it 
 
 **Test:** The variant differs from `default` only by the removed question. The agent accepts a reply with no `obstacle_ahead`. `walk_eval`'s collision check will flag the replay, because `ReplayRobot` has no sensor; record that column as "what the sensor must catch", not as a defect.
 
-**Press this:** Remote brain, policy vision, variant bearing-only, sensor noise on. The safety collar vetoes a FORWARD at the wall; the model no longer turns on the spot with the target centred.
+**Press this:** Remote brain, policy vision, variant bearing-only, sensor noise on. The safety collar vetoes a FORWARD at the wall; the model no longer turns on the spot with the target centered.
 
 **Done when:** The sim backpack hunt completes under `/navigate` with cost and wall-clock in the notes, and the 3×3 table has a fourth column.
 
@@ -159,15 +159,15 @@ M1 comes first because it is the cheapest test of the Stage 0 hypothesis and it 
 
 > Two of robotd's five invariants (§1.5). An update restart leaves a standing robot standing: on start it reads the pose it is already in and holds it. And perception lives outside the motor process because bringing a sensor up takes seconds, shares a bus, and may not be fitted at all; a retry loop for that does not belong next to the motors (`tofd`'s own docstring).
 >
-> On the Pi, `Restart=on-failure` will restart the robot process mid-mission, and `picamera2` initialisation and capture will run in the same process as `/stop`.
+> On the Pi, `Restart=on-failure` will restart the robot process mid-mission, and `picamera2` initialization and capture will run in the same process as `/stop`.
 
 **Build M4a:** A contract test across all four backends: constructing one and calling nothing issues no motion and no camera pan. Pose unchanged on `MockRobot`; no HTTP call from `RemoteRobot`. The rule `HardwareRobot` inherits before it exists.
 
 **Build M4b**
 
-- `HardwareRobot.__init__` does not centre the camera or pulse the wheels.
+- `HardwareRobot.__init__` does not center the camera or pulse the wheels.
 - `get_camera_frame()` runs capture under a timeout and returns an error dict, never hangs the caller. The brain's B3.2 budget already knows what to do with that.
-- Whether the camera becomes its own small process, read by `robot/server.py` over localhost, is decided on hardware day by measuring init time and stall behaviour, not in advance.
+- Whether the camera becomes its own small process, read by `robot/server.py` over localhost, is decided on hardware day by measuring init time and stall behavior, not in advance.
 
 **Files:** `tests/test_robot_contract.py` now; `robot/hardware_robot.py` later; a new 5.5 item in `HARDWARE-READINESS.md`.
 
@@ -193,7 +193,7 @@ M1 comes first because it is the cheapest test of the Stage 0 hypothesis and it 
 
 ### M6: Clearance from a sensor, not a prompt (buy list)
 
-> Microduck's `tofd` publishes an 8×8 depth matrix from a VL53L5CX at 15 Hz over I²C, and its avoidance ideas key on it. The `center-third-path` prompt asks what is in the bottom half of the centre third of the frame. That is a description of a depth matrix's centre columns and lower rows, answered in hardware for about $20.
+> Microduck's `tofd` publishes an 8×8 depth matrix from a VL53L5CX at 15 Hz over I²C, and its avoidance ideas key on it. The `center-third-path` prompt asks what is in the bottom half of the center third of the frame. That is a description of a depth matrix's center columns and lower rows, answered in hardware for about $20.
 >
 > This also settles `HARDWARE-READINESS.md` 5.3 by construction: mount it on the pan/tilt with the camera, and the peek is metric as well as visual.
 

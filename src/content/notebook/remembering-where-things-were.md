@@ -36,7 +36,7 @@ When a thing was gone from the house, the robot never called it found, and it ne
 
 The first fix had two parts. One empty look at a remembered spot now drops its confidence to 0.7, below the bar to drive there. And when the robot remembers several spots, it tries the newest sighting first. Return trips fell from 41 to 23. It has a cost. One missed detection on the first look demotes a thing that is still there, until the robot sees it again from somewhere new.
 
-The remaining 23 were stranger. In every one, the robot set off for the old spot once and never looked at it. In the case we traced, the route planner gave up after 11 seconds and about a metre. So the memory never learned the spot was empty.
+The remaining 23 were stranger. In every one, the robot set off for the old spot once and never looked at it. In the case we traced, the route planner gave up after 11 seconds and about a meter. So the memory never learned the spot was empty.
 
 The second fix sent the robot back to try from a different point. That made things worse. The new attempt started 0.3 m from the first and failed the same way. Return trips rose to 30, and fewer moved things were found. It did not ship.
 

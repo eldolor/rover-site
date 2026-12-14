@@ -89,6 +89,7 @@ The story stays newcomer-first. Two light additions keep a practitioner comforta
 ### Labels and the rules that leave no room
 
 - Label every number with its source. One blanket line ("every result comes from the simulator") is wrong if a single timing came from the Jetson; say both.
+- American English, never British, in the page, the TL;DR, the box and the LinkedIn copy: "color", "center", "meters", "gray", "judgment", "labeled", "-ize". Dates month first ("December 7, 2026"). Exact quotes (a model's reply, the words sent to a model, code) stay as written (the owner, 2026-12-14).
 - No price for the robot or the kit, and nothing that reveals it.
 - No time of day for a real event: no clock time, no timestamp with a time, no "that evening" or "overnight". Dates and durations are fine.
 - Nothing private: no maps, frames or layout of the home, no people's names other than vendors, no hostnames, keys, account ids or ticket numbers, nothing about the Rover's hardware or board faults.
@@ -144,7 +145,7 @@ Ask for a MUST FIX list and a SHOULD FIX list, each item with the quoted line, w
 - that the TL;DR matches the article;
 - where a newcomer would get lost, and any term used before it is explained;
 - every bracketed term and every line of the "Under the hood" box against the records, and that each GitHub link resolves on `main`;
-- voice, line by line;
+- voice, line by line, and American spelling and month-first dates;
 - table width and the two-table limit;
 - privacy, price, time of day, employer, and no claimed find on the Rover.
 
@@ -184,7 +185,7 @@ Title for LinkedIn: <title>
 
 The text below the `---` is what gets pasted. Edits allowed:
 
-- First line: `First published on the Rover site on <d Month yyyy>, with the original records: https://eldolor.github.io/rover-site/articles/<slug>/?utm_source=linkedin&utm_medium=social&utm_campaign=<campaign>&utm_content=article-<slug>`
+- First line: `First published on the Rover site on <Month d, yyyy>, with the original records: https://eldolor.github.io/rover-site/articles/<slug>/?utm_source=linkedin&utm_medium=social&utm_campaign=<campaign>&utm_content=article-<slug>`
 - The TL;DR as an "In short:" list under the first line, its lines unchanged (the owner, 2026-12-14).
 - Each table becomes a lead sentence and a bulleted list with every number kept. Change any "the table" in the text to "the list".
 - Relative links become absolute site links with the same UTM tags. Never tag other sites.

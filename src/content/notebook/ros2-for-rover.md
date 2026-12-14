@@ -1,6 +1,6 @@
 ---
 title: "What is ROS 2, and why does this robot keep it in a box?"
-description: "ROS 2 explained from nothing: the plumbing between robot programs, maps, drift and route planning. And why this robot fences it into one container and keeps judgement and safety outside."
+description: "ROS 2 explained from nothing: the plumbing between robot programs, maps, drift and route planning. And why this robot fences it into one container and keeps judgment and safety outside."
 date: 2026-11-05
 tags: [ros2, explainer, architecture, simulator]
 sourceArtifact: "8b0fac3b-89fa-4c7c-b2dc-22697a29a53e"
@@ -10,7 +10,7 @@ A robot is made of a dozen small programs that pass information to each other ma
 
 For most robots that something is ROS 2, the Robot Operating System. Despite the name, it is plumbing between robot programs, plus a large library of free, well-tested parts that already plug into it. For a robot that searches a house, two of those parts matter most. One draws a map of the house as the robot drives, and one plans and drives routes across that map. Writing either from scratch would take a small team years.
 
-So we use ROS 2. However, we keep it in one sealed box, reached through one small door, and we keep the robot's judgement and its safety outside the box. This entry, written in November 2026, explains what ROS 2 is from the ground up, and why I fenced it in. The search and mapping results in it come from the simulator. The real Rover had not yet run a search when it was written.
+So we use ROS 2. However, we keep it in one sealed box, reached through one small door, and we keep the robot's judgment and its safety outside the box. This entry, written in November 2026, explains what ROS 2 is from the ground up, and why I fenced it in. The search and mapping results in it come from the simulator. The real Rover had not yet run a search when it was written.
 
 ## ROS 2 is a group chat for robot programs
 
@@ -26,7 +26,7 @@ That shared format is why ROS 2 was adopted. The free mapper (slam_toolbox) and 
 
 The cheapest way to track position is to count wheel turns. Both sides turned ten times, each wheel is 25 cm round, so the robot moved 2.5 m. This is odometry. It is instant and smooth. However, small errors add up and stay. In the simulator we made one wheel counter over-read by 3%. After a single lap of the house, odometry was up to 99 cm and 54 degrees off.
 
-The fix is SLAM, which stands for simultaneous localisation and mapping. It draws a map and works out where the robot is on it, both at once, from the laser. It is like walking a dark house with a torch and recognising a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices and spreads the built-up error around the whole loop, so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
+The fix is SLAM, which stands for simultaneous localization and mapping. It draws a map and works out where the robot is on it, both at once, from the laser. It is like walking a dark house with a torch and recognizing a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices and spreads the built-up error around the whole loop, so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
 
 With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot. That is why narrow doors matter. Grow both sides of a tight doorway, and it closes on the planner's map.
 
@@ -54,7 +54,7 @@ The main reason is change. The ROS 2 side is where this robot will change most, 
 
 The fence has costs, and we pay them on purpose. Some facts must exist on both sides, such as the wheel size, the robot's outline and the driver rankings, so a test checks that every such pair agrees. The bridge has a fixed list of routes and no "send anything anywhere" back door, so it cannot grow into a second copy of ROS 2. Speed costs almost nothing. A web request across the fence takes a few milliseconds, far inside the 50 ms a twenty-times-a-second control loop allows.
 
-## Plumbing goes in, and judgement and safety stay out
+## Plumbing goes in, and judgment and safety stay out
 
 The rule for what goes in the box is short. Solved problems, where ROS 2's parts beat anything a small team would write, go in. Decisions and safety stay out.
 
@@ -98,7 +98,7 @@ The simulator knows exactly where the robot is, so every estimate can be graded.
 
 Four hand-drawn houses were also too few. How 1,000 imported floor plans exposed what they missed is told in [A thousand practice houses](../a-thousand-houses/).
 
-The simulator cannot judge physics and optics. That covers the laser on glass, mirrors and dark surfaces, tyres scrubbing sideways on real floors, and camera-based mapping, since the simulated walls have no texture. Those wait for the real car.
+The simulator cannot judge physics and optics. That covers the laser on glass, mirrors and dark surfaces, tires scrubbing sideways on real floors, and camera-based mapping, since the simulated walls have no texture. Those wait for the real car.
 
 ## What it led to
 
@@ -107,7 +107,7 @@ With ROS 2 in its box, the robot could map a house and drive a route to any spot
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Explainer, 5 November 2026. The search, mapping and motion results below come from the simulator; the recognition timing was measured on the Jetson. The real Rover has not finished a search.*
+*Explainer, November 5, 2026. The search, mapping and motion results below come from the simulator; the recognition timing was measured on the Jetson. The real Rover has not finished a search.*
 
 vision-picar is a small indoor robot that searches a house for an object it is asked to find. It uses ROS 2, the robotics industry's standard toolkit, for two jobs: drawing a map of the house as it drives, and planning routes across that map. This document explains those ideas for a reader with no robotics background, then shows how this robot applies them and why it is built the way it is.
 
@@ -127,9 +127,9 @@ The robot is built from off-the-shelf parts:
 | Camera | Luxonis OAK-D Lite, a depth camera on a pan servo | Looks for the object being searched for |
 | Phone app | A web page called the twin | Shows the map and camera, starts searches, and has a D-pad for driving by hand |
 
-The software has three roles. A **brain** decides what to do next: which way to look, where to search, whether that red shape is the backpack. It recognises objects on the robot's GPU, can ask a small vision-language model running on the robot to check what it found (on by default on the car's own computer), and asks a cloud AI model (Claude) only when those cannot decide. A **robot server** owns the body: it enforces safety and decides who is allowed to drive. **ROS 2** supplies the standard robotics machinery between them: mapping, route-planning and wheel control.
+The software has three roles. A **brain** decides what to do next: which way to look, where to search, whether that red shape is the backpack. It recognizes objects on the robot's GPU, can ask a small vision-language model running on the robot to check what it found (on by default on the car's own computer), and asks a cloud AI model (Claude) only when those cannot decide. A **robot server** owns the body: it enforces safety and decides who is allowed to drive. **ROS 2** supplies the standard robotics machinery between them: mapping, route-planning and wheel control.
 
-**Built in simulation first.** Every behaviour is built and proven against a simulated house before it runs on the real car. The simulator stands in for the body only: it plays the part of the motors, wheels, lidar and camera, and the rest of the software cannot tell the difference. Moving to the real car is therefore a configuration change, not a rewrite. The simulator also offers something a real house never can: it knows exactly where the robot is, so every estimate the robot makes can be graded against the truth (section 8).
+**Built in simulation first.** Every behavior is built and proven against a simulated house before it runs on the real car. The simulator stands in for the body only: it plays the part of the motors, wheels, lidar and camera, and the rest of the software cannot tell the difference. Moving to the real car is therefore a configuration change, not a rewrite. The simulator also offers something a real house never can: it knows exactly where the robot is, so every estimate the robot makes can be graded against the truth (section 8).
 
 ## 1. What ROS 2 is
 
@@ -160,7 +160,7 @@ For a software engineer, ROS 2 is not an operating system. It is a typed publish
 | QoS | Per-channel delivery settings: reliable or best-effort, keep the last N, and whether a late joiner gets the last value (transient local, a "latched" topic). A publisher and subscriber whose QoS do not match silently exchange nothing | The map is latched, so nav2 gets it even when it starts late; /tf is reliable |
 | DDS / RMW | The wire protocol underneath (DDS), and the plug-in that picks its implementation (RMW) | Cyclone DDS, nav2's recommendation for Humble, replacing the default Fast DDS |
 | Service | A synchronous request/reply RPC | Rarely used here |
-| Action | A long-running RPC with progress feedback and cancel, like an async job API | nav2's NavigateToPose, cancelled when a person grabs the D-pad |
+| Action | A long-running RPC with progress feedback and cancel, like an async job API | nav2's NavigateToPose, canceled when a person grabs the D-pad |
 | Parameter | Per-node config, set at launch from YAML | controllers.yaml, nav2.yaml, slam.yaml, twist_mux.yaml |
 | Launch file | A Python-described docker-compose for nodes: what to start, with which parameters and topic renames | picar_bringup/launch/picar.launch.py |
 | Lifecycle node | A node with explicit configure/activate states, managed by a supervisor, so a stack starts in order | nav2's servers and collision_monitor, under lifecycle_manager |
@@ -176,7 +176,7 @@ A robot never knows exactly where it is. It keeps several estimates, each measur
 
 ### 2.1 Frames: "where" is always relative to something
 
-A laser that reports "wall, 1 m ahead" means 1 m ahead of the laser. Not of the robot's centre, and certainly not a spot on the house map. Each point of view is a **frame**: an origin, plus directions for forward, left and up.
+A laser that reports "wall, 1 m ahead" means 1 m ahead of the laser. Not of the robot's center, and certainly not a spot on the house map. Each point of view is a **frame**: an origin, plus directions for forward, left and up.
 
 This robot has these frames:
 
@@ -185,11 +185,11 @@ This robot has these frames:
 - **base_footprint** and **base_link**: the robot's own body, on the floor and at the axle.
 - **laser**, **pan_link**, **camera_link**: each sensor where it is mounted; pan_link turns with the camera servo.
 
-ROS's convention (REP 103) is x forward, y left, z up, angles counter-clockwise, in metres and radians. The rest of this project uses x east, y south and clockwise compass angles. The conversion happens in one place only, at the boundary with ROS (section 4.1), so no other code ever has to think about which convention it is in.
+ROS's convention (REP 103) is x forward, y left, z up, angles counter-clockwise, in meters and radians. The rest of this project uses x east, y south and clockwise compass angles. The conversion happens in one place only, at the boundary with ROS (section 4.1), so no other code ever has to think about which convention it is in.
 
 ### 2.2 The transform tree (TF): converting between frames
 
-A **transform** says where one frame sits relative to another: "the laser is 4 cm ahead of the body's centre and 12 cm up." Chain transforms and you can answer any "where is X relative to Y" question. ROS keeps all of them in one live family tree called **TF**, and any node can ask it. This robot's tree:
+A **transform** says where one frame sits relative to another: "the laser is 4 cm ahead of the body's center and 12 cm up." Chain transforms and you can answer any "where is X relative to Y" question. ROS keeps all of them in one live family tree called **TF**, and any node can ask it. This robot's tree:
 
 ```text
 map
@@ -225,13 +225,13 @@ Odometry comes in two kinds, and the difference decided which robot base was cho
 
 In this project diff_drive_controller computes measured odometry from the encoders. To show how fast drift grows, the simulator can make one encoder over-read by 3%: after a single lap of the house, odometry was up to 99 cm and 54° off.
 
-### 2.4 SLAM and pose: fixing drift by recognising places
+### 2.4 SLAM and pose: fixing drift by recognizing places
 
-**SLAM** (Simultaneous Localisation And Mapping) draws a map and works out where the robot is on it, both at once, from the lidar. It is like walking a dark house with a torch and recognising a corner you passed earlier. Three mechanisms do the work:
+**SLAM** (Simultaneous Localisation And Mapping) draws a map and works out where the robot is on it, both at once, from the lidar. It is like walking a dark house with a torch and recognizing a corner you passed earlier. Three mechanisms do the work:
 
 1. **Scan matching.** Each new scan is slid and rotated until its walls line up with the map so far: "these walls fit best if I'm 4 cm left of where my wheels say." Odometry gives the starting guess; the match refines it.
 2. **The pose graph.** slam_toolbox keeps a graph. Each node is a pose where a scan was taken; each edge is a constraint between two poses, from odometry or from a scan match. The map is drawn by placing every stored scan at its node.
-3. **Loop closure.** When the robot returns somewhere it has been, matching the new scan to an old one adds an edge across the loop. An optimiser then spreads the accumulated error around the whole loop, and the map snaps straight. A **false** loop closure, matching to the wrong place, bends the map instead (section 8).
+3. **Loop closure.** When the robot returns somewhere it has been, matching the new scan to an old one adds an edge across the loop. An optimizer then spreads the accumulated error around the whole loop, and the map snaps straight. A **false** loop closure, matching to the wrong place, bends the map instead (section 8).
 
 SLAM does not replace odometry; it corrects it. The correction is the map → odom link in the TF tree. That gives two answers to "where am I?":
 
@@ -246,9 +246,9 @@ The project's shorthand: odometry is what the body says about itself; pose is wh
 
 ### 2.5 Localisation on a known map, and fusing an IMU
 
-SLAM builds a new map every session. **Localisation** is the cheaper half on its own: load a saved map and only work out where the robot is on it. ROS's standard tool for that is nav2's AMCL, a particle filter: it scatters hundreds of guesses of the pose, scores each against the live scan, and keeps the ones that fit. slam_toolbox also has a localisation mode. This project uses slam_toolbox for both. On a first visit it maps and localises at once, and it saves the map at the end of every mission (the last three saves are kept). On the next start it reloads the saved map in localisation mode: it finds itself on the map but does not change it. The robot must start on its dock. If the live scans do not match the saved map there, it falls back to mapping from scratch, so a known house need not be mapped again, and a wrong reload costs only a fresh map. A saved map grows by re-mapping: when the robot drives into space the map never saw, or a person asks from the phone, slam_toolbox maps again on top of the saved map and saves the result as the next version. A third trigger, re-mapping when the scans contradict the map, is built but switched off: in testing it caught every moved object, but also fired on a wall that had not moved. AMCL is not used, because slam_toolbox's localisation mode loads the same saved map its mapper wrote, so one package covers both. A map is a floor plan of someone's home, so it is stored privately.
+SLAM builds a new map every session. **Localisation** is the cheaper half on its own: load a saved map and only work out where the robot is on it. ROS's standard tool for that is nav2's AMCL, a particle filter: it scatters hundreds of guesses of the pose, scores each against the live scan, and keeps the ones that fit. slam_toolbox also has a localization mode. This project uses slam_toolbox for both. On a first visit it maps and localizes at once, and it saves the map at the end of every mission (the last three saves are kept). On the next start it reloads the saved map in localization mode: it finds itself on the map but does not change it. The robot must start on its dock. If the live scans do not match the saved map there, it falls back to mapping from scratch, so a known house need not be mapped again, and a wrong reload costs only a fresh map. A saved map grows by re-mapping: when the robot drives into space the map never saw, or a person asks from the phone, slam_toolbox maps again on top of the saved map and saves the result as the next version. A third trigger, re-mapping when the scans contradict the map, is built but switched off: in testing it caught every moved object, but also fired on a wall that had not moved. AMCL is not used, because slam_toolbox's localization mode loads the same saved map its mapper wrote, so one package covers both. A map is a floor plan of someone's home, so it is stored privately.
 
-An **IMU** (inertial measurement unit) measures rotation rate (gyro) and acceleration. A gyro sees a turn directly, so it does not care that skid-steer tyres scrub. The package robot_localization can fuse wheel odometry and the IMU in an extended Kalman filter (EKF): each sensor's estimate is weighted by how much it is trusted, and the blend would be published as odom → base_footprint in place of the wheels' own. This robot does not run it yet; today the wheels alone publish that link. Its value shows on real floors, where skid-steer tyres slip; a simulator with perfect wheels cannot judge it (section 8).
+An **IMU** (inertial measurement unit) measures rotation rate (gyro) and acceleration. A gyro sees a turn directly, so it does not care that skid-steer tires scrub. The package robot_localization can fuse wheel odometry and the IMU in an extended Kalman filter (EKF): each sensor's estimate is weighted by how much it is trusted, and the blend would be published as odom → base_footprint in place of the wheels' own. This robot does not run it yet; today the wheels alone publish that link. Its value shows on real floors, where skid-steer tires slip; a simulator with perfect wheels cannot judge it (section 8).
 
 ### 2.6 Differential and skid-steer drive: two sides, no steering
 
@@ -265,7 +265,7 @@ v = 0,       ω = 1 rad/s → sides ∓ 0.086 m/s → wheels ∓ 2.15 rad/s (spi
 
 diff_drive_controller does this maths in both directions: a velocity in, two wheel speeds out; two wheel angles in, odometry out. Here r = 0.040 m and track = 0.172 m, the Rover firmware's own values. The same two numbers appear in the robot's description, the wheel controller's settings and the simulator, and a test fails if they ever disagree.
 
-A body like this is **skid steer**: its tyres scrub sideways on every turn, so it turns as if its track were wider than the measured one. That factor (track_scrub here, ROS's wheel_separation_multiplier) can only be measured on the car. Drive type also rules kits in or out: the pivot guard, the 45° search turns and nav2's fit checks all assume a robot that can spin in place, which car-style (Ackermann) steering cannot.
+A body like this is **skid steer**: its tires scrub sideways on every turn, so it turns as if its track were wider than the measured one. That factor (track_scrub here, ROS's wheel_separation_multiplier) can only be measured on the car. Drive type also rules kits in or out: the pivot guard, the 45° search turns and nav2's fit checks all assume a robot that can spin in place, which car-style (Ackermann) steering cannot.
 
 ### 2.7 Twist: robots are driven by speed, not distance
 
@@ -305,7 +305,7 @@ nav2 keeps two: a **global costmap** over the whole map for planning, and a smal
 
 The two are independent; neither is built from the other:
 
-- **Local costmap:** a rolling window centred on the robot that slides along as it moves. It refreshes several times a second from the live scan. When a scan sees through a spot marked occupied, it clears that spot, so a chair that moves away disappears.
+- **Local costmap:** a rolling window centered on the robot that slides along as it moves. It refreshes several times a second from the live scan. When a scan sees through a spot marked occupied, it clears that spot, so a chair that moves away disappears.
 - **Global costmap:** covers the whole map and updates more slowly. Its static layer comes from slam_toolbox's map, and its own obstacle layer reads the scan separately.
 - **No hand-off:** the local costmap never writes into the global one. Each reads the scan for itself.
 
@@ -385,10 +385,10 @@ Read it top to bottom. The lidar and motor board report to the robot server, whi
 
 nav2 is ROS's route-planner and driver, like a maps app plus the person steering. A goal arrives as the **NavigateToPose action** (section 1), and four servers handle it:
 
-- **Navigator** (bt_navigator): runs the others from a behaviour tree, reports progress, and can be cancelled at any moment.
+- **Navigator** (bt_navigator): runs the others from a behavior tree, reports progress, and can be canceled at any moment.
 - **Planner** (here NavFn): a shortest-path search across the global costmap, from here to the goal.
 - **Controller** (here Regulated Pure Pursuit): steers along the route at 20 Hz by chasing a point about 30 cm ahead, slowing on tight curves and near obstacles. Its output is a twist.
-- **Recovery behaviours**: when stuck, spin, back up or wait, then try again.
+- **Recovery behaviors**: when stuck, spin, back up or wait, then try again.
 
 **How the sensors reach the controller.** The controller never reads the lidar or the IMU directly. They reach it through two inputs:
 
@@ -397,7 +397,7 @@ nav2 is ROS's route-planner and driver, like a maps app plus the person steering
 
 Each cycle, 20 times a second, the controller reads the pose, finds the point about 30 cm ahead on the route, and slows on tight curves or when the costmap shows obstacles close by. It will not send a command that drives into an occupied cell. Its twist then passes two more checks: collision_monitor, against the raw scan, and the robot server (section 5).
 
-Recovery behaviours start when the controller reports it is stuck or the planner finds no route. The navigator then runs spin, back-up or wait, each checked against the same local costmap, and tries the goal again.
+Recovery behaviors start when the controller reports it is stuck or the planner finds no route. The navigator then runs spin, back-up or wait, each checked against the same local costmap, and tries the goal again.
 
 nav2 also needs a moment to start. Its servers come up in order after the container starts, and SLAM must first find the robot on a reloaded map. Until both are ready, the bridge refuses goals and says which one it is waiting for. The brain treats that as "try again shortly", not as a failed leg.
 
@@ -442,7 +442,7 @@ Frontiers lie on the seen side of that boundary, so nav2 can always plan to one.
 
 ## 3. How the system fits together
 
-Five programs cooperate, and the robot server sits at the centre: it is the only one that touches the body, so every command to the wheels passes through it.
+Five programs cooperate, and the robot server sits at the center: it is the only one that touches the body, so every command to the wheels passes through it.
 
 ```text
 Every wheel command ends at the robot server's safety check
@@ -559,7 +559,7 @@ Nothing outside the ROS container may use ROS directly; an automated test fails 
 
 **What it costs.** Some facts must exist on both sides: the wheel radius, the robot's outline, the driver priorities, the timeouts. Each such pair is checked by a test, so the two copies cannot quietly drift apart. The bridge is also kept deliberately small, with a fixed list of routes and no "publish to any topic" back door, so it cannot grow into a second copy of ROS. Speed is not a cost: a web request across the container boundary takes a few milliseconds, far inside the 50 ms that a 20-times-a-second control loop allows. The map, by far the largest reply, crosses only when it has changed; otherwise the bridge answers "same as before" in under a millisecond.
 
-### 4.2 Plumbing goes inside ROS; judgement and safety stay out
+### 4.2 Plumbing goes inside ROS; judgment and safety stay out
 
 "Plumbing" means solved problems where ROS's packages beat anything a small team would write: wheel maths, mapping, route-planning.
 
@@ -574,7 +574,7 @@ Nothing outside the ROS container may use ROS directly; an automated test fails 
 
 **Why safety stays out.** A safety check is only useful if it works when everything else has failed. If ROS hangs, a check inside ROS hangs with it. The robot server is a small, separate program with nothing else to do, so it is the right home for the last word on whether the wheels may turn.
 
-**Why the brain stays out, even though ROS could host it.** ROS's value is shared message formats and packages for mapping, planning and control; there is no standard, maintained ROS package for "decide where to search next and ask an AI model". Research projects come close, such as NASA JPL's ROSA (an AI agent that operates a ROS robot) and NVIDIA's ReMEmbR (a robot memory you can query with a vision-language model), but they are ideas to borrow, not parts to build on. The brain makes a few decisions a second and often waits seconds for the cloud, so it gains nothing from ROS's fast transport. Outside ROS, the same brain also drives the simulator and recorded test runs that have no ROS at all. ROS's own tools can still see what it is doing: the bridge reads the brain's status and republishes it inside ROS, so recordings and visualisers show the mission beside the sensor data.
+**Why the brain stays out, even though ROS could host it.** ROS's value is shared message formats and packages for mapping, planning and control; there is no standard, maintained ROS package for "decide where to search next and ask an AI model". Research projects come close, such as NASA JPL's ROSA (an AI agent that operates a ROS robot) and NVIDIA's ReMEmbR (a robot memory you can query with a vision-language model), but they are ideas to borrow, not parts to build on. The brain makes a few decisions a second and often waits seconds for the cloud, so it gains nothing from ROS's fast transport. Outside ROS, the same brain also drives the simulator and recorded test runs that have no ROS at all. ROS's own tools can still see what it is doing: the bridge reads the brain's status and republishes it inside ROS, so recordings and visualizers show the mission beside the sensor data.
 
 ### 4.3 The robot server, not ROS, owns the motor board
 
@@ -590,7 +590,7 @@ The simulator holds a floor plan of the house, but the robot is never given it (
 
 ROS has a ready-made frontier explorer (explore_lite). This project writes its own loop in the brain instead, and uses nav2 only to drive each leg.
 
-**Why.** Choosing where to look next is judgement, not plumbing. It depends on what the camera has seen, on the map (how large and how near each frontier is, which rooms are not yet entered), and on the rule for deciding the target has been reached. An AI model's hunch does not help here: on recorded camera frames with the target out of view, no vision model, on the robot or in the cloud, picked the right direction more than 41% of the time. So where to look next is chosen from the map, and a room prior ("a backpack is likelier in a bedroom than the laundry") is one of its inputs, though it helps only where rooms have been named, which a search does not do by default. Keeping all of that in one program makes it easier to reason about and to test.
+**Why.** Choosing where to look next is judgment, not plumbing. It depends on what the camera has seen, on the map (how large and how near each frontier is, which rooms are not yet entered), and on the rule for deciding the target has been reached. An AI model's hunch does not help here: on recorded camera frames with the target out of view, no vision model, on the robot or in the cloud, picked the right direction more than 41% of the time. So where to look next is chosen from the map, and a room prior ("a backpack is likelier in a bedroom than the laundry") is one of its inputs, though it helps only where rooms have been named, which a search does not do by default. Keeping all of that in one program makes it easier to reason about and to test.
 
 **Why not explore_lite.** It answers a different question: it maps a house as completely as it can, rather than searching one for a target.
 
@@ -601,9 +601,9 @@ ROS has a ready-made frontier explorer (explore_lite). This project writes its o
 
 For a survey with no target (section 4.7), explore_lite would do the job. One loop for both surveys and missions is still simpler.
 
-**The brain's own decisions are behaviour trees.** Since October 2026 the brain's choices for each camera frame are written as behaviour trees, the same structure nav2's navigator uses (section 2.10), using the py_trees library. There are three trees: what to do with this frame, when to ask a model, and which model to ask (the GPU's object recognition first, then the small model on the robot, then the cloud). Their order and thresholds are configuration, not code, which makes them something that can later be tuned or learned in simulation. Hard rules stay outside the trees: safety, a person's Stop, and the arrival check. The switch changed no behaviour: replayed over 41,585 simulated frames, the trees made every decision the old code did.
+**The brain's own decisions are behavior trees.** Since October 2026 the brain's choices for each camera frame are written as behavior trees, the same structure nav2's navigator uses (section 2.10), using the py_trees library. There are three trees: what to do with this frame, when to ask a model, and which model to ask (the GPU's object recognition first, then the small model on the robot, then the cloud). Their order and thresholds are configuration, not code, which makes them something that can later be tuned or learned in simulation. Hard rules stay outside the trees: safety, a person's Stop, and the arrival check. The switch changed no behavior: replayed over 41,585 simulated frames, the trees made every decision the old code did.
 
-**Learning where to look next.** The choice of next goal has also been learned in simulation, using the generated houses of section 8 (details in A Thousand Houses). Reinforcement learning was tried against the hand-written rule. A 10-weight policy tuned by an evolutionary method cut trips by 18%, short of the 20% goal. A small neural network trained with PPO cut them by 27% on 200 test houses, but by only 11% on 613 fresh ones, so neither replaced the rule. What did was a network that also reads the map's rooms: rooms not yet entered, doorways, and a prior for which kind of room holds the target. It has been the default since 31 October 2026: against the rule it needs 14–22% fewer trips (median) and finds the target as often. Richer facts, other network shapes and other training methods all landed in the same place, well short of a chooser that knows where the target is. So that line of work waits for data from the real car.
+**Learning where to look next.** The choice of next goal has also been learned in simulation, using the generated houses of section 8 (details in A Thousand Houses). Reinforcement learning was tried against the hand-written rule. A 10-weight policy tuned by an evolutionary method cut trips by 18%, short of the 20% goal. A small neural network trained with PPO cut them by 27% on 200 test houses, but by only 11% on 613 fresh ones, so neither replaced the rule. What did was a network that also reads the map's rooms: rooms not yet entered, doorways, and a prior for which kind of room holds the target. It has been the default since October 31, 2026: against the rule it needs 14–22% fewer trips (median) and finds the target as often. Richer facts, other network shapes and other training methods all landed in the same place, well short of a chooser that knows where the target is. So that line of work waits for data from the real car.
 
 ### 4.6 ROS 2 Humble, Cyclone DDS, and GPU packages only when they earn it
 
@@ -615,7 +615,7 @@ For a survey with no target (section 4.7), explore_lite would do the job. One lo
 
 The brain runs two kinds of job, both built on the same frontier loop (section 2.13):
 
-- **Survey**: the loop with no target. Started from the phone for a new house, or after big changes to one, it ends when no reachable frontier is left. On the way it names rooms (one cloud call every couple of metres and at each doorway, at most 60 a survey) and notes the objects it recognises. So far the survey runs only in the simulator, and its room names miss the bar set for them (95% of rooms named right).
+- **Survey**: the loop with no target. Started from the phone for a new house, or after big changes to one, it ends when no reachable frontier is left. On the way it names rooms (one cloud call every couple of meters and at each doorway, at most 60 a survey) and notes the objects it recognizes. So far the survey runs only in the simulator, and its room names miss the bar set for them (95% of rooms named right).
 - **Mission**: "find the red backpack". Today it explores frontiers from the start, on the reloaded map when one is saved. The plan is for it to check first where the target was last seen or is likeliest to be. Every mission already records what it saw and where, and on a reloaded map the next mission starts from that record, but the search does not yet use it to choose where to go.
 
 **A mission ends in one of five ways**, each decided by the brain and reported to the phone:
@@ -623,7 +623,7 @@ The brain runs two kinds of job, both built on the same frontier loop (section 2
 1. **Found**: the target is seen and confirmed, and the robot parks beside it.
 2. **Exhausted**: no reachable frontier or unvisited room is left.
 3. **Out of budget**: a time limit or battery floor set for the mission is reached. The robot stops and reports where it has looked.
-4. **Cancelled**: a person stops it from the phone, with Stop or by driving with the D-pad.
+4. **Canceled**: a person stops it from the phone, with Stop or by driving with the D-pad.
 5. **Arrived, unconfirmed**: the robot reached what looks like the target, but the cloud could not be reached to confirm it is the right object. It is never reported as found. When the cloud comes back, the brain asks once more using the saved arrival photo.
 
 **The map outlives the mission.** Mapping is a side effect of any driving, not a phase with an end. Every survey or mission saves the map when it finishes, and the next one reloads it (section 2.5). So even a mission cut short leaves a map behind for the next one.
@@ -672,7 +672,7 @@ Each level needs two separate readings, and a reading taken while driving is che
 A tap on "forward" in the phone app moves the robot 30 cm in about 1.5 s, and crosses between programs four times on the way. Steps 4–9 repeat 20 times a second until the wheels report the move is done.
 
 1. **Phone** asks the robot server to move forward, and says it is a person driving.
-2. **Robot server, who is driving.** A person outranks the brain, so a running search ends (reported as cancelled) and any nav2 goal is cancelled. The person keeps control until they stop touching the D-pad for a second.
+2. **Robot server, who is driving.** A person outranks the brain, so a running search ends (reported as canceled) and any nav2 goal is canceled. The person keeps control until they stop touching the D-pad for a second.
 3. **Robot server, safety.** If anything is within 20 cm ahead, the move is refused with a reason, before anything starts.
 4. **Robot server, the verb.** It reads the wheel encoders, works out how far is left, and sends ROS a forward speed, easing off as the target nears.
 5. **picar_bridge** publishes that speed as a Twist message.
@@ -713,7 +713,7 @@ Every robot base has the same four layers between a wheel and your software. Mos
 | 3. Driver | A program on the computer that speaks the board's protocol | The vendor, or the robot builder |
 | 4. ROS 2 nodes | Consume standard messages and never see the board | Open source |
 
-ROS 2 standardises layers 3 and 4. It does not standardise the cable between layers 2 and 3: each vendor invents its own protocol, from JSON text lines to binary frames. So "ships with a ROS 2 driver" only means the vendor wrote a layer-3 translator, and a driver can only publish what the board sends up the cable.
+ROS 2 standardizes layers 3 and 4. It does not standardize the cable between layers 2 and 3: each vendor invents its own protocol, from JSON text lines to binary frames. So "ships with a ROS 2 driver" only means the vendor wrote a layer-3 translator, and a driver can only publish what the board sends up the cable.
 
 ### 7.3 The chassis: Waveshare UGV Rover
 
@@ -722,7 +722,7 @@ The chassis was chosen on one question: does its motor board report what the whe
 Three further reasons:
 
 - **Open firmware.** The board's program is published source code, so missing data can be added rather than worked around.
-- **It spins in place.** Skid steer can pivot on the spot, which the search behaviour and route-planner assume. Car-style steering cannot.
+- **It spins in place.** Skid steer can pivot on the spot, which the search behavior and route-planner assume. Car-style steering cannot.
 - **Its vendor's ROS nodes are not used.** They would own the serial cable and send commands to the motors unchecked. The robot server does their job instead, behind its safety check (4.3).
 
 The board is sold as a "ROS Driver", but that is a product name: it speaks JSON over a serial line, not ROS. The translation happens on the computer, which is the normal arrangement.
@@ -743,14 +743,14 @@ A simulator is the only place a robot can be graded against the truth, and the o
 **What it cannot.** Anything that depends on physics or optics the simulator does not model:
 
 - Lidar against glass, mirrors and dark surfaces, which absorb or reflect the beam.
-- Tyre scrub and slip on real floors (section 2.6), which only a measurement on the car can size.
-- Camera-based mapping: the simulator's walls are flat colour with no texture, so a visual SLAM has nothing to track.
+- Tire scrub and slip on real floors (section 2.6), which only a measurement on the car can size.
+- Camera-based mapping: the simulator's walls are flat color with no texture, so a visual SLAM has nothing to track.
 
 ### The hard case: large furnished rooms
 
 A low, flat lidar beam struggles in big furnished rooms; nearly every indoor robot meets this. Chair and table legs show up as rows of dots, many places look alike, and open-plan rooms have few long walls to match against. Two failures follow:
 
-- **False loop closures** (section 2.4): SLAM decides it is somewhere it has been before, wrongly, and jumps metres. Limiting how far away a match may be accepted prevents this.
+- **False loop closures** (section 2.4): SLAM decides it is somewhere it has been before, wrongly, and jumps meters. Limiting how far away a match may be accepted prevents this.
 - **A bent map**: a small heading error creeps in at one spot, and everything mapped after it is built slightly rotated.
 
 The standard remedies, and what each needs:
@@ -760,7 +760,7 @@ The standard remedies, and what each needs:
 | Tune the mapper for the room | Adjusts how scans are matched and when a loop closure is trusted | Yes |
 | Slow down where matching struggles | Gives each scan more overlap with the last | Yes |
 | Fuse an IMU (section 2.5) | A gyro measures turning directly, independent of the wheels | Only if it models a gyro and wheel slip |
-| Localise on a saved map | Map carefully once, then only localise | Yes, though a bent map saved stays bent |
+| Localise on a saved map | Map carefully once, then only localize | Yes, though a bent map saved stays bent |
 | Visual or depth SLAM | Matches camera features, not just the lidar outline | No: needs real textures |
 
 **What fixed it here.** In this project's furnished test house in the simulator, the map bent 2.5–6° in the open rooms. The cause was a single mapper setting: slam_toolbox blurred each scan point by 10 cm before scoring a match. Cutting that to 3 cm (correlation_search_space_smear_deviation) made two tours of the house agree within 4.2 cm, with every room's walls on the true walls. Stamping each scan with the moment it was captured, not when it arrived, also cut its timing error from 21 to 7 ms. Tuning the mapper was enough, so the IMU waits for the real car.

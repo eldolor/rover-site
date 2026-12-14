@@ -6,7 +6,7 @@ tags: [architecture, ros2, hardware]
 sourceArtifact: "00d4ef5f-39d0-4498-9e18-6f6266d144e1"
 ---
 
-A robot that finds things in a house needs its parts to talk to each other. The camera has to show the brain what is in front of it. The laser that measures distance has to report walls and chair legs. The wheels have to say how far they turned. On 24 September 2026, before I had ordered a single part, I drew how all of that would reach the robot's computer, and how the software on it would be divided up.
+A robot that finds things in a house needs its parts to talk to each other. The camera has to show the brain what is in front of it. The laser that measures distance has to report walls and chair legs. The wheels have to say how far they turned. On September 24, 2026, before I had ordered a single part, I drew how all of that would reach the robot's computer, and how the software on it would be divided up.
 
 Two questions shaped the drawing. How many cables does the computer need? And where does ROS 2 fit? ROS 2 is the robotics industry's standard toolkit. It gives you free, well-tested programs for drawing maps and planning routes, which I wanted to reuse instead of writing.
 
@@ -78,7 +78,7 @@ I took the middle path seriously the very next day. A revised plan moved the spe
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Hardware architecture, 24 September 2026. Nothing was ordered when this was written.*
+*Hardware architecture, September 24, 2026. Nothing was ordered when this was written.*
 
 Every sensor on the car reaches the Jetson over exactly three cables. ROS 2 is in the design for one job only, and it sits behind a wall a test enforces.
 

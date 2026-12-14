@@ -9,9 +9,9 @@ By December the Rover had two simulators. One is the grid simulator the search h
 
 MuJoCo is more realistic, and in robotics it is mostly used for training. So should everything move there? Should the robot start learning in it now?
 
-Think of how a driving school trains. Road rules and route choices can be drilled on a screen, a thousand junctions an hour, because a wrong turn is the same mistake on any road surface. The feel of braking on a wet road can only be learned on a test track, and the track is only worth practising on if its surface behaves like a real road.
+Think of how a driving school trains. Road rules and route choices can be drilled on a screen, a thousand junctions an hour, because a wrong turn is the same mistake on any road surface. The feel of braking on a wet road can only be learned on a test track, and the track is only worth practicing on if its surface behaves like a real road.
 
-I wrote the answer down on December 7, 2026. Each simulator keeps its own job. The grid is the screen, where decisions are learned. MuJoCo is the test track, and it becomes a training ground only after it has been checked against the real Rover. The search results below come from the simulators. Where I quote a record of the real Rover, it is labelled.
+I wrote the answer down on December 7, 2026. Each simulator keeps its own job. The grid is the screen, where decisions are learned. MuJoCo is the test track, and it becomes a training ground only after it has been checked against the real Rover. The search results below come from the simulators. Where I quote a record of the real Rover, it is labeled.
 
 ## The grid simulator is where decisions are learned
 
@@ -29,7 +29,7 @@ MuJoCo is the contact-physics simulator now. It checks the safety and contact wo
 
 ## Speed over an edge is a skill only physics can teach
 
-The clearest contact skill comes from the real Rover itself. At a doormat in November, the real Rover's slow creeps, at 3 cm a second, were held at the mat 5 times out of 6, the wheels barely turning. The sixth crawled 9 cm. Its faster forward moves (about 0.3 m a second, the escape manoeuvre) crossed that mat 7 times out of 7. What exactly held the slow creeps is still open. On an edge, though, speed matters.
+The clearest contact skill comes from the real Rover itself. At a doormat in November, the real Rover's slow creeps, at 3 cm a second, were held at the mat 5 times out of 6, the wheels barely turning. The sixth crawled 9 cm. Its faster forward moves (about 0.3 m a second, the escape maneuver) crossed that mat 7 times out of 7. What exactly held the slow creeps is still open. On an edge, though, speed matters.
 
 The grid can only fake that with a rule ("a slow push here is held"). It has no wheels, lip or weight, so it cannot say how fast is fast enough for a mat lip against a thick rug. A physics simulator can, once its numbers are right.
 
@@ -42,14 +42,14 @@ Once MuJoCo has been calibrated against the real Rover, I plan to make it the pl
 - slowing down by clearance, so the closer the obstacle, the slower;
 - the balance board.
 
-Each skill would be learned only in a situation the calibration says MuJoCo gets right, with pass marks written before training, and judged on the real Rover. A learned skill only proposes a speed or a manoeuvre. The safety code still checks every move. Driving itself, meaning path planning and the safety veto, stays hand-written on purpose.
+Each skill would be learned only in a situation the calibration says MuJoCo gets right, with pass marks written before training, and judged on the real Rover. A learned skill only proposes a speed or a maneuver. The safety code still checks every move. Driving itself, meaning path planning and the safety veto, stays hand-written on purpose.
 
 ## Why MuJoCo has to wait
 
 Training is what MuJoCo is mostly used for in robotics, so waiting is a deliberate choice. Three things stand in the way today.
 
 - Its physics numbers are placeholders. Masses, grip and softness are guesses until the Rover is measured.
-- Early comparisons with the real Rover disagree, or are too early to count. When the model's board starts rocked back, as in the photo of 2 December, the model's lidar (the spinning laser that measures distance) saw it in 15 of 15 pushes (0 of 15 when the board starts level). The real Rover's lidar saw nothing ahead when it was driven into the board on 1 and 2 December. In an early test the model's rigid 6 mm rug edge left its wheels stranded, where the real Rover had crossed a doormat lip 7 times out of 7. In a later set of scenes, with hard edges and calibrated soft rug edges, all 540 edge crossings in the model succeeded. That proves nothing yet either, because the model's weight and balance point are still guesses until the Rover is measured. A skill trained now could learn the model's mistakes.
+- Early comparisons with the real Rover disagree, or are too early to count. When the model's board starts rocked back, as in the photo of December 2, the model's lidar (the spinning laser that measures distance) saw it in 15 of 15 pushes (0 of 15 when the board starts level). The real Rover's lidar saw nothing ahead when it was driven into the board on December 1 and 2. In an early test the model's rigid 6 mm rug edge left its wheels stranded, where the real Rover had crossed a doormat lip 7 times out of 7. In a later set of scenes, with hard edges and calibrated soft rug edges, all 540 edge crossings in the model succeeded. That proves nothing yet either, because the model's weight and balance point are still guesses until the Rover is measured. A skill trained now could learn the model's mistakes.
 - Its camera picture is unrealistic, so nothing that steers by what the camera sees can learn there.
 
 Until calibration is done, no skill has been trained in MuJoCo, the gap between MuJoCo and the real Rover is unmeasured, and nothing from MuJoCo runs on the Rover.
@@ -79,7 +79,7 @@ is 3.329's decision of 2026-12-04).** Neither simulator replaces the other.
   has fitted it to the Rover's runs (D) and judged it on held-out runs, it
   becomes where narrow contact skills are learned:
   * crossing rug and mat edges at the right speed;
-  * backing out of a high-centre;
+  * backing out of a high-center;
   * speed by clearance (3.236.C);
   * the balance board.
   Each is learned only in a condition E trusts. Each gets its own section
@@ -91,13 +91,13 @@ robotics:
    about 10x to 100x faster than MuJoCo (real-time factor 11.7, 3.329.B-2).
 2. The driving is deliberately not learned. The board's wheel loop, nav2
    and `robot/safety.py` keep path following and the veto (3.65; rule 4).
-   A contact skill proposes a speed or a manoeuvre, and the safety layer
+   A contact skill proposes a speed or a maneuver, and the safety layer
    still vets every move.
 3. Its constants are `[PLACEHOLDER]`s until D. The sim-to-real gap is
    unmeasured, and the early signs disagree with the Rover:
    * the model's scan sees the balance board 15 of 15 times, the real
      scan saw nothing (3.290, 3.329.C2);
-   * the engines high-centre at a 6 mm edge the Rover crossed 7 of 7
+   * the engines high-center at a 6 mm edge the Rover crossed 7 of 7
      times (3.230).
    A policy trained now would learn the model's errors.
 4. Its camera is the grid's picture (3.246 closed realism), so no policy

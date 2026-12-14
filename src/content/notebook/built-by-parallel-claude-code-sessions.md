@@ -123,7 +123,7 @@ I set the definition of done on 2026-09-25. Use logs and data to decide. The pro
 
 Measurements go through the same mission loop and safety layer the car uses, and the numbers are pinned in a test. Every stability metric is paired with a progress metric, because a robot that spins in place has very stable steering.
 
-This produces a lot of recorded failure, and that is intended. 158 of the 346 section files contain the words FAILED or NOT MET. One open example: automatic room labelling in the simulator names 46 of 90 rooms correctly against a bar of 95%. Several attempts to fix it are recorded, each with its own failed or met criteria, and none has been re-scoped to pass.
+This produces a lot of recorded failure, and that is intended. 158 of the 346 section files contain the words FAILED or NOT MET. One open example: automatic room labeling in the simulator names 46 of 90 rooms correctly against a bar of 95%. Several attempts to fix it are recorded, each with its own failed or met criteria, and none has been re-scoped to pass.
 
 For agents this matters more than for people. A coding agent is good at finding a framing in which the work looks done. A bar written down earlier removes that option.
 

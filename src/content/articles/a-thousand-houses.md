@@ -14,7 +14,7 @@ Until October 2026, the robot's search had been tested in four houses. Each was 
 
 A search strategy can pass four houses and still fail in the fifth. Every fix for a failure in one of them teaches it a little more about those four houses and a little less about houses in general. It is like a student who has seen the exam questions in advance.
 
-That is no use for a robot meant to find things in a home it has never seen. The cure is a test set too large to memorise.
+That is no use for a robot meant to find things in a home it has never seen. The cure is a test set too large to memorize.
 
 So we borrowed a thousand floor plans, checked our copies against them, and sent the robot in. In the simulator it now finds its target in 99 of the 100 houses we tuned on, and in 100 and 99 on two sets of 100 it never saw. A small learned model now picks where it looks next.
 
@@ -80,7 +80,7 @@ We spent two weeks teaching a model to make that one choice instead. The route p
 
 The model scores each possible next place from a handful of facts, each one number, such as its distance or how much unmapped space lies around it. The robot goes to the highest score.
 
-Each search earns a score to learn from, +1 for finding the target, minus 0.02 for every trip and minus 0.01 for every metre driven.
+Each search earns a score to learn from, +1 for finding the target, minus 0.02 for every trip and minus 0.01 for every meter driven.
 
 The bar was written before each round. On houses the model never trained on, it had to make at least 20% fewer trips or drive 20% less than the rule, and find the target as often. Trips are counted as a median, the middle search of the set.
 
@@ -114,7 +114,7 @@ The models lack information about where the target is likely to be, and that wor
 
 ## The learned chooser became the default
 
-Round 3's model had been tested with room names, and a search on the robot usually has none. So on 31 October it ran once without them on the 588 unseen simulated houses, with pass marks written first.
+Round 3's model had been tested with room names, and a search on the robot usually has none. So on October 31 it ran once without them on the 588 unseen simulated houses, with pass marks written first.
 
 These tests also use everyday objects as the target, such as a basketball. The model needed a median of 6 trips against the rule's 7 for those, and 7 against 9 for the backpack. It found as many within 1%, and the same day it replaced the rule as the default.
 

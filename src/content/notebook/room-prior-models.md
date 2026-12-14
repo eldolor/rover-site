@@ -8,7 +8,7 @@ sourceArtifact: "5a2408ce-910d-47d8-a994-d07128ba1ecd"
 
 Ask a person to find a toothbrush and they start in the bathroom. The robot can be set up to do something similar. At the start of a search, it asks a cloud AI model one question. Which kinds of room usually hold this object, and how likely is each? The answer is a short list of chances, room by room, and the robot uses it to decide where to look first. We call that list a room prior. It is what the robot believes about the target's room before it has seen anything.
 
-The robot pays for every metre it drives. A good guess sends it to the likeliest rooms first, and a poor one sends it the long way round. The question is asked about once per new target, so the choice of model is a small cost, but it has a real effect on every search that uses it.
+The robot pays for every meter it drives. A good guess sends it to the likeliest rooms first, and a poor one sends it the long way round. The question is asked about once per new target, so the choice of model is a small cost, but it has a real effect on every search that uses it.
 
 Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost. Fable 5.1 answers just as well on paper, and steers the robot measurably worse. All search results here are from the simulator.
 
@@ -20,7 +20,7 @@ The first test looked only at the answers. Each model was given 40 targets and a
 
 - Valid. A usable answer for at least 38 of the 40.
 - Right room. For 20 of the targets, the expected room was written in advance, and the model's likeliest room had to match it for at least 18.
-- Informative. For at least 30 of the 40, the answer had to favour some rooms over others.
+- Informative. For at least 30 of the 40, the answer had to favor some rooms over others.
 
 The second test asked whether a model's guess makes the robot search better. Each model's room lists steered searches in 588 simulated houses the robot had never seen. Each search earned a score, called its reward, that is higher when the robot finds the target and lower the more it drives on the way. To replace Opus as the default, a model had to beat it on that reward, house by house, by a margin a statistical check could confirm. The whole 95% range of the difference had to sit above zero. All the models ran on the same version of the code, so only the model changed between them.
 
@@ -70,7 +70,7 @@ The model question is settled for now. Opus 5.5 keeps the job if the room prior 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Room-prior models, plan 3.190, criterion 7, 23 November 2026. The search results come from the simulator, not the real Rover.*
+*Room-prior models, plan 3.190, criterion 7, November 23, 2026. The search results come from the simulator, not the real Rover.*
 
 At the start of a find, the robot asks a cloud model which room types usually hold the target, and uses the answer to choose its first goals. Opus 5.5 is the default. This compares every model the account can reach on the same 40 targets and the same 588 simulated houses.
 

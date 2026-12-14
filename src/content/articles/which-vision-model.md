@@ -50,13 +50,13 @@ Opus 4.5 was last on recall, though cheapest and fastest.
 
 The numbers looked like a ranking until we read the models' reasons.
 
-On one walk Opus 4.5 scored 57%. Every miss read the same way. "I see a black backpack on the floor... but I'm searching for a grey backpack which is not visible." It found the bag every time, then rejected it on colour.
+On one walk Opus 4.5 scored 57%. Every miss read the same way. "I see a black backpack on the floor... but I'm searching for a grey backpack which is not visible." It found the bag every time, then rejected it on color.
 
 The bag is charcoal, which is defensibly either. The other three models accepted it. That 57% measured how strict Opus 4.5 was about the word "grey".
 
 The false positives told a similar story. Every one, across all four models, was the same object. It was black luggage on a dresser with a small red tag, just visible at the top edge of the frame. Three models called it "the red backpack". Zooming in confirmed a luggage tag. Only Opus 5 never fell for it.
 
-So the worst habits of two models came from how the target was named. I would fix the description first, with an unambiguous colour or none, before paying for a better model.
+So the worst habits of two models came from how the target was named. I would fix the description first, with an unambiguous color or none, before paying for a better model.
 
 ## The same picture has different prices
 
@@ -68,7 +68,7 @@ The same effect explained why Opus 5 cost 22% more than Opus 4.5 at an identical
 
 Shrinking the picture shrinks the bill too. Sent at 640 by 360 pixels instead of 1280 by 720, Fable 5.1's cost per frame fell by 36%. However, that was checked only on an easy close-up frame. The frames most likely to break are distant ones, where the target is a handful of pixels, so the saving is untested where it matters.
 
-I kept the model on this evidence. Six walks in a single room, recorded in one session, are too few. Almost the entire spread between models came from two walks with an ambiguous colour word. If a change were wanted anyway, Opus 5 was the defensible one.
+I kept the model on this evidence. Six walks in a single room, recorded in one session, are too few. Almost the entire spread between models came from two walks with an ambiguous color word. If a change were wanted anyway, Opus 5 was the defensible one.
 
 ## A robotics model, three months later, read as a tie
 
@@ -76,7 +76,7 @@ In December the robot's live route still used Claude Opus 4.5. For this test I p
 
 The challenger was Google's Gemini Robotics-ER 2, a model built for robots that reads a scene, points at things and reasons about space. It would only answer the same question. It would never drive the motors.
 
-This time people labelled every test frame. The empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run. Half its frames held the target and half were empty. Each model saw 25 of each. The "Teal bin" column counts the false positives that were the bin. The median answer took 2.35 s from Opus 5.5 and 3.17 s from Gemini.
+This time people labeled every test frame. The empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run. Half its frames held the target and half were empty. Each model saw 25 of each. The "Teal bin" column counts the false positives that were the bin. The median answer took 2.35 s from Opus 5.5 and 3.17 s from Gemini.
 
 | Model | Found | False yes | Teal bin |
 |---|---:|---:|---:|
@@ -87,7 +87,7 @@ The same trap caught both. Every false positive from either model was the teal b
 
 At December 2026 prices Gemini was cheaper per call. However, it wrote about 535 output tokens a frame against Opus 5.5's 129, thinking included. It was also a rate-limited preview, and its price was due to double in January 2027.
 
-I had written the bars for the full run before any call. I dropped the full run on 5 December instead. The pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer.
+I had written the bars for the full run before any call. I dropped the full run on December 5 instead. The pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer.
 
 Nothing was switched, and the live route kept Opus 4.5. The question reopens if Gemini leaves preview, or the robot starts asking the cloud to steer often.
 

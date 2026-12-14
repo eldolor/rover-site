@@ -6,7 +6,7 @@ tldr:
   - "On 299 frames from recorded phone walks, a small model running on the robot's Jetson was right 97.2% of the times it said the target was there. The cloud model's recorded answers on the same frames were right 67.9% of the time."
   - "The contest was uneven. The cloud had answered a different question in September, and all 34 of its wrong yeses were one teal storage bin."
   - "It took a second runtime and a trimmed vocabulary to make the small model fast, and a lower memory floor to fit it beside the rest of the robot. Measured on the Jetson under full load, nine in ten answers then took 1.32 seconds or less."
-  - "Since 26 October 2026 the robot asks the small model first and the cloud last. It cannot search for a target out of view, and on the real Rover it is still unmeasured."
+  - "Since October 26, 2026 the robot asks the small model first and the cloud last. It cannot search for a target out of view, and on the real Rover it is still unmeasured."
 ---
 
 In October 2026 a search could end "found" only one way. The robot drove up to what it took for the target, then asked a large vision language model in the cloud whether this was really it. A vision language model reads a picture and answers in words, and ours was Claude Opus 4.5.
@@ -23,7 +23,7 @@ Making the small model fast enough, and small enough to share the Jetson, took t
 
 ## A wrong yes costs more than a miss
 
-Arrival takes two answers. First the robot's own fast check must see the target straight ahead while the lidar (a spinning laser that measures distance) reads 0.40 metres or less, on two frames in a row. Then a model is asked whether this is the target, and only a clear yes ends the search as found.
+Arrival takes two answers. First the robot's own fast check must see the target straight ahead while the lidar (a spinning laser that measures distance) reads 0.40 meters or less, on two frames in a row. Then a model is asked whether this is the target, and only a clear yes ends the search as found.
 
 What counts in that second answer is precision. Precision is the share of a model's yeses that are right. A miss costs a little time, and a wrong yes ends the search in failure while reporting success.
 
@@ -31,7 +31,7 @@ The cloud had already done that on a recorded walk. Looking for a blue bottle, i
 
 ## On 299 recorded frames, the small model's yeses were far more careful
 
-The test used 299 frames from four phone walks recorded on 7 September 2026. In a walk, a person pushes a phone on a low wheeled rig through a room, looking for a named object. Each frame is labelled for whether the target is in view, and 74 were.
+The test used 299 frames from four phone walks recorded on September 7, 2026. In a walk, a person pushes a phone on a low wheeled rig through a room, looking for a named object. Each frame is labeled for whether the target is in view, and 74 were.
 
 The cloud's answers were the ones Opus 4.5 gave during those walks, to the robot's navigation question. That question asks, among other things, whether the target is visible. Nobody asked the cloud again as an arrival check.
 
@@ -49,7 +49,7 @@ The goal, written before the test, was precision of at least 95% and no lower th
 
 Both versions of the small model met the goal. The cloud found a few more of the targets that were there, but it said yes 106 times to be right 72 times.
 
-The comparison favours the small model. All 34 of the cloud's wrong yeses were the teal bin on one walk, and that set of frames is defined by the cloud's own answers. The first small model said yes on none of those 34 frames, and the trimmed one on one.
+The comparison favors the small model. All 34 of the cloud's wrong yeses were the teal bin on one walk, and that set of frames is defined by the cloud's own answers. The first small model said yes on none of those 34 frames, and the trimmed one on one.
 
 The only fair re-ask of a cloud model came in October 2026. GPT-6 Astra got the same navigation question on the same 299 frames. It did worse, right 56.1% of the times it said yes.
 
@@ -73,7 +73,7 @@ I waived that bar. One yes on one look-alike frame did not worry me.
 
 ## The robot asks the small model first and the cloud last
 
-Since 26 October 2026 the small model has been on by default on the Jetson, as I asked. The order at arrival is strict. The fast on-board check goes first, then the small model, then the cloud.
+Since October 26, 2026 the small model has been on by default on the Jetson, as I asked. The order at arrival is strict. The fast on-board check goes first, then the small model, then the cloud.
 
 - The small model says yes. The search ends found with no cloud call, so this works with the network down.
 - It says a clear no. The robot refuses that spot, as it would on a cloud no.
@@ -94,10 +94,10 @@ On 12 such pictures the small model said yes to 6, so the real phone frames rema
 
 The result has limits, and two of them are large.
 
-- Whole walks, not arrivals. The 299 frames are every labelled frame of four walks, near and far. At a real arrival the target is centred and close, which should help, and that is still unmeasured.
+- Whole walks, not arrivals. The 299 frames are every labeled frame of four walks, near and far. At a real arrival the target is centered and close, which should help, and that is still unmeasured.
 - No search. In 21 simulated searches with every question sent to the small model, it made no cloud calls and found nothing; with the cloud steering, the same 21 houses gave 2 finds. Asked "left, right or forward?" on 40 frames from recorded walks, it said "forward" every time.
 - Still the best we found. We tried other small models against it, then the models from an October 2026 web search that can draw a box around what it is asked about, bar one that could not be run. None replaced it.
-- The real Rover. It has run autonomous surveys and missions in a real home since 26 November 2026. However, the arrival check is still unmeasured on it, and no search on it has yet ended in a find.
+- The real Rover. It has run autonomous surveys and missions in a real home since November 26, 2026. However, the arrival check is still unmeasured on it, and no search on it has yet ended in a find.
 
 ## What it led to
 
@@ -105,7 +105,7 @@ The small model took the first word on identity, and Opus 4.5 stayed as the last
 
 In December 2026 a new question came up. At the full size of the Rover's camera frames, the small model missed its time and memory goals on the Jetson.
 
-Sending it a smaller copy of each frame, tried on 5 December, still missed the 1.5-second goal on one test and the memory goal on another, and the setting stays off. The question is open.
+Sending it a smaller copy of each frame, tried on December 5, still missed the 1.5-second goal on one test and the memory goal on another, and the setting stays off. The question is open.
 
 <aside class="under-hood" aria-label="Under the hood">
 

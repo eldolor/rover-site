@@ -11,32 +11,32 @@ tldr:
 
 A robot that searches a house spends its whole working life on the floor, and a house floor always holds something. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door.
 
-An adult steps over all of them without noticing. A toddler trips on the rug edge, and a kerb an adult never sees can stop a wheelchair. Our robot, the Rover, carries its belly a few centimetres off the floor, so it lives at the toddler's scale.
+An adult steps over all of them without noticing. A toddler trips on the rug edge, and a curb an adult never sees can stop a wheelchair. Our robot, the Rover, carries its belly a few centimeters off the floor, so it lives at the toddler's scale.
 
-Before the Rover searches a real home, we want it to practise those encounters in a simulator, a program that pretends to be the robot and the house around it. That practice only helps if the simulator's physics engine (the part that works out how things move when they push on each other) copies what a real wheel does to a sock or a cable.
+Before the Rover searches a real home, we want it to practice those encounters in a simulator, a program that pretends to be the robot and the house around it. That practice only helps if the simulator's physics engine (the part that works out how things move when they push on each other) copies what a real wheel does to a sock or a cable.
 
 In early December 2026 we had just run a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono. Three were knocked out. However, the contest put only three things in the Rover's way, a raised lip, a patch of shaggy carpet and a balance board.
 
 That is a driving test held in an empty car park. Passing it says little about roundabouts or rain.
 
-So by 4 December we had listed fifty things a real house puts in the Rover's way, and asked what physics each one needs. They come down to ten physics jobs, and the contest had tested three. The evidence comes from the real Rover's recorded first drives in a real home, which met eight of the fifty, and from our simulator runs.
+So by December 4 we had listed fifty things a real house puts in the Rover's way, and asked what physics each one needs. They come down to ten physics jobs, and the contest had tested three. The evidence comes from the real Rover's recorded first drives in a real home, which met eight of the fifty, and from our simulator runs.
 
-## A few centimetres decide what stops a robot this size
+## A few centimeters decide what stops a robot this size
 
 Whether a thing is trouble depends on its size against three numbers on the Rover. Its wheels are 40 mm in radius. Its lidar (a spinning laser that measures distance all around, in one flat slice) sits 12 cm up.
 
-Its belly sits a few centimetres off the floor. We first guessed 25 to 40 mm. The maker's design drawings later put it at 23.4 mm under the centre and 37.6 mm at the nose and tail.
+Its belly sits a few centimeters off the floor. We first guessed 25 to 40 mm. The maker's design drawings later put it at 23.4 mm under the center and 37.6 mm at the nose and tail.
 
 The lidar sees nothing lower than 12 cm. The robot gets no warning, so what happens next is pure physics. Typical sizes, not measured ones, split the household into four bands.
 
 * Under 10 mm (tile lips, cables, a pen, paper): the wheels should roll over, unless the thing rolls, slides or wraps.
 * 10 to 25 mm (thresholds, mat lips, books, toy bricks): near the limit of what a 40 mm wheel can climb. Speed, grip and which wheels are driven decide.
-* 25 to 40 mm (a balled-up sock, slippers, a chair base): the belly can land on it and lift the drive wheels off the floor. The robot is "high-centred", its wheels spinning in the air.
+* 25 to 40 mm (a balled-up sock, slippers, a chair base): the belly can land on it and lift the drive wheels off the floor. The robot is "high-centered", its wheels spinning in the air.
 * Over 40 mm and under 12 cm (shoes, bowls, boxes, pillows): it gets pushed, climbed or wedged against, and the lidar never sees it.
 
 ## The real Rover had already met eight of them
 
-From 27 November to 2 December 2026 the real Rover made its first drives in a real home. These were short bring-up runs and careful tests over rugs and mats, not searches. It met eight of the fifty hurdles, and each left a record.
+From November 27 to December 2, 2026 the real Rover made its first drives in a real home. These were short bring-up runs and careful tests over rugs and mats, not searches. It met eight of the fifty hurdles, and each left a record.
 
 * A doormat lip held the Rover when it crept forward slowly. At about 0.3 m/s it crossed 7 times out of 7.
 * On a shag rug the wheels spun and turns scrubbed (the wheels slid sideways instead of rolling).
@@ -47,7 +47,7 @@ From 27 November to 2 December 2026 the real Rover made its first drives in a re
 * It got wedged among chair legs.
 * In a wall corner with a step below the lidar it got stuck, and reversing was refused.
 
-Those eight rank first on the list, because they are evidence. We ranked the other 42 by judgement, on how common each is and how badly it would stop a robot with 40 mm wheels, and the list says so.
+Those eight rank first on the list, because they are evidence. We ranked the other 42 by judgment, on how common each is and how badly it would stop a robot with 40 mm wheels, and the list says so.
 
 ## The contest had tested three jobs out of ten
 
@@ -78,7 +78,7 @@ It never asked an engine for the other seven jobs.
 * Cloth: socks and towels that drape, drag or wrap a wheel.
 * Cables and cords: thin lines that get rolled over, dragged or caught.
 * Slippery patches: a spill, paper or plastic, where grip drops suddenly.
-* Caught underneath: high-centring, overhangs, a wedge between chair legs.
+* Caught underneath: high-centering, overhangs, a wedge between chair legs.
 * Drops and tips: stairs and edges.
 * Moving things: pets, feet, doors, another robot.
 
@@ -111,15 +111,15 @@ Everywhere the Rover has no evidence yet, we record the outcome and judge it onc
 
 ## The re-run stopped early, and edges still wait on a real measurement
 
-The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. It started on 5 December 2026.
+The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. It started on December 5, 2026.
 
-On 6 December I stopped it early. No engine had beaten MuJoCo so far, and most failures came from our own judging code rather than from the engines. Drake and Genesis also ran far slower than MuJoCo.
+On December 6 I stopped it early. No engine had beaten MuJoCo so far, and most failures came from our own judging code rather than from the engines. Drake and Genesis also ran far slower than MuJoCo.
 
 Scenes that had not finished were recorded as not measured, not as failed. I picked MuJoCo for now, with Drake as the runner-up.
 
-On 6 and 7 December we fixed that judging code and re-ran the affected scenes on MuJoCo alone.
+On December 6 and 7 we fixed that judging code and re-ran the affected scenes on MuJoCo alone.
 
-One warning came before any of that. Built from the maker's design drawings, the simulated Rover high-centred on a rigid 6 mm edge in both MuJoCo and Drake. That was a modelled edge, separate from the doormat.
+One warning came before any of that. Built from the maker's design drawings, the simulated Rover high-centered on a rigid 6 mm edge in both MuJoCo and Drake. That was a modeled edge, separate from the doormat.
 
 Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
 
