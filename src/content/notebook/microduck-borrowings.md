@@ -107,7 +107,7 @@ M1 comes first because it is the cheapest test of the Stage 0 hypothesis and it 
 - A `/navigate` variant `bearing-only`: the obstacle question is removed, every other question stays byte-identical to `default` (string surgery, pinned by a test, the way `center-third-path` is). `obstacle_ahead` is absent from the reply.
 - `brain/vision_agent.py` tolerates an absent `obstacle_ahead`. The only obstacle logic on the path is `SafetyController`'s `get_distance()` re-check, which in the sim is `MockRobot`'s distance model with `sim.sensor_noise.enabled: true`.
 - Run the Stage 1 "done when": a Python agent, `policy: vision`, the grid-world sim, the real `/navigate`, cost and wall-clock recorded. This is the first closed-loop measurement the project has had.
-- Replay the 22 frames of `red-backpack-20260829-195904` under the variant so the FORWARD-rate table gains a column. Read `coverage` first.
+- Replay the 22 frames of `red-backpack-20260829` under the variant so the FORWARD-rate table gains a column. Read `coverage` first.
 
 **Files:** `service/vision_analyze/vision_core.py`, its tests, `brain/vision_agent.py`, `tests/demo_replay_mission.py`, the Stage 0 notes in `CLAUDE.md`.
 
