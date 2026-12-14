@@ -41,7 +41,7 @@ The last row is the fifth try, and the one that settled it. Instead of rewording
 
 ## The models agreed on the picture and disagreed on the line
 
-The most useful result came from looking closely at where two models disagreed. Across eight recorded walks, Opus called the path blocked on 66% of frames and Qwen on 5%. That looks like two models seeing different things. They saw the same things.
+The most useful result came from looking closely at where two models disagreed. Across eight recorded walks, Opus called the path blocked on 66% of frames and Qwen on 5%. That looks like two models seeing different things, yet both saw the same thing.
 
 - Of the 32 frames Opus called open, Qwen called all 32 open.
 - Of the 63 frames Opus called blocked, Qwen called 58 open.
@@ -58,10 +58,10 @@ The lidar became the only obstacle sensor that counts. It measures distances all
 
 Every move goes through one safety check in the robot's own server, the program that drives the motors. That holds whoever asked for the move, whether the robot's brain, a person driving from the phone, or the navigation software that plans routes around furniture. The check works out the strip of floor the robot's body would sweep through on that move and compares it with the lidar's latest scan. If anything is too close, the move is refused. A person pressing Stop always wins.
 
-The camera's word alone cannot even end a search. Arrival needs the target centred in the picture and the lidar reading under 40 cm, for two frames in a row.
+A search ends only when the target is centred in the picture and the lidar reads under 40 cm, for two frames in a row.
 
-The vision models kept the job they are good at, which is judging what things are. Today the first look happens on the robot itself. A small program draws a box around anything in the picture that might be an object, and a second checks whether a box looks like the target, in a median of about 60 ms a frame on the Jetson, the robot's on-board computer. A small vision-language model (an AI that answers questions about a picture), also on the robot, then answers "is this really it?" A cloud model is asked only when that one cannot decide. A model's opinion of the floor can still appear in a reply. The robot ignores it.
+The vision models kept the job they are good at, which is judging what things are. Today the first look happens on the robot itself. A small program draws a box around anything in the picture that might be an object. A second program checks whether a box looks like the target. Together they take a median of about 60 ms a frame on the Jetson, the robot's on-board computer. A small vision-language model (an AI that answers questions about a picture), also on the robot, then answers "is this really it?" A cloud model is asked only when that one cannot decide. A model's opinion of the floor can still appear in a reply. The robot ignores it.
 
 ## What it led to
 
-The rule split the robot's thinking in two. Models judge what things are, and sensors judge where they are. Everything after it was built on that split, from a safety check that every move must pass, to small models on the robot that only recognise things. It also raised the next question. If a vision model cannot be trusted with distance, what should the robot ask it? When is it worth paying a cloud model to ask? That is the subject of [Which cloud model should the robot ask when it is unsure?](../which-vision-model/)
+The rule split the robot's thinking in two. Models judge what things are, and sensors judge where they are. A safety check that every move must pass, and small models on the robot that only recognise things, were both built on that split. It also raised the next question. If a vision model cannot be trusted with distance, what should the robot ask it? When is it worth paying a cloud model to ask? That is the subject of [Which cloud model should the robot ask when it is unsure?](../which-vision-model/)
