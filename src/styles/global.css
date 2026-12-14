@@ -73,6 +73,7 @@ th { color: var(--text-dim); font-weight: 600; font-size: 0.82rem; text-transfor
 .prose { max-width: var(--measure); }
 .prose table { display: block; overflow-x: auto; }
 .dim { color: var(--text-dim); }
+.table-note { font-size: 0.88rem; color: var(--text-dim); margin-top: 0.6em; }
 .eyebrow { font: 600 0.78rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-safe); }
 
 .btn { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; padding: 0 1.1em; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); }
