@@ -77,5 +77,8 @@ Each blind spot got its own new check. We kept them separate instead of building
 - Plan section 3.216, a stop when the brain is killed mid-move: 34.7 cm, 1.06 s, 1.54 s, 1.48 to 18.23 cm, and 96.6% against a 97% bar.
 - The brain relocation plan: why the brain runs as its own process.
 - The project's orientation notes, section 6: the three failsafes and what each covers.
+- Plan section 3.145 and the board bench record: the frozen-brain rows, 0.84 to 1.07 s with 6.32 to 8.02 cm, and 2.79 to 3.15 s with 17.1 to 18.3 cm.
+- Plan section 3.216: about 92% for the fastest moves (352.8 of 383.9). Plan section 3.147: 0.3 to 2.5 cm in the simulator.
+- The robot's configuration: the 20 s vision time limit and the 30 s tick limit.
 
 </details>

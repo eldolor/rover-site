@@ -88,5 +88,7 @@ Since then, a safety change counts as done when a ruler that shares no code with
 - Plan section 3.18, the two safety findings: the 18 cm bar, 25 of 1,440, 214 of 1,440 with the deepest at 8.0 cm, 0 of 5,760, 2 of 5 at 18.0 cm with 63 ms, 10 of 10 at 19.5 cm, 25.4 cm of truth under an 18.0 cm reading, and 98.8%.
 - Plan section 3.42, the D500 lidar: 0 of 432, 105 of 120, 6 to 9 degrees, 18 of 18 on the Jetson, and 97.9% beam fidelity.
 - Plan section 3.329, the MuJoCo contact body: 0 of 5,760 with the closest at 18.78 cm, then 4 of 5,760 with the closest at 17.86 cm, with readings 250 to 350 ms old.
+- Plan section 3.42 also holds 0 of 120 after the fix. The turn rate of 1 rad/s is about 57 degrees a second.
+- Plan section 3.329's follow-up: 18.01 cm against the 18.0 cm bar at 150 ms of reading age, and the limit put between 150 and 200 ms.
 
 </details>
