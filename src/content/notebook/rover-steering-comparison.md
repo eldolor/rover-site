@@ -14,9 +14,9 @@ The answer came in two halves. Turning toward a target the camera can see is sol
 
 ## The test: 60 frames with the target, 42 without
 
-The frames with the target in view were 60 real photos, drawn at random from walks recorded with a phone. I labelled each one before any model ran, by which third of the frame held the target. Left third means turn left, centre third means go forward, right third means turn right. The bar, set beforehand, was 80%, or 48 of 60. A model that gave no answer counted as wrong. These were scored on a desk. The real Rover stayed parked.
+The frames with the target in view were 60 real photos, drawn at random from walks recorded with a phone. I labeled each one before any model ran, by which third of the frame held the target. Left third means turn left, center third means go forward, right third means turn right. The bar, set beforehand, was 80%, or 48 of 60. A model that gave no answer counted as wrong. These were scored on a desk. The real Rover stayed parked.
 
-The frames without the target were 42 pictures from the simulator, two in each of 21 simulated houses. There, the right answer was the direction of the first metre of the shortest route to the hidden target. Always guessing the most common direction would score 43%, so the bar was 58%.
+The frames without the target were 42 pictures from the simulator, two in each of 21 simulated houses. There, the right answer was the direction of the first meter of the shortest route to the hidden target. Always guessing the most common direction would score 43%, so the bar was 58%.
 
 There was also a mirror test. We asked again with the frame flipped left to right. A model that is really looking swaps left and right. One that is guessing keeps its answer.
 
@@ -30,7 +30,7 @@ A different question worked much better. Asked "is the target here, and where?",
 
 The cloud models had the same test. Opus 4.5, the model the project used in the cloud, read the target's direction right on 46 of 60, and its chosen move on 42. Opus 5.5 was right every time it named a direction. However, on 11 frames it said the target was out of view. GPT-6 Astra was the first model of any kind to reach the bar with the target in view, with 56 of 60.
 
-In this design the cloud has a different job from steering. Its job is the final check before the robot reports it found something ("is this really the target?"). On that question Astra said yes too readily. On 299 labelled real frames it was right on 56.1% of its yeses, against Opus 4.5's 67.9%, with a bar of 77.9%. Fifty-seven of its 58 false yeses were the same mistake, a teal bin taken for a blue bottle. Opus 4.5 kept the job.
+In this design the cloud has a different job from steering. Its job is the final check before the robot reports it found something ("is this really the target?"). On that question Astra said yes too readily. On 299 labeled real frames it was right on 56.1% of its yeses, against Opus 4.5's 67.9%, with a bar of 77.9%. Fifty-seven of its 58 false yeses were the same mistake, a teal bin taken for a blue bottle. Opus 4.5 kept the job.
 
 | With the target in view | Right of 60 |
 |---|---:|
@@ -71,7 +71,7 @@ The second half of the test was the one that mattered for a search. With the tar
 
 Under the mirror test, Opus 4.5's answer flipped consistently only 36% of the time. When the target is out of view, a single frame says nothing about where it is, so every model guesses. With the target in view, the best combination on the Jetson steered well. Where to search has to come from somewhere other than the picture.
 
-So the search drives to frontiers, the edges where the explored part of the map meets the unexplored. That was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. Update, December 2026. A later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names. The version without names became the default on 31 October. [A thousand practice houses](../a-thousand-houses/) tells that story. The next idea in line was a room prior, common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
+So the search drives to frontiers, the edges where the explored part of the map meets the unexplored. That was already the design, and in the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6. A learned ranker that orders the frontiers saved 11% of goals, short of its 20% bar, so the simple rule stayed the default. Update, December 2026. A later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names. The version without names became the default on October 31. [A thousand practice houses](../a-thousand-houses/) tells that story. The next idea in line was a room prior, common sense such as "a charger is likelier in an office or a kitchen", added as one more input to that ranker.
 
 ## What it led to
 
@@ -80,7 +80,7 @@ This test closed the question of whether a vision model could steer the search, 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Steering comparison, updated 20 October 2026, with the newest update first.*
+*Steering comparison, updated October 20, 2026, with the newest update first.*
 
 YOLOE + CLIP, Qwen2.5-VL-3B on the Jetson (the shrunk VE engine and the full engine), and Opus 4.5 on Bedrock, asked the same steering question on the same frames. Opus 4.5 ran on 2026-10-17 for $2.45; Opus 5.5 ($3.38) and GPT-6 Astra (about $1.29 or more) the same day.
 
@@ -136,11 +136,11 @@ The bar written beforehand was VE's own figure from 3.78 (2,978 MB), which came 
 | Florence alone | 56 | 56 | 51 |
 | The gate | 53 | 48 (failed) | 27 |
 
-At 640 the gate loses frames because YOLOE + CLIP detects less often, so the gate opens on 6 frames instead of 9. Frames only re-saved as JPEG (the 11 already 640×480) scored the same, so the loss is the resize. A shrunk phone frame does not show the Rover's lens or field of view; the OAK-D Lite's colour camera is 13 MP and its two depth cameras are greyscale. Not adopted; to be decided on the Rover's own frames.
+At 640 the gate loses frames because YOLOE + CLIP detects less often, so the gate opens on 6 frames instead of 9. Frames only re-saved as JPEG (the 11 already 640×480) scored the same, so the loss is the resize. A shrunk phone frame does not show the Rover's lens or field of view; the OAK-D Lite's color camera is 13 MP and its two depth cameras are grayscale. Not adopted; to be decided on the Rover's own frames.
 
 ## Update, 2026-10-18: should Astra replace Opus 4.5 as the identity check?
 
-**No.** The cloud's real job in the tiered design is confirming "is this really the target?" before `found`. On 3.48's 299 labelled real frames (74 with the target), Astra said yes on all 74 true frames (recall 100%) but also on 58 frames without the target, so it was right on only **56.1%** of its yeses, against Opus 4.5's **67.9%**. The bar was 77.9%. 57 of its 58 false yeses were the teal bin mistaken for a blue bottle.
+**No.** The cloud's real job in the tiered design is confirming "is this really the target?" before `found`. On 3.48's 299 labeled real frames (74 with the target), Astra said yes on all 74 true frames (recall 100%) but also on 58 frames without the target, so it was right on only **56.1%** of its yeses, against Opus 4.5's **67.9%**. The bar was 77.9%. 57 of its 58 false yeses were the teal bin mistaken for a blue bottle.
 
 | Identity check, 299 frames | Precision | Recall | Teal bin yes (of 34) |
 |---|---:|---:|---:|
@@ -160,7 +160,7 @@ Astra steers best and confirms worst: it says yes readily. Opus 4.5 stays. Cost 
 
 ## Update, 2026-10-17: Opus 4.5 on the same frames
 
-**The cloud steers no better than the local tiers.** With the target in view, Opus 4.5's own reading of where the target is (left, centre or right) was right on **46 of 60** frames, and its chosen move on **42 of 60**. The best local results were InternVL3.5-4B's box at 52–53 and YOLOE + CLIP followed by VE's box at 51. Eleven of its misses were STOP, the arrival answer its prompt gives when the target is close; on the 36 clear frames it was right on 34. Nothing reached the 80% bar.
+**The cloud steers no better than the local tiers.** With the target in view, Opus 4.5's own reading of where the target is (left, center or right) was right on **46 of 60** frames, and its chosen move on **42 of 60**. The best local results were InternVL3.5-4B's box at 52–53 and YOLOE + CLIP followed by VE's box at 51. Eleven of its misses were STOP, the arrival answer its prompt gives when the target is close; on the 36 clear frames it was right on 34. Nothing reached the 80% bar.
 
 **Out of view, it has no search direction either:** 16 of 42 renders (38%), below simply always guessing the more common side (43%). Mirrored, its out-of-view answer flipped consistently only 36% of the time.
 
@@ -172,7 +172,7 @@ That settles the comparison: no tier, local or cloud, says where to search, so e
 
 **Memory held too:** the lowest free memory was **823 MB** (floor 500 MB), no process was killed for memory, VE was still alive at the end, and the wheel loop never ran late (0 of 14,598 ticks).
 
-Before measuring, the branch was moved onto the latest `dev`. It applied without conflicts and changed no simulator result: 17 of 21 at every-frame pace, 12 of 21 at today's pace. Two rounds of review fixed four small leaks on refused or cancelled starts. The full test suite passes.
+Before measuring, the branch was moved onto the latest `dev`. It applied without conflicts and changed no simulator result: 17 of 21 at every-frame pace, 12 of 21 at today's pace. Two rounds of review fixed four small leaks on refused or canceled starts. The full test suite passes.
 
 **Now the default when a local VLM is set up (the owner's option a):** such a mission asks VE on every free frame. A cloud-only mission keeps one question per 6 frames. Review caught one trap: a set-up but dead VE had been handing every one of those fast questions to the paid cloud. Now any question that falls through to the cloud waits the cloud's own pace of 6. In a test with VE down and the cloud failing, that was 10 cloud calls in 60 frames instead of 55, the same as a cloud-only mission.
 
@@ -192,7 +192,7 @@ The simulator's own perception is ground truth and loads no model. So, as in 3.5
 
 **Its box is the best local steering measured: 52–53 of 60** (VE's box 42, YOLOE + CLIP 45), every clear frame right. The same eagerness shows here too: it draws a box on 11–12 of 40 frames without the target. VE stays.
 
-**Bearing plus range now finishes the job on the local box (3.80.O).** With perception made blind to the target in the simulator, explore used to reach it in 0 of 21 houses. Now the local VLM's box steers the last half metre and judges the arrival, and the cloud alone confirms it. Asked at today's pace (one question per 6 frames), it reaches the target in 12 of 21 (bar 15: failed). Asked on every free frame, 17 of 21 (met). In every arm nothing was declared found away from the target. The local model never confirmed its own sighting. With the cloud down, arrivals ended "arrived, unconfirmed", never "found".
+**Bearing plus range now finishes the job on the local box (3.80.O).** With perception made blind to the target in the simulator, explore used to reach it in 0 of 21 houses. Now the local VLM's box steers the last half meter and judges the arrival, and the cloud alone confirms it. Asked at today's pace (one question per 6 frames), it reaches the target in 12 of 21 (bar 15: failed). Asked on every free frame, 17 of 21 (met). In every arm nothing was declared found away from the target. The local model never confirmed its own sighting. With the cloud down, arrivals ended "arrived, unconfirmed", never "found".
 
 ### The local box finishes the approach (simulator, 21 houses, perception blind)
 
@@ -230,7 +230,7 @@ DeepSeek was not run: DeepSeek-VL2-Tiny has no llama.cpp or TensorRT Edge-LLM su
 | MiniCPM-V 4.0 | 8 | 97.3% / 97.3% (met) | 2,836 MB | 3.2 s | steer |
 | Qwen VE (shipped) | 42 | 97.2% / 94.6% | 2,978 MB | 1.1 s | – |
 
-Steer = the box from the arrival question, its centre's third against the label; the direction question scored 28 of 60 for every model. Arrival is the better of two prompts (our JSON prompt for all four). Youtu-VL also drew boxes on 16 of 40 frames without the target. Youtu ships no 4-bit file; it was quantized on the board from the publisher's F16. Every file's SHA256 matched Hugging Face's.
+Steer = the box from the arrival question, its center's third against the label; the direction question scored 28 of 60 for every model. Arrival is the better of two prompts (our JSON prompt for all four). Youtu-VL also drew boxes on 16 of 40 frames without the target. Youtu ships no 4-bit file; it was quantized on the board from the publisher's F16. Every file's SHA256 matched Hugging Face's.
 
 ## Update, same day: RoboBrain2.0-3B
 
@@ -257,11 +257,11 @@ Truth on in-view frames: 11 LEFT, 28 FORWARD, 21 RIGHT. Under llama.cpp RoboBrai
 ## Two corrections to the question
 
 - **"Full VE" is a mix of two engines.** VE *is* the shrunk engine: its vocabulary is cut to 17,920 tokens and its embedding is stored in FP8 so it fits beside the robot stack. The unshrunk one is the full engine. This test ran both.
-- **The vocabulary cut was not the only reason Qwen said "forward".** F4's second pass already asked for `Move: <word>`, so the words VE kept (" left", " forward", " right") were all reachable and held 97-98% of the probability. It still said forward on 10 of 10. The full engine was still a fair test, because the cut renormalises every probability and FP8 blurs the embedding. It came out the same: forward on 142 of 142.
+- **The vocabulary cut was not the only reason Qwen said "forward".** F4's second pass already asked for `Move: <word>`, so the words VE kept (" left", " forward", " right") were all reachable and held 97-98% of the probability. It still said forward on 10 of 10. The full engine was still a fair test, because the cut renormalizes every probability and FP8 blurs the embedding. It came out the same: forward on 142 of 142.
 
 ## Target in view: does the tier turn toward it?
 
-60 real frames drawn at random from the 535 labelled "target visible" (at most 8 per walk), not from perception's detections. I labelled each frame before any model ran by which third of the frame held the target's centre: left third means LEFT, centre third means FORWARD, right third means RIGHT. The truth is 11 LEFT, 28 FORWARD and 21 RIGHT. A tier that gives no steer counts as wrong. The bar is 80% (48 of 60).
+60 real frames drawn at random from the 535 labeled "target visible" (at most 8 per walk), not from perception's detections. I labeled each frame before any model ran by which third of the frame held the target's center: left third means LEFT, center third means FORWARD, right third means RIGHT. The truth is 11 LEFT, 28 FORWARD and 21 RIGHT. A tier that gives no steer counts as wrong. The bar is 80% (48 of 60).
 
 | Tier | Right steer | Wrong steer | No answer |
 |---|---:|---:|---:|
@@ -301,7 +301,7 @@ On the 36 frames whose target is neither near a third line nor filling the view,
 
 ## Target out of view: where to search?
 
-42 simulator renders, two in each of the 21 sweep houses, with the target out of view. The truth is the direction of the first metre of the shortest floor path to the target: FORWARD if within 30° of the heading, otherwise LEFT or RIGHT. That gives 17 LEFT, 7 FORWARD and 18 RIGHT. Always answering the most common direction would score 43%, so the bar is 58%. YOLOE + CLIP has no search answer by design.
+42 simulator renders, two in each of the 21 sweep houses, with the target out of view. The truth is the direction of the first meter of the shortest floor path to the target: FORWARD if within 30° of the heading, otherwise LEFT or RIGHT. That gives 17 LEFT, 7 FORWARD and 18 RIGHT. Always answering the most common direction would score 43%, so the bar is 58%. YOLOE + CLIP has no search answer by design.
 
 | Tier | Right | Answers | Mirror test on probabilities | I2 (≥ 58%) |
 |---|---:|---|---:|---|
@@ -353,7 +353,7 @@ The board's Qwen engines are built for 128 to 512 image tokens, so the model see
 ## How it was measured
 
 - The criteria and frame sets were written into the plan, and the labels committed, before any model ran (`evaluations/tiered-380/I/`, seed 380).
-- One person labelled the frames, by eye, with the thirds drawn. 15 frames have the target's centre within 5% of a third line, and 12 have it filling the view. Both are reported separately.
+- One person labeled the frames, by eye, with the thirds drawn. 15 frames have the target's center within 5% of a third line, and 12 have it filling the view. Both are reported separately.
 - YOLOE + CLIP is the shipped pipeline (P ≥ 0.8 a detection), run on the laptop CPU with the same models as the board. No frame fell in the uncertain band, so 3.80.F's candidate steer never fired.
 - The mirror test asks every frame again flipped left to right. A consistent tier swaps LEFT and RIGHT and keeps FORWARD. An always-FORWARD answer passes it trivially, so the probability version is shown as well.
 - Opus 4.5: 142 frames, each also mirrored, 284 fresh calls through the deployed /navigate, all answered by Opus 4.5; $2.45 against an estimate of $2.60. An action other than LEFT, FORWARD or RIGHT (11 STOPs, 1 REVERSE) counts as wrong, as written beforehand.

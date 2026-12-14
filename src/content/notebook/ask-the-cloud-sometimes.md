@@ -10,7 +10,7 @@ By September 2026 the robot's search had a clear shape. It works in a loop. It t
 
 The obvious design is to ask it about every photo. For a robot that has to find a bag in a strange house, a better answer on every step sounds like a better search.
 
-A hospital ward works the other way. A nurse checks every patient on every round, and pages the consultant only when a reading changes. The consultant knows more, but is slower to reach and costs more. Paging them for every normal reading would waste both.
+A hospital ward works the other way. A nurse checks every patient on every round, and pages the specialist only when a reading changes. The specialist knows more, but is slower to reach and costs more. Paging them for every normal reading would waste both.
 
 Our robot does the same. A free check on its own computer runs on every photo, and the cloud is asked only when something has changed. Asking it every time would be slow and costly. On our recorded walks it was also sometimes wrong. The timings below come from the Jetson, the robot's on-board computer. The cloud's speed and mistakes come from recorded phone walks, and the call counts from the simulator.
 
@@ -45,7 +45,7 @@ The safety layer in the robot server comes after all three and can refuse any mo
 
 ## Driving on during the answer saw more
 
-Until 12 September 2026 the robot stopped and waited for each cloud answer. It stood still, seeing nothing new, for 2.9 seconds at the median and up to 6.8 seconds. We replayed all eight labelled recorded walks both ways. One way waited. The other carried on, and picked up the answer on whichever photo was current when it landed.
+Until September 12, 2026 the robot stopped and waited for each cloud answer. It stood still, seeing nothing new, for 2.9 seconds at the median and up to 6.8 seconds. We replayed all eight labeled recorded walks both ways. One way waited. The other carried on, and picked up the answer on whichever photo was current when it landed.
 
 | Replay of 8 recorded walks | Wait | Keep driving |
 |---|---:|---:|
@@ -62,7 +62,7 @@ In October 2026 a third tier arrived. It is a small vision language model, Qwen2
 - Qwen for every question, the cloud for none. Cloud calls fell from 765 to 0. Finds also fell, from 2 to 0. With the target out of sight, nothing on the robot could suggest a direction, and it spun on the spot until its time was up.
 - A map-led search, with the models only judging what is seen. An explorer that heads for the edge of the mapped area picked each place to look. Cloud calls fell from 765 to 6, and arrivals at the true target rose from 2 to 16, with no collisions.
 
-These are simulator results. In the simulator a model's identity answers came from the simulator's own report. No real photos were involved. The map-led search is built but switched off by default. The local model has been on by default on the Jetson since 26 October 2026.
+These are simulator results. In the simulator a model's identity answers came from the simulator's own report. No real photos were involved. The map-led search is built but switched off by default. The local model has been on by default on the Jetson since October 26, 2026.
 
 In December 2026 a later model comparison was stopped early. One reason recorded was that under this tiered search the cloud is rarely asked to steer. All of these numbers come from the simulator, the Jetson or recorded walks. No search on the Rover has yet ended in a find.
 
@@ -71,3 +71,18 @@ In December 2026 a later model comparison was stopped early. One reason recorded
 The rule held. Cheap checks run on every photo, a free local model comes next, and a paid cloud model is asked only when something has changed. Distance comes only from the lidar, a spinning laser that measures distance. The cloud model itself stayed the same, and Opus 4.5 stayed in use. The whole design, tier by tier, is in [How the robot's models share the work](../perception-on-the-car/).
 
 It left a narrower question. If a small model on the robot can take the questions first, can it answer the most important one ("is this really the target?") better than the cloud? That is [Could a small model on the robot beat the cloud at one yes-or-no question?](../small-model-yes-no/)
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- Plan section 3.80, tiered identity: 765 cloud calls down to 0 across 21 simulator houses, with finds falling from 2 to 0; later 765 down to 6, with arrivals rising from 2 to 16.
+- The GPU pacing evaluation and the on-board perception plan: waiting for the cloud against driving on, 100 and 94 calls, 12 of 15 and 14 of 15, 4 and 2 frames.
+- Plan section 3.56, cloud health: 98 calls, the slowest 6.78 s.
+- Evaluation report, September 22, 2026: a median of 2.9 s for the cloud model in use, on 452 frames, and $5.31 for the run.
+- Plan section 3.48, local identity, and the perception architecture: 44 frames, 34 of them the teal bin.
+- The project's orientation notes: a median of 61 ms a frame on the Jetson. Plan section 3.33: the 250 ms budget, and 83 ms with the whole stack running.
+- The policy engineering spec: which frames trigger a cloud call, and that the call runs without stopping the robot.
+
+</details>

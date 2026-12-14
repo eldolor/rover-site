@@ -39,12 +39,12 @@ The watchdog did its plain job. When a person driving from the phone lost the li
 
 Two cases failed, each at a guard's blind spot:
 
-- The brain died in the middle of a forward step (5 of 5 runs failed). The wheels stopped in 0.82-0.85 seconds, inside the goal, but the robot had travelled 23.8-24.8 cm. A forward step is a fixed move of about 30 cm lasting about a second, and the watchdog deliberately ignores a step in progress, because a busy brain is still talking. Nothing checked that the brain that asked for the step was still alive.
+- The brain died in the middle of a forward step (5 of 5 runs failed). The wheels stopped in 0.82-0.85 seconds, inside the goal, but the robot had traveled 23.8-24.8 cm. A forward step is a fixed move of about 30 cm lasting about a second, and the watchdog deliberately ignores a step in progress, because a busy brain is still talking. Nothing checked that the brain that asked for the step was still alive.
 - The brain died or froze while the navigation software drove (5 of 5 runs failed, each). Here the brain picks a point, and the robot's navigation software, built on ROS 2 (a common toolkit for robot programs), plans a route and drives it. It kept sending wheel commands after the brain had gone, and those commands fed the watchdog. The watchdog guards a silent driver, and the navigation software kept talking.
 
 ## Each fix aimed at one blind spot
 
-For the navigation case the brain now sends an "I am alive" signal four times a second, kept separate so a long cloud call cannot hold it up. If the signal stops for one second, the robot server ends the brain's route and refuses autonomous driving until a new mission starts, so a brain that thaws cannot drive on. Each fault ran five times on the Jetson. The table gives the time until the wheels stopped and the distance travelled.
+For the navigation case the brain now sends an "I am alive" signal four times a second, kept separate so a long cloud call cannot hold it up. If the signal stops for one second, the robot server ends the brain's route and refuses autonomous driving until a new mission starts, so a brain that thaws cannot drive on. Each fault ran five times on the Jetson. The table gives the time until the wheels stopped and the distance traveled.
 
 | Fault | Before | After |
 |---|---|---|
@@ -65,3 +65,17 @@ We cut it to 200 milliseconds and made the robot keep more room at speed to cove
 ## What it led to
 
 Each blind spot got its own new check. We kept them separate instead of building one bigger guard. The watchdog still waits one second for silence, and the board's timer watches the link below it. The same thinking keeps ROS 2 apart: [What is ROS 2, and why does this robot keep it in a box?](../ros2-for-rover/) The question these tests hand on is one only the real robot can answer. How far does it travel on a real floor in the moment before a guard fires?
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- Plan section 3.135, the Jetson failure-mode review: 119.6 cm, 0.95 s and 18.4 cm.
+- Plan section 3.147, a verb that outlives a dead brain: 0.82 to 0.85 s, 23.8 to 24.8 cm.
+- Plan section 3.145, a nav2 goal that outlives the brain: 2.80 to 3.33 s, and 16.9 to 18.5 cm moved after the kill, down to 6.47 to 7.83 cm, against bars of 1.1 s and 15 cm.
+- Plan section 3.216, a stop when the brain is killed mid-move: 34.7 cm, 1.06 s, 1.54 s, 1.48 to 18.23 cm, and 96.6% against a 97% bar.
+- The brain relocation plan: why the brain runs as its own process.
+- The project's orientation notes, section 6: the three failsafes and what each covers.
+
+</details>

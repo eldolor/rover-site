@@ -1,5 +1,5 @@
 ---
-title: "Which physics engine should the Rover practise in?"
+title: "Which physics engine should the Rover practice in?"
 description: "MuJoCo, with Drake as runner-up: why a robot needs a physics engine, how the contest was decided, and the two loops that carry simulator practice to the real Rover."
 date: 2026-12-06
 tags: [simulator, physics, mujoco, sim-to-real]
@@ -16,11 +16,11 @@ That needs a physics engine, the part of a simulator that works out how things m
 
 Pilots train in flight simulators because mistakes are cheap there. A crash costs a restart instead of an aircraft. For us it costs seconds of computer time instead of a damaged Rover.
 
-What we most need to practise is contact, where wheels meet the world. The Rover is a skid-steer robot. It has six wheels and no steering, and turns by driving one side faster than the other, so its wheels scrub, sliding sideways, on every turn. Whether it goes where it was told depends on friction, the grip between tyre and floor. In a home that decides four things we care about.
+What we most need to practice is contact, where wheels meet the world. The Rover is a skid-steer robot. It has six wheels and no steering, and turns by driving one side faster than the other, so its wheels scrub, sliding sideways, on every turn. Whether it goes where it was told depends on friction, the grip between tire and floor. In a home that decides four things we care about.
 
-* Rug and mat edges a few millimetres high. Does the Rover climb a 6 or 12 mm lip, or sit with its wheels spinning?
+* Rug and mat edges a few millimeters high. Does the Rover climb a 6 or 12 mm lip, or sit with its wheels spinning?
 * Soft floors like shag carpet, where the wheels sink in and slip, so the Rover moves less than its wheels turned.
-* Braking on slippery hardwood, where the Rover slides further before it stops, and the safety code must start braking early enough.
+* Braking on slippery hardwood, where the Rover slides farther before it stops, and the safety code must start braking early enough.
 * Things that move, like a balance board whose deck rocks and rises when pushed while its base stays below where the lidar (the spinning laser on top that measures distance) can see.
 
 <div class="clips">
@@ -33,7 +33,7 @@ What we most need to practise is contact, where wheels meet the world. The Rover
 
 ## Every engine failed the first round
 
-We started with ten engines and five practical gates, among them an open licence, a one-command install and a release in the past year. Four went through: MuJoCo, Drake, Genesis and Chrono, all free and widely used in robotics research.
+We started with ten engines and five practical gates, among them an open license, a one-command install and a release in the past year. Four went through: MuJoCo, Drake, Genesis and Chrono, all free and widely used in robotics research.
 
 Those four met a simple stand-in Rover, a box on six wheels, in four small scenes: a flat floor, a 12 mm lip, a patch of shag and the balance board. Because there was no real Rover data yet, the contest asked whether each engine's physics responds the right way. Accuracy had to wait. Nine pass marks were written down before anything ran.
 
@@ -53,38 +53,38 @@ For MuJoCo the key change was the friction cone. Real friction can push in any d
 
 MuJoCo became about three and a half times slower, still six times faster than its pass mark, and passed everything. Genesis went out. Its board rose too little in half the pushes, it ran at 3.25 times real time against a bar of five, and its lidar scan was too slow.
 
-Two caveats travelled with the win. The deepest contact sat at 1.98 mm against a 2 mm limit, a margin of 1 percent. And MuJoCo turned only 10 to 23 degrees of a commanded 90, the least of the four. The previous entry's realism check later traced the turn to a guessed motor, and found tests that missed what the real Rover does.
+Two caveats traveled with the win. The deepest contact sat at 1.98 mm against a 2 mm limit, a margin of 1 percent. And MuJoCo turned only 10 to 23 degrees of a commanded 90, the least of the four. The previous entry's realism check later traced the turn to a guessed motor, and found tests that missed what the real Rover does.
 
 ## The household comparison ranked nobody
 
 The next contest was wider. It used the Rover's real shape from the maker's design drawings (six 80 mm wheels, the outer four driven; the drawings say 3.92 kg, but in early December the real Rover weighed about 2.9 kg), in household scenes from our list of fifty hurdles, with every sensor on.
 
-It left the engines unranked. Almost every failure, on every engine, came from two checks in the shared scoring code, the judge. One checks how far things sink into each other, and one checks recovery after contact. A failure caused by the judge instead of the engine is a judge artefact. A separate probe on MuJoCo's braking scene proved one. Failing every engine alike, those checks could not tell their physics apart. Our written rule says a harness fault is fixed and re-run, never counted against an engine, so the sweep stopped there and MuJoCo's contest result stands.
+It left the engines unranked. Almost every failure, on every engine, came from two checks in the shared scoring code, the judge. One checks how far things sink into each other, and one checks recovery after contact. A failure caused by the judge instead of the engine is a judge artifact. A separate probe on MuJoCo's braking scene proved one. Failing every engine alike, those checks could not tell their physics apart. Our written rule says a harness fault is fixed and re-run, never counted against an engine, so the sweep stopped there and MuJoCo's contest result stands.
 
 On what it could measure, MuJoCo was again the fastest, the most stable and the best at simulated sensors. Drake is the runner-up. Chrono failed its setup checks.
 
-The real shape also brought a surprise. With all six wheel bottoms in one plane and the centre of mass just behind the middle axle, the simulated Rover balanced on its free middle wheels at a hard 6 mm edge, like a seesaw, while its driven wheels spun, in MuJoCo and in Drake. That was a modelled edge. However, the real Rover had crossed its doormat lip 7 times out of 7. Until the load on each axle is measured on the real Rover, no edge result in any engine counts as evidence.
+The real shape also brought a surprise. With all six wheel bottoms in one plane and the center of mass just behind the middle axle, the simulated Rover balanced on its free middle wheels at a hard 6 mm edge, like a seesaw, while its driven wheels spun, in MuJoCo and in Drake. That was a modeled edge. However, the real Rover had crossed its doormat lip 7 times out of 7. Until the load on each axle is measured on the real Rover, no edge result in any engine counts as evidence.
 
 ## Two loops carry practice to the real Rover
 
 The plan runs in two loops.
 
-The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, every unmeasured value marked as a placeholder, and plug it in behind the same commands the real robot answers, so the brain, the safety code and the phone app drive it as they will drive the real one. Build the hard scenes beyond the old simulator's reach. They are rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
+The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, every unmeasured value marked as a placeholder, and plug it in behind the same commands the real robot answers, so the brain, the safety code and the phone app drive it as they will drive the real one. Build the hard scenes beyond the old simulator's reach. They are rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed (a number that fixes every random choice) so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
 
 The second loop keeps the simulator honest. Write down what the simulator predicts before the real Rover is tested, so it cannot be quietly adjusted to match afterwards. Run the real Rover on the same edges, floors and speeds. Tune the simulator on half of those runs and judge it on the other half, which the tuning never saw. Each situation ends marked "trusted" or "flagged: the simulator is wrong here". A real run with no prediction written first may tune the simulator, never judge it.
 
 An early warning already came from the first loop. The prototype simulated Rover turned much less than commanded on a plain floor. The fitted wheel-slip factor was about 4, against an agreed limit of 3, and only 12 of 50 trial runs ended within 2 cm and 2 degrees of where they should. These are prototype numbers and remain unrecorded. Either the simulator's slip model is off, or the real Rover also turns less than the code assumes. Only measurements on the Rover can say which.
 
-Update, December 2026. The first real Rover measurements for this loop were taken by the lidar on hardwood on 6 and 7 December. The Rover turned about 41 to 43 degrees for every 90 commanded, so the real Rover does turn less than assumed. Those runs tune the simulator. Judging it waits for runs it never saw.
+Update, December 2026. The first real Rover measurements for this loop were taken by the lidar on hardwood on December 6 and 7. The Rover turned about 41 to 43 degrees for every 90 commanded, so the real Rover does turn less than assumed. Those runs tune the simulator. Judging it waits for runs it never saw.
 
-Where each part stood on 8 December 2026:
+Where each part stood on December 8, 2026:
 
 | Part | State |
 |---|---|
 | The Rover's body drives a test house on a scripted route | done |
-| Plugged in where the code expects a robot | done, 7 December |
-| Fixing the judge, then re-running MuJoCo's affected scenes | done, 7 December; some checks still fail |
-| Hard scenes and their written predictions | done, 7 December |
+| Plugged in where the code expects a robot | done, December 7 |
+| Fixing the judge, then re-running MuJoCo's affected scenes | done, December 7; some checks still fail |
+| Hard scenes and their written predictions | done, December 7 |
 | The same situations measured on the real Rover | begun: hardwood, for tuning only |
 
 ## What it led to
@@ -102,7 +102,7 @@ We have the Rover. The work now is the sim-to-real transition: build the Rover's
 
 The first four sections are in plain words. Every technical term is explained the first time it appears and again in the glossary at the end. The detail sections after them carry the exact numbers.
 
-## 1. A physics engine lets the Rover practise before it touches a real floor
+## 1. A physics engine lets the Rover practice before it touches a real floor
 
 A **simulator** is a program that pretends to be the robot and the house around it. The robot's real code drives it exactly as it will drive the real car, and we watch what happens.
 
@@ -112,9 +112,9 @@ A **physics engine** is the part of a simulator that works out how things move w
 
 ### "Contact physics": what happens where wheels meet the world
 
-The Rover is a **skid-steer** robot: it has six wheels and no steering. It turns by driving one side faster than the other, so its wheels **scrub** (slide sideways) on every turn. Whether it goes where it was told depends on **friction**, the grip between tyre and floor. Contact physics is the maths of that touching. In a home it decides:
+The Rover is a **skid-steer** robot: it has six wheels and no steering. It turns by driving one side faster than the other, so its wheels **scrub** (slide sideways) on every turn. Whether it goes where it was told depends on **friction**, the grip between tire and floor. Contact physics is the maths of that touching. In a home it decides:
 
-- **Rugs and mat edges: a lip of a few millimetres.** Does the Rover climb a 6 or 12 mm rug edge, or get stuck with its wheels spinning?
+- **Rugs and mat edges: a lip of a few millimeters.** Does the Rover climb a 6 or 12 mm rug edge, or get stuck with its wheels spinning?
 - **Soft floors: shag carpet.** The wheels sink in and slip, so the Rover moves less than its wheels turned.
 - **Braking: slippery hardwood.** On a smooth floor it slides further before it stops. The safety code must start braking early enough.
 - **Things that move: the balance board.** Its deck rocks and rises when pushed, while its base stays below where the lidar can see.
@@ -125,7 +125,7 @@ The Rover is a **skid-steer** robot: it has six wheels and no steering. It turns
 
 MuJoCo is the only engine that passed every bar of the head-to-head bake-off. In the larger household comparison, where engines could be told apart, it was the fastest, the most stable and the best at simulating the Rover's sensors.
 
-1. **Screen: the long list.** Ten engines checked against five practical gates (runs on a normal computer, drives from Python, open licence...). Four went through.
+1. **Screen: the long list.** Ten engines checked against five practical gates (runs on a normal computer, drives from Python, open license...). Four went through.
 2. **Bake-off: four engines, one simple Rover.** MuJoCo, Chrono, Drake and Genesis on a flat floor, a 12 mm lip, a shag patch and the balance board.
 3. **Result: only MuJoCo passes.** Set up as each engine's documentation suggests, all four fail something. With its better friction settings, MuJoCo passes every bar; nobody else does.
 4. **Household sweep: inconclusive on physics.** The real Rover's shape in many household scenes. Its fails come from the scoring code, not the engines (below).
@@ -232,7 +232,7 @@ The bake-off compared four engines on one simple, generic Rover (a box, 3.2 kg, 
 
 ### The four contenders, and the ideas you need
 
-A0 screened ten engines through five gates: runs on a CPU, drives from Python in one process, installs with one command here, an open licence, a release in the past year. Isaac Sim, Webots, Gazebo and PyBullet each failed a gate.
+A0 screened ten engines through five gates: runs on a CPU, drives from Python in one process, installs with one command here, an open license, a release in the past year. Isaac Sim, Webots, Gazebo and PyBullet each failed a gate.
 
 - **MuJoCo 4.1** (DeepMind, pip): the robotics and reinforcement-learning standard. Soft contact constraints solved together, built for speed.
 - **Drake 1.58** (Toyota Research, pip): built for accuracy. Hydroelastic contact, good for edges and the board.
@@ -277,7 +277,7 @@ An engine failing stability, repeatability, physics response or the board was ou
 
 **Where the bars came from**
 
-Every bar was written before measuring, but most are **judgement**: no Rover data existed to derive them from. K1's 5× was a guessed margin over the later target of 2× real time with every sensor on. K2's 1 and 2 mm are choices, not physical limits. K3 is inherited: the finished simulator must replay any failure. K4 judges direction only, because accuracy needs the real Rover. K5's thresholds are judgement. K6's 2 ms had no reason written down at the time.
+Every bar was written before measuring, but most are **judgment**: no Rover data existed to derive them from. K1's 5× was a guessed margin over the later target of 2× real time with every sensor on. K2's 1 and 2 mm are choices, not physical limits. K3 is inherited: the finished simulator must replay any failure. K4 judges direction only, because accuracy needs the real Rover. K5's thresholds are judgment. K6's 2 ms had no reason written down at the time.
 
 **Did the guessed numbers decide anything?** No. Drake and Chrono missed K1 by 9× and 17×, so a bar of 2 would have failed them too. The only engine 5× rejected that 2× would have passed is Genesis in round 2 (3.25×), already out on the board (5 of 10).
 
@@ -373,13 +373,13 @@ Built from Waveshare's own URDF and STL meshes (`waveshareteam/ugv_ws` at `2680d
 | Shell | a box | 245 × 230 × 121 mm |
 | Mass | 3.2 kg | 3.92 kg in the CAD; 4.02 kg in the model (each free middle wheel adds 0.05 kg the CAD chassis already holds) |
 | Wheels | six, 40 mm radius, track 172 mm, four driven | six, 80 mm diameter, at x 0 and ±85.5 mm, track 174.5 mm; outer four driven, middle pair free |
-| Belly clearance | 25 mm | 23.4 mm under the centre, 37.6 mm at the sloped nose and tail |
+| Belly clearance | 25 mm | 23.4 mm under the center, 37.6 mm at the sloped nose and tail |
 | Lidar | 12 cm | (39.8, 0, 120) mm |
 | Cameras | – | OAK-D at x 65.3 mm, 102 mm up; pan-tilt about 210 mm up, tilt −30 to +90° |
 
 [Two stills, both in simulation. MuJoCo, the stall clip: reversing onto the 6 mm rug, speed 0.00 m/s, resting on its middle wheels. Drake, the same script: stuck going forward, middle wheels on the rug edge, driven wheels spinning unloaded.]
 
-**The seesaw at a 6 mm edge, in both engines.** The CAD puts all six wheel bottoms within 0.1 mm of one plane and the centre of mass 0.5 mm behind the middle axle, so a rigid model balances on its free middle wheels while the driven wheels spin. Drake stalled with point contact, with hydroelastic tyres at 0.5–5 MPa and with a compliant rug. The real Rover crossed a mat lip 7 of 7 at about 0.3 m/s (3.230). So edge results are not evidence in any engine until the Rover's per-axle loads are measured; until then the sweeps vary mass (3.9–4.4 kg), centre of mass (±2 cm) and edge softness.
+**The seesaw at a 6 mm edge, in both engines.** The CAD puts all six wheel bottoms within 0.1 mm of one plane and the center of mass 0.5 mm behind the middle axle, so a rigid model balances on its free middle wheels while the driven wheels spin. Drake stalled with point contact, with hydroelastic tires at 0.5–5 MPa and with a compliant rug. The real Rover crossed a mat lip 7 of 7 at about 0.3 m/s (3.230). So edge results are not evidence in any engine until the Rover's per-axle loads are measured; until then the sweeps vary mass (3.9–4.4 kg), center of mass (±2 cm) and edge softness.
 
 ### 3.332's decision rule
 

@@ -60,7 +60,7 @@ The other point is reuse. The robot scores one candidate at a time with the same
 
 The network and the ten weights were both trained in 270 simulated houses. On 200 test houses the network cut trips by 27% against the hand-written rule the robot used, against 18% for the ten weights. It looked clearly better.
 
-Then both were run on 613 fresh simulated houses that no version had seen. There the network saved 11% of trips, exactly the same as the ten weights, and found the same houses. Its extra numbers had bought nothing that carried over to new houses. Part of the drop came from using the same test houses to judge two models. Either way, it matches what is called overfitting. Like a student who memorised past exam papers, a model with many numbers and few examples learns the quirks of what it has seen.
+Then both were run on 613 fresh simulated houses that no version had seen. There the network saved 11% of trips, exactly the same as the ten weights, and found the same houses. Its extra numbers had bought nothing that carried over to new houses. Part of the drop came from using the same test houses to judge two models. Either way, it matches what is called overfitting. Like a student who memorized past exam papers, a model with many numbers and few examples learns the quirks of what it has seen.
 
 The next round kept the shape and changed what went in. It added seven facts about rooms (has the robot entered this room, how big is it, is this kind of object usually found in this kind of room) and trained on 5,464 houses instead of 270. On fresh houses it cut trips by 43%. The facts and the training method changed at the same time, so the extra houses cannot take all the credit. However, the direction is the usual one. More varied data is what lets a bigger network pay off.
 
@@ -68,7 +68,7 @@ Round 4 then added 25 more facts, 42 in all. The score rose by 0.010 against a g
 
 ## The time goes into the facts
 
-On the robot, each choice has a budget of 0.1 s. Even with 42 facts, the network's arithmetic is about 50,000 multiply-adds per choice, well under a millisecond even on the Jetson's ordinary processor. Yet at the time of this entry the room-facts model took about 0.31 s per choice on the Jetson. Update, December 2026. On 31 October, after the map work behind it was rewritten, a Jetson benchmark with the full system running put nine in ten whole choices at about 0.095 s or less. Real missions carry more map state and can run past 0.1 s.
+On the robot, each choice has a budget of 0.1 s. Even with 42 facts, the network's arithmetic is about 50,000 multiply-adds per choice, well under a millisecond even on the Jetson's ordinary processor. Yet at the time of this entry the room-facts model took about 0.31 s per choice on the Jetson. Update, December 2026. On October 31, after the map work behind it was rewritten, a Jetson benchmark with the full system running put nine in ten whole choices at about 0.095 s or less. Real missions carry more map state and can run past 0.1 s.
 
 So the time went somewhere other than the network. Two clues pointed at working out the facts. The hand-written rule, which has no network at all, took 1.4 s per choice on the Jetson. And computing round 4's extra facts, which includes casting rays across the map, doubled the time per choice. The lesson we recorded was to measure where the time goes before shrinking anything.
 
@@ -81,7 +81,7 @@ By the date of this entry, the network's shape was ruled out as the lever. Bette
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*How the network is built, 25 October 2026.*
+*How the network is built, October 25, 2026.*
 
 The goal-ranking network from *A Thousand Houses*, taken apart piece by piece. Every idea about neural network shape, explained with the robot's own numbers.
 
@@ -129,7 +129,7 @@ The doorway wins easily. The big negative weight on "camera patch" is how the mo
 
 **Bias.** A real unit also adds one extra number on its own, the bias, so it computes `w₁x₁ + … + w₁₀x₁₀ + b`. The bias moves the unit's output up or down regardless of the inputs. In the evolutionary ranker it would add the same amount to every goal, which can't change which goal wins, so it was left out. Inside a network it matters, because of the bend in the next section.
 
-**Scaling.** Each fact is scaled to about 0 to 1 before it goes in. If route length were in centimetres (0 to 1,000) and turn in fractions (0 to 1), the weights would have to differ wildly in size just to balance the units, and training struggles with that. Scaling also makes weights comparable: −14.8 really does matter more than −1.2.
+**Scaling.** Each fact is scaled to about 0 to 1 before it goes in. If route length were in centimeters (0 to 1,000) and turn in fractions (0 to 1), the weights would have to differ wildly in size just to balance the units, and training struggles with that. Scaling also makes weights comparable: −14.8 really does matter more than −1.2.
 
 ## Why a network, not just one sum
 
@@ -288,7 +288,7 @@ Each layer type assumes something about the data, so pick the one whose assumpti
 
 #### Go deeper: convolution, one detector at every position
 
-**Lidar example.** Here are 8 distance readings around the robot (a real scan has hundreds). Reading 4 is much farther than its neighbours: a gap, perhaps a doorway. The detector has just 3 weights, `−1, +2, −1`: "the middle is farther than both sides".
+**Lidar example.** Here are 8 distance readings around the robot (a real scan has hundreds). Reading 4 is much farther than its neighbors: a gap, perhaps a doorway. The detector has just 3 weights, `−1, +2, −1`: "the middle is farther than both sides".
 
 | Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -369,7 +369,7 @@ Try a few sizes, say 32 × 32, 64 × 64 and 128 × 128. Compare them on the hous
 
 ## Houses set the size, not facts
 
-A network with more numbers can fit more, including things that are just luck in the training houses. That is overfitting: the student who memorised past exam papers.
+A network with more numbers can fit more, including things that are just luck in the training houses. That is overfitting: the student who memorized past exam papers.
 
 All houses here are simulator houses; the percentages are changes in trips.
 
@@ -387,7 +387,7 @@ Round 3 then trained on 5,464 houses instead of 270, and cut trips by 43% on fre
 Keep three separate sets, as the project does: houses to train on, houses to choose between versions, and houses for a final test run once.
 
 - **Too small (underfitting):** the score is poor on training houses *and* on held-out houses. Add units, layers or better facts.
-- **Too big for the data (overfitting):** great on training houses, much worse on held-out ones. Get more houses, shrink the network, or add regularisation (penalties that keep weights small, or randomly dropping units during training).
+- **Too big for the data (overfitting):** great on training houses, much worse on held-out ones. Get more houses, shrink the network, or add regularization (penalties that keep weights small, or randomly dropping units during training).
 - **Right:** the two scores stay close as training goes on.
 
 Round 1 already showed the pattern on a small scale: 0.382 on the houses used to choose between rounds, 0.291 on the test houses.
@@ -489,7 +489,7 @@ A sensible first try is a tiny transformer: one attention block with 2 to 4 head
 
 - **Matching is softmax again.** The question-label match scores for one goal go through a softmax, so they add up to 100%. Those percentages say how much of each other goal's content to mix in.
 - **Several heads.** A block runs several attention "heads" side by side, each with its own question, label and content weights, so one can look for more revealing goals while another looks for goals in the same room.
-- **Skip connections and normalisation.** Each block does `x + attention(x)`, then `x + feed-forward(x)`, with a normalisation step that keeps numbers in a steady range. This is what makes dozens of blocks trainable.
+- **Skip connections and normalization.** Each block does `x + attention(x)`, then `x + feed-forward(x)`, with a normalization step that keeps numbers in a steady range. This is what makes dozens of blocks trainable.
 - **Order is optional.** Attention ignores order, which suits a set of goals. Text adds a position signal to each word because word order matters.
 
 ## How the numbers get set
@@ -524,7 +524,7 @@ Network size does matter on the Jetson, just not for this ranker. A small object
 
 - **Train elsewhere, run on the Jetson.** Training needs far more memory and time than running. A laptop or a rented cloud GPU trains; the Jetson only scores.
 - **Memory is shared.** The 8 GB is used by the CPU and GPU together, and the operating system, ROS 2 and SLAM take their share first. Memory needed ≈ numbers × bytes per number, plus working space for each layer's outputs.
-- **Convert for speed.** Export the trained model to ONNX and build it with TensorRT, NVIDIA's optimiser, in 16-bit or 8-bit. This often runs several times faster than PyTorch directly.
+- **Convert for speed.** Export the trained model to ONNX and build it with TensorRT, NVIDIA's optimizer, in 16-bit or 8-bit. This often runs several times faster than PyTorch directly.
 - **Budget in time.** The question is whether the whole loop, facts plus network plus everything else, fits the 0.1 s a choice may take, with room left for SLAM.
 - **Small networks may be faster on the CPU.** For a few thousand numbers, the cost of handing work to the GPU can exceed the arithmetic itself.
 

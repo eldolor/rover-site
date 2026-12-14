@@ -6,7 +6,7 @@ tags: [architecture, ros2, hardware]
 sourceArtifact: "00d4ef5f-39d0-4498-9e18-6f6266d144e1"
 ---
 
-A robot that finds things in a house needs its parts to talk to each other. The camera has to show the brain what is in front of it. The laser that measures distance has to report walls and chair legs. The wheels have to say how far they turned. On 24 September 2026, before I had ordered a single part, I drew how all of that would reach the robot's computer, and how the software on it would be divided up.
+A robot that finds things in a house needs its parts to talk to each other. The camera has to show the brain what is in front of it. The laser that measures distance has to report walls and chair legs. The wheels have to say how far they turned. On September 24, 2026, before I had ordered a single part, I drew how all of that would reach the robot's computer, and how the software on it would be divided up.
 
 Two questions shaped the drawing. How many cables does the computer need? And where does ROS 2 fit? ROS 2 is the robotics industry's standard toolkit. It gives you free, well-tested programs for drawing maps and planning routes, which I wanted to reuse instead of writing.
 
@@ -16,7 +16,7 @@ On paper, three cables carry everything. ROS 2 sits in one sealed box that the r
 
 The computer is an NVIDIA Jetson, a credit-card-sized board with a graphics chip for running AI models. In this first drawing it had three connections. A ribbon cable went straight to the camera. A USB hub carried the other two, one to the lidar (a spinning laser that measures the distance to everything around it) and one to the motor board.
 
-The motor board does most of the low-level work. It carries an ESP32, a small, cheap microcontroller. The ESP32 runs the motors, counts wheel turns, reads a motion sensor and the battery, and moves the servo that pans the camera. Everything it knows comes back to the Jetson as a single stream of short text messages.
+The motor board does most of the low-level work. It carries an ESP32, a small, cheap microcontroller (a whole computer on one chip). The ESP32 runs the motors, counts wheel turns, reads a motion sensor and the battery, and moves the servo that pans the camera. Everything it knows comes back to the Jetson as a single stream of short text messages.
 
 From the Jetson, then, the links run like this.
 
@@ -78,7 +78,7 @@ I took the middle path seriously the very next day. A revised plan moved the spe
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Hardware architecture, 24 September 2026. Nothing was ordered when this was written.*
+*Hardware architecture, September 24, 2026. Nothing was ordered when this was written.*
 
 Every sensor on the car reaches the Jetson over exactly three cables. ROS 2 is in the design for one job only, and it sits behind a wall a test enforces.
 

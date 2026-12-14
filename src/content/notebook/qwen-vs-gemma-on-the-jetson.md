@@ -6,7 +6,7 @@ tags: [vision-models, jetson, inventory, evaluation]
 sourceArtifact: "27895554-568b-497d-b08c-0f509c2c6dc5"
 ---
 
-While the robot searches a house for one thing, it drives past dozens of others. A shoe by the door, a basket in the corner, a backpack under a table. As of October 2026, it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterwards what it saw.
+While the robot searches a house for one thing, it drives past dozens of others. A shoe by the door, a basket in the corner, a backpack under a table. As of October 2026, it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterward what it saw.
 
 That memory needs a model on the robot that can look at a picture and name every object in it. It has to do that quickly, without crowding out the rest of the robot's software on a small computer. We tested three small vision models for the job. We measured the one most likely to fit on the robot's own computer, an NVIDIA Jetson, while the robot's whole software ran beside it in simulation.
 
@@ -61,7 +61,7 @@ I had written a stopping rule before grading. We would go on to the full 300 fra
 
 Naming everything is the inventory's job. The search has a narrower one, finding the one object you asked for. On the robot, YOLOE proposes regions and CLIP checks each against your words. We tested whether Gemma could do that better.
 
-We ran both on the Jetson over six recorded walks, 685 frames, each marked by a person as "target visible" or not. Gemma E2B found 98.4% of the target frames, against 80.8% for YOLOE and CLIP. However, it raised 72 false alarms, against none, and took about 5 seconds a frame against 69 milliseconds. Forty-five of its false alarms were one teal storage bin behind a sofa that it kept calling the "blue bottle". I had set a rule beforehand, and Gemma missed it. YOLOE and CLIP stay.
+We ran both on the Jetson over six recorded walks, 685 frames, each marked by a person as "target visible" or not. Gemma E2B found 98.4% of the target frames, against 80.8% for YOLOE and CLIP. However, it raised 72 false alarms, against none, and took about 5 seconds a frame against 69 milliseconds. Forty-five of its false alarms were one teal storage bin that it kept calling the "blue bottle". I had set a rule beforehand, and Gemma missed it. YOLOE and CLIP stay.
 
 ## Remember what things look like, and skip the names
 
@@ -76,7 +76,7 @@ Every small model on the robot still names objects too poorly. So, as of October
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Model choice for the object inventory, 10 October 2026. Tested on frames recorded by a floor-level camera.*
+*Model choice for the object inventory, October 10, 2026. Tested on frames recorded by a floor-level camera.*
 
 The robot should remember every object it passes while it searches. That needs a small vision model on the car that can name each object and point at it. Three candidates were graded, and Google's runtime was measured on the Jetson itself with the robot running. One fits, but none names well enough yet.
 
@@ -114,7 +114,7 @@ Cheaper approaches were tried first and failed (see "How we got here"). Small vi
 
 While the robot searches for one thing, it passes dozens of others. The inventory records each one with its position on the map, so a later search can start where something was last seen. The camera model only has to say **what** is in the frame and **where in the picture** it is. The lidar measures how far away it is along that direction.
 
-[Diagram: a camera frame (10 cm off the floor) goes to the vision model, which returns a name such as "sneaker" and a box [x1, y1, x2, y2]. The box's horizontal centre gives a bearing; the lidar gives the range along that bearing; together they place a landmark on the map with a name, position and belief.]
+[Diagram: a camera frame (10 cm off the floor) goes to the vision model, which returns a name such as "sneaker" and a box [x1, y1, x2, y2]. The box's horizontal center gives a bearing; the lidar gives the range along that bearing; together they place a landmark on the map with a name, position and belief.]
 
 Only the box's left-to-right position matters for placing the object. A box that is a little too low still points the right way; a wrong name puts the wrong thing in the inventory.
 
@@ -160,7 +160,7 @@ CLIP, the model the car already uses to confirm its target, shares the detector'
 
 ## Eight test frames: the same frames through all three models
 
-The original page showed each of eight recorded frames three times: Qwen3.5-4B, Gemma 4 E2B and Gemma 4 E4B, each box with its own colour and label. Qwen's panel carried the cloud judge's score for that frame; the Gemma panels were not graded.
+The original page showed each of eight recorded frames three times: Qwen3.5-4B, Gemma 4 E2B and Gemma 4 E4B, each box with its own color and label. Qwen's panel carried the cloud judge's score for that frame; the Gemma panels were not graded.
 
 **These plates are the early look:** run on the Mac under llama.cpp, with the original prompt. Gemma's low boxes here came from llama.cpp and are gone under Google's runtime. The graded results above replaced this impression.
 
@@ -213,7 +213,7 @@ The public record before this test said Gemma with images crashed on the Jetson'
 
 ## A different job: finding one named thing, where the shipped detector wins
 
-The inventory names everything. The search has a narrower job: find the one object you asked for. That is done on the robot by YOLOE (which proposes regions) plus CLIP (which checks each one against your words). The question was whether Gemma does it better. The test used six recorded walks, one per target, 685 frames, with every frame labelled by a person as "target visible" or not, on the Jetson's GPU.
+The inventory names everything. The search has a narrower job: find the one object you asked for. That is done on the robot by YOLOE (which proposes regions) plus CLIP (which checks each one against your words). The question was whether Gemma does it better. The test used six recorded walks, one per target, 685 frames, with every frame labeled by a person as "target visible" or not, on the Jetson's GPU.
 
 | On the Jetson's GPU | Target frames found | False alarms | Time a frame |
 |---|---|---|---|

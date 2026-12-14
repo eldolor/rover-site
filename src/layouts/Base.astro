@@ -9,10 +9,13 @@ interface Props {
   /** Social-preview image, a path under public/. */
   image?: string;
   type?: 'website' | 'article';
+  /** Site path of the main copy when this page repeats another (an Articles page names its notebook entry). */
+  canonicalPath?: string;
 }
-const { title, description, image = 'og-rover.jpg', type = 'website' } = Astro.props;
+const { title, description, image = 'og-rover.jpg', type = 'website', canonicalPath } = Astro.props;
 const fullTitle = title === 'Rover' ? 'Rover: the open-source robot that finds things in your home' : `${title} | Rover`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const self = new URL(Astro.url.pathname, Astro.site);
+const canonical = canonicalPath ? new URL(url(canonicalPath), Astro.site) : self;
 const ogImage = new URL(url(image), Astro.site);
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const nav = [
@@ -38,7 +41,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta property="og:site_name" content="Rover" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={self} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#12151A" />

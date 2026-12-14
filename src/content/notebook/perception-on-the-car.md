@@ -29,7 +29,7 @@ On the Jetson this pair takes 61 milliseconds per photo at the median, and 83 mi
 
 The third tier is a large vision language model in the cloud, a model that reads a picture and answers questions about it in words. When this was written it was Claude Opus 4.5, reached through Amazon Bedrock. It understands rooms, doorways and objects, so it can also suggest where to look next. However, one answer takes about 3 seconds and costs about a cent.
 
-Asking it about every photo would fail. A 20-minute search is over a thousand photos, so cost adds up fast. In 3 seconds the robot can travel about a metre, so a cloud answer is always late. The cloud also guesses when unsure. On one recorded walk it said "blue bottle" on 44 frames, and 34 of them were a teal storage bin in another room. YOLOE and CLIP rejected all 34. So the cheap tier also checks the expensive one.
+Asking it about every photo would fail. A 20-minute search is over a thousand photos, so cost adds up fast. In 3 seconds the robot can travel about a meter, so a cloud answer is always late. The cloud also guesses when unsure. On one recorded walk it said "blue bottle" on 44 frames, and 34 of them were a teal storage bin in another room. YOLOE and CLIP rejected all 34. So the cheap tier also checks the expensive one.
 
 The cloud is asked only on a trigger.
 
@@ -44,21 +44,22 @@ To choose a move, the robot follows a simple order. If it sees the target, it tu
 
 ## Arriving takes two yes answers from two kinds of sensor
 
-A robot that drives up to the wrong bag has found nothing. So arriving takes two separate yes answers. First, YOLOE and CLIP must see the target straight ahead and the lidar must read 0.40 metres or less in that direction, on two photos in a row. Then an identity check looks at that photo, and only a clear "yes" ends the mission as found.
+A robot that drives up to the wrong bag has found nothing. So arriving takes two separate yes answers. First, YOLOE and CLIP must see the target straight ahead and the lidar must read 0.40 meters or less in that direction, on two photos in a row. Then an identity check looks at that photo, and only a clear "yes" ends the mission as found.
 
 If the identity check is out of reach, the robot is parked at the target and the mission ends "arrived, unconfirmed", never "found". If it says no, the robot stops trusting that spot and keeps searching.
 
 ## A small model on the robot can answer first
 
-The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since 26 October 2026. On the laptop and in the simulator it stays off unless set.
+The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since October 26, 2026. On the laptop and in the simulator it stays off unless set.
 
-On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running.
+On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes (its precision), against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running. The 90th percentile (p90) is the time that nine answers in ten beat. Qwen was run by two different programs, llama.cpp and TensorRT. Free memory is the lowest the Jetson reached.
 
-| Is this really the target? | Cloud model | Qwen, first try (llama.cpp) | Qwen, trimmed (TensorRT) | Goal |
-|---|---|---|---|---|
-| Right when it says yes (precision) | 67.9% | 97.1% | 97.2% | 95% |
-| Time to its yes or no, 90th percentile | about 3 s (median 2.9 s) | 3.64 s, missed | 1.32 s, met | 3.6 s |
-| Smallest free memory on the Jetson | not on the robot | 296 MB, missed | 606 MB, met | 0.5 GB |
+| Answered by | Precision | Time, p90 | Free memory |
+|---|---:|---:|---:|
+| Cloud | 67.9% | about 3 s | n/a |
+| Qwen, llama.cpp | 97.1% | 3.64 s | 296 MB |
+| Qwen, TensorRT | 97.2% | 1.32 s | 606 MB |
+| Goal | 95% | 3.6 s | 0.5 GB |
 
 The first program we used to run Qwen, llama.cpp, was accurate but too slow and too big beside the rest of the robot. NVIDIA's TensorRT Edge-LLM, with a trimmed version of the model, passed both. One trim was simple. The model's vocabulary of about 150,000 word pieces was cut to 17,920, the ones it actually uses. The trims saved about 0.8 GB and changed no answer's precision. Qwen also runs in its own process, set so that the system kills it first if memory runs out. A missing Qwen simply hands its questions to the cloud.
 
@@ -82,7 +83,7 @@ On the real car, some of this still has no source. The simulator simply knows ea
 
 ## What it led to
 
-The local tier was measured on the board and has been on there by default since 26 October 2026. That left one tier to choose carefully, the one that costs money and still has the last word when the others cannot decide. The next entry, "Which cloud model should the robot ask when it is unsure?", compares the candidates.
+The local tier was measured on the board and has been on there by default since October 26, 2026. That left one tier to choose carefully, the one that costs money and still has the last word when the others cannot decide. The next entry, "Which cloud model should the robot ask when it is unsure?", compares the candidates.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
@@ -582,7 +583,7 @@ The room test is recorded as failed. Even asking at every stop tops out at 57 of
 
 ## Naming rooms without paying every time
 
-*Planned; written 14 Oct 2026.*
+*Planned; written Oct 14, 2026.*
 
 A survey asks "which room is this?" about 29 times. The plan is to let free, local models answer most of those, and pay the cloud only when they can't.
 
@@ -601,7 +602,7 @@ This is where all four models would work as one chain. Each rung either answers 
 | R3 · Cloud calls per survey in the simulator | 60% fewer, rooms named no worse | not run |
 | R4 · One local ask on the Jetson, beside the whole stack | 2.0 s at the 90th pct, 0.5 GB free | not run |
 
-> **What it rests on now exists.** The local model service (3.80.B) and the Qwen engine, VE (3.78), were merged on 14 Oct for the arrival check. Qwen has never been measured on rooms. If Qwen doesn't help R1 or R2, the plan drops it, and the chain becomes CLIP, then wait, then the cloud.
+> **What it rests on now exists.** The local model service (3.80.B) and the Qwen engine, VE (3.78), were merged on Oct 14 for the arrival check. Qwen has never been measured on rooms. If Qwen doesn't help R1 or R2, the plan drops it, and the chain becomes CLIP, then wait, then the cloud.
 
 ### Why CLIP gets the first word on rooms
 
@@ -624,7 +625,7 @@ A vision-language model is a language model with an extra way in. The photo is c
 
 **Two refinements to the simple picture:**
 
-1. **A square doesn't turn straight into a token.** Each 14-pixel square first becomes a *patch vector* (1,280 numbers). The encoder then reads all the patches *together*, so each vector picks up its context: a patch on the strap ends up carrying "part of a red bag, on the floor, near a sofa". Only after that are four neighbouring patches merged into one image token.
+1. **A square doesn't turn straight into a token.** Each 14-pixel square first becomes a *patch vector* (1,280 numbers). The encoder then reads all the patches *together*, so each vector picks up its context: a patch on the strap ends up carrying "part of a red bag, on the floor, near a sofa". Only after that are four neighboring patches merged into one image token.
 2. **"Fusing" means putting image vectors into the word sequence.** The two streams aren't blended. The prompt's text contains placeholder tokens, and the image vectors are written into those slots. From then on the language model handles picture tokens exactly as it handles word tokens. Image tokens never pass through the text vocabulary: they arrive as vectors, not as word IDs.
 
 ### The stages, one frame through the pipeline
@@ -641,7 +642,7 @@ A vision-language model is a language model with an extra way in. The photo is c
 
 1. **Resize, keeping the shape.** Qwen doesn't squash every image to one fixed square. It rounds each side to a multiple of 28 and scales the whole picture until the token count fits the engine's range, 128–512 on our board. A 1280 × 720 Rover frame becomes 840 × 448; a 320 × 200 simulator frame is enlarged to 420 × 252.
    *Technical:* `smart_resize` in Qwen's processor; the brain repeats it in `model_size()` (`brain/local_vlm.py`) so it can read Qwen's boxes back. The bounds were set when the visual engine was built (`--minImageTokens 128 --maxImageTokens 512`).
-2. **Cut into patches and turn each into numbers.** The picture is cut into 14 × 14-pixel squares. Each square's 588 pixel values (14 × 14 × 3 colours) are multiplied by one learned matrix to make a vector of 1,280 numbers. Each patch also gets its row and column, so the model knows where it sits.
+2. **Cut into patches and turn each into numbers.** The picture is cut into 14 × 14-pixel squares. Each square's 588 pixel values (14 × 14 × 3 colors) are multiplied by one learned matrix to make a vector of 1,280 numbers. Each patch also gets its row and column, so the model knows where it sits.
    *Technical:* A 3-D convolution with kernel 2 × 14 × 14 and stride equal to the kernel: Qwen2.5-VL is built for video, so a still photo is repeated as two frames (2 × 588 = 1,176 inputs per patch). Positions use 2-D rotary embeddings (RoPE) on row and column.
 3. **The vision encoder reads the patches together.** This is a transformer, like the language model but for pictures. In each of its layers, every patch "attends" to other patches: it measures which ones are relevant and mixes in what they hold. After 32 layers, each vector describes its square in the context of the scene, not just its pixels.
    *Technical:* About 670 M parameters, width 1,280. To save time, 28 layers use window attention (each patch sees an 8 × 8-patch window, 112 × 112 px); four layers (8th, 16th, 24th, 32nd) use full attention across the whole image, which is how far-apart parts get linked. RMSNorm and SwiGLU, as in the language model.
@@ -765,7 +766,7 @@ A steering teacher only labels frames people already marked "in view", so drawin
 |---|---|---|---|---|
 | Florence-2-large | 59 | 94.9% (missed) | 40 | anywhere, MIT, tiny |
 | Florence-2-base | 58 | 94.8% (missed) | 40 | anywhere, MIT, tiny |
-| Qwen2.5-VL-72B | 57 | 94.7% (missed) | 1 | rented 80 GB GPU, Qwen licence |
+| Qwen2.5-VL-72B | 57 | 94.7% (missed) | 1 | rented 80 GB GPU, Qwen license |
 | Qwen3-VL-235B | 59 | 93.2% (missed) | 0 | Bedrock, Apache 2.0, $0.0005 a frame |
 | Any pair of these | 56–58 | 94.6–94.8% (missed) | — | they share their misses |
 
@@ -783,7 +784,7 @@ Qwen3-VL-235B was to be the teacher if it passed an identity check on all 2,268 
 
 - **The teacher is the 72B** (the project owner's choice), drawing boxes only on frames people marked "in view", so its false yeses can never become labels. Its boxes on those frames were already bought in 3.214.
 - **A 72B box is kept only when the 235B's recorded box on the same frame overlaps it.** The check costs nothing and sends no frame anywhere.
-- **Next:** 140 new test frames, labelled by the working session and spot-checked by the project owner on 20. If the local order is already right on 90% of the clear-cut frames, the training stops there as not needed.
+- **Next:** 140 new test frames, labeled by the working session and spot-checked by the project owner on 20. If the local order is already right on 90% of the clear-cut frames, the training stops there as not needed.
 
 ### Why a self-driving model fared worse here
 
@@ -802,11 +803,11 @@ Qwen3-VL-235B was to be the teacher if it passed an identity check on all 2,268 
 
 - **More detail helps small or distant things** (a cable across a room may cover a few patches) and costs time: the board's time per question grows with the image tokens. 512 was set for speed in 3.80.
 - **More is not better for every model:** Alpamayo's boxes got worse at four times its own budget. Raising VE's cap would be a measured test on the board, timing included.
-- **The Rover's cameras have far more pixels than any cap:** the pan-tilt camera is 5 MP; the OAK-D Lite's colour camera 13 MP (4208 × 3120, from Luxonis' published specs) and its depth pair 640 × 480. 512 tokens is about 0.4 MP, so the camera is not the limit. To use its detail, send Qwen a crop around a candidate rather than a bigger whole frame. Not yet tried.
+- **The Rover's cameras have far more pixels than any cap:** the pan-tilt camera is 5 MP; the OAK-D Lite's color camera 13 MP (4208 × 3120, from Luxonis' published specs) and its depth pair 640 × 480. 512 tokens is about 0.4 MP, so the camera is not the limit. To use its detail, send Qwen a crop around a candidate rather than a bigger whole frame. Not yet tried.
 
 ### Job 2: naming the objects in a frame
 
-For the survey's object list, something has to name what YOLOE finds on real camera frames. Seven namers were tried against a 75% goal. None passed, and the project owner closed that work on 10 Oct.
+For the survey's object list, something has to name what YOLOE finds on real camera frames. Seven namers were tried against a 75% goal. None passed, and the project owner closed that work on Oct 10.
 
 | Namer | Names right | Fits beside the stack? |
 |---|---|---|
@@ -841,11 +842,11 @@ The simulator hands the brain some answers that the real camera won't. These are
 ## What comes next
 
 - **Sep – Oct 2026 — YOLOE + CLIP on the Jetson.** The pair chosen on recorded walks (P22–P24), then timed on the board: 61 ms median at 15 W (3.33).
-- **9 Oct 2026 — Arrival without a network.** `arrived_unconfirmed`, and the late confirmation when the cloud returns. Qwen measured at arrival: accurate, but too slow and too big.
-- **10 Oct 2026 — Object namers closed.** No namer reached 75% on real frames. Reopen on the Rover's own pictures.
-- **13–14 Oct 2026 — Surveys and room names.** 100 of 100 imported houses mapped in the simulator. Room names 46 of 90, recorded as failed. The CLIP → Qwen → cloud ladder written down with its goals.
-- **14 Oct 2026 — Qwen on TensorRT, asked first at arrival.** TensorRT Edge-LLM with the trimmed VE engine: 1.32 s, 606 MB free beside the stack on the Jetson (3.78). The local service and the arrival check merged, off by default (3.80 B–C).
-- **14–17 Oct 2026 — Qwen for every question; explore searches.** Every question through Qwen first (3.80.D). Qwen alone couldn't search in the simulator (E failed), and its direction answer said forward every time (F). Explore-led search in the simulator: cloud calls 765 → 6, arrivals 2 → 16 (G). Qwen's box finishes the approach (O). 171 ms and 823 MB free on the Jetson (P). All off by default.
+- **Oct 9, 2026 — Arrival without a network.** `arrived_unconfirmed`, and the late confirmation when the cloud returns. Qwen measured at arrival: accurate, but too slow and too big.
+- **Oct 10, 2026 — Object namers closed.** No namer reached 75% on real frames. Reopen on the Rover's own pictures.
+- **Oct 13–14, 2026 — Surveys and room names.** 100 of 100 imported houses mapped in the simulator. Room names 46 of 90, recorded as failed. The CLIP → Qwen → cloud ladder written down with its goals.
+- **Oct 14, 2026 — Qwen on TensorRT, asked first at arrival.** TensorRT Edge-LLM with the trimmed VE engine: 1.32 s, 606 MB free beside the stack on the Jetson (3.78). The local service and the arrival check merged, off by default (3.80 B–C).
+- **Oct 14–17, 2026 — Qwen for every question; explore searches.** Every question through Qwen first (3.80.D). Qwen alone couldn't search in the simulator (E failed), and its direction answer said forward every time (F). Explore-led search in the simulator: cloud calls 765 → 6, arrivals 2 → 16 (G). Qwen's box finishes the approach (O). 171 ms and 823 MB free on the Jetson (P). All off by default.
 - **Now — Measure on the board, then switch it on.** 3.80.E. The room-name ladder (R1–R4) uses the same service.
 - **Rover, Oct 19 – Nov 11 — Real frames, real camera.** Measure the OAK-D Lite's field of view, rerun perception timing on the car, and reopen the object namers on its pictures.
 
@@ -896,6 +897,6 @@ The simulator hands the brain some answers that the real camera won't. These are
 - *A Thousand Houses*: how the search is tested
 - In the repository: `brain/tiered.py`, `brain/perceive.py`, `brain/arrival.py`, `brain/room_labels.py`; plans `3.47`, `3.48`, `3.53`, `3.54`, `3.58`, `3.70`, `3.78`, `3.80`, `3.214` in `docs/plans/ros-alignment/`; `docs/evaluations/INVENTORY-NAMERS-2026-10-10.md`
 
-*Updated 2 December 2026 (a section on how Qwen turns a photo into an answer added; 23 November: 3.214's larger teachers and 3.206's steering teachers).*
+*Updated December 2, 2026 (a section on how Qwen turns a photo into an answer added; November 23: 3.214's larger teachers and 3.206's steering teachers).*
 
 </details>

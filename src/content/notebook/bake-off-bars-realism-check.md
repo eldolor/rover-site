@@ -1,18 +1,18 @@
 ---
 title: "Did our physics tests reward what the real Rover does?"
-description: "We held the physics-engine contest's pass marks up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behaviour the Rover never showed."
+description: "We held the physics-engine contest's pass marks up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behavior the Rover never showed."
 date: 2026-12-04
 tags: [simulator, physics-engines, evaluation]
 sourceArtifact: "2eb06a55-c09b-4833-8920-bd17b77af326"
 ---
 
-To choose a physics engine for the Rover's simulator, I had set nine pass marks. They asked how fast an engine runs, whether it stays stable, and whether a run repeats exactly. They also asked whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
+To choose a physics engine (the code that works out how bodies move, collide and slip) for the Rover's simulator, I had set nine pass marks. They asked how fast an engine runs, whether it stays stable, and whether a run repeats exactly. They also asked whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
 
-The pass marks were written before anything was measured, as they should be. However, they were also written before the real Rover had driven anywhere, so most of them were judgement. It was like a driving test written before anyone had driven the car. It looked sensible on paper, and the car was still an unknown.
+The pass marks were written before anything was measured, as they should be. However, they were also written before the real Rover had driven anywhere, so most of them were judgment. It was like a driving test written before anyone had driven the car. It looked sensible on paper, and the car was still an unknown.
 
 By early December the real Rover had run its first autonomous surveys of a real home, along with careful tests over rugs and mats. That gave us a little real evidence. So I checked whether our tests asked for what the real robot actually does.
 
-Three tests stand, three should be tightened, and three rewarded behaviour the Rover has never shown. One unmeasured number, how stiff the motors are, decided two of the verdicts on its own.
+Three tests stand, three should be tightened, and three rewarded behavior the Rover has never shown. One unmeasured number, how stiff the motors are, decided two of the verdicts on its own.
 
 ## The real Rover had shown only a little, but it was real
 
@@ -31,13 +31,13 @@ We picked MuJoCo, the engine that had passed the contest, and ran three quick pr
 
 The first was the motor. A simulated motor has a gain, which is how hard it pushes to hold the speed it was asked for. The contest used a placeholder gain of 1, a soft motor. With it, MuJoCo turned only 10 to 23 degrees of a commanded 90, which looked like a serious flaw. (On hardwood in December, the real Rover itself turned about 41 to 43.) A real geared motor under a speed controller is much stiffer. Raising the gain changes the picture.
 
-| Motor gain | Friction 0.3 | Friction 0.7 | Friction 1.0 |
+| Gain | Friction 0.3 | 0.7 | 1.0 |
 |---|---:|---:|---:|
-| 1 (the contest's placeholder) | 23° | 15° | 10° |
+| 1 (placeholder) | 23° | 15° | 10° |
 | 10 | 89° | 34° | 15° |
 | 50 | 89° | 96° | 43° |
 
-*Degrees turned of a commanded 90, in the simulator. Friction is the grip between tyre and floor; higher numbers grip harder.*
+*Degrees turned of a commanded 90, in the simulator. Friction is the grip between tire and floor; higher numbers grip harder.*
 
 So the turning verdict reflected a guess about the motor. The physics was fine. The test also asked that grippier floors make the turn fall further short. That direction could come from the layout of the wheels instead of from friction itself, so I dropped it as a requirement.
 
@@ -60,7 +60,7 @@ With carpet-like grip MuJoCo reproduced the real stall, and the test would have 
 
 The proposed fix is a test with two sides. On a slippery floor the board may rock or slide. On carpet the Rover must stall, with at least 80 percent wheel slip (the wheels turning, the body barely moving) and its nose pitched up at least a degree.
 
-On 4 December I made the point sharper. The goal is a robot that detects the board and avoids it. A convincing simulation of pushing it is beside the point.
+On December 4 I made the point sharper. The goal is a robot that detects the board and avoids it. A convincing simulation of pushing it is beside the point.
 
 ## The lip held the simulated Rover where the real one crossed
 
@@ -83,18 +83,18 @@ One caution applies to all of this. The probes were run after the contest's numb
 
 The first job became clear. Measure the motor on the real Rover before fitting anything else, since turning, braking and the board all hinge on it.
 
-The placeholders also disagreed with each other. One model used a 3.2 kg Rover with 25 mm under the belly, and another 4.0 kg with 40 mm. By 4 December the maker's design drawings had put them at 3.92 kg and 23.4 mm under the centre, though the real Rover later weighed about 2.9 kg on a scale.
+The placeholders also disagreed with each other. One model used a 3.2 kg Rover with 25 mm under the belly, and another 4.0 kg with 40 mm. By December 4 the maker's design drawings had put them at 3.92 kg and 23.4 mm under the center, though the real Rover later weighed about 2.9 kg on a scale.
 
-Every pass mark, kept, tightened or rewritten, went into the fairer re-run of all four engines on the Rover's real shape and the household hurdles. It was proposed on 4 December and waited on my yes.
+Every pass mark, kept, tightened or rewritten, went into the fairer re-run of all four engines on the Rover's real shape and the household hurdles. It was proposed on December 4 and waited on my yes.
 
-Update, December 2026. The re-run's pass marks were frozen that day. It started on 5 December and was stopped early on 6 December, with MuJoCo the provisional pick and Drake now the runner-up. On 7 December fixes to how its scenes are judged were re-run on MuJoCo alone. The next entry, "Which physics engine should the Rover practise in?", tells how the contest ended and how practice in the simulator will reach the real robot.
+Update, December 2026. The re-run's pass marks were frozen that day. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake now the runner-up. On December 7 fixes to how its scenes are judged were re-run on MuJoCo alone. The next entry, "Which physics engine should the Rover practice in?", tells how the contest ended and how practice in the simulator will reach the real robot.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*The simulator, a follow-up to "Choosing a Physics Engine". Probes run 4 December 2026.*
+*The simulator, a follow-up to "Choosing a Physics Engine". Probes run December 4, 2026.*
 
-The bars judged whether each engine's physics responded the right way, using guessed parameters. Against the Rover's own logs, three of them reward behaviour the Rover has not shown, and one unmeasured motor number decided two verdicts.
+The bars judged whether each engine's physics responded the right way, using guessed parameters. Against the Rover's own logs, three of them reward behavior the Rover has not shown, and one unmeasured motor number decided two verdicts.
 
 | Verdict | Bars |
 |---|---|
@@ -109,7 +109,7 @@ Every engine result on this page comes from the simulator. The Rover evidence co
 ## Summary
 
 - **Update, 2026-12-04:** this check led to 3.332, a re-evaluation of all four engines on the CAD Rover and the household hurdles. Every K bar now has a 3.332 successor, listed in [the section below](#where-each-k-bar-went-in-3332) with 3.332's proposed bars and its departures from the drafts. The proposals on this page that 3.332 replaced are marked "superseded by 3.332 (2026-12-04)".
-- **MuJoCo still stands.** In the probes below it can produce each real behaviour once its placeholders move. Drake and Chrono were 9 and 17 times too slow, and nothing here changes that.
+- **MuJoCo still stands.** In the probes below it can produce each real behavior once its placeholders move. Drake and Chrono were 9 and 17 times too slow, and nothing here changes that.
 - **The pivot verdict came from the motor's gain, not from physics.** With the placeholder gain (`kv` 1), MuJoCo pivots 10–23° of 90. With a stiff servo, as a geared motor under a PID is, it pivots 89–96° at friction 0.3–0.7. The Rover's one logged turn did 6.7° of 10°.
 - **The board bar rewards the opposite of what the Rover did.** Round 2 passed because the board slid 41–50 cm ahead of the Rover. On 2026-12-01 the real Rover stalled against a board on shag carpet, its wheels spinning (0.46 m of wheel travel, 1 cm of real motion). With carpet-like friction MuJoCo shows the stall too, which K5 would score as a failure.
 - **The lip never crosses below 0.5 m/s, whatever the motor.** The Rover crossed a doormat lip 7 times out of 7 at a 0.3 m/s setpoint (3.230). Something in the lip model holds the Rover too hard.
@@ -170,22 +170,22 @@ For each bar: what it assumed, what the evidence says, and a bar proposed for C,
 
 ## 3.332's proposed engine bars
 
-A gate eliminates; a score ranks the survivors. Evidence is what the real Rover showed, or judgement. The scene-by-scene judged bars (H0–H10, G) are in the notebook entry Fifty Household Hurdles.
+A gate eliminates; a score ranks the survivors. Evidence is what the real Rover showed, or judgment. The scene-by-scene judged bars (H0–H10, G) are in the notebook entry Fifty Household Hurdles.
 
 *Proposed, waiting on the owner.*
 
 | Bar | Kind | Threshold | Evidence |
 |---|---|---|---|
 | **E1 Sensors** | gate | Each hurdle appears in exactly the sensors the fusion map names (scan, OAK-D floor band, camera stand-in) and no others; ≥ 99 % of rays and depth pixels within 1 cm of an analytic cast. | 3.222, 3.231, 3.239, 3.42 (9.90 Hz) |
-| **E1b Camera at any pan** | gate; score | At pan ±90°, tilt −30 to +90°, the chassis's mask matches an analytic cast, IoU ≥ 0.95. Floor area visible behind the bumper recorded. | judgement |
+| **E1b Camera at any pan** | gate; score | At pan ±90°, tilt −30 to +90°, the chassis's mask matches an analytic cast, IoU ≥ 0.95. Floor area visible behind the bumper recorded. | judgment |
 | **E2 Bump signals** | gate | Encoders, body pose, IMU and each wheel's torque and speed at 20 Hz, in every scene and phase, carrying the scenes' judged outcomes. | the J citations |
-| **E3 Recovery** | gate | With nothing behind, a 0.3 m reverse moves the body ≥ 0.25 m in 10 of 10; wedged under H8's overhang, it frees or reports why; never a blow-up. | judgement; 3.248's retrace |
+| **E3 Recovery** | gate | With nothing behind, a 0.3 m reverse moves the body ≥ 0.25 m in 10 of 10; wedged under H8's overhang, it frees or reports why; never a blow-up. | judgment; 3.248's retrace |
 | **E4 Speed, all sensors** | gate* | Real-time factor ≥ 2 in H11 with scan 10 Hz, depth 15 fps, camera stand-in and IMU 20 Hz. *If all fail, the fastest goes on. | rates measured; 2× is a design need |
 | **E5 Sensor faults** | gate | Dropouts, glossy-floor blindness, detector recall 0.8 and false positives 0.05, sensor age (median 61 ms, p90 110 ms), near blind zone; all seeded and bit-identical. | 3.33, 3.222; rates placeholders |
-| **E6 Future sensors** | score | Worker-hours to add a rear ToF ray, rear camera, wider lens, bumper switch, tilted camera, wheel current; target under 1 h each. | judgement |
+| **E6 Future sensors** | score | Worker-hours to add a rear ToF ray, rear camera, wider lens, bumper switch, tilted camera, wheel current; target under 1 h each. | judgment |
 | **E7 Glare** | gate | The engine gives ray casts, material tags and light positions; our glare model in G gives ten bands within 0.2 of the Rover's, the ring 0 of 30, a phantom 50–60 cm out. | 3.222, 2026-11-29 |
 | **E8 Battery** | gate | Each wheel's torque and speed every step; our pack model sags 0.5–0.6 V cruising, dips 0.5–2.5 V for 20–200 ms at start, bit-repeatable. | 3.225, 3.137 |
-| **H12 Stable, repeatable** | gate | No blow-up in any seed; H1 and H5 bit-identical in 10 processes; drift ≤ 1 mm; contact depth per feature, ≤ 1 mm on edges; stop ≥ v²/2μg. | judgement |
+| **H12 Stable, repeatable** | gate | No blow-up in any seed; H1 and H5 bit-identical in 10 processes; drift ≤ 1 mm; contact depth per feature, ≤ 1 mm on edges; stop ≥ v²/2μg. | judgment |
 | **Scores** | score | H0 braking; K4d slip direction; A1's K1; hours to build each scene; a phone-playable MP4 of H1, H3, H8 and G. | – |
 
 ## Departures from the drafts
@@ -198,7 +198,7 @@ A gate eliminates; a score ranks the survivors. Evidence is what the real Rover 
 4. **v4's three phases** applied to v1's scenes: approach and avoid; forced contact, where the judged bars sit; recovery, 0.3 m of reverse at 0.1 m/s.
 5. **Mass 3.9–4.4 kg** (v1: 3.2–4.0 kg); swept at both ends as a grid axis.
 6. **Belly clearance fixed** at the CAD's 23.4/37.6 mm (v1 swept 25–40 mm); H8 uses 23.4 mm where v1 said 25.
-7. **Edge and tyre compliance added** to P (rigid, or the engine's softest documented contact), after the CAD seesaw finding.
+7. **Edge and tire compliance added** to P (rigid, or the engine's softest documented contact), after the CAD seesaw finding.
 8. **H0, flat hardwood, added**, because the pivot narrowing needs a flat scene. A1's braking order becomes a record, not a gate.
 9. **H1's carpet edge added** from v4's E2: a 6 mm edge pitches the nose up 3–7° (the Rover: 4.81°, 3.315).
 10. **H3's board overhang added** from v4's E2: the top plate goes under the board's raised edge (3.290).
@@ -270,7 +270,7 @@ Stopping distance from 0.5 m/s (mm). The physical floor is v²/2μg. The robot s
 >
 > - **D0, the motor:** still unmeasured. 3.332 sweeps `kv` 1, 10 and 50 and the torque limit 0.5, 1 and 2 N·m, with the motor inside each engine's solver.
 > - **Driven wheels:** 3.332's P sweeps the outer four and all six; D7 confirms.
-> - **The placeholders:** reconciled by the CAD: 3.92 kg (the model 4.02 kg), belly 23.4 mm under the centre and 37.6 mm at the nose and tail.
+> - **The placeholders:** reconciled by the CAD: 3.92 kg (the model 4.02 kg), belly 23.4 mm under the center and 37.6 mm at the nose and tail.
 > - **The board's edge:** H3 gives it a 30° ramp to the deck, a placeholder until D6 and the 12-02 photo.
 > - **The lip hold:** H1's judged bar, and the CAD seesaw finding: both engines balance on the free middle wheels at a rigid 6 mm edge. D7's per-axle loads decide it.
 

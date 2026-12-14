@@ -5,7 +5,7 @@ date: 2026-12-08
 tags: [method, evaluation, design-decisions, simulator]
 ---
 
-Until late September 2026, a piece of the robot's work counted as done when someone holding a phone could watch it do its job. On 25 September, the last day of that rule, a watched run in the simulator showed the robot turning on the spot, 98 turns in 120 steps. The number meant to catch a robot that twitches back and forth, how often a turn undid the one before, read zero. By that measure, a robot spinning in place was perfectly steady.
+Until late September 2026, a piece of the robot's work counted as done when someone holding a phone could watch it do its job. On September 25, the last day of that rule, a watched run in the simulator showed the robot turning on the spot, 98 turns in 120 steps. The number meant to catch a robot that twitches back and forth, how often a turn undid the one before, read zero. By that measure, a robot spinning in place was perfectly steady.
 
 The same day I replaced the rule: "use logs and data to make a data-driven decision." Picture an archer who shoots first and then paints the target around wherever the arrow landed. Every shot is a bullseye, and nothing is learned. A pass mark chosen after seeing the numbers is that painted target. In the project's own words, it is "a description, not a test."
 
@@ -63,7 +63,7 @@ We expected each answer to get much faster. It barely moved. The arrival questio
 
 ## Nothing ships until every bar is met
 
-In November we built a way to ask a cloud model which room an object usually lives in, so the robot could look there first. In one live find in a simulated house, the cloud said kitchen. One bar said the robot's first goal (the first place it chose to look) should be in a kitchen. It went first to a spot in the dining room 4.24 metres away along the path, then found the refrigerator in the kitchen with no contact. That bar was recorded as failed.
+In November we built a way to ask a cloud model which room an object usually lives in, so the robot could look there first. In one live find in a simulated house, the cloud said kitchen. One bar said the robot's first goal (the first place it chose to look) should be in a kitchen. It went first to a spot in the dining room 4.24 meters away along the path, then found the refrigerator in the kitchen with no contact. That bar was recorded as failed.
 
 We chose to measure first, testing more weight on the cloud's guess, with six bars written before the sweep. The weight was picked on 100 practice houses, where a small score (the project's mix of finding the object, trips and driving distance) rose by 0.020. On 583 separate test houses it fell by 0.017. The first goal landed in the likeliest room 46% of the time against 44% before, short of the 10-point gain the bar asked for. Two bars failed, so nothing shipped. The gain on the practice houses vanished on houses the setting had never seen. It was tuned to them. One bar that passed did so by 0.0005, and the record says so.
 
@@ -71,10 +71,25 @@ We chose to measure first, testing more weight on the cloud's guess, with six ba
 
 The method has a cost. A bar that later looks wrong cannot be moved. It needs a new test with new bars, which costs time and sometimes money.
 
-It also files good work under "failed". The large teacher model made half as many mistakes as the robot's own model and is still recorded as a failure, because the bars asked for more than fewer mistakes. They asked for precision at 95% and no object doing worse. It cut the misses (frames where the target was in view but it said no, 12 against 53) while its wrong yeses came to 28 against 26.
+It also files good work under "failed." The large teacher model made half as many mistakes as the robot's own model and is still recorded as a failure, because the bars asked for more than fewer mistakes. They asked for precision at 95% and no object doing worse. It cut the misses (frames where the target was in view but it said no, 12 against 53) while its wrong yeses came to 28 against 26.
 
 Some bars reuse houses earlier tests used; the records say so. The real robot has driven surveys in a real home, but none of its searches has yet ended in a confirmed find, and none of the results above is from it. Its own tests, with their own bars, are still to come. With AI coding sessions building the project, the rule matters more. Any worker, human or AI, can find a reading of the numbers in which the work looks finished. A bar written earlier takes that reading away.
 
 ## What it led to
 
 Every piece of work now opens with its bars and with what each result will lead to, decided before the first run. How the AI sessions are held to these bars, and to each other, is in [The rules that keep parallel Claude Code sessions apart](../built-by-parallel-claude-code-sessions/). The next question is how we hold both people and AI sessions to the same written bars when the real robot's own frames arrive.
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- The project's orientation notes, section 7: the five rules, written down on September 25, 2026.
+- The archived orientation notes of October 6, 2026: 98 turns in 120 steps.
+- Plan section 3.66, ProcTHOR houses: 84 of 100 against a bar of 90.
+- Plan section 3.80, tiered identity: 1.169 s, a bar met by 6 ms.
+- Plan section 3.214, the teacher probe: 94.92%, and $8.15 of a $12 budget.
+- Plan section 3.308, VLM frame size: the December bars; a 90th-percentile time of 2,357 ms in one run, and 2,393 ms in a repeat that was ruled invalid.
+- Plan section 3.190, a prior at the start: the simulator house's first goal and the 4.24 m frontier.
+
+</details>

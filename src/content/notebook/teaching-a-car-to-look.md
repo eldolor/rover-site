@@ -10,9 +10,9 @@ sourceArtifact: "7c0a892f-fb3e-4e59-bdf9-12c70f47144d"
 
 You say that sentence, and a small robot drives off into a house it has never seen. It looks for a backpack it has never seen, and stops in front of it without hitting a chair leg on the way. That is the goal of the project.
 
-Each part of that sentence is hard. The robot starts with no floor plan, so it has to explore. It has no photo of the backpack, so it has to recognise "a red backpack" from the words alone. It is also on wheels, among door frames, furniture and perhaps a cat, so a wrong guess can hit something.
+Each part of that sentence is hard. The robot starts with no floor plan, so it has to explore. It has no photo of the backpack, so it has to recognize "a red backpack" from the words alone. It is also on wheels, among door frames, furniture and perhaps a cat, so a wrong guess can hit something.
 
-The short answer, as of 7 October 2026, has five parts. A camera tells the robot what a thing is and which way it lies. A laser tells it how far. A small AI on board does the watching, a large AI in the cloud is asked only when it matters, and a separate safety layer can refuse any move. All of it works in a simulator, and the robot's computer has been tested. As of early October, the robot's body was still on its way.
+The short answer, as of October 7, 2026, has five parts. A camera tells the robot what a thing is and which way it lies. A laser tells it how far. A small AI on board does the watching, a large AI in the cloud is asked only when it matters, and a separate safety layer can refuse any move. All of it works in a simulator, and the robot's computer has been tested. As of early October, the robot's body was still on its way.
 
 ## Real photos proved the first idea wrong
 
@@ -37,7 +37,7 @@ On board, one model draws boxes around anything that might be an object, and a s
 | What was measured | Result |
 |---|---|
 | Frames where the target was visible and the on-board layer found it (3 false-alarm frames allowed) | 82% |
-| Size of the labelled photo set | 1,234 frames |
+| Size of the labeled photo set | 1,234 frames |
 | Time per frame on the robot's computer (median / slow 10%) | 61 / 110 ms |
 | Time budget per frame | 250 ms |
 | Cloud calls in one end-to-end test mission (simulator) | 4 over 18 steps |
@@ -105,7 +105,7 @@ Update, December 2026. The real Rover has since begun autonomous surveys of a re
 
 A small robot you can ask to find something in your house. It looks around, works out where the thing might be, and drives there without bumping into anything.
 
-**Status as of 7 October 2026:** Simulator: working. Robot computer: tested. Robot body: arriving Oct–Nov 2026.
+**Status as of October 7, 2026:** Simulator: working. Robot computer: tested. Robot body: arriving Oct–Nov 2026.
 
 Each section starts in plain language. The **Go deeper** parts that follow explain how it works and what was measured.
 
@@ -118,7 +118,7 @@ You say that sentence. A small robot drives off into your house and finds the ba
 It sounds simple. Three things make it hard.
 
 - **It has never seen your house.** There is no floor plan to start from. The robot has to explore.
-- **It has never seen your backpack.** It must recognise "a red backpack" from the words alone.
+- **It has never seen your backpack.** It must recognize "a red backpack" from the words alone.
 - **It must not hit anything.** Chair legs, door frames, the cat. A mistake on wheels has consequences.
 
 ### Go deeper: the idea it started with, and why that changed
@@ -154,12 +154,12 @@ Think of a person searching a room. You scan quickly without much thought. You s
 |---|---|
 | Frames where the target was visible and the on-board layer found it | 82% |
 | False alarms allowed when measuring that | 3 frames |
-| Size of the labelled photo set | 1,234 frames |
+| Size of the labeled photo set | 1,234 frames |
 | Time per frame on the robot's computer (median / slow 10%) | 61 / 110 ms |
 | Time budget per frame | 250 ms |
 | Cloud calls in one end-to-end test mission (simulator) | 4 over 18 steps |
 
-A lesson from the photo tests: the target's wording matters a lot. "Red backpack" was detected far more often than a bare noun like "bottle", because the colour gives the matching model something specific to hold on to.
+A lesson from the photo tests: the target's wording matters a lot. "Red backpack" was detected far more often than a bare noun like "bottle", because the color gives the matching model something specific to hold on to.
 
 ## How it knows it has arrived
 
@@ -212,7 +212,7 @@ If something is in the way, the move is refused, however confident the AI was. A
 
 As it drives, the robot draws its own floor plan from the laser. It can then be sent to any spot on that map and plan its own route there.
 
-Wheels alone are a poor guide. They slip and drift, and small errors pile up. The map lets the robot correct itself by recognising walls it has already seen.
+Wheels alone are a poor guide. They slip and drift, and small errors pile up. The map lets the robot correct itself by recognizing walls it has already seen.
 
 ### Go deeper: mapping and route planning
 
@@ -280,7 +280,7 @@ A target chosen after seeing the results is only a description. One good run pro
 
 Failures are recorded as failures. Several phases list a criterion that was missed, with the reason, instead of quietly moving the bar. The suite has about 1,700 automated tests, including ones that drive the phone app in a real browser at phone size.
 
-Until 25 September 2026 a feature counted as done when someone had watched it work on a phone. That caught real bugs, and watching still happens. It is no longer the finish line.
+Until September 25, 2026 a feature counted as done when someone had watched it work on a phone. That caught real bugs, and watching still happens. It is no longer the finish line.
 
 ## The hardware
 
@@ -298,7 +298,7 @@ On the Jetson, at its 15-watt power setting, the on-board AI takes a median of 6
 **Why the Rover.**
 
 - **It turns on the spot.** The first plan, a PiCar-X kit, steers like a car and cannot pivot.
-- **It reports wheel turns to the computer.** Without that, the robot cannot tell how far it has driven. A competing kit was cancelled when its maker confirmed it does not send this data.
+- **It reports wheel turns to the computer.** Without that, the robot cannot tell how far it has driven. A competing kit was canceled when its maker confirmed it does not send this data.
 - **Its motor board firmware is open source.** The project has a small patch that makes wheel readings finer and adds a timestamp. It improved turn accuracy from 60 of 120 turns within 1 degree to 120 of 120 in simulation.
 
 **Still to check.** The Rover's mounting plate is designed for a different Jetson carrier board, so a caliper check of the mounting holes is due before it arrives. The fallback is an adapter plate. A separate battery for the Jetson may be needed, depending on a power test with the motors running.
@@ -310,7 +310,7 @@ The software is built and measured in simulation. The robot computer is tested. 
 | When | Milestone | What happened |
 |---|---|---|
 | Aug 2026 | A simulated house and a searching loop | A brain that searches room by room, a safety layer that can overrule it, and a phone app to drive and watch. |
-| Aug–Sep 2026 | Real photos, real rooms | Phone walks at floor height showed the AI recognises targets but cannot judge distance. The plan gained a laser. |
+| Aug–Sep 2026 | Real photos, real rooms | Phone walks at floor height showed the AI recognizes targets but cannot judge distance. The plan gained a laser. |
 | Sep 2026 | Seeing on board | Fast on-board AI with the cloud model asked only at key moments. The Jetson chosen over the Pi. |
 | Sep 2026 | A real robot toolkit | Smooth driving, mapping and route planning with ROS 2. Arrival recognition. Safety tested on thousands of runs in the simulator. |
 | Oct 2026 | The Jetson in hand | Everything runs on the robot's own computer, inside its time budgets. |
@@ -331,7 +331,7 @@ A simulator is kinder than a real floor. These are the problems the project expe
 
 - **A laser sees one slice.** It catches chair legs and misses a cable on the floor or a tabletop above it.
 - **Rendered rooms are not real ones.** The on-board AI is tested on real photos. In the simulator, sightings are supplied directly, so the simulator says nothing about how well the AI sees.
-- **Maps drift in open rooms.** In large furnished rooms the map can slide by half a metre or more during a tour. This is being worked on now.
+- **Maps drift in open rooms.** In large furnished rooms the map can slide by half a meter or more during a tour. This is being worked on now.
 - **Looking costs time.** A cloud answer takes a second or two. A robot moving while it waits acts on an old photo.
 
 ### Go deeper: known gaps in the numbers
@@ -364,6 +364,6 @@ For the full engineering detail, these documents in the repository go deepest:
 - `docs/plans/PLAN-onboard-perception.md`: how the on-board AI was chosen
 - `docs/hardware/JETSON-BOM.md`: what was bought, and why
 
-*vision-picar · updated 7 October 2026*
+*vision-picar · updated October 7, 2026*
 
 </details>

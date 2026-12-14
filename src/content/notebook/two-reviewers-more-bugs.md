@@ -6,13 +6,13 @@ tags: [claude-code, ai-agents, process, review]
 draft: false
 ---
 
-In October 2026 several Claude Code sessions were writing Rover's code at once. Each one is an AI coding agent working on its own piece of a shared plan. On 9 October I made review a written rule. The same day, a session pushed three commits with no review at all.
+In October 2026 several Claude Code sessions were writing Rover's code at once. Each one is an AI coding agent working on its own piece of a shared plan. On October 9 I made review a written rule. The same day, a session pushed three commits with no review at all.
 
 I did not yet know how much review was enough to catch the bugs. I also did not know how to tell.
 
 Think of two people looking for lost keys. Each checks the places they always check. One goes through the coat pockets, the other lifts the sofa cushions. Either one alone finds the keys most of the time. Together they leave far fewer places unchecked.
 
-We measured it on Rover's own history. Six earlier commits held 18 real bugs between them. One AI review found 17. A second, different one found 15. Neither found all 18; together they did. So every code change now gets the first review, and every risky change gets both. These numbers come from that one measurement on our own code, recorded on 9 October 2026. The simulator and the robot played no part in them.
+We measured it on Rover's own history. Six earlier commits held 18 real bugs between them. One AI review found 17. A second, different one found 15. Neither found all 18; together they did. So every code change now gets the first review, and every risky change gets both. These numbers come from that one measurement on our own code, recorded on October 9, 2026. The simulator and the robot played no part in them.
 
 ## Two reviewers with different instructions
 
@@ -46,11 +46,11 @@ We tried a third pass at the same time, aimed at code quality. It found no bug t
 
 ## The bug the first review missed had already shipped
 
-On 31 August a change let the phone page send its vision calls without waiting for each answer. Before, the page decided about every 3 seconds, one full round trip to the cloud model each time. After it, a decision came about every half second.
+On August 31 a change let the phone page send its vision calls without waiting for each answer. Before, the page decided about every 3 seconds, one full round trip to the cloud model each time. After it, a decision came about every half second.
 
 Each frame the phone recorded got a number. That number came from counters that moved only after a save had finished. With one call at a time, nobody noticed: each save landed before the next frame needed a number. With calls overlapping, two answers could arrive together, read the same counters and take the same number. The second frame then silently overwrote the first on disk, while the walk's list of frames still gained a row for each.
 
-Nothing complained. We put the bug back on purpose to test the fix, and the frame numbers came out 0, 0, 2, 2, 4, 4, and so on. Every other frame was lost. These were the recorded walks: a phone pushed through a house at floor height, whose frames we later replay to vision models to score them. The fix landed on 2 September, with a test we watched fail on the bug before we trusted it.
+Nothing complained. We put the bug back on purpose to test the fix, and the frame numbers came out 0, 0, 2, 2, 4, 4, and so on. Every other frame was lost. These were the recorded walks: a phone pushed through a house at floor height, whose frames we later replay to vision models to score them. The fix landed on September 2, with a test we watched fail on the bug before we trusted it.
 
 The bug pass's own notes put it plainly. A wrong recording is worse than a missing one, because "it is scored as if it were real". That is why anything that writes recorded data sits on the risky list.
 
@@ -58,15 +58,15 @@ The bug pass's own notes put it plainly. A wrong recording is worse than a missi
 
 When both reviewers raise a bug, we treat it as confirmed. A finding only one raises is a claim to check against the code before anyone acts on it.
 
-After the three unreviewed commits, the review rule went into the push gate, the checks that run before work reaches the shared branch. I chose to have it warn first, and block only if sessions pushed past the warnings. Today it prints a warning for any code commit with no recorded review, or a risky one with no bug pass, and lets the push go on. The gate's own code went through both reviews before it landed. Among other things, they caught a renamed file slipping past the risky list, and a record that came out empty under one of git's colour settings.
+After the three unreviewed commits, the review rule went into the push gate, the checks that run before work reaches the shared branch. I chose to have it warn first, and block only if sessions pushed past the warnings. Today it prints a warning for any code commit with no recorded review, or a risky one with no bug pass, and lets the push go on. The gate's own code went through both reviews before it landed. Among other things, they caught a renamed file slipping past the risky list, and a record that came out empty under one of git's color settings.
 
-A review record is tied to the change itself, so it survives a rebase that gives the commit a new ID. Since 14 October that fingerprint keeps whitespace. Git's built-in one ignores indentation, and in Python indentation changes what the code does. Since 18 October the reviewers run on a smaller, cheaper model, to spend less quota.
+A review record is tied to the change itself, so it survives a rebase that gives the commit a new ID. Since October 14 that fingerprint keeps whitespace. Git's built-in one ignores indentation, and in Python indentation changes what the code does. Since October 18 the reviewers run on a smaller, cheaper model, to spend less quota.
 
 Limits:
 
 - Six commits is a small sample, all from one week of work on one part of the code. The record holds that one measurement and no repeat.
 - The record does not say who judged the findings blind, or how the 18 bugs were established beyond that.
-- A warning still lets the push through. A session can push code with no recorded review, and I have no count of how often that happened after 9 October.
+- A warning still lets the push through. A session can push code with no recorded review, and I have no count of how often that happened after October 9.
 
 ## What it led to
 

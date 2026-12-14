@@ -24,26 +24,26 @@ We also kept a known flaw out of the score. Most frame labels were proposed by a
 
 ## One model never missed, one never invented
 
-All 1,808 calls came back with no errors. The costs below are at the rates this account was billed in September 2026.
+All 1,808 calls came back with no errors. The costs below are for all 452 frames, at the rates this account was billed in September 2026.
 
-| Model | Recall (212 frames) | False positives (157 empty frames) | Median time | Cost, 452 frames |
+| Model | Recall /212 | False yes /157 | Median | Cost |
 |---|---:|---:|---:|---:|
 | Opus 4.5 (then in use) | 88% | 2 | 2.9 s | $5.31 |
 | Opus 5 | 92% | 0 | 3.0 s | $6.46 |
 | Fable 5.1 | 100% | 1 | 4.2 s | $12.40 |
 | GPT-6 Astra | 99% | 5 | 4.3 s | $7.77 |
 
-Fable 5.1 found the target in all 212 frames, at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a missing target, at the same speed. GPT-6 Astra traded the other way. Its recall was almost perfect. However, 5 of the run's false positives were its, and it was the slowest at the 90th percentile (7.0 seconds), which matters for a robot waiting on an answer. Opus 4.5 was last on recall, though cheapest and fastest.
+Fable 5.1 found the target in all 212 frames, at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a missing target, at the same speed. GPT-6 Astra traded the other way. Its recall was almost perfect. However, 5 of the run's false positives were its, and it was the slowest of the four at the 90th percentile, the time nine answers in ten beat (7.0 seconds), which matters for a robot waiting on an answer. Opus 4.5 was last on recall, though cheapest and fastest.
 
 ## The worst scores came from the words
 
 The numbers looked like a ranking until we read the models' reasons.
 
-On one walk Opus 4.5 scored 57%. Every miss read the same way. "I see a black backpack on the floor... but I'm searching for a grey backpack which is not visible." It found the bag every time, then rejected it on colour. The bag is charcoal, which is defensibly either. The other three models accepted it. That 57% measured how strict it was about the word "grey".
+On one walk Opus 4.5 scored 57%. Every miss read the same way. "I see a black backpack on the floor... but I'm searching for a grey backpack which is not visible." It found the bag every time, then rejected it on color. The bag is charcoal, which is defensibly either. The other three models accepted it. That 57% measured how strict it was about the word "grey".
 
 The false positives told a similar story. Every one, across all four models, was the same object. It was black luggage on a dresser with a small red tag, just visible at the top edge of the frame. Three models called it "the red backpack". Zooming in confirmed a luggage tag. Only Opus 5 never fell for it.
 
-So the worst habits of two models came from how the target was named. I would fix the description first, with an unambiguous colour or none, before paying for a better model.
+So the worst habits of two models came from how the target was named. I would fix the description first, with an unambiguous color or none, before paying for a better model.
 
 ## The same picture has different prices
 
@@ -53,22 +53,22 @@ The same effect explained why Opus 5 cost 22% more than Opus 4.5 at an identical
 
 Shrinking the picture shrinks the bill too. Sent at 640 by 360 pixels instead of 1280 by 720, Fable 5.1's cost per frame fell by 36%. However, that was checked only on an easy close-up frame. The frames most likely to break are distant ones, where the target is a handful of pixels, so the saving is untested where it matters.
 
-I kept the model on this evidence. Six walks in a single room, recorded in one session, are too few. Almost the entire spread between models came from two walks with an ambiguous colour word. If a change were wanted anyway, Opus 5 was the defensible one.
+I kept the model on this evidence. Six walks in a single room, recorded in one session, are too few. Almost the entire spread between models came from two walks with an ambiguous color word. If a change were wanted anyway, Opus 5 was the defensible one.
 
 ## A robotics model, three months later
 
 In December the robot's live route still used Claude Opus 4.5. For this test I picked Claude Opus 5.5 as the model to compare against, the model already set for the project's room-naming question. Google's Gemini Robotics-ER 2, a model built for robots that reads a scene, points at things and reasons about space, was the obvious challenger. It would only answer the same question. It would never drive the motors.
 
-This time the test frames were labelled entirely by people, and the empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run.
+This time the test frames were labeled entirely by people, and the empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run.
 
-| Pilot, 50 frames | Found the target (of 25) | False positives (of 25) | ...of them the teal bin | Median time |
+| Model | Found /25 | False yes /25 | Teal bin | Median |
 |---|---:|---:|---:|---:|
-| Opus 5.5 (comparison) | 25 | 4 | 4 | 2.35 s |
+| Opus 5.5 | 25 | 4 | 4 | 2.35 s |
 | Gemini Robotics-ER 2 (preview) | 24 | 5 | 5 | 3.17 s |
 
 The same trap caught both. Every false positive from either model was the teal bin, and neither invented the target on the other 18 empty frames. Both answered within the robot's 8-second arrival deadline every time. At December 2026 prices Gemini was cheaper per call. However, it wrote about 535 output tokens a frame against Opus 5.5's 129, thinking included. It was also a rate-limited preview, and its price was due to double in January 2027.
 
-I had written the bars for the full run before any call. I dropped the full run on 5 December instead. The pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer. Nothing was switched, and the live route kept Opus 4.5. The question reopens if Gemini leaves preview or the robot starts asking the cloud to steer often.
+I had written the bars for the full run before any call. I dropped the full run on December 5 instead. The pilot read as a tie on identity, and under the robot's tiered search the cloud is rarely asked to steer. Nothing was switched, and the live route kept Opus 4.5. The question reopens if Gemini leaves preview or the robot starts asking the cloud to steer often.
 
 ## What it led to
 
@@ -77,7 +77,7 @@ The cloud model in use stayed. The words changed the scores more than the choice
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Model evaluation, 22 September 2026, with an update from 5 December 2026.*
+*Model evaluation, September 22, 2026, with an update from December 5, 2026.*
 
 Four cloud vision-language models answered the same question about the same 452 robot-camera frames. One was perfect. One never guessed wrong. The biggest effect we found was not the model at all.
 
@@ -89,7 +89,7 @@ The frames come from recorded walks: a phone pushed on a low wheeled rig, not th
 
 ## Summary
 
-> **Update, 5 December 2026: Opus 5.5 against Gemini Robotics-ER 2.** Opus 5.5 was chosen as the comparison model; the live `/navigate` route still runs Opus 4.5. A new comparison puts Opus 5.5 beside Google's robotics model, Gemini Robotics-ER 2. The first 50 frames are in the last section, [Update: Opus 5.5 against Gemini Robotics-ER 2](#update-opus-55-against-gemini-robotics-er-2). The full run was dropped on 2026-12-05: nothing was switched.
+> **Update, December 5, 2026: Opus 5.5 against Gemini Robotics-ER 2.** Opus 5.5 was chosen as the comparison model; the live `/navigate` route still runs Opus 4.5. A new comparison puts Opus 5.5 beside Google's robotics model, Gemini Robotics-ER 2. The first 50 frames are in the last section, [Update: Opus 5.5 against Gemini Robotics-ER 2](#update-opus-55-against-gemini-robotics-er-2). The full run was dropped on 2026-12-05: nothing was switched.
 
 - **Fable 5.1 was perfect on recall.** It found the target in all 212 frames where a target was present, and it is the most expensive, at 2.3x the default as of September 2026.
 - **Opus 5 never produced a false positive.** The only model of the four that never claimed to see a target that wasn't there, at the same latency as the default as of September 2026.
@@ -107,7 +107,7 @@ A **walk** is a recording: a person pushes a phone on a low wheeled rig through 
 
 ### Why this evaluation
 
-Three new models became available on Amazon Bedrock. The question was whether any of them should replace **Claude Opus 4.5**, the `/navigate` default since 29 August 2026.
+Three new models became available on Amazon Bedrock. The question was whether any of them should replace **Claude Opus 4.5**, the `/navigate` default since August 29, 2026.
 
 ## What was evaluated
 
@@ -135,7 +135,7 @@ Comparing two live walks by two models is not a controlled experiment. A walk is
 
 ### Ground truth, and its limits
 
-Each walk carries per-frame visibility labels. **These are mostly machine-proposed** (by OWLv2, an open-vocabulary detector) with only a handful of frames reviewed by a person. They are a strong prior, not truth, and they have one systematic flaw: **at very close range the detector loses the target.** Frames showing the backpack filling the entire view are labelled *not visible*. A model that correctly says "visible" there would be scored as wrong.
+Each walk carries per-frame visibility labels. **These are mostly machine-proposed** (by OWLv2, an open-vocabulary detector) with only a handful of frames reviewed by a person. They are a strong prior, not truth, and they have one systematic flaw: **at very close range the detector loses the target.** Frames showing the backpack filling the entire view are labeled *not visible*. A model that correctly says "visible" there would be scored as wrong.
 
 > **So the scoring keeps two populations apart.**
 >
@@ -193,7 +193,7 @@ Opus 5's aggregate recall win over Opus 4.5 is *a trade, not a sweep*: it loses 
 
 ## The finding that matters most
 
-### Opus 4.5's bad walks are a colour judgement, not a detection failure
+### Opus 4.5's bad walks are a color judgment, not a detection failure
 
 On one walk Opus 4.5 scored 57%. Every single miss reads like this:
 
@@ -203,7 +203,7 @@ On one walk Opus 4.5 scored 57%. Every single miss reads like this:
 > "There is a dark bag visible on the right side of the image but it appears to be black, not grey"
 > (Opus 4.5, frame 0013)
 
-It finds the bag in every frame and then **disqualifies it on colour**. The bag is charcoal: defensibly either. The other three models accept it. So that 57% measures strictness about the word *"grey"*, not blindness.
+It finds the bag in every frame and then **disqualifies it on color**. The bag is charcoal: defensibly either. The other three models accept it. So that 57% measures strictness about the word *"grey"*, not blindness.
 
 ### All seven false positives are the same object
 
@@ -219,7 +219,7 @@ Zooming confirms a luggage tag, not a backpack. The labels are correct; the mode
 
 > **Practical implication**
 >
-> Two of the four models' worst behaviours are driven by how the target is *named*, not by how well they see. Before spending on model selection, spend on target descriptions: unambiguous colour terms, or no colour term at all.
+> Two of the four models' worst behaviors are driven by how the target is *named*, not by how well they see. Before spending on model selection, spend on target descriptions: unambiguous color terms, or no color term at all.
 
 ## Why is GPT-6 Astra cheaper than Fable 5.1?
 
@@ -265,10 +265,10 @@ At 640x360, Fable 5.1 costs $0.0174, close to Astra's full-resolution $0.0161. D
 
 Read every number above against these.
 
-- **One room, one session.** Six walks recorded in a single hotel room in one session. Nothing here generalises to other environments yet.
+- **One room, one session.** Six walks recorded in a single hotel room in one session. Nothing here generalizes to other environments yet.
 - **Ground truth is machine-proposed** and known to fail at close range, so recall is *understated* for all four models.
 - **This measures perception, not navigation.** All six walks were recorded under Opus 4.5, so the path is fixed. No model navigated anywhere.
-- **Two walks carry most of the signal.** The grey-backpack walks account for almost the entire spread between models, and they are the walks with the ambiguous colour term.
+- **Two walks carry most of the signal.** The grey-backpack walks account for almost the entire spread between models, and they are the walks with the ambiguous color term.
 - **Latency was measured through a deployed service**, so it includes network and service overhead, not just model time.
 
 ## Reproducing this
@@ -290,7 +290,7 @@ Raw per-frame results: 24 JSON files (6 walks x 4 models), one record per frame 
 
 ## Update: Opus 5.5 against Gemini Robotics-ER 2
 
-*Pilot, 5 December 2026.*
+*Pilot, December 5, 2026.*
 
 **Gemini Robotics-ER 2** is Google's model built for robots: it reads a scene, points at things and reasons about space. It never drives the motors here; it would only answer the same question the cloud model answers today. **Opus 5.5** is the model chosen to compare against, on Bedrock at low effort; the live `/navigate` route still runs Opus 4.5.
 

@@ -6,7 +6,7 @@ tags: [memory, search, simulation, decision]
 draft: false
 ---
 
-You keep your keys in the bowl by the door. One morning they are in a coat pocket. You check the bowl first, and that costs you a few seconds. However, if you checked the bowl first every day for a week after, you would be doing something wrong.
+You keep your keys in the bowl by the door. One day they are in a coat pocket. You check the bowl first, and that costs you a few seconds. However, if you checked the bowl first every day for a week after, you would be doing something wrong.
 
 A robot that finds things in a home needs the same habit. It should go first to where it last saw the thing. When the thing has moved, it should stop going there. The first half works. The second half has failed three fixes in the simulator so far.
 
@@ -36,13 +36,13 @@ When a thing was gone from the house, the robot never called it found, and it ne
 
 The first fix had two parts. One empty look at a remembered spot now drops its confidence to 0.7, below the bar to drive there. And when the robot remembers several spots, it tries the newest sighting first. Return trips fell from 41 to 23. It has a cost. One missed detection on the first look demotes a thing that is still there, until the robot sees it again from somewhere new.
 
-The remaining 23 were stranger. In every one, the robot set off for the old spot once and never looked at it. In the case we traced, the route planner gave up after 11 seconds and about a metre. So the memory never learned the spot was empty.
+The remaining 23 were stranger. In every one, the robot set off for the old spot once and never looked at it. In the case we traced, the route planner gave up after 11 seconds and about a meter. So the memory never learned the spot was empty.
 
 The second fix sent the robot back to try from a different point. That made things worse. The new attempt started 0.3 m from the first and failed the same way. Return trips rose to 30, and fewer moved things were found. It did not ship.
 
 The third fix counted a trip that never arrived as an empty look. Return trips fell to zero. However, it failed two other bars. Of the 23 trials where the first search had found the thing, the robot could not reach 11 because the planner gave up, and the fix would have made it forget all 11. And fewer moved things were found.
 
-| Version | Return trips to the old spot (of 75) | Moved thing found on the next search (of 56) | Found on the search after (of 56) |
+| Version | Return trips (of 75) | Found next search (of 56) | Found search after (of 56) |
 |---|---|---|---|
 | No memory at all | - | 23 | 23 |
 | Memory, before any fix | 41 | 21 | 20 |
@@ -66,10 +66,21 @@ There is a caveat. The route planner in these sweeps is a simple stand-in. Wheth
 
 The first gap was a search on a saved map with no memory of its target. It looked at the unseen floor once from the middle, found nothing left to explore, and stopped with most of the house unseen. In 20 simulated searches, 12 ended that way. Now the robot treats floor its camera has not seen as unexplored. It found all 20.
 
-The second piece answers "where did you last see it?" without driving. The robot reads its memory and gives the place, the room, how long ago, and a small picture from that sighting. In the simulator it named the right place for 47 of 47 remembered things and said "not seen" for all 25 things it had never seen. The answer took 11.1 ms or less in 95% of asks, and the robot did not move.
+The second piece answers "where did you last see it?" without driving. The robot reads its memory and gives the place, the room, how long ago, and a small picture from that sighting. In the simulator it named the right place for 47 of 47 remembered things and said "not seen" for all 25 things it had never seen. The answer took 11.1 milliseconds or less in 95% of asks, and the robot did not move.
 
 One limit applies to all of this on the real robot. On real camera frames, the robot looks only for the thing it was sent to find. So its memory there holds only things someone has searched for.
 
 ## What it led to
 
 A reviewer put the problem well: an object seen in the kitchen on Tuesday is a different memory from the same object seen in the hallway on Friday. One confidence number cannot hold that. The next step keeps a short history for each spot: seen, looked and empty, or could not get there, with the date and the room. A trip that never arrives moves that spot down the order of trips and leaves its confidence alone. After that, confidence will fade with time, quickly for things people carry and slowly for furniture. How quickly a mug or a backpack really moves in a home is something only the Rover's own runs can measure.
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- Plan section 3.175, memory when things move: 41 of 75, 30 down to 23, 11 of 23, 0.98 with three misses, 47 of 47, 25 of 25, a p95 of 11.1 ms, its bars A1 to A7, and the two fixes.
+- Plan section 3.172, autonomy rehearsal fixes: 6 of 8 in 502 s, then 8 of 8 in 134 s.
+- Plan section 3.205, a carried map with no memory: 12 of 20 runs ended with nowhere left to look, then 20 of 20.
+
+</details>
