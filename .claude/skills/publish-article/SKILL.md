@@ -82,6 +82,7 @@ The story stays newcomer-first. Two light additions keep a practitioner comforta
   </aside>
   ```
 
+- Scan every folder before the box links it, even though it is already public on `main`: `git -C /home/user/physical-ai-rover grep -I -n -E '[0-9]{12}|/home/[a-z]+|ssh |picar-jetson|ngrok|session_01|amazonaws' origin/main -- <path>`, and list its binaries (`ls-tree -r --name-only origin/main -- <path>`; `.gz` logs are not searched, so open them). Link nothing that holds an account id, a hostname, a home path with a name, a session id, or photos, frames or maps of the real home; link a narrower clean folder or a single file (`/blob/main/<file>`) instead, or leave the link out. File names with clock times (walk ids, run folders) are a reason to prefer another folder. On 2026-12-14 four of the first fifteen linked folders failed this check.
 - Technical terms follow the same rule as numbers: each comes from the records. If a record says "breeding" and never names the method, the article does not name one.
 - The TL;DR stays plain. The box does not count toward the 900 to 1,800 words.
 - GitHub links go in the box only. The story keeps no plan numbers or file paths, and the box keeps no plan numbers.
