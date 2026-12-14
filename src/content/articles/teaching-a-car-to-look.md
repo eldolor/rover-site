@@ -92,7 +92,7 @@ One of those bodies is a person. In the phone app's Guide mode, the phone's came
 
 As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). In the simulator, one wheel sensor was made 3% wrong on purpose. The position from wheel counts alone was then off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm.
 
-On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner treats the robot as a circle, and it found a gap between chairs. The driving controller knows the robot is a rectangle, and refused that gap.
+On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner treats the robot as a circle, and it found a gap between chairs. The safety layer checks the robot's full rectangle, corners included, and refused that gap.
 
 "Done" is decided by numbers written down first. The measure and the passing score are recorded before a feature is built. Then it runs hundreds of times, because one good run can hide the one attempt in ten that drives into a door frame. A missed mark stays missed.
 
