@@ -107,6 +107,8 @@ In December 2026 a new question came up. At the full size of the Rover's camera 
 
 Sending it a smaller copy of each frame, tried on December 5, still missed the 1.5-second goal on one test and the memory goal on another, and the setting stays off. The question is open.
 
+Update, December 2026. The real Rover has since run its first searches in a real home. Its arrival rule never ran once, so the small model was never asked. [The Rover saw the shoes. Why did it never say "found"?](../../notebook/the-rover-never-said-found/) tells why, and the planned fix.
+
 <aside class="under-hood" aria-label="Under the hood">
 
 <p class="uh-title">Under the hood</p>

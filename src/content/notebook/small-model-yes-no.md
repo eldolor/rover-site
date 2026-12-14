@@ -68,6 +68,8 @@ On the Jetson, driving simulated houses with the cloud cut off, three of five ar
 
 The small model took the first word on identity, and the cloud model behind it stayed the same. Opus 4.5 stayed as the last resort. The whole design is in [How the robot's models share the work](../perception-on-the-car/), and the cloud's part in [Why does our robot ask the cloud only some of the time?](../ask-the-cloud-sometimes/). In December 2026 a new question came up. At the full size of the Rover's camera frames, the small model missed its time and memory goals on the Jetson, so the next test sends it a smaller copy of each frame.
 
+Update, December 2026. The real Rover has since run its first searches in a real home. Its arrival rule never ran once, so the small model was never asked. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why, and the planned fix.
+
 <details class="notes">
 <summary>Sources, as recorded</summary>
 

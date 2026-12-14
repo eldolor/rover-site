@@ -85,6 +85,8 @@ On the real car, some of this still has no source. The simulator simply knows ea
 
 The local tier was measured on the board and has been on there by default since October 26, 2026. That left one tier to choose carefully, the one that costs money and still has the last word when the others cannot decide. The next entry, "Which cloud model should the robot ask when it is unsure?", compares the candidates.
 
+Update, December 2026. The real Rover has since run its first searches in a real home. The arrival rule described here never ran once on it. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why, and the planned fix.
+
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
