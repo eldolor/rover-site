@@ -36,7 +36,7 @@ The add-on board cost $200, Raspberry Pi's official price, and was in stock at o
 
 ## Close to the Jetson on price, and harder to fit
 
-The notes then put each route next to the Jetson, counting only the computer and its accelerator. A Raspberry Pi 5 with 8 GB of memory, $175, plus the add-on board, $200, came to $375. The same Pi with the official M.2 adapter and the 42 mm module came to $399.50. The Jetson Orin Nano Super developer kit was $399 and in stock.
+The notes then put each route next to the Jetson, counting only the computer and its accelerator. A Raspberry Pi 5 with 8 GB of memory, $175, plus the add-on board, $200, came to $375. The same Pi with the official M.2 adapter and the 42 mm module came to $399.50. The Jetson Orin Nano Super developer kit was $399 and in stock, as read on September 17 and 18, 2026.
 
 So on price alone the Pi route was a little cheaper, or level. On every other fact the notes recorded, it was harder.
 

@@ -24,9 +24,9 @@ We also kept a known flaw out of the score. Most frame labels were proposed by a
 
 ## One model never missed, one never invented
 
-All 1,808 calls came back with no errors. The costs below are at the rates this account was billed in September 2026.
+All 1,808 calls came back with no errors. The costs below are for all 452 frames, at the rates this account was billed in September 2026.
 
-| Model | Recall (of 212) | False yes (of 157) | Median | Cost, 452 frames |
+| Model | Recall /212 | False yes /157 | Median | Cost |
 |---|---:|---:|---:|---:|
 | Opus 4.5 (then in use) | 88% | 2 | 2.9 s | $5.31 |
 | Opus 5 | 92% | 0 | 3.0 s | $6.46 |
@@ -61,9 +61,9 @@ In December the robot's live route still used Claude Opus 4.5. For this test I p
 
 This time the test frames were labeled entirely by people, and the empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run.
 
-| Pilot, 50 frames | Found (of 25) | False yes (of 25) | Teal bin | Median |
+| Model | Found /25 | False yes /25 | Teal bin | Median |
 |---|---:|---:|---:|---:|
-| Opus 5.5 (comparison) | 25 | 4 | 4 | 2.35 s |
+| Opus 5.5 | 25 | 4 | 4 | 2.35 s |
 | Gemini Robotics-ER 2 (preview) | 24 | 5 | 5 | 3.17 s |
 
 The same trap caught both. Every false positive from either model was the teal bin, and neither invented the target on the other 18 empty frames. Both answered within the robot's 8-second arrival deadline every time. At December 2026 prices Gemini was cheaper per call. However, it wrote about 535 output tokens a frame against Opus 5.5's 129, thinking included. It was also a rate-limited preview, and its price was due to double in January 2027.

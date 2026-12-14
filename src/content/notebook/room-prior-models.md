@@ -12,7 +12,7 @@ The robot pays for every meter it drives. A good guess sends it to the likeliest
 
 Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost. Fable 5.1 answers just as well on paper, and steers the robot measurably worse. All search results here are from the simulator.
 
-Update, December 2026. The room prior itself is switched off by default, because the tests of feeding it into whole searches in the simulator missed their bars. As of December 2026 the robot uses none of it. This comparison only says which model would answer if it were switched on.
+Update, December 2026. The room prior itself is switched off by default, because the tests of feeding it into whole searches in the simulator missed their bars. As of December 2026 the robot asks no cloud model for a room prior. It still uses a built-in list of rooms for ten common targets. This comparison only says which model would answer if it were switched on.
 
 ## Two tests: answers on paper, then searches in simulated houses
 
@@ -26,14 +26,14 @@ The second test asked whether a model's guess makes the robot search better. Eac
 
 ## Every model passed the first test, so it picked no winner
 
-| Model | Valid /40 | Right /20 | Informative /40 | Found /588 | Reward | $/call (Nov) |
-|---|---:|---:|---:|---:|---:|---:|
-| Opus 5.5 (default) | 40 | 20 | 39 | 574 | 0.524 | $0.0018 |
-| Fable 5.1 | 40 | 20 | 40 | 576 | 0.495 | $0.0046 |
-| Sonnet 5 | 40 | 20 | 40 | 576 | 0.506 | $0.00096 |
-| No hint | | | | 575 | 0.423 | $0 |
+| Model | Found /588 | Reward |
+|---|---:|---:|
+| Opus 5.5 (default) | 574 | 0.524 |
+| Fable 5.1 | 576 | 0.495 |
+| Sonnet 5 | 576 | 0.506 |
+| No hint | 575 | 0.423 |
 
-On paper the three models are indistinguishable. All gave 40 valid answers, named the expected room 20 times out of 20, and were informative. The number of houses where the target was found barely moves either, 574 to 576 of 588, with or without a hint. The robot finds the target almost every time anyway. What changes is how far it drives before it does, and that shows up in the reward.
+On paper the three models are indistinguishable. All gave 40 valid answers, named the expected room 20 times out of 20, and gave an informative answer 39 or 40 times out of 40 (Opus 5.5 39, the other two 40). At November 2026 prices a call cost $0.0018 with Opus 5.5, $0.0046 with Fable 5.1 and $0.00096 with Sonnet 5. The number of houses where the target was found barely moves either, 574 to 576 of 588, with or without a hint. The robot finds the target almost every time anyway. What changes is how far it drives before it does, and that shows up in the reward.
 
 ## The simulator separated them
 

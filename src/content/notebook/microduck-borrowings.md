@@ -56,7 +56,7 @@ I also turned down several things on purpose. They were rewriting the brain in R
 
 ## What it led to
 
-Several of these ideas outlived the plan they were written for. By October, the camera answered "which way" and a laser, not an AI, answered "how far". A stop beat a person, who beat any automated driver. The deferred detector on the robot itself became its fast first layer of looking. That handed the next chapter, A brain small enough to carry, its question. Which computer, and which AI models, can see well enough and fast enough on the robot itself?
+Several of these ideas outlived the plan they were written for. By early October a laser gave the distance to obstacles, and the robot's vision no longer had to. A stop beat a person, who beat any automated driver. The deferred detector on the robot itself became its fast first layer of looking. That handed the next chapter, A brain small enough to carry, its question. Which computer, and which AI models, can see well enough and fast enough on the robot itself?
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

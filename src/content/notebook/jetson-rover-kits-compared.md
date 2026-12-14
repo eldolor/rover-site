@@ -65,7 +65,7 @@ A comparison built from store pages has gaps. I left these open instead of guess
 
 The Waveshare kit's own pass is marked "on paper" in the table on purpose. It meets every rule by its specifications. Meeting them on the real robot is a separate test.
 
-Update, December 2026. The Rover is in hand and its bring-up checks have begun. Since November 26, 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. Those checks will say whether it meets each rule in practice. This table only says it does on paper.
+Update, December 2026. The Rover's bring-up checks have begun. Since November 26, 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. Those checks will say whether it meets each rule in practice. This table only says it does on paper.
 
 ## What it led to
 

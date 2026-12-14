@@ -52,13 +52,14 @@ If the identity check is out of reach, the robot is parked at the target and the
 
 The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since October 26, 2026. On the laptop and in the simulator it stays off unless set.
 
-On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running. The 90th percentile is the time that nine answers in ten beat.
+On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes (its precision), against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running. The 90th percentile (p90) is the time that nine answers in ten beat. Qwen was run by two different programs, llama.cpp and TensorRT. Free memory is the lowest the Jetson reached.
 
-| Is it the target? | Cloud | Qwen, llama.cpp | Qwen, TensorRT | Goal |
-|---|---|---|---|---|
-| Right when it says yes (precision) | 67.9% | 97.1% | 97.2% | 95% |
-| Time to its yes or no, 90th percentile | about 3 s (median 2.9 s) | 3.64 s, missed | 1.32 s, met | 3.6 s |
-| Smallest free memory on the Jetson | not on the robot | 296 MB, missed | 606 MB, met | 0.5 GB |
+| Answered by | Precision | Time, p90 | Free memory |
+|---|---:|---:|---:|
+| Cloud | 67.9% | about 3 s | n/a |
+| Qwen, llama.cpp | 97.1% | 3.64 s | 296 MB |
+| Qwen, TensorRT | 97.2% | 1.32 s | 606 MB |
+| Goal | 95% | 3.6 s | 0.5 GB |
 
 The first program we used to run Qwen, llama.cpp, was accurate but too slow and too big beside the rest of the robot. NVIDIA's TensorRT Edge-LLM, with a trimmed version of the model, passed both. One trim was simple. The model's vocabulary of about 150,000 word pieces was cut to 17,920, the ones it actually uses. The trims saved about 0.8 GB and changed no answer's precision. Qwen also runs in its own process, set so that the system kills it first if memory runs out. A missing Qwen simply hands its questions to the cloud.
 
