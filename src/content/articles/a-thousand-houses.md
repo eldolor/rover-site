@@ -150,12 +150,12 @@ Real wheel slip and braking, and the camera on real pictures, still wait for the
 
 For readers who build these systems.
 
-- Houses: ProcTHOR-10K floor plans. The first 1,000 came from its `val` split and were redrawn onto a grid of 30 cm squares (floor, wall or furniture). Later rounds trained on 5,464 houses of its training split, chose between versions on 100 others, and were tested once on 588 from a part no model trained on.
+- Houses: ProcTHOR-10K floor plans. The first 1,000 came from its `val` split and were redrawn onto a grid of 30 cm squares (floor, wall or furniture). Later rounds trained on 5,464 houses, mostly from its training split, chose between versions on 100 others, and were tested once on 588 from a part no model trained on.
 - Models: the rule is a frontier chooser. Round 1 is a weighted sum of 10 features, tuned by the cross-entropy method (24 weight sets a generation, the best 6 kept, 20 generations). The default model takes 17 features (10 about the goal, 7 about its room) into a network with two hidden layers of 32 units, and scores each candidate goal on its own.
-- Training: the default model first copies the oracle's choices (behavior cloning), then PPO refines it with a clip of 20% and a per-house baseline from 8 searches per house each round.
+- Training: the default model first copies the oracle's choices (imitation learning, by behavior cloning), then PPO refines it with a clip of 20% and a per-house baseline from 8 searches per house each round.
 - Metrics: a search's reward is +1 for a find, minus 0.02 per goal sent and minus 0.01 per meter. A trip is one goal sent; trips and meters are medians over the searches that found the target. The score is the mean reward over the 588 test houses.
 - Setup: every search runs in our grid simulator. Training searches and the first sweep use a stand-in route planner that knows the true floor plan. The timing is the whole goal choice on the Jetson Orin Nano Super at 15 W with the full robot software running: 95.2 ms at the p90.
-- Records and code on GitHub: the [house import and first sweep](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/procthor-366), the [training and test harness](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/goal-learn-396) and the [timing on the Jetson](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/choice-3131).
+- Records on GitHub: the [house import and first sweep](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/procthor-366).
 
 </aside>
 

@@ -118,7 +118,7 @@ For readers who build these systems.
 - Test setup: four phone walks recorded on October 21, 2026, their 96, 113, 89 and 121 decided frames replayed in order through the robot's real tiered vision code, open loop, with the cloud as a stub that returned each walk's recorded answers.
 - Paid calls are the cloud questions the replay would have sent, per walk, against the live walk's count. A local "no" is a score of 0.1 or less. The look-alike and real-bag rates count local answers on frames the spotter called DETECTED.
 - Steers after the first "no" count later DETECTED frames on which the policy pointed the robot at the taupe bag.
-- Records and code on GitHub: the [replays and their results](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/tier-fusion-391), the [decision code](https://github.com/eldolor/physical-ai-rover/tree/main/brain) and the [learning survey](https://github.com/eldolor/physical-ai-rover/blob/main/docs/evaluations/LEARNING-APPROACHES-2026-10-22.md).
+- Records and code on GitHub: the [decision code](https://github.com/eldolor/physical-ai-rover/tree/main/brain) and the [learning survey](https://github.com/eldolor/physical-ai-rover/blob/main/docs/evaluations/LEARNING-APPROACHES-2026-10-22.md).
 
 </aside>
 

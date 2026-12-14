@@ -109,7 +109,7 @@ There is a caveat. Whether the real robot gives up on the same trips is somethin
 
 The first gap was a search on a saved map with no memory of its target. It looked at the unseen floor once, from the middle, found nothing left to explore, and stopped with most of the house unseen. In 20 simulated searches, 12 ended that way.
 
-Now the robot treats floor its camera has not seen as unexplored (open to frontier search), and it found all 20.
+Now the robot treats floor its camera has not seen as unexplored (a frontier), and it found all 20.
 
 The second piece answers "where did you last see it?" without driving. The robot reads its memory and gives the place, the room, how long ago, and a small picture from that sighting.
 
@@ -136,7 +136,7 @@ For readers who build these systems.
 - The first eight searches ran in the simulator on the live stack, the brain and robot services over HTTP with ROS doing the mapping and navigation, on one saved map.
 - The moved-thing test ran in process on the simulator's clock with the stand-in navigator, 20 minutes a search. Each of the 75 trials (56 moved, 19 gone) is a chain on one saved map: two searches before the move, two after, and one with no memory after the move as the baseline. Each search in the chain starts from the map the search before it ended with.
 - The counts: "back to the old spot" is a second search after the move that sends a recall goal to, or faces, a remembered place within 1.0 meter of where the thing was. A find more than 0.9 meters from the thing counts as wrong. A contact is a drive cut short by a wall or an object.
-- Records and code on GitHub: the [moved-thing sweeps](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/memory-moved-3175), the [first eight searches](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/rehearsal-fixes-3172), the [saved map with no memory](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/carried-no-memory-3205), the ["where did you last see it?" test](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/last-seen-3175c) and the [robot's brain code](https://github.com/eldolor/physical-ai-rover/tree/main/brain).
+- Records and code on GitHub: the [moved-thing sweeps](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/memory-moved-3175), the ["where did you last see it?" test](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/last-seen-3175c) and the [robot's brain code](https://github.com/eldolor/physical-ai-rover/tree/main/brain).
 
 </aside>
 

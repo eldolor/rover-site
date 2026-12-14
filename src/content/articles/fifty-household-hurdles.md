@@ -101,7 +101,7 @@ The knock-outs might still stand. They rested partly on guesses, though, and a f
 
 The fairer contest has one rule. An engine is out only for a defect that tuning it to real measurements cannot fix later. Such a defect is too little speed for the real need, a simulation that blows up, runs that do not repeat, or no plausible setting that produces a hurdle's outcome.
 
-* Every engine gets its own best documented settings, and a motor model inside its own solver (a velocity servo the engine integrates).
+* Every engine gets its own best documented settings, and a motor model inside its own solver (a velocity servo).
 * One scene per physics job, built from the hurdles, such as a threshold and a tile lip, a charger cable and an extension cord, or a walking pet and a swinging door.
 * Where the real Rover has evidence, the engine must reproduce it somewhere in its plausible range. That means the stall against the board with wheels spinning, the mat lip crossed at 0.3 m/s, the slip on shag, the shoes climbed and the wedge among chair legs.
 * In a cluttered house, with 30 small loose objects, two cables, a piece of cloth and the lidar running ten times a second, it must run at least twice real time.
@@ -121,7 +121,7 @@ On December 6 and 7 we fixed that judging code and re-ran the affected scenes on
 
 One warning came before any of that. Built from the maker's design drawings, the simulated Rover high-centered on a rigid 6 mm edge in both MuJoCo and Drake. That was a modeled edge, separate from the doormat.
 
-Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle (the per-axle loads) is measured on the real Rover.
+Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
 
 ## What it led to
 
@@ -138,9 +138,9 @@ For readers who build these systems.
 - Engines, as pinned for the re-run: MuJoCo 4.1.0, Drake 1.58.0, Genesis 1.5.0 (with torch 2.15.0) and Chrono through pychrono 10.0.0.
 - Contact, as the re-run planned it: Drake with both point and hydroelastic contact, Chrono with both NSC and SMC, and the faster setting that stays stable and repeatable counts. Every driven wheel is a velocity servo the engine integrates, never a torque computed in Python between steps.
 - The simulated Rover: Waveshare's own URDF and STL meshes, with collision shapes measured from the CAD. From the CAD: six 80 mm wheels, a 174.5 mm track, the lidar 120 mm up. In the model all six wheel bottoms sit within 0.1 mm of one plane, and in MuJoCo and Drake it high-centers on its free middle wheels at a rigid 6 mm edge.
-- Scenes: ten hurdle scenes plus a flat floor, a glare room and a cluttered house. Each runs at 0.03, 0.1, 0.2 and 0.3 m/s, square on and at 30 degrees, five seeds a point, in three phases (approach with every sensor on, forced contact, 0.3 m of reverse). Measured: hold speed, pitch, roll, slip, wedging, the real-time factor with the lidar at 10 Hz.
+- Scenes, in the simulator: ten hurdle scenes plus a flat floor, a glare room and a cluttered house. Unless a scene says otherwise, each runs at 0.03, 0.1, 0.2 and 0.3 m/s, square on and at 30 degrees, five seeds a point, in three phases (approach with every sensor on, forced contact, 0.3 m of reverse). Recorded: hold speed, pitch, roll, slip, wedging, the real-time factor with the lidar at 10 Hz.
 - Pass marks: frozen on December 4, 2026, before any scene ran. The first contest's thresholds were judgment calls. A judged mark here comes from a real-Rover record and must be met at some point of a plausible parameter range; everything else is recorded only. Real-Rover evidence: short bring-up drives from November 27 to December 2, 2026, such as the doormat-lip survey and the 4.81-degree pitch at a carpet edge.
-- Records and code on GitHub: the [simulated Rover from its CAD](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/rover-cad-sim), the [re-run's harness and engine setups](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/engine-reeval-3332) and the [first contest](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/mujoco-3329).
+- Records on GitHub: the [simulated Rover from its CAD](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/rover-cad-sim).
 
 </aside>
 
