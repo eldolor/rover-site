@@ -76,7 +76,7 @@ Add `alsoOn: { name: "LinkedIn", url: "<link>" }` only after the LinkedIn copy i
 
 ### Links, tables and videos
 
-- Links to notebook entries are relative: `[Title](../../notebook/<slug>/)`. End the page with: `The records behind these numbers are in the notebook entry, [<title>](../../notebook/<slug>/).` The Articles page then names its notebook entry as search's main copy (rel=canonical) automatically.
+- Links to notebook entries are relative: `[Title](../../notebook/<slug>/)`. End the page with: `The records behind these numbers are in the notebook entry, [<title>](../../notebook/<slug>/).` If the entry has no notes block, that line is false; end with `This story first appeared in the notebook entry, [<title>](../../notebook/<slug>/).` instead. The Articles page then names its notebook entry as search's main copy (rel=canonical) automatically.
 - At most two tables. Short column and row names. Say what the numbers mean in the sentence before the table. Put the goal beside the result when there was one.
 - A video: the bare YouTube link on a line of its own; add its title and poster to `src/videos.mjs`.
 - If the title changed, run `npm run og` and commit the social card that changes.
@@ -128,7 +128,7 @@ When it comes back:
 
 - A finding only the reviewer raised is a claim to check, not an order. Check each against the records yourself. A reviewer once called four lines unsourced that were all in the main repo's plans.
 - Fix every must-fix that holds, or record the disagreement and its reason in the LinkedIn draft's header.
-- Things reviews found before: a mislabelled percentile ("the slowest tenth took 110 ms" where the record says nine frames in ten took 110 ms or less); a blanket "all from the simulator" over Jetson timings; TL;DRs that read better than their articles; "the table" left in a LinkedIn copy that has a list.
+- Things reviews found before: a heading or TL;DR saying a goal was met when it passed only after the bar was lowered; a cause stated as fact that the record calls inferred; a mislabelled percentile ("the slowest tenth took 110 ms" where the record says nine frames in ten took 110 ms or less); a blanket "all from the simulator" over Jetson timings; TL;DRs that read better than their articles; "the table" left in a LinkedIn copy that has a list.
 
 ## 6. Ship to dev and the preview
 
