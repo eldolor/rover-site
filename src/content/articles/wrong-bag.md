@@ -23,10 +23,10 @@ The real Rover played no part.
 
 ## Three layers decide, and only the cheapest one steered
 
-To see why a right answer was ignored, start with how the robot decides what it is looking at. It checks in three layers, each slower and smarter than the one before.
+To see why a right answer was ignored, start with how the robot decides what it is looking at. It checks in three layers (a tier ladder), each slower and smarter than the one before.
 
-1. Spot. A small detector (the spotter) finds objects in every camera frame, and a matcher scores how well each one fits the words "red backpack". On the Jetson this took a median of 124 milliseconds a frame when replayed on its own, and 413 milliseconds inside the full running software, more than three times slower.
-2. Ask locally. A small vision-language model (an AI that reads a picture and answers a question about it in words) answers "is this it?" for free. On the Jetson a "no" took about 1.1 seconds and a "yes" about 2.2.
+1. Spot. A small detector (the spotter, YOLOE) finds objects in every camera frame, and a matcher (CLIP) scores how well each one fits the words "red backpack". On the Jetson this took a median of 124 milliseconds a frame when replayed on its own, and 413 milliseconds inside the full running software, more than three times slower.
+2. Ask locally. A small vision-language model (VLM, an AI that reads a picture and answers a question about it in words) answers "is this it?" for free. On the Jetson a "no" took about 1.1 seconds and a "yes" about 2.2 (the p50).
 3. Ask the cloud. A large model in the cloud is asked only when the local model cannot tell, or is down. Each question costs money.
 
 The steering came from the first layer. When the spotter saw a likely target, it pointed the robot at it. The smarter layers could add their opinion, but they had no way to take the wheel back.
@@ -93,7 +93,7 @@ So the replay proves the robot would stop steering at the bag on those frames. I
 Some goals were missed and stay missed.
 
 - Cloud only (1 goal missed). With the local model off, the cloud was still asked 10 times on one walk, against a goal of 4. Six of those calls came after the bag's memory was wiped by losing sight of it.
-- The real bag (1 goal missed). On one red-bag walk, a far-away "no" went to the test's scripted stand-in (a fixed fake answer used in place of the cloud). That stand-in had been written to say "not visible" for the taupe walk, so the real bag was masked from the steering for one frame. With the stand-in saying "visible", no frame was masked.
+- The real bag (1 goal missed). On one red-bag walk, a far-away "no" went to the test's scripted stand-in (a stub, a fixed fake answer used in place of the cloud). That stand-in had been written to say "not visible" for the taupe walk, so the real bag was masked from the steering for one frame. With the stand-in saying "visible", no frame was masked.
 - The steering goal, read strictly (1 frame). Counted from the walk's very first "no", about a frame where the spotter saw nothing, the robot steered at the bag once, on the first frame the spotter ever saw it. I read the goal as counting from the first "no" about the bag, and wrote that reading down after seeing the count, so the strict count stays recorded.
 - No arrival (not tested). Phone walks have no lidar (a spinning laser that measures distance), so the rule for declaring "found" never ran.
 
@@ -103,8 +103,23 @@ The memory rule was merged on October 26, 2026 and is on by default. At the same
 
 The same replay raised a wider question: which of these hand-written rules could be learned instead. That survey is [When should the robot pay to ask a cloud model?](../../notebook/learning-when-to-ask/).
 
-One idea in it was to train the on-board model by copying a larger one. In November two larger open models were measured as possible teachers. Both failed some of their goals, so we used neither.
+One idea in it was to train the on-board model by copying a larger one (distillation). In November two larger open models were measured as possible teachers. Both failed some of their goals, so we used neither.
 
 The open question is one only the robot can answer. Shown a look-alike in a real room, does it turn away and keep searching?
+
+<aside class="under-hood" aria-label="Under the hood">
+
+<p class="uh-title">Under the hood</p>
+
+For readers who build these systems.
+
+- Models: the spotter is YOLOE-11s-seg crops scored by CLIP RN50, the robot's shipped perception. The local VLM is Qwen2.5-VL-3B, built as a TensorRT engine. The cloud model on the original walks was GPT-6 Astra.
+- Hardware: the first replay ran on the Jetson Orin Nano Super at 15 W, perception on its GPU and the VLM service started for the run. The memory-rule replays ran on a laptop with no model and no call.
+- Test setup: four phone walks recorded on October 21, 2026, their 96, 113, 89 and 121 decided frames replayed in order through the robot's real tiered vision code, open loop, with the cloud as a stub that returned each walk's recorded answers.
+- Paid calls are the cloud questions the replay would have sent, per walk, against the live walk's count. A local "no" is a score of 0.1 or less. The look-alike and real-bag rates count local answers on frames the spotter called DETECTED.
+- Steers after the first "no" count later DETECTED frames on which the policy pointed the robot at the taupe bag.
+- Records and code on GitHub: the [replays and their results](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/tier-fusion-391), the [decision code](https://github.com/eldolor/physical-ai-rover/tree/main/brain) and the [learning survey](https://github.com/eldolor/physical-ai-rover/tree/main/docs/evaluations).
+
+</aside>
 
 This story first appeared in the notebook entry, [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../notebook/wrong-bag/).

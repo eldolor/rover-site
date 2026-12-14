@@ -74,17 +74,17 @@ On the same 100 houses it then found 99. On two more sets of 100, never used for
 
 With the misses fixed, the next question was speed. Each time the robot reaches one place, it must pick the next, and each place it is sent counts as a trip.
 
-A hand-written rule made that choice, taking the nearest big gap in the map first.
+A hand-written rule made that choice, taking the nearest big gap in the map first (a frontier).
 
 We spent two weeks teaching a model to make that one choice instead. The route planner still works out the path, and the safety layer (the code that vetoes unsafe moves) can still refuse any move.
 
-The model scores each possible next place from a handful of facts, each one number, such as its distance or how much unmapped space lies around it. The robot goes to the highest score.
+The model scores each possible next place from a handful of facts (features), each one number, such as its distance or how much unmapped space lies around it. The robot goes to the highest score.
 
-Each search earns a score to learn from, +1 for finding the target, minus 0.02 for every trip and minus 0.01 for every meter driven.
+Each search earns a score to learn from (the reward), +1 for finding the target, minus 0.02 for every trip and minus 0.01 for every meter driven.
 
 The bar was written before each round. On houses the model never trained on, it had to make at least 20% fewer trips or drive 20% less than the rule, and find the target as often. Trips are counted as a median, the middle search of the set.
 
-The first model was ten weights, one per fact, saying how much each fact counts. They were found by breeding many sets and keeping the best as parents of the next batch. The second was a small neural network, which can combine facts where weights only add them up.
+The first model was ten weights, one per fact, saying how much each fact counts. They were found by breeding many sets and keeping the best as parents of the next batch (the cross-entropy method). The second was a small neural network trained by trial (with PPO), which can combine facts where weights only add them up.
 
 The table gives each round's trips saved against the rule, on houses it never trained on. Where a cell shows two figures, the first is on 200 test houses and the second on 613 fresh ones no version had seen. Rounds 3 to 7 ran on 588 fresh houses, and "tied" means no better than round 3.
 
@@ -104,7 +104,7 @@ So the ten facts were the limit, not the learning method.
 
 Round 3 added seven facts about rooms. They say whether the robot has entered the room, how big it is, and whether this kind of object is usually found there.
 
-It also trained on 5,464 houses instead of 270. And it first copied the choices of an oracle, a cheat that knows where the target is, before improving by trial. It was the first model to clear the goal, by more than double.
+It also trained on 5,464 houses instead of 270. And it first copied the choices of an oracle, a cheat that knows where the target is (imitation learning), before improving by trial. It was the first model to clear the goal, by more than double.
 
 After that, every round tied it or fell behind.
 
@@ -118,7 +118,7 @@ Round 3's model had been tested with room names, and a search on the robot usual
 
 These tests also use everyday objects as the target, such as a basketball. The model needed a median of 6 trips against the rule's 7 for those, and 7 against 9 for the backpack. It found as many within 1%, and the same day it replaced the rule as the default.
 
-A choice must also take under 0.1 s on the Jetson, and the model first took about 0.31 s there. After the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark.
+A choice must also take under 0.1 s on the Jetson, and the model first took about 0.31 s there. After the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark (the p90).
 
 In live runs on the full system the map holds more of what the camera has seen, and a choice can run past 0.1 s. We have not yet measured how often.
 
@@ -143,5 +143,20 @@ The thousand houses took a strategy that fit four houses and made it find the ta
 The remaining gain is in knowing which room an object is likely to be in. That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../notebook/room-prior-models/)
 
 Real wheel slip and braking, and the camera on real pictures, still wait for the robot.
+
+<aside class="under-hood" aria-label="Under the hood">
+
+<p class="uh-title">Under the hood</p>
+
+For readers who build these systems.
+
+- Houses: ProcTHOR-10K floor plans. The first 1,000 came from its `val` split and were redrawn onto a grid of 30 cm squares (floor, wall or furniture). Later rounds trained on 5,464 houses of its training split, chose between versions on 100 others, and were tested once on 588 from a part no model trained on.
+- Models: the rule is a frontier chooser. Round 1 is a weighted sum of 10 features, tuned by the cross-entropy method (24 weight sets a generation, the best 6 kept, 20 generations). The default model takes 17 features (10 about the goal, 7 about its room) into a network with two hidden layers of 32 units, and scores each candidate goal on its own.
+- Training: the default model first copies the oracle's choices (behavior cloning), then PPO refines it with a clip of 20% and a per-house baseline from 8 searches per house each round.
+- Metrics: a search's reward is +1 for a find, minus 0.02 per goal sent and minus 0.01 per meter. A trip is one goal sent; trips and meters are medians over the searches that found the target. The score is the mean reward over the 588 test houses.
+- Setup: every search runs in our grid simulator. Training searches and the first sweep use a stand-in route planner that knows the true floor plan. The timing is the whole goal choice on the Jetson Orin Nano Super at 15 W with the full robot software running: 95.2 ms at the p90.
+- Records and code on GitHub: the [house import and first sweep](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/procthor-366), the [training and test harness](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/goal-learn-396) and the [timing on the Jetson](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/choice-3131).
+
+</aside>
 
 The records behind these numbers are in the notebook entry, [A thousand practice houses: how the robot learned where to look](../../notebook/a-thousand-houses/).
