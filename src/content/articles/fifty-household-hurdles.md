@@ -27,7 +27,7 @@ Whether a thing is trouble depends on its size against three numbers on the Rove
 
 Its belly sits a few centimetres off the floor. We first guessed 25 to 40 mm. The maker's design drawings later put it at 23.4 mm under the centre and 37.6 mm at the nose and tail.
 
-The lidar sees nothing lower than 12 cm. The robot gets no warning, so what happens next is pure physics. Size splits the household into four bands, using typical sizes rather than measured ones.
+The lidar sees nothing lower than 12 cm. The robot gets no warning, so what happens next is pure physics. Typical sizes, not measured ones, split the household into four bands.
 
 * Under 10 mm (tile lips, cables, a pen, paper): the wheels should roll over, unless the thing rolls, slides or wraps.
 * 10 to 25 mm (thresholds, mat lips, books, toy bricks): near the limit of what a 40 mm wheel can climb. Speed, grip and which wheels are driven decide.
@@ -53,7 +53,7 @@ Those eight rank first on the list, because they are evidence. We ranked the oth
 
 Sorting the fifty by what an engine must do with them gave ten physics jobs. A hurdle can need more than one. A bath mat is cloth, a slippery patch and a soft floor all at once.
 
-The table counts how many of the fifty hurdles need each job.
+The table counts the hurdles that need each job.
 
 | Job | Of 50 |
 |---|---:|
@@ -84,7 +84,7 @@ It never asked an engine for the other seven jobs.
 
 Thirty-one of the fifty hurdles need at least one of those.
 
-The engines differ most in exactly those places, such as cloth, cables and many loose objects at once. We wrote down what each engine's documentation offers for each job. We wrote it from memory, so every entry stays unverified until the scene is built in that engine.
+The engines differ most in exactly those places, such as cloth, cables and many loose objects at once. We noted from memory what each engine's documentation offers for each job, so every entry stays unverified until the scene is built in that engine.
 
 ## Some knock-outs rested on tests that missed what the real Rover did
 
