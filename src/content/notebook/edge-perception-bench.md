@@ -6,7 +6,7 @@ tags: [perception, benchmark, hardware, owlv2]
 sourceArtifact: "f3dd0506-0e26-4cd2-aea9-e64998966380"
 ---
 
-A robot that searches a house for one object has to recognise that object in its own camera, frame after frame, using a computer small enough to ride on it. In September 2026, before we had bought a robot, we asked the obvious first question. Which small computer, and which AI model, can do that well enough? Think of looking for your keys while walking through the house. You must recognise them across a room, at a glance, without stopping.
+A robot that searches a house for one object has to recognize that object in its own camera, frame after frame, using a computer small enough to ride on it. In September 2026, before we had bought a robot, we asked the obvious first question. Which small computer, and which AI model, can do that well enough? Think of looking for your keys while walking through the house. You must recognize them across a room, at a glance, without stopping.
 
 It matters because the easy alternative, sending every camera frame to a large AI model in the cloud, is too slow to steer by and too costly to run all the time. And, as this test showed, the cloud model can be confidently wrong in a way that only a second, independent pair of eyes on board can catch.
 
@@ -25,14 +25,14 @@ With the on-board search effectively silent, the robot fell back to asking the c
 We had three measured reasons to ask the cloud only some of the time.
 
 * Cost. A five-minute walk is hundreds of frames. With calls only on triggers, a measured mission spent 4 paid calls over 18 steps.
-* Speed. A cloud round trip took about 3.5 seconds. At 0.3 metres a second, the robot covers a metre in that time, so the cloud can suggest a goal but cannot steer.
+* Speed. A cloud round trip took about 3.5 seconds. At 0.3 meters a second, the robot covers a meter in that time, so the cloud can suggest a goal but cannot steer.
 * Being right. On one walk, a rack of storage bins convinced the cloud model it had found the target. Only 23% of its 44 claims there were correct. The on-board check rejected all 34 bin frames.
 
 That last point turned on-board vision from a way to save money into a requirement. The question became whether a small model could search for any named object, and what computer it would need.
 
 ## Real photos, taken from where the robot's eye will be
 
-A detector has to see real pixels, so this is one test the simulator could not do. We pushed a phone on a wheeled rig across a real floor, 10 to 13 cm up. Then we labelled every frame by hand: is the target visible here or not? The targets were a red backpack, a blue bottle, blue shoes and a woven laundry basket. Two of those are everyday categories a standard detector already knows. Two deliberately are not.
+A detector has to see real pixels, so this is one test the simulator could not do. We pushed a phone on a wheeled rig across a real floor, 10 to 13 cm up. Then we labeled every frame by hand: is the target visible here or not? The targets were a red backpack, a blue bottle, blue shoes and a woven laundry basket. Two of those are everyday categories a standard detector already knows. Two deliberately are not.
 
 An earlier set of 39 walks was deleted on purpose. The pictures showed the camera at standing height, looking down at furniture, a view a floor robot never gets.
 
@@ -46,7 +46,7 @@ Three rules for scoring each came from a number we had believed and then had to 
 
 We tested two kinds of model. Open-vocabulary detectors take the target's name in words and draw boxes for it. General vision-language models, which read an image and answer in text, can also be asked to point.
 
-Our first report scored only four of the eight labelled walks, and said OWLv2 caught 96%. On 11 September we re-ran every model on all eight walks, 610 frames with the target visible in 159. Every headline moved.
+Our first report scored only four of the eight labeled walks, and said OWLv2 caught 96%. On September 11 we re-ran every model on all eight walks, 610 frames with the target visible in 159. Every headline moved.
 
 | Setup | Recall at 0 false alarms | Recall at 3 false alarms | Time, rented GPU |
 |---|---:|---:|---:|
@@ -70,7 +70,7 @@ The plan then was a Raspberry Pi 5 with a Hailo-8L, a small accelerator chip tha
 
 We tested that instead of taking it on trust. Only the image half of OWLv2 had to run on the chip. The text half runs once per target on the main processor. We checked that the split gave the same answers as the whole model. Then we rented a computer to run Hailo's compiler. It took 3.1 hours and, in September 2026, cost $3.20.
 
-The first three attempts all failed on one layer, the step that cuts the image into small patches. We rewrote that step by hand into an exact equivalent, and that error went away. Behind it was the real wall. There were 73 layer-normalisation steps and 38 softmax steps, every place where the transformer combines numbers across a whole row. The compiler could not place any of them on the chip. That is a limit of the chip's design, separate from size, so no smaller image or setting would help.
+The first three attempts all failed on one layer, the step that cuts the image into small patches. We rewrote that step by hand into an exact equivalent, and that error went away. Behind it was the real wall. There were 73 layer-normalization steps and 38 softmax steps, every place where the transformer combines numbers across a whole row. The compiler could not place any of them on the chip. That is a limit of the chip's design, separate from size, so no smaller image or setting would help.
 
 | | Raspberry Pi 5 + Hailo-8L | Jetson (expected) |
 |---|---|---|
@@ -87,22 +87,22 @@ The difference came down to one link, a model that can say "the target might be 
 
 The Jetson is a small NVIDIA computer with a graphics processor (GPU) built in. Earlier plans had it running a vision-language model with billions of parameters, too big to share its 8 GB of memory with the mapping and route-planning software. OWLv2 has about 150 million parameters, so that worry went away.
 
-New ones arrived. OWLv2 took 2.1 seconds a frame on a laptop. At 0.3 metres a second, that is 63 cm of travel between looks, far too slow to steer by. So a fast detector, YOLO, keeps the steering job, 15 to 30 times a second. On the Jetson both models must then share one GPU, and one OWLv2 look lasts as long as 63 steering frames.
+New ones arrived. OWLv2 took 2.1 seconds a frame on a laptop. At 0.3 meters a second, that is 63 cm of travel between looks, far too slow to steer by. So a fast detector, YOLO, keeps the steering job, 15 to 30 times a second. On the Jetson both models must then share one GPU, and one OWLv2 look lasts as long as 63 steering frames.
 
 A rented GPU run filled in more. Half precision cost no accuracy and ran 1.8 times faster. A projection for the Jetson, worked out from the rented-GPU measurements, moved from 51 ms to 124 ms a frame once we measured its parts instead of assuming them. For a large photo, resizing cost more than detecting (229 ms against 36 ms).
 
-The 124 ms assumed an 8-bit version of OWLv2. Measured on 12 September 2026, that version's recall at three false alarms fell from 82% to 7%. So the 124 ms was withdrawn, and the half-precision projection, 205 ms a frame, replaced it. All these Jetson figures were projections. None ran on a board.
+The 124 ms assumed an 8-bit version of OWLv2. Measured on September 12, 2026, that version's recall at three false alarms fell from 82% to 7%. So the 124 ms was withdrawn, and the half-precision projection, 205 ms a frame, replaced it. All these Jetson figures were projections. None ran on a board.
 
 Update, December 2026: the on-board check the project went on to use (a faster detector, YOLOE, plus CLIP) measured 61 ms a frame at the median and 110 ms at the 90th percentile on the Jetson, the robot's computer, at 15 watts, in October 2026.
 
 ## What it led to
 
-The recommendation was a Jetson Orin Nano, sized for a small search model instead of a large language model. It left open how two models share one GPU. One road was still worth a last look before the money was spent, a newer Hailo chip with its own memory. The next entry, "The road not taken: a Raspberry Pi with a Hailo chip", prices it. That road, and the whole Hailo path, was closed on 19 September 2026.
+The recommendation was a Jetson Orin Nano, sized for a small search model instead of a large language model. It left open how two models share one GPU. One road was still worth a last look before the money was spent, a newer Hailo chip with its own memory. The next entry, "The road not taken: a Raspberry Pi with a Hailo chip", prices it. That road, and the whole Hailo path, was closed on September 19, 2026.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Bench report, phases P1–P6, 7–9 September 2026, with a correction of 11 September 2026 and a GPU re-run (P7).*
+*Bench report, phases P1–P6, September 7–9, 2026, with a correction of September 11, 2026 and a GPU re-run (P7).*
 
 Eleven configurations scored on all eight adjudicated rig walks, one toolchain experiment that overturned the hardware plan, and the corpus error that moved every headline. What was measured, how, and what to buy.
 
@@ -114,7 +114,7 @@ None of this ran on the robot. Accuracy was scored in PyTorch on recorded photog
 
 ## Recommendation
 
-**Run OWLv2 as the search-proposal tier, on a Jetson Orin Nano, not on a Hailo-8L.** Across all eight labelled walks it reads **82% at three false positives** against the shipped pipeline's 58%, at a ninth of the latency, beating four VLMs and four other open-vocabulary detectors at ~150M parameters. Per walk, tuned per walk, it reaches 68 of 68 visible frames at zero false positives: a different measurement, and the difference matters: one gate per walk is not one gate for a house.
+**Run OWLv2 as the search-proposal tier, on a Jetson Orin Nano, not on a Hailo-8L.** Across all eight labeled walks it reads **82% at three false positives** against the shipped pipeline's 58%, at a ninth of the latency, beating four VLMs and four other open-vocabulary detectors at ~150M parameters. Per walk, tuned per walk, it reaches 68 of 68 visible frames at zero false positives: a different measurement, and the difference matters: one gate per walk is not one gate for a house.
 
 It does **not** compile to a Hailo-8L. The image tower translates and quantizes cleanly; it fails at hardware allocation on 73 layernorm and 38 softmax layers: every per-token reduction in the transformer. That is an allocator limit, not a capacity limit, so no smaller input and no compiler flag moves it.
 
@@ -135,10 +135,10 @@ Four parts, four different questions. The whole engineering problem is deciding 
 Sending every frame to the cloud would be simpler. Three measured reasons it is not done that way, and the third is the one nobody predicts.
 
 - **Cost.** A five-minute walk is hundreds of frames. Paying a frontier model for each one turns a hobby robot into a metered service. With the trigger discipline in place, a measured mission spent **4 paid calls over 18 steps**.
-- **Latency.** A cloud round trip is ~3.5 s. A robot moving at 0.3 m/s covers a metre in that time, so the cloud *cannot* sit in the driving loop. It returns an egocentric goal and the drive loop holds it; staleness is the cost, not stopping.
+- **Latency.** A cloud round trip is ~3.5 s. A robot moving at 0.3 m/s covers a meter in that time, so the cloud *cannot* sit in the driving loop. It returns an egocentric goal and the drive loop holds it; staleness is the cost, not stopping.
 - **Correctness.** The surprise. On one walk a rack of storage bins convinced the cloud model it had found the target: **23% precision across 44 claims**. The on-board tier rejected all 34 bin frames. Nothing in the cloud tier can catch the cloud tier being wrong; only a second, independent pair of eyes can.
 
-That last point is what turns on-board perception from an optimisation into a requirement, and it is why the rest of this document is about finding a model good enough to hold that job, and a board that can run it.
+That last point is what turns on-board perception from an optimization into a requirement, and it is why the rest of this document is about finding a model good enough to hold that job, and a board that can run it.
 
 Everything here is validated simulation-first: a digital twin drives the same control API the hardware will, so a change is proven on a phone before it is put on a car. The evaluation below is the exception that cannot be simulated: a detector has to see real pixels, so the corpus is real photographs from a rig pushed across a real floor.
 
@@ -169,7 +169,7 @@ These are not style preferences. Each one was adopted after a measurement was pu
 
 Asked "is the basket visible?", a VLM answered `P(yes) = 0.884` on a frame it then *refused to draw a box on*. A yes/no question can be answered from prior (a home gym plausibly contains a laundry basket), which is the cloud tier's own 23%-precision failure reproduced in a 3B model.
 
-The score became *P(it localises)*, read at the token where the model commits to a bracket. A box is a claim about a location and cannot be bluffed.
+The score became *P(it localizes)*, read at the token where the model commits to a bracket. A box is a claim about a location and cannot be bluffed.
 
 ### Read recall only at a matched false-positive budget, and check separability
 
@@ -177,9 +177,9 @@ A recall figure without its false-positive count is how a detector run at low co
 
 The second half matters as much: one model's headline 91% rested on a separating margin of `4e-07`: scores of exactly 1.0 or 0.0, nothing between. That is saturation, not ranking. It yields one operating point, not a curve, and the scorer now reports `separable: false` for exactly this shape.
 
-### A contiguous run of false positives is a labelling error until proven otherwise
+### A contiguous run of false positives is a labeling error until proven otherwise
 
-A model flagged frames 0081–0085 that adjudication had marked absent. Opening them: the basket is plainly visible through a doorway, and the first labelling pass had missed the whole second span where the rig turns back.
+A model flagged frames 0081–0085 that adjudication had marked absent. Opening them: the basket is plainly visible through a doorway, and the first labeling pass had missed the whole second span where the rig turns back.
 
 The labels were corrected and everything was rescored, which moved the *baseline down*, from 6% to 4%. Reading a model's disagreements as a hypothesis about the labels, rather than only as the model's mistakes, is what caught it.
 
@@ -189,7 +189,7 @@ Two families were tested against the shipped pipeline: **open-vocabulary detecto
 
 ### The whole corpus: 610 frames, 159 visible, 11 models
 
-**Corrected 2026-09-11.** This table previously read "299 frames" and reported 96% for OWLv2. Those were **four** of the corpus's **eight** labelled walks; nothing had ever been scored against all of it. Re-run on one GPU, every model on the same 610 frames:
+**Corrected 2026-09-11.** This table previously read "299 frames" and reported 96% for OWLv2. Those were **four** of the corpus's **eight** labeled walks; nothing had ever been scored against all of it. Re-run on one GPU, every model on the same 610 frames:
 
 Recall at matched false-positive budget, all eight adjudicated walks (ms measured on the rented GPU):
 
@@ -230,7 +230,7 @@ On the 209-frame search walk, a rack of storage bins repeatedly convinced the cl
 
 The storage-bin frames, 44 claims on one walk:
 
-| Tier | Recall | Precision | Behaviour on negatives |
+| Tier | Recall | Precision | Behavior on negatives |
 |---|---:|---:|---|
 | Claude Opus 4.5 (cloud) | 10/10 | 23% | Confident, specific, wrong |
 | **OWLv2 (on-board)** | **10/10** | **100%** | Emits no box at all |
@@ -343,9 +343,9 @@ Contention itself is not new (the Hailo plan already budgeted a detector, a floo
 
 ## P7, the re-run: what a rented GPU changed
 
-Two A10G instances, 3.7 hours, $3.70, both torn down. It was run because of a **scope error**, not a hardware need: every figure above had been measured on four of the corpus's eight labelled walks.
+Two A10G instances, 3.7 hours, $3.70, both torn down. It was run because of a **scope error**, not a hardware need: every figure above had been measured on four of the corpus's eight labeled walks.
 
-- **fp16 costs no accuracy.** Identical true positives at every budget, gates matching to three decimals, **1.8× faster**. Every hardware argument here assumed a quantised ViT keeps its accuracy and none had measured it. **INT8 still has not been measured**, and the projections below assume it. That is now the load-bearing gap.
+- **fp16 costs no accuracy.** Identical true positives at every budget, gates matching to three decimals, **1.8× faster**. Every hardware argument here assumed a quantized ViT keeps its accuracy and none had measured it. **INT8 still has not been measured**, and the projections below assume it. That is now the load-bearing gap.
 - **The Orin projection moved 2.4×.** From 51 ms to **124 ms** (8 Hz), once GPU and CPU were measured separately instead of derived. The derivation had been 65% wrong on the CPU term. Two independent estimates of the same quantity disagreeing is the signal that a fifth measurement is cheaper than a fourth assumption.
 - **The bottleneck is not the model.** At INT8 on a 1280 capture an Orin spends **36 ms detecting and 229 ms resizing the photograph**: OWLv2's own anti-aliased resize, in Python, on the CPU. Fix the resize, not the input: VGA is *upscaled* to 960 and loses exactly the detail the distant targets need.
 

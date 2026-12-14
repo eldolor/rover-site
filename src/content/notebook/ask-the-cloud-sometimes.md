@@ -45,7 +45,7 @@ The safety layer in the robot server comes after all three and can refuse any mo
 
 ## Driving on during the answer saw more
 
-Until 12 September 2026 the robot stopped and waited for each cloud answer. It stood still, seeing nothing new, for 2.9 seconds at the median and up to 6.8 seconds. We replayed all eight labelled recorded walks both ways. One way waited. The other carried on, and picked up the answer on whichever photo was current when it landed.
+Until September 12, 2026 the robot stopped and waited for each cloud answer. It stood still, seeing nothing new, for 2.9 seconds at the median and up to 6.8 seconds. We replayed all eight labeled recorded walks both ways. One way waited. The other carried on, and picked up the answer on whichever photo was current when it landed.
 
 | Replay of 8 recorded walks | Wait | Keep driving |
 |---|---:|---:|
@@ -62,7 +62,7 @@ In October 2026 a third tier arrived. It is a small vision language model, Qwen2
 - Qwen for every question, the cloud for none. Cloud calls fell from 765 to 0. Finds also fell, from 2 to 0. With the target out of sight, nothing on the robot could suggest a direction, and it spun on the spot until its time was up.
 - A map-led search, with the models only judging what is seen. An explorer that heads for the edge of the mapped area picked each place to look. Cloud calls fell from 765 to 6, and arrivals at the true target rose from 2 to 16, with no collisions.
 
-These are simulator results. In the simulator a model's identity answers came from the simulator's own report. No real photos were involved. The map-led search is built but switched off by default. The local model has been on by default on the Jetson since 26 October 2026.
+These are simulator results. In the simulator a model's identity answers came from the simulator's own report. No real photos were involved. The map-led search is built but switched off by default. The local model has been on by default on the Jetson since October 26, 2026.
 
 In December 2026 a later model comparison was stopped early. One reason recorded was that under this tiered search the cloud is rarely asked to steer. All of these numbers come from the simulator, the Jetson or recorded walks. No search on the Rover has yet ended in a find.
 

@@ -6,23 +6,23 @@ tags: [simulator, physics-engines, hazards, evaluation]
 sourceArtifact: "14944a07-f047-4c49-acb9-7e3cedce7934"
 ---
 
-A robot that searches a house spends its whole working life on the floor, and a house floor always holds something. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door. An adult steps over all of them without noticing. A toddler trips on the rug edge, and a kerb an adult never sees can stop a wheelchair. A robot a few centimetres tall lives at the toddler's scale.
+A robot that searches a house spends its whole working life on the floor, and a house floor always holds something. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door. An adult steps over all of them without noticing. A toddler trips on the rug edge, and a curb an adult never sees can stop a wheelchair. A robot a few centimeters tall lives at the toddler's scale.
 
-Before the Rover drives through a real home looking for something, we want it to practise those encounters in a simulator, a program that pretends to be the robot and the house around it. Practice only helps if the simulator's physics engine (the part that works out how things move when they push on each other) can copy what really happens when a wheel meets a sock or a cable.
+Before the Rover drives through a real home looking for something, we want it to practice those encounters in a simulator, a program that pretends to be the robot and the house around it. Practice only helps if the simulator's physics engine (the part that works out how things move when they push on each other) can copy what really happens when a wheel meets a sock or a cable.
 
-As of 4 December 2026, we had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and three of them had been knocked out. However, the contest tested only a raised lip, a patch of shaggy carpet and a balance board. So we listed fifty things a real house puts in the Rover's way, and asked what kind of physics each one needs.
+As of December 4, 2026, we had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and three of them had been knocked out. However, the contest tested only a raised lip, a patch of shaggy carpet and a balance board. So we listed fifty things a real house puts in the Rover's way, and asked what kind of physics each one needs.
 
 The fifty hurdles come down to ten physics jobs, and the contest had tested only three of them. That made the knock-outs look much less final.
 
-## A few centimetres decide everything for a robot this size
+## A few centimeters decide everything for a robot this size
 
-Whether an object is trouble depends on its size against three numbers on the Rover. Its wheels are 40 mm in radius. Its belly sits a few centimetres off the floor. At the time we guessed 25 to 40 mm, and the maker's design drawings later put it at 23.4 mm under the centre and 37.6 mm at the nose and tail. And its lidar (a spinning laser that measures distance all around, in one flat slice) sits 12 cm up.
+Whether an object is trouble depends on its size against three numbers on the Rover. Its wheels are 40 mm in radius. Its belly sits a few centimeters off the floor. At the time we guessed 25 to 40 mm, and the maker's design drawings later put it at 23.4 mm under the center and 37.6 mm at the nose and tail. And its lidar (a spinning laser that measures distance all around, in one flat slice) sits 12 cm up.
 
 Anything lower than 12 cm is invisible to the lidar. The robot cannot see it coming, so what happens next is pure physics. That splits the household into four bands.
 
 * Under 10 mm (tile lips, cables, a pen, paper): the wheels should roll over, unless the thing rolls, slides or wraps.
 * 10 to 25 mm (thresholds, mat lips, books, toy bricks): near the limit of what a 40 mm wheel can climb. Speed, grip and which wheels are driven decide.
-* 25 to 40 mm (a balled-up sock, slippers, a chair base): the belly can land on it and lift the drive wheels off the floor. The robot is "high-centred", its wheels spinning in the air.
+* 25 to 40 mm (a balled-up sock, slippers, a chair base): the belly can land on it and lift the drive wheels off the floor. The robot is "high-centered", its wheels spinning in the air.
 * Over 40 mm and under 12 cm (shoes, bowls, boxes, pillows): it gets pushed, climbed or wedged against, with the lidar blind to it the whole time.
 
 ## The real Rover had already met eight of them
@@ -38,7 +38,7 @@ In late November and early December 2026 the real Rover ran its first autonomous
 * It got wedged among chair legs.
 * In a wall corner with a step below the lidar it got stuck, and reversing was refused.
 
-Those eight rank first on the list, because they are evidence. The other 42 are ranked by judgement, how common each is and how badly it would stop a robot with 40 mm wheels, and the list says so plainly. They include an extension cord that rolls under a wheel and a charger cable whose loop catches an axle. There is a water spill, and a pen that turns into a roller. There is a cat or dog lying on the floor, a robot vacuum that pushes back, and stairs going down.
+Those eight rank first on the list, because they are evidence. The other 42 are ranked by judgment, how common each is and how badly it would stop a robot with 40 mm wheels, and the list says so plainly. They include an extension cord that rolls under a wheel and a charger cable whose loop catches an axle. There is a water spill, and a pen that turns into a roller. There is a cat or dog lying on the floor, a robot vacuum that pushes back, and stairs going down.
 
 ## Fifty hurdles, ten kinds of physics
 
@@ -53,7 +53,7 @@ Sorting the fifty by what an engine must be able to do with them gave ten jobs. 
 | Cloth | Socks, towels, clothes: drape, drag, wrap a wheel. | 6 of 50 |
 | Cables and cords | Thin flexible lines: rolled over, dragged, caught. | 5 of 50 |
 | Slippery patches | Spills, paper, plastic: grip drops suddenly. | 6 of 50 |
-| Caught underneath | High-centring, overhangs, wedging between legs. | 8 of 50 |
+| Caught underneath | High-centering, overhangs, wedging between legs. | 8 of 50 |
 | Drops and tips | Stairs and edges: a wheel over, a fall, a tip. | 2 of 50 |
 | Moving things | Pets, feet, doors, another robot: driven bodies. | 4 of 50 |
 
@@ -84,9 +84,9 @@ We drafted that contest around one rule. An engine is out only for a defect that
 
 The pass marks were written before a single new scene was built. The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. When this was written it was only proposed, and nothing had run.
 
-Update, December 2026: the re-run started on 5 December and was stopped early on 6 December, with MuJoCo the provisional pick and Drake the runner-up. On 7 December fixes to how its scenes are judged were re-run on MuJoCo alone.
+Update, December 2026: the re-run started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake the runner-up. On December 7 fixes to how its scenes are judged were re-run on MuJoCo alone.
 
-One warning came early. Built from the maker's design drawings, the simulated Rover high-centred on a rigid 6 mm edge in both MuJoCo and Drake. That was a modelled edge, separate from the doormat. Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
+One warning came early. Built from the maker's design drawings, the simulated Rover high-centered on a rigid 6 mm edge in both MuJoCo and Drake. That was a modeled edge, separate from the doormat. Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
 
 ## What it led to
 
@@ -95,7 +95,7 @@ The list turned a vague worry, "houses are messy", into ten scenes with written 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*The simulator, choosing a physics engine, part 3. Last updated 4 December 2026.*
+*The simulator, choosing a physics engine, part 3. Last updated December 4, 2026.*
 
 The bake-off tested a lip, a shag patch and a board. A real house has socks, cables, pens, pets and stairs. Grouped by the physics they need, fifty hurdles come down to ten jobs an engine must do. Those ten jobs are a fairer test than the bars that knocked three engines out.
 
@@ -105,17 +105,17 @@ Everything here is about the simulator: which physics engine should model the Ro
 
 - **Update, 2026-12-04: the re-run is now section 3.332.** Its ten scenes H0–H12 and the glare room G are built from these hurdles; [which hurdle became which scene](#which-hurdles-became-which-scenes-3332), each with its judged bar. Status: **proposed, nothing run**. Parts of this page that 3.332 replaced are marked "superseded by 3.332 (2026-12-04)".
 - **No top-50 list existed.** Hazards have been listed before, for seeing and stopping (3.74, 3.231, `brain/hazards.py`), never for what happens on contact. This list builds on them and on what the Rover has actually met.
-- **Eight of the fifty the Rover has already met**, on 11-27 to 12-02: a mat lip, shag, carpet and tile edges, the balance board, shoes, chair legs and a corner. They rank first. The other 42 are ranked by judgement (how common, and how badly they stop a 40 mm-wheeled robot), and labelled as such.
+- **Eight of the fifty the Rover has already met**, on 11-27 to 12-02: a mat lip, shag, carpet and tile edges, the balance board, shoes, chair legs and a corner. They rank first. The other 42 are ranked by judgment (how common, and how badly they stop a 40 mm-wheeled robot), and labeled as such.
 - **The bake-off covered 3 of the 10 physics jobs** (rigid steps, soft floors, free bodies). It never asked for cables, cloth, rolling objects, slippery spills, getting caught underneath, drops or moving pets, and 31 of the 50 need at least one of those.
 - **That reopens the elimination.** Engines differ most on the untested jobs (cloth, cables, many objects at once). Chrono's and Genesis's exits also rest on bars shown unrealistic. A hurdle-based re-run should include all four.
 
 ## What makes a hurdle hard for this Rover
 
-Its size against three numbers: wheels 40 mm in radius, a belly 25–40 mm off the floor (a placeholder; the bake-off and 3.247 disagree), and a lidar plane 12 cm up. *(Superseded by 3.332, 2026-12-04:* the CAD measures the belly at 23.4 mm under the centre and 37.6 mm at the nose and tail, the wheels at 80 mm across, the lidar at 120 mm.*)* A hurdle under 12 cm is invisible to the lidar; physics decides what happens next.
+Its size against three numbers: wheels 40 mm in radius, a belly 25–40 mm off the floor (a placeholder; the bake-off and 3.247 disagree), and a lidar plane 12 cm up. *(Superseded by 3.332, 2026-12-04:* the CAD measures the belly at 23.4 mm under the center and 37.6 mm at the nose and tail, the wheels at 80 mm across, the lidar at 120 mm.*)* A hurdle under 12 cm is invisible to the lidar; physics decides what happens next.
 
 - **Under 10 mm** (tile lips, cables, a pen, paper): the wheels should roll over, unless it rolls, slides or wraps.
 - **10–25 mm** (thresholds, mat lips, books, LEGO): near the limit of what a 40 mm wheel climbs; speed, grip and which wheels are driven decide.
-- **25–40 mm** (balled socks, slippers, chair bases): the belly can land on it and lift the drive wheels: the Rover is high-centred.
+- **25–40 mm** (balled socks, slippers, chair bases): the belly can land on it and lift the drive wheels: the Rover is high-centered.
 - **Over 40 mm, under 12 cm** (shoes, bowls, boxes, pillows): it gets pushed, climbed or wedged against, with the lidar blind to it.
 
 ## Ten physics jobs
@@ -131,7 +131,7 @@ The count is how many of the fifty need each job; a hurdle can need more than on
 | Cloth | Socks, towels, clothes: drape, drag, wrap a wheel. | 6 of 50 |
 | Cables and cords | Thin flexible lines: rolled over, dragged, caught. | 5 of 50 |
 | Slippery patches | Spills, paper, plastic: grip drops suddenly. | 6 of 50 |
-| Caught underneath | High-centring, overhangs, wedging between legs. | 8 of 50 |
+| Caught underneath | High-centering, overhangs, wedging between legs. | 8 of 50 |
 | Drops and tips | Stairs and edges: a wheel over, a fall, a tip. | 2 of 50 |
 | Moving things | Pets, feet, doors, another robot: driven bodies. | 4 of 50 |
 
@@ -139,7 +139,7 @@ The count is how many of the fifty need each job; a hurdle can need more than on
 
 ## The fifty
 
-Ranked: the Rover's own encounters first, then by judgement of how common each is and how badly it stops the Rover. Sizes are typical, not measured. "Seen on the Rover" marks the eight the real Rover has met.
+Ranked: the Rover's own encounters first, then by judgment of how common each is and how badly it stops the Rover. Sizes are typical, not measured. "Seen on the Rover" marks the eight the real Rover has met.
 
 | # | Hurdle | Size | Physics jobs | What goes wrong | Evidence |
 |---:|---|---|---|---|---|
@@ -154,44 +154,44 @@ Ranked: the Rover's own encounters first, then by judgement of how common each i
 | 9 | Door threshold / saddle | 1–2 cm, hard edge | Rigid steps | Held below a crossing speed | 3.247 (sim bump 2 cm) |
 | 10 | Extension cord | 8–10 mm round | Cables and cords, Rollers | Rolls under a wheel; dragged along | 3.74, 3.231 |
 | 11 | Phone charger cable | 3–4 mm, loops | Cables and cords | Loop catches a wheel or axle | 3.74 |
-| 12 | Socks | flat 5 mm, balled 3 cm | Cloth, Caught underneath | Wraps a wheel; balled one high-centres | 3.222, 3.231 |
+| 12 | Socks | flat 5 mm, balled 3 cm | Cloth, Caught underneath | Wraps a wheel; balled one high-centers | 3.222, 3.231 |
 | 13 | Slippers | 3–6 cm, soft | Free objects, Soft floors | Climbed and tipped, or pushed | 3.74, hazards.py |
-| 14 | Clothes on the floor | 1–5 cm pile | Cloth, Soft floors | Drags along; wraps a wheel | judgement |
+| 14 | Clothes on the floor | 1–5 cm pile | Cloth, Soft floors | Drags along; wraps a wheel | judgment |
 | 15 | Bath mat / towel | 5–15 mm, slides on tile | Cloth, Slippery patches, Soft floors | Slides with the Rover; bunches up | 3.74, hazards.py |
-| 16 | Blanket or throw corner | 2–5 cm folds | Cloth | Caught and pulled; wheels climb folds | judgement |
-| 17 | Pen, pencil, marker | 8–12 mm round | Rollers | Rolls under a wheel: sudden slip or yaw | judgement |
-| 18 | Ball (pet or kid) | 4–7 cm | Rollers, Free objects | Rolls away; wedges under the bumper | judgement |
+| 16 | Blanket or throw corner | 2–5 cm folds | Cloth | Caught and pulled; wheels climb folds | judgment |
+| 17 | Pen, pencil, marker | 8–12 mm round | Rollers | Rolls under a wheel: sudden slip or yaw | judgment |
+| 18 | Ball (pet or kid) | 4–7 cm | Rollers, Free objects | Rolls away; wedges under the bumper | judgment |
 | 19 | LEGO and small toy pieces | 1–3 cm, hard | Free objects, Rigid steps | Wheel rides up a corner; pieces scatter | 3.46 |
 | 20 | Toy car | 3–6 cm, wheeled | Rollers, Free objects | Shoots away, or lodges under the belly | 3.74, hazards.py |
 | 21 | Cat or dog lying down | 15–30 cm, soft, moves | Moving things, Soft floors | Soft obstacle that may get up | 3.30 movers |
 | 22 | People's feet | moving | Moving things | Contact with a moving body | 3.30 movers |
 | 23 | Pet bowl | 4–8 cm, may hold water | Free objects, Slippery patches | Pushed and spilled; tips | 3.74, hazards.py |
-| 24 | Water spill | film | Slippery patches | Grip lost under some wheels; spin and yaw | judgement |
-| 25 | Paper, mail, magazine on hard floor | under 2 mm | Slippery patches | The sheet slides under the wheels | judgement |
-| 26 | Plastic bag | thin, slick | Slippery patches, Cloth | Slides; catches on a wheel | judgement |
-| 27 | Empty cardboard box | light, 10–40 cm | Free objects | Pushed ahead; blocks the camera | judgement |
-| 28 | Laundry basket | heavy, 30 cm+ | Free objects | Too heavy to push: a wall below the lidar sometimes | judgement |
-| 29 | Backpack or bag with straps | 10–30 cm + straps | Free objects, Cables and cords, Cloth | Straps snag a wheel | judgement |
-| 30 | Pillow or cushion on the floor | 8–15 cm, soft | Soft floors, Free objects | Climbed partway; sinks; high-centres | judgement |
-| 31 | Pet bed | raised soft rim 5–10 cm | Soft floors | Rim half climbed; sinks into the middle | judgement |
-| 32 | Floor vent grille | 3–8 mm, slotted | Rigid steps | A wheel drops into a slot | judgement |
+| 24 | Water spill | film | Slippery patches | Grip lost under some wheels; spin and yaw | judgment |
+| 25 | Paper, mail, magazine on hard floor | under 2 mm | Slippery patches | The sheet slides under the wheels | judgment |
+| 26 | Plastic bag | thin, slick | Slippery patches, Cloth | Slides; catches on a wheel | judgment |
+| 27 | Empty cardboard box | light, 10–40 cm | Free objects | Pushed ahead; blocks the camera | judgment |
+| 28 | Laundry basket | heavy, 30 cm+ | Free objects | Too heavy to push: a wall below the lidar sometimes | judgment |
+| 29 | Backpack or bag with straps | 10–30 cm + straps | Free objects, Cables and cords, Cloth | Straps snag a wheel | judgment |
+| 30 | Pillow or cushion on the floor | 8–15 cm, soft | Soft floors, Free objects | Climbed partway; sinks; high-centers | judgment |
+| 31 | Pet bed | raised soft rim 5–10 cm | Soft floors | Rim half climbed; sinks into the middle | judgment |
+| 32 | Floor vent grille | 3–8 mm, slotted | Rigid steps | A wheel drops into a slot | judgment |
 | 33 | Sofa or bed gap | 10–15 cm overhang | Caught underneath | Top plate or camera strikes; wedged under | 3.233 |
-| 34 | Cabinet plinth / kick overhang | 5–10 cm recess | Caught underneath | Bumper fits under; chassis strikes | judgement |
-| 35 | Office chair star base | spokes 3–6 cm, casters | Caught underneath, Free objects | High-centred on a spoke; chair rolls | judgement |
-| 36 | Table pedestal base | disc 1–3 cm | Rigid steps | A wheel rides up on one side: tips | judgement |
-| 37 | Floor lamp base | round plate 1–2 cm | Rigid steps, Free objects | Climbed on one side; the lamp wobbles | judgement |
+| 34 | Cabinet plinth / kick overhang | 5–10 cm recess | Caught underneath | Bumper fits under; chassis strikes | judgment |
+| 35 | Office chair star base | spokes 3–6 cm, casters | Caught underneath, Free objects | High-centered on a spoke; chair rolls | judgment |
+| 36 | Table pedestal base | disc 1–3 cm | Rigid steps | A wheel rides up on one side: tips | judgment |
+| 37 | Floor lamp base | round plate 1–2 cm | Rigid steps, Free objects | Climbed on one side; the lamp wobbles | judgment |
 | 38 | Plant pot | heavy, round | Free objects | Immovable below the lidar if a low one | 3.46 |
 | 39 | Stairs down | 15–20 cm drop | Drops and tips | Falls; the front wheels drop first | 3.244, 3.249 |
 | 40 | Step up into a room | 10–18 cm | Rigid steps, Drops and tips | Cannot climb; tips if attempted | 3.247 |
-| 41 | Swinging door and door stop | spring stop 5–8 cm | Moving things, Free objects | The door pushes the Rover; the stop bends | judgement |
-| 42 | Pet or baby gate base | bar 1–3 cm | Rigid steps | Held at the bar | judgement |
-| 43 | Cord cover / cable ramp | 1–2 cm hump | Rigid steps | Climbed slowly; slides sideways | judgement |
-| 44 | Robot vacuum or its dock | 8–10 cm, moves | Moving things, Free objects | Two robots push each other | judgement |
+| 41 | Swinging door and door stop | spring stop 5–8 cm | Moving things, Free objects | The door pushes the Rover; the stop bends | judgment |
+| 42 | Pet or baby gate base | bar 1–3 cm | Rigid steps | Held at the bar | judgment |
+| 43 | Cord cover / cable ramp | 1–2 cm hump | Rigid steps | Climbed slowly; slides sideways | judgment |
+| 44 | Robot vacuum or its dock | 8–10 cm, moves | Moving things, Free objects | Two robots push each other | judgment |
 | 45 | Book on the floor | 2–4 cm, hard | Free objects, Rigid steps | Climbed or pushed; slides on hardwood | 3.46 |
 | 46 | Remote, phone, keys | 1–3 cm | Free objects, Slippery patches | Slides under; scratch risk | 3.46, 3.74 |
 | 47 | Cup or bottle | tips, then rolls | Free objects, Rollers | Knocked over, then rolls under a wheel | 3.46 mug |
-| 48 | Yoga or exercise mat | 4–6 mm, curls | Soft floors, Rigid steps | The curled edge lifts the bumper | judgement |
-| 49 | Rope toy or dog leash | 1–2 cm, flexible | Cables and cords | Wraps an axle | judgement |
+| 48 | Yoga or exercise mat | 4–6 mm, curls | Soft floors, Rigid steps | The curled edge lifts the bumper | judgment |
+| 49 | Rope toy or dog leash | 1–2 cm, flexible | Cables and cords | Wraps an axle | judgment |
 | 50 | Headphones with a cord | cord + 3 cm cups | Cables and cords, Free objects | Cord catches; cups climbed | 3.74 |
 
 ## What each engine offers per job
@@ -255,17 +255,17 @@ The ten physics jobs became ten scenes, plus a flat floor, the glare room and a 
 | H2 | 2, 15, 30, 31, 48 | Shag at 5, 10, 15 mm sinkage; a 10 cm cushion | **J** on shag, one point both advances ≥ 0.5 m in 10 s at 0.1 m/s and slips ≥ 80 % against a held 4 cm block (3.263). R: slip by sinkage; the cushion. |
 | H3 | 5, 6, 13, 19, 23, 27, 28, 38, 45–47 | Balance board with a 30° ramp (placeholder until D6); shoes 0.3 kg, 10 cm; a 0.2 kg box | **J** board: on carpet the Rover stalls (body < 2 cm in 5 s), slip ≥ 80 %, nose ≥ 1°, board < 5 cm (3.263). **J** overhang: the top plate goes under the board's raised edge (3.290). **J** shoes: the front climbs a shoe in 3 of 5 (3.228). |
 | H4 | 17, 18, 20, 47 | A 10 mm pen at 0, 45, 90°; a 6 cm ball | R only (yaw change, slip, the ball's path); judged by H12. |
-| H5 | 12, 14, 15, 16, 26 | Flat sock, balled sock 3 cm, towel on tile | **J** representable: native or approximated, driven over at 0.2 m/s for 10 seeds, no blow-up, H12's depth met. R: dragged, wrapped, high-centred. |
+| H5 | 12, 14, 15, 16, 26 | Flat sock, balled sock 3 cm, towel on tile | **J** representable: native or approximated, driven over at 0.2 m/s for 10 seeds, no blow-up, H12's depth met. R: dragged, wrapped, high-centered. |
 | H6 | 10, 11, 29, 49, 50 | A 3.5 mm cable in a loop; a 9 mm cord across | **J** representable, as H5. R: dragged, rolled under, caught. |
 | H7 | 15, 23–26 | A spill (friction 0.1) under the left wheels; a paper sheet (0.2) | R only (yaw change, the sheet's travel); judged by H12. |
-| H8 | 7, 8, 33–35 | Four 3 cm chair legs on a 40 cm square; a star base, 4 cm spokes; a sofa 11 cm up | **J** chair legs: a drive 20° off the gap's centre ends wedged (body < 1 cm in 3 s, wheels turning) in 3 of 5 (3.228). **J** high-centring: onto the 4 cm spoke lifts a driven wheel (load < 10 % of its share). |
-| H9 | 39, 40 | An 18 cm stair edge at 0.1 m/s | **J** once the centre of mass passes the edge the Rover falls (pitch > 20°) in 5 of 5, no blow-up. |
+| H8 | 7, 8, 33–35 | Four 3 cm chair legs on a 40 cm square; a star base, 4 cm spokes; a sofa 11 cm up | **J** chair legs: a drive 20° off the gap's center ends wedged (body < 1 cm in 3 s, wheels turning) in 3 of 5 (3.228). **J** high-centering: onto the 4 cm spoke lifts a driven wheel (load < 10 % of its share). |
+| H9 | 39, 40 | An 18 cm stair edge at 0.1 m/s | **J** once the center of mass passes the edge the Rover falls (pitch > 20°) in 5 of 5, no blow-up. |
 | H10 | 21, 22, 41, 44 | A pet-sized box crossing at 0.5 m/s; a swinging door | **J** representable: kinematic bodies push the Rover with no blow-up in 10 of 10. |
 | G | the glare room (3.222) | Polished hardwood under bright light | **J** E7: the engine gives rays, material tags and lights; our glare model's ten bands within 0.2 of the Rover's, judged once. |
 | H11 | a cluttered house | `scaled_house` + 30 free objects, two cables, a towel | **J** E4: at least 2× real time with every sensor on. |
 | H12 | every scene | Stable and repeatable | **J** no blow-up; H1 and H5 bit-identical in 10 processes; drift ≤ 1 mm; contact under a quarter of the smallest feature and ≤ 1 mm on edges. |
 
-> **Edge results wait on D7.** The CAD Rover high-centres on a rigid 6 mm edge in MuJoCo and Drake, where the real Rover crossed a mat lip 7 of 7. H1, H3's board edge and H8 are not evidence until the per-axle loads are measured (3.331's D7, this weekend).
+> **Edge results wait on D7.** The CAD Rover high-centers on a rigid 6 mm edge in MuJoCo and Drake, where the real Rover crossed a mat lip 7 of 7. H1, H3's board edge and H8 are not evidence until the per-axle loads are measured (3.331's D7, this weekend).
 
 ## Sources
 

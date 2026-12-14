@@ -19,7 +19,7 @@ A robot that finds things needs the same habit. It should go first to where it l
 
 The first half works. The second half has failed three fixes so far.
 
-Every search in this article ran in the simulator. The real Rover has run missions in a real home since 26 November, but nothing in this article was measured on it.
+Every search in this article ran in the simulator. The real Rover has run missions in a real home since November 26, but nothing in this article was measured on it.
 
 ## Going first to the last place cut a search from 502 seconds to 134
 
@@ -59,7 +59,7 @@ That fix has a cost. If the robot's detector (the part that spots objects in the
 
 The remaining 23 had a different cause. In every one, the robot set off for the old spot once and never got to look at it.
 
-In the case we traced, the route planner (the simulator's stand-in for the robot's navigation, which works out a path to a goal and drives it) gave up after 11 seconds and about a metre. So the memory never learned the spot was empty.
+In the case we traced, the route planner (the simulator's stand-in for the robot's navigation, which works out a path to a goal and drives it) gave up after 11 seconds and about a meter. So the memory never learned the spot was empty.
 
 The second fix sent the robot back to try from a different point. That made things worse.
 
@@ -119,7 +119,7 @@ One limit applies to all of this on the real robot. On real camera frames, the r
 
 ## What it led to
 
-A reviewer wrote that "an object seen in the kitchen on Tuesday is a different memory from the same object seen in the hallway on Friday." I agreed on 10 December. One confidence number cannot hold that.
+A reviewer wrote that "an object seen in the kitchen on Tuesday is a different memory from the same object seen in the hallway on Friday." I agreed on December 10. One confidence number cannot hold that.
 
 The next step keeps a short history for each spot. Each entry says whether the thing was seen, looked for and missing, or out of reach, with the date and the room. A trip that never arrives counts against that spot in the order of trips and leaves its confidence alone.
 

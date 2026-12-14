@@ -6,7 +6,7 @@ tags: [ros2, simulator, build-plan]
 sourceArtifact: "84171205-caed-458f-a509-aa1b0a72ac67"
 ---
 
-The day before, we had fenced ROS 2 into one box and found that the fence cut through the loop that drives the wheels. ROS 2 is the robotics industry's standard toolkit. Its free parts for drawing maps and planning routes were the reason to use it at all. So on 25 September 2026 the question became simple. Could we adopt those parts properly and keep the twin?
+The day before, we had fenced ROS 2 into one box and found that the fence cut through the loop that drives the wheels. ROS 2 is the robotics industry's standard toolkit. Its free parts for drawing maps and planning routes were the reason to use it at all. So on September 25, 2026 the question became simple. Could we adopt those parts properly and keep the twin?
 
 The twin is the page on a phone that shows the simulated robot. It has the map, the camera view and a D-pad to drive by hand. Everything in this project is built and proven in the simulator first. Anything that only worked on real hardware would have to wait for parts I had yet to order.
 
@@ -39,11 +39,11 @@ I decided against Gazebo, the usual robot simulator for ROS. The simulator we al
 
 This part made the plan better than the alternative. On real hardware you can watch the robot draw a map and judge whether it looks like your house. You cannot measure how wrong it is, because nothing in the room knows where the robot really is.
 
-The simulator does. So the twin can draw the robot's estimated position next to its true position, plot the error, and show it collapsing at the moment the mapper recognises a place it has seen before and corrects itself. Add a deliberate error to the simulated wheel counts, and the mapper has real drift to fix. Every setting in the route planner can then be tuned against a number instead of an impression.
+The simulator does. So the twin can draw the robot's estimated position next to its true position, plot the error, and show it collapsing at the moment the mapper recognizes a place it has seen before and corrects itself. Add a deliberate error to the simulated wheel counts, and the mapper has real drift to fix. Every setting in the route planner can then be tuned against a number instead of an impression.
 
 | Question | On hardware | In the twin |
 |---|---|---|
-| Is the map right? | Looks about right | Error in metres, every frame |
+| Is the map right? | Looks about right | Error in meters, every frame |
 | Did the loop close? | The map stopped looking doubled | The position jumped and the error fell |
 | Does the lidar survive glass? | Only here | Unanswerable: the simulated laser is perfect |
 
@@ -68,7 +68,7 @@ Then add the ROS 2 pieces one at a time, all inside one container on a laptop.
 
 Last before buying anything, build a fake motor board. It is a program that pretends to be the board on a virtual serial port, speaking its real message format. That lets us write and test the real plug-in before the board exists. It also lets us check a belief nobody had verified, that the board's own heartbeat stops the motors when the computer goes silent.
 
-Only the last two phases needed hardware. Order and assemble the robot, then swap the simulator plug-in for the real one and test the laser in real rooms. On hardware day you test physics (laser returns, wheel slip, the computer's load, the serial cable). The logic, the parameters and the behaviour were all settled at a desk.
+Only the last two phases needed hardware. Order and assemble the robot, then swap the simulator plug-in for the real one and test the laser in real rooms. On hardware day you test physics (laser returns, wheel slip, the computer's load, the serial cable). The logic, the parameters and the behavior were all settled at a desk.
 
 ## What only the hardware can tell you
 
@@ -78,7 +78,7 @@ The plan listed five physical questions no simulator here could answer.
 - vibration from the mounting;
 - how busy the robot's own computer gets compared with a laptop;
 - how much the real wheels slip;
-- the electrical behaviour of the serial cable, beyond its message format.
+- the electrical behavior of the serial cable, beyond its message format.
 
 Each one went on the hardware-day list.
 
@@ -91,7 +91,7 @@ This plan became the route the project followed. The simulator plug-in, the driv
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Build plan, revised 25 September 2026. It supersedes the four-track plan of 24 September. Nothing was ordered when this was written.*
+*Build plan, revised September 25, 2026. It supersedes the four-track plan of September 24. Nothing was ordered when this was written.*
 
 Adopting ROS 2 without giving up the digital twin. The whole stack (nav2, slam_toolbox, ros2_control, TF) runs against the grid world on a laptop, and hardware day becomes a plugin swap.
 
@@ -150,7 +150,7 @@ That turns the map view from a picture into an instrument, and it makes every na
 
 | Question | On hardware | In the twin |
 |---|---|---|
-| Is the map right? | Looks about right | **Error in metres, per frame** |
+| Is the map right? | Looks about right | **Error in meters, per frame** |
 | Did the loop close? | The map stopped looking doubled | **The pose jumped and error fell to X** |
 | Is the TF tree correct? | Things drive oddly | **Estimated and true disagree by a fixed offset** |
 | Does the controller flicker? | It looks jittery | **Median command run-length, P25's metric** |
@@ -176,7 +176,7 @@ Taking *wheel* velocities rather than a twist is deliberate: it puts `diff_drive
 
 > **Watch this:** Drive the D-pad in the Sim tab. The robot rotates through angles that are not multiples of 90°, the FPV and depth strip track smoothly, and a move genuinely occupies its duration.
 
-**R1. P25's A/B, finally runnable.** `brain/goal_pose.py` is built, unit-tested and default OFF because the comparison had nowhere to run: the sim turned in 90° quanta against a 10° centre band, so every turn overshot and flipped the error's sign. R0 removes that. Wire it into `brain/tiered.py`, add median-run-length and immediate-reversal metrics to `control/walk_eval.py`, run the A/B.
+**R1. P25's A/B, finally runnable.** `brain/goal_pose.py` is built, unit-tested and default OFF because the comparison had nowhere to run: the sim turned in 90° quanta against a 10° center band, so every turn overshot and flipped the error's sign. R0 removes that. Wire it into `brain/tiered.py`, add median-run-length and immediate-reversal metrics to `control/walk_eval.py`, run the A/B.
 
 Do this *before* ROS, so you have a baseline number for the flickering controller. R6 will beat it, and you will be able to say by how much.
 
@@ -210,7 +210,7 @@ Then add the opt-in odometry drift model (`sim.odom_drift`, following `sim/senso
 
 > **Watch this:** The map view's new **"map source: sim / slam"** toggle, the ground-truth ghost beside the estimated robot, and a live error number. Drive a lap: watch the error grow, then **watch the pose jump and the error collapse** when the loop closes. This is the observation hardware cannot give you.
 
-**R6. nav2 and `collision_monitor`.** Costmaps, global planner, local controller, recovery behaviours, and `nav2_collision_monitor` between the mux and the base, reading `/scan` directly, with the footprint term the hand-written collar never had. `robot/safety.py` is **not deleted**: it keeps the teleop and vision-policy paths.
+**R6. nav2 and `collision_monitor`.** Costmaps, global planner, local controller, recovery behaviors, and `nav2_collision_monitor` between the mux and the base, reading `/scan` directly, with the footprint term the hand-written collar never had. `robot/safety.py` is **not deleted**: it keeps the teleop and vision-policy paths.
 
 Then run R1's metric against nav2's controller. A DWB or MPPI planner scores trajectories with continuity in the cost function; it should not flicker. **That comparison is a number, and R1 is its baseline.**
 
@@ -230,7 +230,7 @@ Then run R1's metric against nav2's controller. A DWB or MPPI planner scores tra
 
 **R9. Swap the plugin; validate the lidar; re-run everything.** `picar_sim_hardware` → `picar_hardware`, and `sim_scan_node` → `sllidar_ros2`. **Nothing above the seam changes.** Then N5's real work, which no simulator can do: sanity-check scans in the actual house against glass, mirrors, dark matte and mounting vibration, and re-read P7e here.
 
-What you are testing on hardware day is *physics*: lidar returns, wheel slip, CPU contention, the serial link. The logic, the frames, the parameters and the behaviour were all settled at a desk.
+What you are testing on hardware day is *physics*: lidar returns, wheel slip, CPU contention, the serial link. The logic, the frames, the parameters and the behavior were all settled at a desk.
 
 > **Watch this:** The same map view, the same goal-tap, the same recovery, now in a real room. Drive at glass and watch what the ring does; that readout *is* the validation.
 

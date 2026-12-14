@@ -14,7 +14,7 @@ Think of an identity parade. A witness who says "I'm not sure" when unsure is wo
 
 ## The costly mistake is a wrong yes
 
-Arriving takes two separate answers. First the robot's cheap on-board check must see the target straight ahead while the lidar (a spinning laser that measures distance) reads 0.40 metres or less, on two photos in a row. Then the identity question is asked, and only a clear "yes" ends the search as found.
+Arriving takes two separate answers. First the robot's cheap on-board check must see the target straight ahead while the lidar (a spinning laser that measures distance) reads 0.40 meters or less, on two photos in a row. Then the identity question is asked, and only a clear "yes" ends the search as found.
 
 What matters in that second answer is precision. Of the times a model says "yes, that is the target", how often is it right? A miss costs a little time. A wrong yes ends the search in failure and reports success.
 
@@ -22,7 +22,7 @@ I had already watched the cloud do exactly that on a recorded walk. Looking for 
 
 ## On 299 recorded frames, the small model's yeses looked far more careful
 
-The test set was 299 frames from four recorded phone walks of 7 September 2026. Each frame was labelled for whether the target was in view, and 74 were. The cloud's answers were the ones Opus 4.5 gave live during those walks, to the robot's navigation question ("is the target visible?" among others). The small model was asked a differently worded question, to draw a box around the target if it was there, and a box counted as yes. The small model was Qwen2.5-VL-3B, with about three billion parameters (the adjustable numbers a model learns), run on the Jetson itself.
+The test set was 299 frames from four recorded phone walks of September 7, 2026. Each frame was labeled for whether the target was in view, and 74 were. The cloud's answers were the ones Opus 4.5 gave live during those walks, to the robot's navigation question ("is the target visible?" among others). The small model was asked a differently worded question, to draw a box around the target if it was there, and a box counted as yes. The small model was Qwen2.5-VL-3B, with about three billion parameters (the adjustable numbers a model learns), run on the Jetson itself.
 
 Its first full-size version was far too big, with 7.51 GB of weights on a board with 7.6 GB of memory in total. A 4-bit version, its numbers stored more coarsely to take less room, did fit. Read the table with the difference above in mind. These are two questions, asked at different times.
 
@@ -51,14 +51,14 @@ The order is strict. The cheap on-board check goes first, then the small model, 
 - It cannot decide. The robot asks again on the next photo.
 - Two undecided answers, or no small model running. Only then is the cloud asked. If the cloud cannot be reached either, the search ends "arrived, unconfirmed", never "found".
 
-On the Jetson, driving simulated houses with the cloud cut off, three of five arrivals ended found on the small model's yes. It said no to the other two. Since 26 October 2026 the small model has been on by default on the Jetson.
+On the Jetson, driving simulated houses with the cloud cut off, three of five arrivals ended found on the small model's yes. It said no to the other two. Since October 26, 2026 the small model has been on by default on the Jetson.
 
 ## Where the small model falls short
 
-- Whole walks, measured off arrival. The 299 frames are every labelled frame of four walks, at all distances. At a real arrival the target is centred and close, which should help. That is still unmeasured.
+- Whole walks, measured off arrival. The 299 frames are every labeled frame of four walks, at all distances. At a real arrival the target is centered and close, which should help. That is still unmeasured.
 - It cannot search. With every question sent to the small model and none to the cloud, 21 simulated searches made no cloud calls and found nothing. Both on-board models are lost on where to go when the target is out of sight. Asked "left, right or forward?" on 40 real photos, it said "forward" every time.
 - It is still the best I found. Other small models were tried against it, and later every October 2026 model that can draw a box around what it is asked about. It kept its place.
-- The Rover is still to come. The real Rover has run supervised autonomous surveys of a real home since 26 November 2026. However, the arrival check is still unmeasured on it, and no search on it has yet ended in a find.
+- The Rover is still to come. The real Rover has run supervised autonomous surveys of a real home since November 26, 2026. However, the arrival check is still unmeasured on it, and no search on it has yet ended in a find.
 
 ## What it led to
 

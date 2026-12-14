@@ -15,7 +15,7 @@ So we made a rule. Every change to safety is judged on ground truth, never on th
 
 The measuring tool is a short program we call the footprint sweep. A footprint is the outline of the robot's body seen from above, here a rectangle the size of the real chassis. The sweep places that rectangle in the simulator's houses and works out, from the house plan alone, one number after every step. We call it travel-to-contact, how far the body could still move straight ahead before it touches anything.
 
-The bar is 18 cm. That is the veto's 20 cm line, less the half centimetre the robot travels between two safety checks, less the 1.5 cm the simulator's sensor can over-read in the worst case.
+The bar is 18 cm. That is the veto's 20 cm line, less the half centimeter the robot travels between two safety checks, less the 1.5 cm the simulator's sensor can over-read in the worst case.
 
 One sweep is thousands of short drives in three houses, forwards and backwards, from random starts with something close by.
 
@@ -27,7 +27,7 @@ In the furnished test house, a robot approaching furniture at a slant drove its 
 
 The cone was the problem. Inside about 30 cm it is narrower than the robot's body, so furniture off the front corner was outside it.
 
-The ruler also caught the simulator itself. Its collision check was a single line from the centre of the robot, so it let the body's corners pass into furniture. With the veto switched off, 214 of 1,440 runs went more than half a centimetre into something, the deepest by 8.0 cm.
+The ruler also caught the simulator itself. Its collision check was a single line from the center of the robot, so it let the body's corners pass into furniture. With the veto switched off, 214 of 1,440 runs went more than half a centimeter into something, the deepest by 8.0 cm.
 
 ## The flaky 18.0 cm was a camera looking sideways
 
@@ -38,7 +38,7 @@ We first guessed a late control step. If a step ran late, the robot would travel
 Three more clues followed:
 
 - It needed company (10 of 10 clean alone). Run alone, the test read 19.5 cm every time (10 of 10). It failed only after other tests had run before it.
-- The reading jumped (24.0 to 18.0 cm in one sample). The robot moved about half a centimetre per sample, so the wall could not have come 6 cm closer.
+- The reading jumped (24.0 to 18.0 cm in one sample). The robot moved about half a centimeter per sample, so the wall could not have come 6 cm closer.
 - The readings matched one pose exactly (all eight parts of the camera's view). Replayed offline, the depth readings matched the robot's position only with its camera turned 90 degrees to the left.
 
 One earlier test cut a search short while the camera was turned aside for a look, and nothing turned it back. The veto's cone was cast along the camera, so the robot drove north guarded by a cone looking west. The "18.0 cm" was the west wall, seen at a slant. By the ruler, the true distance to the wall ahead at that stop was 25.4 cm.

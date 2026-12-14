@@ -15,9 +15,9 @@ We wanted to know whether the free answers would cut the bill, and whether they 
 
 A passenger says, "That's the wrong turning." The driver hears it, agrees, and turns in anyway, because one person listens, another steers, and nobody passes the message on. Our robot's software did exactly that, in replay.
 
-The on-board model recognised a look-alike bag as the wrong one every time it was asked. However, nothing connected its "no" to the steering. The steering kept pointing at the bag until we wrote a rule that remembers the answer.
+The on-board model recognized a look-alike bag as the wrong one every time it was asked. However, nothing connected its "no" to the steering. The steering kept pointing at the bag until we wrote a rule that remembers the answer.
 
-Every number here comes from replays of four walks recorded with a phone on 21 October 2026. The first replay ran the models on the Jetson (the robot's on-board computer) and measured their answers. The later ones ran on a laptop and fed those recorded answers through the new rule.
+Every number here comes from replays of four walks recorded with a phone on October 21, 2026. The first replay ran the models on the Jetson (the robot's on-board computer) and measured their answers. The later ones ran on a laptop and fed those recorded answers through the new rule.
 
 The real Rover played no part.
 
@@ -54,7 +54,7 @@ By eye, its "no" answers about the real bag were of two kinds. Some came when th
 
 The last row is the surprise. After the local model's first "no" about the taupe bag, the steering pointed the robot toward it on all 54 later frames where the spotter saw it. On the second taupe walk the count was 74 of 74.
 
-The "no" was counted, and it cancelled a forward move held from earlier. However, the spotter's own steering still pointed at any detection.
+The "no" was counted, and it canceled a forward move held from earlier. However, the spotter's own steering still pointed at any detection.
 
 No rule said "stop chasing a thing you have been told is wrong". Only a rule could fix that.
 
@@ -62,7 +62,7 @@ No rule said "stop chasing a thing you have been told is wrong". Only a rule cou
 
 So we wrote that rule, with its goal first. That goal did not exist for the first replay, which is why the first table shows none. After the first local "no" about the bag, zero frames should steer at it.
 
-Under the rule, the robot remembers a "no" about an object, stops steering at it and goes back to searching. The memory ends when the object has probably changed. On the robot, that means it has moved half a metre or turned 30 degrees.
+Under the rule, the robot remembers a "no" about an object, stops steering at it and goes back to searching. The memory ends when the object has probably changed. On the robot, that means it has moved half a meter or turned 30 degrees.
 
 A phone walk has no wheel counts. There the memory ends when the object has been out of sight for three frames, or after 20 seconds.
 
@@ -99,7 +99,7 @@ Some goals were missed and stay missed.
 
 ## What it led to
 
-The memory rule was merged on 26 October 2026 and is on by default. At the same time the layers were being redrawn as behaviour trees (a robot's logic drawn as a tree of small, named steps). I kept the memory rule outside them, as a fixed rule beside safety, so a tuned tree can never reorder it.
+The memory rule was merged on October 26, 2026 and is on by default. At the same time the layers were being redrawn as behavior trees (a robot's logic drawn as a tree of small, named steps). I kept the memory rule outside them, as a fixed rule beside safety, so a tuned tree can never reorder it.
 
 The same replay raised a wider question: which of these hand-written rules could be learned instead. That survey is [When should the robot pay to ask a cloud model?](../../notebook/learning-when-to-ask/).
 

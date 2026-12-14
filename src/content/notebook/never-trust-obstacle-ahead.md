@@ -50,18 +50,18 @@ So their disagreements all ran one way. Both models ranked the pictures in the s
 
 Think of two people asked whether a glass is full. They agree on which glasses hold more water. One calls a glass full at half, the other only at the brim. That cut-off is called a threshold, and it is a number. You cannot reword your way to the right number, because the model has no way to know where you meant the line to be. That is why I stopped rewording the question.
 
-One caveat matters. Those early walks were filmed from standing height, often with the target up on an ottoman or a table, which is a long way from what a robot near the floor sees. We later threw that whole set of walks out and started again with a phone on a rig at floor height. These comparisons are still unrepeated on the new walks, so treat the numbers above as early observations. The rule rests on more than them. A single camera picture cannot measure distance in centimetres, and a laser can.
+One caveat matters. Those early walks were filmed from standing height, often with the target up on an ottoman or a table, which is a long way from what a robot near the floor sees. We later threw that whole set of walks out and started again with a phone on a rig at floor height. These comparisons are still unrepeated on the new walks, so treat the numbers above as early observations. The rule rests on more than them. A single camera picture cannot measure distance in centimeters, and a laser can.
 
 ## What the robot does instead
 
-The lidar became the only obstacle sensor that counts. It measures distances all the way around the robot many times a second. Its readings are numbers in centimetres.
+The lidar became the only obstacle sensor that counts. It measures distances all the way around the robot many times a second. Its readings are numbers in centimeters.
 
 Every move goes through one safety check in the robot's own server, the program that drives the motors. That holds whoever asked for the move, whether the robot's brain, a person driving from the phone, or the navigation software that plans routes around furniture. The check works out the strip of floor the robot's body would sweep through on that move and compares it with the lidar's latest scan. If anything is too close, the move is refused. A person pressing Stop always wins.
 
-A search ends only when the target is centred in the picture and the lidar reads under 40 cm, for two frames in a row.
+A search ends only when the target is centered in the picture and the lidar reads under 40 cm, for two frames in a row.
 
 The vision models kept the job they are good at, which is judging what things are. Today the first look happens on the robot itself. A small program draws a box around anything in the picture that might be an object. A second program checks whether a box looks like the target. Together they take a median of about 60 ms a frame on the Jetson, the robot's on-board computer. A small vision-language model (an AI that answers questions about a picture), also on the robot, then answers "is this really it?" A cloud model is asked only when that one cannot decide. A model's opinion of the floor can still appear in a reply. The robot ignores it.
 
 ## What it led to
 
-The rule split the robot's thinking in two. Models judge what things are, and sensors judge where they are. A safety check that every move must pass, and small models on the robot that only recognise things, were both built on that split. It also raised the next question. If a vision model cannot be trusted with distance, what should the robot ask it? When is it worth paying a cloud model to ask? That is the subject of [Which cloud model should the robot ask when it is unsure?](../which-vision-model/)
+The rule split the robot's thinking in two. Models judge what things are, and sensors judge where they are. A safety check that every move must pass, and small models on the robot that only recognize things, were both built on that split. It also raised the next question. If a vision model cannot be trusted with distance, what should the robot ask it? When is it worth paying a cloud model to ask? That is the subject of [Which cloud model should the robot ask when it is unsure?](../which-vision-model/)

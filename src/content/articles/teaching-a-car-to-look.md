@@ -6,16 +6,16 @@ tldr:
   - "The goal is a small robot that searches a house it has never seen for an object you name."
   - "Real photos showed that a camera can name a thing but cannot tell how far away it is. So the robot gained a lidar, and with it a map."
   - "A small AI on the robot watches every frame, a cloud AI is asked only at key moments, and a separate safety layer can refuse any move."
-  - "As of 7 October 2026 it all worked in the simulator and the robot's computer had been tested. The robot's body was still on its way."
+  - "As of October 7, 2026 it all worked in the simulator and the robot's computer had been tested. The robot's body was still on its way."
 ---
 
 "Go find my red backpack."
 
 You say that sentence, and a small robot drives off into a house it has never seen. It looks for a backpack it has never seen, and stops in front of it without hitting a chair leg on the way. That is the goal of the project.
 
-Each part of that sentence is hard. The robot starts with no floor plan, so it has to explore. It has no photo of the backpack, so it has to recognise "a red backpack" from the words alone. It is also on wheels, among door frames, furniture and perhaps a cat, so a wrong guess can hit something.
+Each part of that sentence is hard. The robot starts with no floor plan, so it has to explore. It has no photo of the backpack, so it has to recognize "a red backpack" from the words alone. It is also on wheels, among door frames, furniture and perhaps a cat, so a wrong guess can hit something.
 
-The short answer, as of 7 October 2026, is a split of jobs. A camera says what a thing is and which way it lies, and a laser says how far. A small AI on board does the watching, and a large AI in the cloud is asked only when it matters. A separate safety layer can refuse any move.
+The short answer, as of October 7, 2026, is a split of jobs. A camera says what a thing is and which way it lies, and a laser says how far. A small AI on board does the watching, and a large AI in the cloud is asked only when it matters. A separate safety layer can refuse any move.
 
 All of it works in a simulator, and the robot's computer has been tested. As of early October, the robot's body was still on its way.
 
@@ -45,7 +45,7 @@ The table gives the on-board layer's results. "Found" counts frames where the ta
 
 | Measure | Result |
 |---|---|
-| Found, on 1,234 labelled frames | 82% |
+| Found, on 1,234 labeled frames | 82% |
 | Time per frame on the robot's computer, median | 61 ms |
 | Nine frames in ten took up to | 110 ms |
 | Time budget per frame | 250 ms |

@@ -5,7 +5,7 @@ date: 2026-12-08
 tags: [method, evaluation, design-decisions, simulator]
 ---
 
-Until late September 2026, a piece of the robot's work counted as done when someone holding a phone could watch it do its job. On 25 September, the last day of that rule, a watched run in the simulator showed the robot turning on the spot, 98 turns in 120 steps. The number meant to catch a robot that twitches back and forth, how often a turn undid the one before, read zero. By that measure, a robot spinning in place was perfectly steady.
+Until late September 2026, a piece of the robot's work counted as done when someone holding a phone could watch it do its job. On September 25, the last day of that rule, a watched run in the simulator showed the robot turning on the spot, 98 turns in 120 steps. The number meant to catch a robot that twitches back and forth, how often a turn undid the one before, read zero. By that measure, a robot spinning in place was perfectly steady.
 
 The same day I replaced the rule: "use logs and data to make a data-driven decision." Picture an archer who shoots first and then paints the target around wherever the arrow landed. Every shot is a bullseye, and nothing is learned. A pass mark chosen after seeing the numbers is that painted target. In the project's own words, it is "a description, not a test."
 
@@ -63,7 +63,7 @@ We expected each answer to get much faster. It barely moved. The arrival questio
 
 ## Nothing ships until every bar is met
 
-In November we built a way to ask a cloud model which room an object usually lives in, so the robot could look there first. In one live find in a simulated house, the cloud said kitchen. One bar said the robot's first goal (the first place it chose to look) should be in a kitchen. It went first to a spot in the dining room 4.24 metres away along the path, then found the refrigerator in the kitchen with no contact. That bar was recorded as failed.
+In November we built a way to ask a cloud model which room an object usually lives in, so the robot could look there first. In one live find in a simulated house, the cloud said kitchen. One bar said the robot's first goal (the first place it chose to look) should be in a kitchen. It went first to a spot in the dining room 4.24 meters away along the path, then found the refrigerator in the kitchen with no contact. That bar was recorded as failed.
 
 We chose to measure first, testing more weight on the cloud's guess, with six bars written before the sweep. The weight was picked on 100 practice houses, where a small score (the project's mix of finding the object, trips and driving distance) rose by 0.020. On 583 separate test houses it fell by 0.017. The first goal landed in the likeliest room 46% of the time against 44% before, short of the 10-point gain the bar asked for. Two bars failed, so nothing shipped. The gain on the practice houses vanished on houses the setting had never seen. It was tuned to them. One bar that passed did so by 0.0005, and the record says so.
 

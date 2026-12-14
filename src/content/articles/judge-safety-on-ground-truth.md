@@ -41,11 +41,11 @@ One sweep is thousands of short drives in three houses, forwards and backwards, 
 
 It ignores the robot's sensors, the safety code's geometry and the simulator's own collision check, and its geometry is written from scratch. A bug in any of those cannot hide inside the ruler.
 
-The pass mark is 18 cm. That is the veto's 20 cm line, less the half centimetre the robot moves between two checks, less the 1.5 cm the simulated sensor can over-read in the worst case.
+The pass mark is 18 cm. That is the veto's 20 cm line, less the half centimeter the robot moves between two checks, less the 1.5 cm the simulated sensor can over-read in the worst case.
 
 The ruler explained the first bug. Inside about 30 cm the cone is narrower than the robot's body, so furniture off a front corner was outside it.
 
-It also caught the simulator. Its collision check was a single line from the robot's centre, so the body's corners could slip into furniture. With the veto switched off, 214 of 1,440 runs went more than half a centimetre into something, the deepest by 8.0 cm.
+It also caught the simulator. Its collision check was a single line from the robot's center, so the body's corners could slip into furniture. With the veto switched off, 214 of 1,440 runs went more than half a centimeter into something, the deepest by 8.0 cm.
 
 ## The 18.0 cm came from the wrong wall
 
@@ -56,7 +56,7 @@ Before fixing anything, we measured it. We logged how late every step ran and re
 These clues pointed elsewhere:
 
 - Run alone, the test was clean in 10 of 10 runs, at 19.5 cm. It failed only after other tests had run first.
-- In one sample the reading jumped from 24.0 to 18.0 cm. The robot moves about half a centimetre per sample, so the wall could not have come 6 cm closer.
+- In one sample the reading jumped from 24.0 to 18.0 cm. The robot moves about half a centimeter per sample, so the wall could not have come 6 cm closer.
 - The depth camera reports eight distances, one per slice of its view. Replayed offline, all eight matched the robot's real position only if the camera was turned 90 degrees to the left.
 
 The camera can swing sideways to look around. An earlier test had cut a search short in the middle of such a look, and nothing swung it back. The cone was cast along the camera. So the robot drove north, guarded by a cone looking west. The "18.0 cm" was the west wall, seen at a slant. By the ruler, the real distance to the wall ahead was 25.4 cm.

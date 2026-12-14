@@ -10,7 +10,7 @@ The robot's brain is a Jetson Orin Nano Super, a palm-sized computer from NVIDIA
 
 A body is easy to buy and hard to change later. It is like the foundation of a house. Choosing it takes an afternoon, but once the walls are up, changing it means starting again. Every part of a robot that searches a house leans on it. The robot has to know how far its wheels have turned. It has to carry its sensors where they can see, and keep the computer powered for a whole search.
 
-In December 2026 we asked the question again, from scratch. If we were choosing then, which complete kit would we put the Jetson on? We checked eight others against the same rules. The Waveshare kit still wins on our rules, and I would pick it again. The figures come from makers' and stores' pages read on 5 December 2026, plus one maker's answer of 30 September. They are paper figures, untested on a robot.
+In December 2026 we asked the question again, from scratch. If we were choosing then, which complete kit would we put the Jetson on? We checked eight others against the same rules. The Waveshare kit still wins on our rules, and I would pick it again. The figures come from makers' and stores' pages read on December 5, 2026, plus one maker's answer of September 30. They are paper figures, untested on a robot.
 
 ## Five rules decided the question before any shopping
 
@@ -26,9 +26,9 @@ It is tempting to compare robot kits by their spec sheets. I did the opposite an
 
 The first rule did most of the work. A product page rarely states it. However, it decides whether a robot can keep track of where it has been.
 
-Some kits failed it plainly. Hiwonder's boards report no encoder data at all, according to Hiwonder's answer of 30 September. The Wheeltec R550's board sends only the robot's overall speed and keeps the counts behind it. Two more kits, the Roboworks Trackbot and Waveshare's own tracked UGV Beast, left the reporting unstated. Under these rules that fails.
+Some kits failed it plainly. Hiwonder's boards report no encoder data at all, according to Hiwonder's answer of September 30. The Wheeltec R550's board sends only the robot's overall speed and keeps the counts behind it. Two more kits, the Roboworks Trackbot and Waveshare's own tracked UGV Beast, left the reporting unstated. Under these rules that fails.
 
-Other kits failed elsewhere. Several drive on tracks instead of wheels. Hiwonder's ROSOrin offers a Jetson version, but it cannot power the computer at the 25 watts it can draw. The TurtleBot 4 Lite does publish its wheel ticks, but it ships with a Raspberry Pi 4 as its computer, takes a Jetson only as a swap, and tops out at 0.46 metres a second on its maker's figures.
+Other kits failed elsewhere. Several drive on tracks instead of wheels. Hiwonder's ROSOrin offers a Jetson version, but it cannot power the computer at the 25 watts it can draw. The TurtleBot 4 Lite does publish its wheel ticks, but it ships with a Raspberry Pi 4 as its computer, takes a Jetson only as a swap, and tops out at 0.46 meters a second on its maker's figures.
 
 The table sums up each kit as its pages described it. "Raw counts" means the per-wheel encoder counts reach the computer. The last column lists the rules a kit breaks.
 
@@ -60,21 +60,21 @@ A comparison built from store pages has gaps. I left these open instead of guess
 
 * Waveshare's own page for the UGV Beast, and one store's Yahboom pages, stopped at a bot check in the browser, so those figures came from another store and older copies.
 * Yahboom's store showed one price for all versions of its kit, so per-version prices could not be checked.
-* The LIMO Pro's driver code leaves open whether its wheel odometry is in millimetres or encoder ticks.
+* The LIMO Pro's driver code leaves open whether its wheel odometry is in millimeters or encoder ticks.
 * Yahboom and Hiwonder both leave delivery times to the US unstated.
 
 The Waveshare kit's own pass is marked "on paper" in the table on purpose. It meets every rule by its specifications. Meeting them on the real robot is a separate test.
 
-Update, December 2026. The Rover is in hand and its bring-up checks have begun. Since 26 November 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. Those checks will say whether it meets each rule in practice. This table only says it does on paper.
+Update, December 2026. The Rover is in hand and its bring-up checks have begun. Since November 26, 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. Those checks will say whether it meets each rule in practice. This table only says it does on paper.
 
 ## What it led to
 
-The choice stood. The Waveshare UGV Rover stays as the body. However, a comparison of complete kits only tests the choice against other kits. Two stronger alternatives remained. One is the robot most ROS 2 courses use. The other is a body we could build ourselves. The next entry, [Would TurtleBot3, the classroom favourite, have been the better body?](../ugv-rover-vs-turtlebot3/), takes the first.
+The choice stood. The Waveshare UGV Rover stays as the body. However, a comparison of complete kits only tests the choice against other kits. Two stronger alternatives remained. One is the robot most ROS 2 courses use. The other is a body we could build ourselves. The next entry, [Would TurtleBot3, the classroom favorite, have been the better body?](../ugv-rover-vs-turtlebot3/), takes the first.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Hardware comparison. Prices and stock as read 5 December 2026. Where a store showed only euros or Canadian dollars, that's the figure given.*
+*Hardware comparison. Prices and stock as read December 5, 2026. Where a store showed only euros or Canadian dollars, that's the figure given.*
 
 ## The short answer
 
@@ -123,7 +123,7 @@ No complete kit beats the Waveshare kit on the project's rules. Only two other k
 
 - Waveshare's own pages for the UGV Beast and RobotShop's Yahboom pages stopped at a Cloudflare check in the browser, so their figures come from OpenELAB and older store copies.
 - Yahboom's per-variant prices: the store shows one price ($659) for all kits.
-- Whether LIMO Pro's wheel odometry is in millimetres or encoder ticks; the driver code doesn't say.
+- Whether LIMO Pro's wheel odometry is in millimeters or encoder ticks; the driver code doesn't say.
 - Lead times to the US for Yahboom and Hiwonder; neither store states one.
 
 </details>

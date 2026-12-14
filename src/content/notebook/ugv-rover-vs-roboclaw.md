@@ -22,7 +22,7 @@ The RoboClaw 2x7A is a long-standing controller of this kind. It plugs into the 
 
 Around the controller, the build needs everything a kit would otherwise bring in one box.
 
-* A chassis. Yahboom's aluminium four-wheel-drive frame with four 520 encoder motors, in stock at Yahboom's store when I looked.
+* A chassis. Yahboom's aluminum four-wheel-drive frame with four 520 encoder motors, in stock at Yahboom's store when I looked.
 * A motion sensor. A WitMotion nine-axis IMU, which feels turns and tilts, plus a USB adapter to connect it.
 * A battery. A 3S pack (three lithium cells in a row) and a charger, with the Jetson, the robot's brain, running straight from it.
 * Servos for the camera. The same ST3215 servos the Waveshare kit uses, one for a pan or two for a pan-tilt (a two-motor mount that lets the camera look left, right, up and down), plus an adapter to drive them over USB and a bracket.
@@ -56,7 +56,7 @@ The build has two real advantages. The RoboClaw is a long-standing controller, w
 
 A plan is only a plan if you can buy the parts.
 
-The RoboClaw 2x7A was out of stock, with backorder, at Pololu, and sold out at goBILDA, ServoCity and RobotShop, as read on 4 December 2026. A fifth store, SuperDroid Robots, listed it with no stock figure. Without the controller there is no build. Swapping in a different controller would mean starting the comparison again.
+The RoboClaw 2x7A was out of stock, with backorder, at Pololu, and sold out at goBILDA, ServoCity and RobotShop, as read on December 4, 2026. A fifth store, SuperDroid Robots, listed it with no stock figure. Without the controller there is no build. Swapping in a different controller would mean starting the comparison again.
 
 The optional depth camera had a smaller warning sign. SparkFun has retired the OAK-D Lite, though its maker, Luxonis, still sells it.
 
@@ -80,7 +80,7 @@ All three comparisons point the same way. Other complete kits break one of our r
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*Hardware comparison. Prices and stock from seller pages read on 4 December 2026. Lines marked estimate are the author's, not a seller's price.*
+*Hardware comparison. Prices and stock from seller pages read on December 4, 2026. Lines marked estimate are the author's, not a seller's price.*
 
 ## Summary
 
