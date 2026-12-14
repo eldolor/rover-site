@@ -9,7 +9,7 @@ tldr:
   - "Every search here ran in the simulator, and nothing in this article was measured on the real Rover. On the real robot the memory would hold only things someone has searched for."
 ---
 
-In November 2026 we tested the robot's searches in the simulator, a house made of software that answers the robot's sensors as a real house would. Each search kept a list of what the robot saw and where, on a saved map of the house. Until then, the next search ignored that list and started from scratch.
+In November 2026 we tested the robot's searches in the simulator, a house made of software that answers the robot's sensors as a real house would. Each search kept a list of what the robot saw and where, on a saved map (the floor plan the robot built on an earlier search). Until then, the next search ignored that list and started from scratch.
 
 You keep your keys in the bowl by the door. One day they are in a coat pocket. You check the bowl first, and that costs you a few seconds.
 
@@ -29,7 +29,7 @@ At 0.8 or above, the robot trusts the entry enough to drive there.
 
 In November we gave each new search that list. A search now goes first to the places where earlier searches saw its target, up to three places, one try each. Then it searches as before.
 
-We ran eight searches in a simulated furnished house, for things like a washer, a bookcase and a red backpack. The first time through, with no memory, the robot found 6 of 8, with a median of 502 seconds a search.
+We ran eight searches in a simulated furnished house, for things like a washer, a bookcase and a red backpack. The first time through, with no memory, the robot found 6 of 8, with a median (the middle result) of 502 seconds a search.
 
 With memory it found 8 of 8, with a median of 134 seconds. All eight drove to the remembered place first.
 
@@ -49,27 +49,29 @@ One empty look leaves it above the 0.8 bar, and it takes about three to bring it
 
 Two things held. When a thing was gone from the house, the robot never called it found. And it never touched a wall or an object in any run.
 
-## Three fixes, and what each one cost
+## Each of three fixes missed a bar
 
 The first fix had two parts. One empty look at a remembered spot now drops its confidence to 0.7, below the bar to drive there.
 
 And when the robot remembers several spots, it tries the newest sighting first. Return trips fell from 41 to 23.
 
-That fix has a cost. If the robot's detector misses a thing on the first look, the thing drops below the bar while it is still there. It comes back only when the robot sees it again from somewhere new.
+That fix has a cost. If the robot's detector (the part that spots objects in the camera image) misses a thing on the first look, the thing drops below the bar while it is still there. It comes back only when the robot sees it again from somewhere new.
 
-The remaining 23 were stranger. In every one, the robot set off for the old spot once and never got to look at it.
+The remaining 23 had a different cause. In every one, the robot set off for the old spot once and never got to look at it.
 
-In the case we traced, the route planner (the part that works out a path to a goal and drives it) gave up after 11 seconds and about a metre. So the memory never learned the spot was empty.
+In the case we traced, the route planner (the simulator's stand-in for the robot's navigation, which works out a path to a goal and drives it) gave up after 11 seconds and about a metre. So the memory never learned the spot was empty.
 
 The second fix sent the robot back to try from a different point. That made things worse.
 
-The new point was only 0.3 m from the first, and the trip failed the same way. Return trips rose to 30, fewer moved things were found, and it did not ship.
+The new point had to be at least 0.3 m from the first. We think the same obstacle stopped the robot again, but we did not trace it.
+
+Return trips rose to 30, fewer moved things were found, and it did not ship.
 
 The third fix counted a trip that never arrived as an empty look. Return trips fell to zero.
 
-However, it failed two other bars. Fewer moved things were found.
+However, it failed three other bars. Fewer moved things were found, on both searches after the move, and it forgot places (below).
 
-It also cost the memory of things that had not moved. In 23 trials the first search found the thing where it stood.
+It also cost the memory of things that had not moved. In 23 trials the thing had not moved and the first search found it.
 
 In 11 of those, the next search could not reach the remembered spot because the planner gave up. The third fix made the robot forget all 11 places.
 
@@ -89,17 +91,19 @@ The second search after the move found 20 with memory, 19 with fix 1, 14 with fi
 
 Find rates are low for every version. Most trials are in a test house built to be hard, with a loop, dead ends and 16 small things on the floor. Each search had 20 minutes.
 
-Fix 1 missed its bars too. It cut the return trips and found about as many things as memory without it, so it is the one in use. Fixes 2 and 3 are off, and the 23 trips that never reached the old spot are still open.
+Fix 1 missed its bars too. It cut the return trips from 41 to 23 and found about as many things as memory without it.
+
+We kept fix 1 in use and left fixes 2 and 3 off. The 23 trips that never reached the old spot are still open.
 
 ## The old spot was sometimes a good lead
 
-Over the two searches after a move, fix 3 lost four finds that fix 1 made. All four were things moved within their room or to another room. In each, the trip toward the old spot had taken the robot into the right part of the house, where it saw the thing in its new place.
+Over the two searches after a move, fix 3 lost four finds that fix 1 made, and won one. All four were things moved within their room or to another room. In each, the trip toward the old spot had taken the robot into the right part of the house, where it saw the thing in its new place.
 
 Without that trip, those searches ran out of places to look.
 
 So two of the bars pull against each other. One counts every trip to the old spot as wasted. The other counts where the trip led, and for a thing moved nearby the old spot is still a useful lead.
 
-There is a caveat. The route planner in these trials is a simple stand-in for the real robot's navigation. Whether the real robot gives up on the same trips is something only the Rover can tell us.
+There is a caveat. Whether the real robot gives up on the same trips is something only the Rover can tell us.
 
 ## Two smaller pieces that work
 
@@ -109,7 +113,7 @@ Now the robot treats floor its camera has not seen as unexplored, and it found a
 
 The second piece answers "where did you last see it?" without driving. The robot reads its memory and gives the place, the room, how long ago, and a small picture from that sighting.
 
-In the simulator it named the right place for 47 of 47 remembered things. It said "not seen" for all 25 names it had never seen, made-up names among them. On a development computer, not the Jetson, the answer took 11.1 ms or less in 95% of asks, and the robot did not move.
+In the simulator it named the right place for 47 of 47 remembered things. It said "not seen" for all 25 names it had never seen, made-up names among them. On a development computer, not the robot's own Jetson board, the answer took 11.1 ms or less in 95% of asks, and the robot did not move.
 
 One limit applies to all of this on the real robot. On real camera frames, the robot looks only for the thing it was sent to find. So its memory there holds only things someone has searched for.
 
@@ -117,8 +121,8 @@ One limit applies to all of this on the real robot. On real camera frames, the r
 
 A reviewer wrote that "an object seen in the kitchen on Tuesday is a different memory from the same object seen in the hallway on Friday." I agreed on 10 December. One confidence number cannot hold that.
 
-The next step keeps a short history for each spot. Each entry says whether the thing was seen, looked for and missing, or out of reach, with the date and the room. A trip that never arrives moves that spot down the order of trips and leaves its confidence alone.
+The next step keeps a short history for each spot. Each entry says whether the thing was seen, looked for and missing, or out of reach, with the date and the room. A trip that never arrives counts against that spot in the order of trips and leaves its confidence alone.
 
 After that, confidence will fade with time, quickly for things people carry and slowly for furniture. How quickly a mug or a set of keys really moves in a home is something only the Rover's own runs can measure.
 
-The records behind these numbers are in the notebook entry, [The robot remembers where it saw things. What should it do when they move?](../../notebook/remembering-where-things-were/).
+This story first appeared in the notebook entry, [The robot remembers where it saw things. What should it do when they move?](../../notebook/remembering-where-things-were/).

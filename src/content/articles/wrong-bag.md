@@ -6,7 +6,7 @@ tldr:
   - "In October 2026 we replayed four recorded phone walks through the robot's decision software, with a small model on the Jetson, the robot's on-board computer, answering \"is this the target?\" for free. Paid cloud calls fell to zero on all four walks, from between 9 and 12 each."
   - "The on-board model said no to a look-alike taupe bag on 18 of 18 frames and yes to the real red bag on 16 of 19. However, the steering still pointed at the look-alike on 54 of 54 later frames, because nothing passed the \"no\" on."
   - "In a laptop replay of those recorded answers, a rule that remembers the \"no\" cut that to 14 frames. Keeping the bag off the steering until some layer said yes cut it to 0."
-  - "These replays test answers, not driving, and two goals stayed missed. Whether the real Rover turns away from a look-alike is still to be tested."
+  - "These replays test answers, not driving. Two goals stayed missed, and a third under the strict reading of the steering goal. Whether the real Rover turns away from a look-alike is still to be tested."
 ---
 
 In October 2026 the robot's search gained a new helper. Until then, whenever the robot was unsure whether its camera was looking at the thing it had been sent to find, it asked a large AI model in the cloud, and paid for every question. Now a small model running on the robot's own computer could answer the same question for free.
@@ -25,7 +25,7 @@ The real Rover played no part.
 
 To see why a right answer was ignored, start with how the robot decides what it is looking at. It checks in three layers, each slower and smarter than the one before.
 
-1. Spot. A small detector finds objects in every camera frame, and a matcher scores how well each one fits the words "red backpack". On the Jetson this took a median of 124 milliseconds a frame when replayed on its own, and 413 milliseconds inside the full running software.
+1. Spot. A small detector (the spotter) finds objects in every camera frame, and a matcher scores how well each one fits the words "red backpack". On the Jetson this took a median of 124 milliseconds a frame when replayed on its own, and 413 milliseconds inside the full running software, more than three times slower.
 2. Ask locally. A small vision-language model (an AI that reads a picture and answers a question about it in words) answers "is this it?" for free. On the Jetson a "no" took about 1.1 seconds and a "yes" about 2.2.
 3. Ask the cloud. A large model in the cloud is asked only when the local model cannot tell, or is down. Each question costs money.
 
@@ -37,30 +37,30 @@ The first test asked whether the free layer could stand in for the paid one. Two
 
 On the original walks the local model was switched off, so every question went to the cloud. A replay sends the same recorded frames, in order, through the full decision software. This time the local model was switched on, and the goals were written down before it ran.
 
-The table gives what the replay counted on the Jetson, beside each goal. Paid calls are per walk; the original walks made 11, 12, 9 and 10.
+The table gives what the replay counted on the Jetson, beside each goal. Paid calls are per walk; the original walks made 11, 12, 9 and 10. The two answer counts below cover frames where the spotter had found the bag.
 
 | Measure | Replay | Goal |
 |---|---|---|
 | Paid calls a walk | 0 (was 9-12) | half or less |
 | Look-alike: "no" | 18 of 18 | 80% or more |
 | Real bag: "yes" | 16 of 19 | 80% or more |
-| Steers at look-alike | 54 of 54 | none set |
+| Steers at look-alike | 54 of 54 | none yet |
 
 The local model was never unsure, so it never handed a question up to the cloud. On the taupe bag every answer was a firm no, even on frames where the matcher was almost certain it had found a red backpack.
 
 By eye, its "no" answers about the real bag were of two kinds. Some came when the bag was far away and small, and those were wrong. Others came on close-ups that showed only fabric, a fair "cannot tell".
 
-## Knowing fell short, on 54 of 54 frames
+## The right answer never reached the steering, on 54 of 54 frames
 
 The last row is the surprise. After the local model's first "no" about the taupe bag, the steering pointed the robot toward it on all 54 later frames where the spotter saw it. On the second taupe walk the count was 74 of 74.
 
 The "no" was counted, and it cancelled a forward move held from earlier. However, the spotter's own steering still pointed at any detection.
 
-No rule said "stop chasing a thing you have been told is wrong". A setting could never fix that. It needed a rule.
+No rule said "stop chasing a thing you have been told is wrong". Only a rule could fix that.
 
 ## Remembering the "no", and a blind spot that kept erasing it
 
-So we wrote that rule, with its goal first. After the first local "no" about the bag, zero frames should steer at it.
+So we wrote that rule, with its goal first. That goal did not exist for the first replay, which is why the first table shows none. After the first local "no" about the bag, zero frames should steer at it.
 
 Under the rule, the robot remembers a "no" about an object, stops steering at it and goes back to searching. The memory ends when the object has probably changed. On the robot, that means it has moved half a metre or turned 30 degrees.
 
@@ -82,9 +82,9 @@ The table counts the frames that steered at the look-alike under each version.
 | Remember the "no" | 14 |
 | Plus probation | 0 (goal 0) |
 
-This replay counted frames slightly differently from the first one, so the starting figure is 53 instead of 54.
+This replay started counting at the first "no" that landed on a frame where the spotter saw the bag, so the starting figure is 53 instead of 54.
 
-## What the replay shows, and what waits for the Rover
+## A replay tests answers, and driving waits for the Rover
 
 A replay tests answers. Driving needs a live run. The frames were filmed under the old decisions, so the camera's path could not change with the new ones; engineers call this open loop.
 
@@ -93,7 +93,7 @@ So the replay proves the robot would stop steering at the bag on those frames. I
 Some goals were missed and stay missed.
 
 - Cloud only (1 goal missed). With the local model off, the cloud was still asked 10 times on one walk, against a goal of 4. Six of those calls came after the bag's memory was wiped by losing sight of it.
-- The real bag (1 goal missed). On one red-bag walk, a far-away "no" went to the test's scripted stand-in for the cloud. That stand-in had been written to say "not visible" for the taupe walk, so the real bag was masked from the steering for one frame. With the stand-in saying "visible", no frame was masked.
+- The real bag (1 goal missed). On one red-bag walk, a far-away "no" went to the test's scripted stand-in (a fixed fake answer used in place of the cloud). That stand-in had been written to say "not visible" for the taupe walk, so the real bag was masked from the steering for one frame. With the stand-in saying "visible", no frame was masked.
 - The steering goal, read strictly (1 frame). Counted from the walk's very first "no", about a frame where the spotter saw nothing, the robot steered at the bag once, on the first frame the spotter ever saw it. I read the goal as counting from the first "no" about the bag, and wrote that reading down after seeing the count, so the strict count stays recorded.
 - No arrival (not tested). Phone walks have no lidar (a spinning laser that measures distance), so the rule for declaring "found" never ran.
 
@@ -107,4 +107,4 @@ One idea in it was to train the on-board model by copying a larger one. In Novem
 
 The open question is one only the robot can answer. Shown a look-alike in a real room, does it turn away and keep searching?
 
-The records behind these numbers are in the notebook entry, [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../notebook/wrong-bag/).
+This story first appeared in the notebook entry, [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../notebook/wrong-bag/).

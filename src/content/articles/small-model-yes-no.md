@@ -5,7 +5,7 @@ date: 2026-12-09
 tldr:
   - "On 299 frames from recorded phone walks, a small model running on the robot's Jetson was right 97.2% of the times it said the target was there. The cloud model's recorded answers on the same frames were right 67.9% of the time."
   - "The contest was uneven. The cloud had answered a different question in September, and all 34 of its wrong yeses were one teal storage bin."
-  - "It took a second runtime and a trimmed vocabulary before the small model fit beside the rest of the robot. Measured on the Jetson under full load, nine in ten answers then took 1.32 seconds or less."
+  - "It took a second runtime and a trimmed vocabulary to make the small model fast, and a lower memory floor to fit it beside the rest of the robot. Measured on the Jetson under full load, nine in ten answers then took 1.32 seconds or less."
   - "Since 26 October 2026 the robot asks the small model first and the cloud last. It cannot search for a target out of view, and on the real Rover it is still unmeasured."
 ---
 
@@ -35,7 +35,7 @@ The test used 299 frames from four phone walks recorded on 7 September 2026. In 
 
 The cloud's answers were the ones Opus 4.5 gave during those walks, to the robot's navigation question. That question asks, among other things, whether the target is visible. Nobody asked the cloud again as an arrival check.
 
-The small model was asked to draw a box around the target if it was there, and a box counted as yes. It was Qwen2.5-VL-3B, with about three billion parameters (the adjustable numbers a model learns).
+The small model was asked to draw a box around the target if it was there, and a box counted as yes. The model scores how sure it is that it found the target, and 0.5 or more counted as yes. It was Qwen2.5-VL-3B, with about three billion parameters (the adjustable numbers a model learns).
 
 Its full 16-bit weights take 7.51 GB, on a board with 7.6 GB of memory in all. A 4-bit version, its numbers stored more coarsely to take less room, loaded and ran on the Jetson.
 
@@ -53,11 +53,11 @@ The comparison favours the small model. All 34 of the cloud's wrong yeses were t
 
 The only fair re-ask of a cloud model came in October 2026. GPT-6 Astra got the same navigation question on the same 299 frames. It did worse, right 56.1% of the times it said yes.
 
-## A new runtime fixed the speed, and a smaller vocabulary fixed the memory
+## A new runtime fixed the speed, and a smaller vocabulary got memory to 606 MB
 
 Right answers were half the job. The answer also had to come fast, and the model had to share the Jetson's memory with everything else the robot runs.
 
-Our first runtime (the program that runs the model), llama.cpp, missed both goals. With the whole robot software running beside it, nine in ten answers took up to 3.64 seconds, against a goal of 3.6. Free memory fell as low as 296 MB, against a floor of 1 GB.
+Our first runtime (the program that runs the model), llama.cpp, missed both goals. With the whole robot software running beside it, nine in ten answers took 3.64 seconds or less, against a goal of 3.6. Free memory fell as low as 296 MB, against a floor of 1 GB.
 
 NVIDIA's TensorRT Edge-LLM, a program that prepares a model to run fast on NVIDIA's chips, fixed the speed. Under the same load, nine in ten answers took 1.40 seconds or less. However, free memory got worse, down to 191 MB.
 
@@ -65,9 +65,11 @@ So we trimmed the model. The biggest trim was to its vocabulary, the list of wor
 
 Under the full robot load, nine in ten answers then took 1.32 seconds or less. Free memory bottomed at 606 MB.
 
-That passed only after I lowered the floor from 1 GB to 0.5 GB, on one condition. If memory runs out, the system kills the small model first, and its questions go to the cloud. The margin is thin, 106 MB above the floor at the lowest point.
+That passed only after I approved lowering the floor from 1 GB to 0.5 GB, on one condition. If memory runs out, the system kills the small model first, and its questions go to the cloud. The margin is thin, 106 MB above the floor at the lowest point.
 
-The trimmed model kept its precision at 97.2% and found 70 of the 74 targets in view. It also kept one yes on a teal-bin frame, which scored 0.569 against a yes line of 0.5 in the first TensorRT build. I waived that bar, because one yes on one look-alike frame did not worry me.
+The trimmed model kept its precision at 97.2% and found 70 of the 74 targets in view. It also kept one yes on a teal-bin frame, which scored 0.569 against the 0.5 line in the first TensorRT build.
+
+I waived that bar. One yes on one look-alike frame did not worry me.
 
 ## The robot asks the small model first and the cloud last
 
@@ -80,7 +82,7 @@ Since 26 October 2026 the small model has been on by default on the Jetson, as I
 
 There is one exception. If only the small model ever saw the target, so its own box led the robot there, the cloud confirms once. That way one model never confirms its own mistake.
 
-We then ran it in the simulator, a house made of software that answers the robot's sensors as a real house would. On the Jetson, with the cloud cut off, five searches arrived at a target. Three ended found on the small model's yes, and it said no at the other two.
+We then ran it in the simulator, a house made of software that answers the robot's sensors as a real house would. On the Jetson, with the cloud cut off, five searches reached an arrival. Three ended found on the small model's yes, and it said no at the other two.
 
 Those two noes are hard to read.
 
@@ -94,13 +96,15 @@ The result has limits, and two of them are large.
 
 - Whole walks, not arrivals. The 299 frames are every labelled frame of four walks, near and far. At a real arrival the target is centred and close, which should help, and that is still unmeasured.
 - No search. In 21 simulated searches with every question sent to the small model, it made no cloud calls and found nothing; with the cloud steering, the same 21 houses gave 2 finds. Asked "left, right or forward?" on 40 frames from recorded walks, it said "forward" every time.
-- Still the best we found. We tried other small models against it, then every model from an October 2026 web search that can draw a box around what it is asked about. None replaced it.
+- Still the best we found. We tried other small models against it, then the models from an October 2026 web search that can draw a box around what it is asked about, bar one that could not be run. None replaced it.
 - The real Rover. It has run autonomous surveys and missions in a real home since 26 November 2026. However, the arrival check is still unmeasured on it, and no search on it has yet ended in a find.
 
 ## What it led to
 
 The small model took the first word on identity, and Opus 4.5 stayed as the last resort. The whole design is in [How the robot's models share the work](../../notebook/perception-on-the-car/), and the cloud's part in [Why does our robot ask the cloud only some of the time?](../../notebook/ask-the-cloud-sometimes/).
 
-In December 2026 a new question came up. At the full size of the Rover's camera frames, the small model missed its time and memory goals on the Jetson. Sending it a smaller copy of each frame, tried on 5 December, still missed them, so the question is open.
+In December 2026 a new question came up. At the full size of the Rover's camera frames, the small model missed its time and memory goals on the Jetson.
 
-The records behind these numbers are in the notebook entry, [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/).
+Sending it a smaller copy of each frame, tried on 5 December, still missed the 1.5-second goal on one test and the memory goal on another, and the setting stays off. The question is open.
+
+This story first appeared in the notebook entry, [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/).

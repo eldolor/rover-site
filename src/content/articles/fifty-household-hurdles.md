@@ -6,7 +6,7 @@ tldr:
   - "In December 2026 we listed fifty everyday things on a house floor that could stop the Rover, from socks and cables to stairs. Sorted by the physics a simulator must copy, they came down to ten jobs."
   - "Our contest between four physics engines had tested three of those ten jobs. Thirty-one of the fifty hurdles need at least one job it never tested, such as cloth, cables or a spill."
   - "The real Rover had met eight of the fifty in its first drives in a real home, and some engines had gone out on tests that missed what it did. So we wrote pass marks for a fairer re-run of all four engines before building any scene for it."
-  - "I stopped that re-run early and picked MuJoCo for now. One warning stands: the simulated Rover got stuck on a 6 mm edge, while the real one crossed its doormat lip 7 times out of 7, so no edge result counts until the Rover's weight on each axle is measured."
+  - "I stopped that re-run early and picked MuJoCo for now. One warning stands. The simulated Rover got stuck on a 6 mm edge, while the real one crossed its doormat lip 7 times out of 7, so no edge result counts until the Rover's weight on each axle is measured."
 ---
 
 A robot that searches a house spends its whole working life on the floor, and a house floor always holds something. There are socks, phone cables, a doormat with a raised edge, a dog's ball, a pair of shoes by the door.
@@ -88,11 +88,11 @@ The engines differ most in exactly those places, such as cloth, cables and many 
 
 ## Some knock-outs rested on tests that missed what the real Rover did
 
-With the list in hand, we went back over each engine's exit and held it against what the real Rover had shown.
+We went back over each engine's exit and held it against what the real Rover had shown.
 
-* Genesis went out partly because the balance board's deck rose too little when the simulated Rover pushed it. The real Rover met a board that held still. Genesis also missed a speed bar of five times faster than real time, when the real need is twice.
-* Chrono went out for speed, at 0.29 times real time, so a simulated second took longer than a real one. The tiny time step that slowed it came from our own test harness, which drove the motors from outside the engine's solver. The fault was ours.
-* Drake went out for speed too, using its smooth but expensive contact model. We never tried its faster, simpler one.
+* Genesis went out partly because the balance board's deck rose too little when the simulated Rover pushed it. The real Rover met a board that held still. Genesis also missed a speed goal of five times faster than real time, when the real need is twice.
+* Chrono went out for speed, at 0.29 times real time, so a simulated second took longer than a real one. It was slow because our own test harness made the engine slice each second into very small steps, by driving the motors from outside the engine's own calculation. The fault was ours.
+* Drake went out for speed too, using its smooth but slower way of working out contact. We never tried its faster, simpler one.
 * MuJoCo survived, but its first-round failure on the board looks unfair for the same reason as Genesis's.
 
 The knock-outs might still stand. They rested partly on guesses, though, and a fairer contest should bring all four engines back.
@@ -101,13 +101,11 @@ The knock-outs might still stand. They rested partly on guesses, though, and a f
 
 The fairer contest has one rule. An engine is out only for a defect that tuning it to real measurements cannot fix later. Such a defect is too little speed for the real need, a simulation that blows up, runs that do not repeat, or no plausible setting that produces a hurdle's outcome.
 
-Anything else is a setting to fit, and no reason to drop an engine.
-
 * Every engine gets its own best documented settings, and a motor model inside its own solver.
 * One scene per physics job, built from the hurdles, such as a threshold and a tile lip, a charger cable and an extension cord, or a walking pet and a swinging door.
 * Where the real Rover has evidence, the engine must reproduce it somewhere in its plausible range. That means the stall against the board with wheels spinning, the mat lip crossed at 0.3 m/s, the slip on shag, the shoes climbed and the wedge among chair legs.
 * In a cluttered house, with 30 small loose objects, two cables, a piece of cloth and the lidar running ten times a second, it must run at least twice real time.
-* Every scene must be stable and repeatable: no blow-ups, runs identical to the last bit, and a parked robot drifting no more than 1 mm.
+* Every scene must be stable and repeatable: no blow-ups, runs that repeat exactly, and a parked robot drifting no more than 1 mm.
 
 Everywhere the Rover has no evidence yet, we record the outcome and judge it once the Rover meets that hurdle. We wrote all of these pass marks down before a single new scene was built.
 
@@ -115,19 +113,19 @@ Everywhere the Rover has no evidence yet, we record the outcome and judge it onc
 
 The re-run became a plan of its own, ten hurdle scenes plus a flat floor, a glare room and a cluttered house. It started on 5 December 2026.
 
-On 6 December I stopped it early. No engine had beaten MuJoCo so far, and most failures came from our own judging code rather than from the engines. I picked MuJoCo for now, with Drake as the runner-up.
+On 6 December I stopped it early. No engine had beaten MuJoCo so far, and most failures came from our own judging code rather than from the engines. Drake and Genesis also ran far slower than MuJoCo.
 
-On 7 December we fixed that judging code and re-ran the affected scenes on MuJoCo alone.
+Scenes that had not finished were recorded as not measured, not as failed. I picked MuJoCo for now, with Drake as the runner-up.
+
+On 6 and 7 December we fixed that judging code and re-ran the affected scenes on MuJoCo alone.
 
 One warning came before any of that. Built from the maker's design drawings, the simulated Rover high-centred on a rigid 6 mm edge in both MuJoCo and Drake. That was a modelled edge, separate from the doormat.
 
 Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 7 at about 0.3 m/s. So no edge result, in any engine, counts as evidence until the weight on each axle is measured on the real Rover.
 
-The list has limits of its own. Beyond the first eight, its ranking is our judgement. Its sizes are typical, not measured, and the engine notes wait on real scenes.
-
 ## What it led to
 
-The list turned a vague worry, "houses are messy", into ten scenes with pass marks written first. It also reopened a contest that had seemed settled.
+The list gave us ten scenes with pass marks written first. It also reopened a contest that had seemed settled.
 
 It left a sharper question. Some engines went out on tests that missed what the real Rover does, so we needed to know whether the contest's other pass marks were right. The next entry, [Did our physics tests reward what the real Rover does?](../../notebook/bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
 

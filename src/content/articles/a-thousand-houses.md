@@ -4,9 +4,9 @@ description: "From four hand-drawn test houses to 1,000 imported floor plans, th
 date: 2026-11-23
 tldr:
   - "Until October 2026 the robot's search had been tested in four hand-drawn houses. We imported 1,000 floor plans from ProcTHOR and checked our copies against the originals before trusting any result."
-  - "The first test in 100 new simulated houses found the target in 84, against a goal of 90. After we fixed the four kinds of miss it exposed, the robot found it in 99 of 100, and in 100 and 99 on two fresh sets."
-  - "A small learned model replaced the hand-written rule that picks where to look next. With no room names it needed a median of 6 trips against the rule's 7, and 7 against 9 for the backpack, in the simulator."
-  - "On the Jetson, the robot's on-board computer, nine in ten of its choices took about 0.095 s or less in a benchmark, under the 0.1 s limit. Choices in real missions can run past it."
+  - "The first test in 100 new simulated houses found the target in 84, against a goal of 90. After we fixed the misses it exposed, the robot found it in 99 of 100, and in 100 and 99 on two fresh sets."
+  - "A small learned model replaced the hand-written rule that picks where to look next. With no room names it needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack, in the simulator. It drives about 10% further on average."
+  - "On the Jetson, the robot's on-board computer, nine in ten of its choices took about 0.095 s or less in a benchmark, under the 0.1 s limit. Choices in live runs can run past it."
   - "Every search result is from the simulator. The real robot had not yet run a search when this was written."
 ---
 
@@ -16,7 +16,7 @@ A search strategy can pass four houses and still fail in the fifth. Every fix fo
 
 That is no use for a robot meant to find things in a home it has never seen. The cure is a test set too large to memorise.
 
-So we borrowed a thousand floor plans, checked our copies against them, and sent the robot in. In the simulator it finds its target in 99 of 100 houses it has never seen. A small learned model now picks where it looks next.
+So we borrowed a thousand floor plans, checked our copies against them, and sent the robot in. In the simulator it now finds its target in 99 of the 100 houses we tuned on, and in 100 and 99 on two sets of 100 it never saw. A small learned model now picks where it looks next.
 
 Every search result here comes from the simulator. The timings come from the Jetson, the robot's on-board computer. The real robot had not yet run a search when this was written.
 
@@ -66,17 +66,17 @@ All 16 misses were the search strategy's own, in four kinds the hand-drawn house
 - The laser measured the wall behind (2). The backpack sat at the picture's edge, so the lidar (a spinning laser that measures distance) passed beside it and hit a wall behind.
 - Never seen at all (2). The robot counted the area as searched, yet the backpack never appeared in a picture.
 
-The robot now turns back to look at sideways glimpses, approaches from wherever furniture allows, and distrusts laser readings at the picture's edge.
+The robot now turns back to look at sideways glimpses, approaches from wherever furniture allows, and distrusts laser readings at the picture's edge. The two never-seen cases are still unexplained.
 
 On the same 100 houses it then found 99. On two more sets of 100, never used for tuning, it found 100 and 99.
 
-## Teaching a model to choose where to look
+## A small model replaced the rule that picks the next place
 
 With the misses fixed, the next question was speed. Each time the robot reaches one place, it must pick the next, and each place it is sent counts as a trip.
 
 A hand-written rule made that choice, taking the nearest big gap in the map first.
 
-We spent two weeks teaching a model to make that one choice instead. The route planner, the software that works out the path, still drives, and the safety layer can still refuse any move.
+We spent two weeks teaching a model to make that one choice instead. The route planner, the software that works out the path, still drives, and the safety layer (the code that vetoes unsafe moves) can still refuse any move.
 
 The model scores each possible next place from a handful of facts, each one number, such as its distance or how much unmapped space lies around it. The robot goes to the highest score.
 
@@ -86,7 +86,7 @@ The bar was written before each round. On houses the model never trained on, it 
 
 The first model was ten weights, one per fact, saying how much each fact counts. They were found by breeding many sets and keeping the best as parents of the next batch. The second was a small neural network, which can combine facts where weights only add them up.
 
-The table gives each round's trips saved against the rule. Rounds 1 and 2 were tested on 200 houses, then on 613 fresh ones no version had seen, and rounds 3 to 7 on 588 fresh houses. "Tied" means no better than round 3.
+The table gives each round's trips saved against the rule. Rounds 1 and 2 were tested on 200 houses, then on 613 fresh ones no version had seen, and rounds 3 to 7 on 588 fresh houses. Where a cell shows two figures, the first is on the 200 houses and the second on the 613. "Tied" means no better than round 3.
 
 | Round | Change | Trips saved | 20% goal |
 |---|---|---|---|
@@ -108,19 +108,19 @@ It also trained on 5,464 houses instead of 270. And it first copied the choices 
 
 After that, every round tied it or fell behind.
 
-The oracle shows what is left. It scores 0.78, where the best real model scores 0.56. Almost all of that gap is extra driving rather than missed houses.
+The oracle shows what is left. It scores 0.78, where the best real model scores 0.56. Almost all of that gap is extra driving rather than missed houses. Six more experiments did not close it.
 
-The models lack information about where the target is likely to be. Six more experiments failed to close the gap, and that work now waits for real robot data.
+The models lack information about where the target is likely to be, and that work now waits for real robot data.
 
 ## The learned chooser became the default
 
 Round 3's model had been tested with room names, and a search on the robot usually has none. So on 31 October it ran once on the 588 unseen simulated houses without them, against the rule, with pass marks written first.
 
-These tests also hide everyday objects from each house, such as a basketball or a plunger. The model needed a median of 6 trips against the rule's 7 for those, and 7 against 9 for the backpack. It found as many within 1%, and the same day it replaced the rule as the default.
+These tests also use everyday objects as the target, such as a basketball or a plunger. The model needed a median of 6 trips against the rule's 7 for those, and 7 against 9 for the backpack. It found as many within 1%, and the same day it replaced the rule as the default.
 
 A choice must also take under 0.1 s on the Jetson, and the model first took about 0.31 s there. After the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark on the Jetson.
 
-In real missions the map holds more of what the camera has seen, and a choice can run past 0.1 s.
+In live runs on the full system the map holds more of what the camera has seen, and a choice can run past 0.1 s. We have not yet measured how often.
 
 One cost comes with it. On average, though not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
 
@@ -130,11 +130,9 @@ The model's most useful room fact is whether a kind of object is usually found i
 
 Those houses leave only ten kinds of thing on the floor. Ask for anything else, and the table is empty.
 
-So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving. A deliberately wrong table cost a little but lost no search.
+So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving at the median. A deliberately wrong table cost a little but lost no search.
 
-The feature is built and switched off by default. It works only on a map whose rooms have names. In two live searches in the simulator, through the full software stack, the robot found the target without touching anything.
-
-However, it skipped the likeliest room at first. The learned chooser still weighs distance and size, and a near doorway can outrank a likely room.
+The feature is built and switched off by default. It works only on a map whose rooms have names. In two live searches in the simulator, through the full software stack, the robot found the target without touching anything. However, in both its first trip skipped the likeliest room.
 
 ## What it led to
 
@@ -142,6 +140,6 @@ The thousand houses took a strategy that fit four houses and made it find the ta
 
 The remaining gain is in knowing which room an object is likely to be in. That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../notebook/room-prior-models/)
 
-What the simulator cannot answer still waits for the robot. That means real wheel slip and braking, the camera on real pictures, and the oddities of a real home.
+What the simulator cannot answer still waits for the robot. That means real wheel slip and braking, and the camera on real pictures.
 
 The records behind these numbers are in the notebook entry, [A thousand practice houses: how the robot learned where to look](../../notebook/a-thousand-houses/).
