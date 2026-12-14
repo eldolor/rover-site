@@ -22,11 +22,11 @@ Every search result here comes from the simulator. The timings come from the Jet
 
 ## The simulator is a paper map, on purpose
 
-A simulator is a house made of software. The robot's brain drives it exactly as it will drive the real robot, and the simulator answers with what the sensors would see.
+A simulator is a house made of software. The robot's brain drives it as it will drive the real robot, and it answers with what the sensors would see.
 
 Ours is deliberately simple, a top-down map of 30 cm squares, like a floor plan on graph paper.
 
-It models walls, furniture, doors, sensor noise, and people and pets walking past. It leaves out physics such as wheel slip or braking, and its camera images look like cartoons. In return it runs hundreds of searches in minutes.
+It models walls, furniture, doors, sensor noise, and moving people and pets. It leaves out physics such as wheel slip or braking, and its camera images look like cartoons. In return it runs hundreds of searches in minutes.
 
 ## A thousand floor plans, checked before they were trusted
 
@@ -61,8 +61,8 @@ The robot found the backpack in 84. The goal was 90, so the test was recorded as
 
 All 16 misses were the search strategy's own, in four kinds the hand-drawn houses had never set up.
 
-- Seen only while looking sideways (8). The robot glimpsed the backpack with its camera turned aside, ignored it, and never turned back to look.
-- Close, and never arrived (4). Furniture left only the far side open. The robot stopped about 60 cm away, outside the 40 cm it needs to call the target found.
+- Seen only while looking sideways (8). The robot glimpsed the backpack with its camera turned aside and never turned back to look.
+- Close, and never arrived (4). Furniture blocked the near side, so the robot stopped about 60 cm away, outside the 40 cm it needs to call the target found.
 - The laser measured the wall behind (2). The backpack sat at the picture's edge, so the lidar (a spinning laser that measures distance) passed beside it and hit a wall behind.
 - Never seen at all (2). The robot counted the area as searched, yet the backpack never appeared in a picture.
 
@@ -86,7 +86,7 @@ The bar was written before each round. On houses the model never trained on, it 
 
 The first model was ten weights, one per fact, saying how much each fact counts. They were found by breeding many sets and keeping the best as parents of the next batch. The second was a small neural network, which can combine facts where weights only add them up.
 
-The table gives each round's trips saved against the rule. Rounds 1 and 2 were tested on 200 houses, then on 613 fresh ones no version had seen, and rounds 3 to 7 on 588 fresh houses. Where a cell shows two figures, the first is on the 200 houses and the second on the 613. "Tied" means no better than round 3.
+The table gives each round's trips saved against the rule, on houses it never trained on. Where a cell shows two figures, the first is on 200 test houses and the second on 613 fresh ones no version had seen. Rounds 3 to 7 ran on 588 fresh houses, and "tied" means no better than round 3.
 
 | Round | Change | Trips saved | 20% goal |
 |---|---|---|---|
@@ -98,7 +98,7 @@ The table gives each round's trips saved against the rule. Rounds 1 and 2 were t
 | 6 | Network sizes | 43% | met, tied |
 | 7 | Goals compared | 43% | met, tied |
 
-The turning point was round 2. The network looked like a clear win on its 200 test houses. On 613 fresh houses it saved 11%, the same as the ten weights.
+The turning point was round 2. The network looked like a clear win on its 200 test houses, then saved 11% on the 613, the same as the ten weights.
 
 So the ten facts were the limit, not the learning method.
 
@@ -108,7 +108,7 @@ It also trained on 5,464 houses instead of 270. And it first copied the choices 
 
 After that, every round tied it or fell behind.
 
-The oracle shows what is left. It scores 0.78, where the best real model scores 0.56. Almost all of that gap is extra driving rather than missed houses. Six more experiments did not close it.
+The oracle scores 0.78, where the best real model scores 0.56. Almost all of that gap is extra driving rather than missed houses. Six more experiments did not close it.
 
 The models lack information about where the target is likely to be, and that work now waits for real robot data.
 
@@ -118,11 +118,11 @@ Round 3's model had been tested with room names, and a search on the robot usual
 
 These tests also use everyday objects as the target, such as a basketball or a plunger. The model needed a median of 6 trips against the rule's 7 for those, and 7 against 9 for the backpack. It found as many within 1%, and the same day it replaced the rule as the default.
 
-A choice must also take under 0.1 s on the Jetson, and the model first took about 0.31 s there. After the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark on the Jetson.
+A choice must also take under 0.1 s on the Jetson, and the model first took about 0.31 s there. After the map work behind it was rewritten, nine in ten choices took about 0.095 s or less in a benchmark.
 
 In live runs on the full system the map holds more of what the camera has seen, and a choice can run past 0.1 s. We have not yet measured how often.
 
-One cost comes with it. On average, though not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
+On average, though not at the median, it drives about 10% further than the rule for everyday objects, because a few of its searches run long.
 
 ## Room knowledge runs out, and a cloud model can fill it in
 
@@ -132,7 +132,9 @@ Those houses leave only ten kinds of thing on the floor. Ask for anything else, 
 
 So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving at the median. A deliberately wrong table cost a little but lost no search.
 
-The feature is built and switched off by default. It works only on a map whose rooms have names. In two live searches in the simulator, through the full software stack, the robot found the target without touching anything. However, in both its first trip skipped the likeliest room.
+The feature is built, switched off by default, and works only on a map whose rooms have names.
+
+In two live searches in the simulator, through the full software stack, the robot found the target without touching anything. However, in both its first trip skipped the likeliest room.
 
 ## What it led to
 
