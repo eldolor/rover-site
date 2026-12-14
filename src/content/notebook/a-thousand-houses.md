@@ -10,7 +10,7 @@ Until October 2026, the robot's search had been tested in four houses, each draw
 
 That is useless for a robot meant to find things in a home it has never seen. Real homes vary endlessly. The cure is a test set too large to memorise.
 
-So I borrowed a thousand floor plans. We checked that our copies were faithful, then sent the robot into them. In the simulator it now finds its target in 99 of 100 houses it has never seen. A small learned model now chooses where it looks next, where a hand-written rule used to. Every result in this entry comes from the simulator. The real robot had not yet run a search when this was written.
+So I borrowed a thousand floor plans. We checked that our copies were faithful, then sent the robot into them. In the simulator it now finds its target in 99 of 100 houses it has never seen. A small learned model now chooses where it looks next, where a hand-written rule used to. Every search result in this entry comes from the simulator, and the timings from the Jetson. The real robot had not yet run a search when this was written.
 
 ## The simulator is a paper map, on purpose
 
@@ -52,7 +52,7 @@ The fixes followed the misses. The robot now turns back to look at sideways glim
 
 With the misses fixed, the next question was how quickly the robot finds things. Each time it reaches one place it must pick the next. A hand-written rule made that choice. It took the nearest big gap in the map first, then patches of floor the camera had missed.
 
-We spent two weeks teaching a model to make that one choice instead. Only the choice is learned. The route planner still drives, and the safety layer can still refuse any move. A search scores +1 for finding the target, minus 0.02 for every place it is sent and minus 0.01 for every metre driven. The bar was written before each round. On houses the model never trained on, it had to make at least 20% fewer trips or drive 20% less than the rule, and find the target as often.
+We spent two weeks teaching a model to make that one choice instead. Only the choice is learned. The route planner still drives, and the safety layer can still refuse any move. A search scores +1 for finding the target, minus 0.02 for every place it is sent (a trip) and minus 0.01 for every metre driven. The bar was written before each round. On houses the model never trained on, it had to make at least 20% fewer trips or drive 20% less than the rule, and find the target as often.
 
 | Round | What changed | Trips saved on unseen simulated houses | 20% goal |
 |---|---|---|---|
@@ -82,7 +82,7 @@ One cost comes with it. On average, though not at the median, it drives about 10
 
 The model's most useful room fact is whether a kind of object is usually found in a kind of room. The robot answers it from a table counted from ProcTHOR's own houses, which leave only ten kinds of thing on the floor. Ask for anything else, and the table is empty.
 
-So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving. A deliberately wrong table cost a little but lost no search. The feature is built and switched off by default. In two live searches in the simulator it found the target with no contact. However, it skipped the likeliest room at first. The learned chooser still weighs distance and size, and a near doorway can outrank a likely room.
+So we asked a cloud model the same question, once per object. Against no table at all, its answers found the same simulated houses with 19% less driving. A deliberately wrong table cost a little but lost no search. The feature is built and switched off by default. In two live searches in the simulator it found the target without touching anything. However, it skipped the likeliest room at first. The learned chooser still weighs distance and size, and a near doorway can outrank a likely room.
 
 ## What it led to
 

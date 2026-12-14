@@ -6,7 +6,7 @@ tags: [perception, cloud-models, replay, decision]
 draft: false
 ---
 
-In October 2026 the robot's search had a new member. Until then, whenever the robot was unsure whether its camera was looking at the thing it had been sent to find, it asked a large AI model in the cloud, and paid for every question. Now a small model running on the robot's own computer could answer the same question for free. We wanted to know two things. Would the free answers cut the bill? Would they be right?
+In October 2026 the robot's search had a new member. Until then, whenever the robot was unsure whether its camera was looking at the thing it had been sent to find, it asked a large AI model in the cloud, and paid for every question. Now a small model running on the robot's own computer could answer the same question for free. We wanted to know whether the free answers would cut the bill, and whether they would be right.
 
 They did both. Then the same test showed something that surprised me. A passenger says, "That's the wrong turning." The driver hears it, agrees, and turns in anyway, because different people listen and steer and nobody passed the message on. Our robot's software did exactly that, in replay.
 

@@ -59,7 +59,7 @@ Sorting the fifty by what an engine must be able to do with them gave ten jobs. 
 
 The contest had covered the first three rows: a 12 mm lip for rigid steps, a shag patch for soft floors, and the board for free objects. It never asked an engine for cables, cloth, rollers, slippery spills, getting caught underneath, drops or moving pets. Thirty-one of the fifty hurdles need at least one of those.
 
-The engines differ most in exactly the places nobody had looked, such as cloth, cables and many loose objects at once. We wrote down what each engine's documentation offers for each job. However, we did it from memory, so every cell is marked unverified until the scene is actually built in each engine.
+The engines differ most in exactly the places nobody had looked, such as cloth, cables and many loose objects at once. We wrote down what each engine's documentation offers for each job. We did it from memory, so every cell is marked unverified until the scene is actually built in each engine.
 
 ## Some knock-outs rested on tests that missed what the real Rover does
 
