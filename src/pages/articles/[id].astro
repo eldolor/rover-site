@@ -12,8 +12,11 @@ const { Content, headings } = await render(post);
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 230));
 const sections = headings.filter((h) => h.depth === 2);
 const day = fmtDate(post.data.date);
+// Search's main copy is the notebook entry when one tells the same story (the owner, 2026-12-14).
+const twin = (await getCollection('notebook', ({ id, data }) => id === post.id && !data.draft))[0];
+const canonicalPath = twin ? `/notebook/${twin.id}/` : undefined;
 ---
-<Base title={post.data.title} description={post.data.description} type="article">
+<Base title={post.data.title} description={post.data.description} type="article" canonicalPath={canonicalPath}>
   <article class="wrap">
     <div class="prose">
       <p class="crumb"><a href={url('/articles/')}>Articles</a></p>
