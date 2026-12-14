@@ -6,7 +6,7 @@ tags: [memory, search, simulation, decision]
 draft: false
 ---
 
-You keep your keys in the bowl by the door. One morning they are in a coat pocket. You check the bowl first, and that costs you a few seconds. However, if you checked the bowl first every day for a week after, you would be doing something wrong.
+You keep your keys in the bowl by the door. One day they are in a coat pocket. You check the bowl first, and that costs you a few seconds. However, if you checked the bowl first every day for a week after, you would be doing something wrong.
 
 A robot that finds things in a home needs the same habit. It should go first to where it last saw the thing. When the thing has moved, it should stop going there. The first half works. The second half has failed three fixes in the simulator so far.
 
