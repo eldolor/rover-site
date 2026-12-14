@@ -5,8 +5,8 @@ date: 2026-12-08
 tldr:
   - "In August 2026 we asked four cloud vision models whether the target was in each picture from recorded phone walks, and whether the way ahead was blocked."
   - "All four found the red backpack. On the obstacle question they ranged from about 0% to about 100% \"blocked\" on the same frames, and rewording the question only moved the failure."
-  - "The models ranked the pictures in the same order and drew the line between go and stop in different places. No wording tells a model where that line belongs."
-  - "So a model may say what it sees. The lidar alone decides whether the robot may move, on every move."
+  - "Two models we compared closely ranked the pictures in the same order and drew the line between go and stop in different places. No wording tells a model where that line belongs."
+  - "So a model may say what it sees. The lidar decides whether the robot may move, on every move."
 ---
 
 In August 2026 the robot's brain was a large AI model in the cloud. Every time the camera took a picture, the robot sent it off with a few questions. Two mattered most. Is the thing we are looking for in this picture? Is there an obstacle directly ahead? The first answer told the robot where to go. The second told it whether it was safe to drive forward.

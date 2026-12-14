@@ -5,8 +5,8 @@ date: 2026-12-09
 alsoOn: { name: "LinkedIn", url: "https://lnkd.in/p/gzDzeDGs" }
 tldr:
   - "Rover searches a home for an object you name. Its detector, language model, map and safety checks all run on one 8 GB NVIDIA Jetson at 15 W."
-  - "On the Jetson, spotting likely objects takes 61 ms a frame at the median. A small on-board language model gives the final verdict in 0.95 s."
-  - "On my bench, under full load, the board peaked at 68.8 °C against its 70 °C limit."
+  - "On the Jetson, spotting likely objects takes 61 ms a frame at the median. A small on-board language model gives its verdict in 0.95 s at the median on 299 recorded frames. On the Rover camera's full-size frames the slowest tenth take about 3 s."
+  - "On my bench, off the Rover and under full load, the board peaked at 68.8 °C against its 70 °C limit."
   - "Since 26 November the real Rover has surveyed a real home on its own. It has not completed a real find yet."
 ---
 

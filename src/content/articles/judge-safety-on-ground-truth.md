@@ -27,7 +27,7 @@ In both cases the veto's readings were the thing that had been fooled. They coul
 
 ## A ruler that never looks through the robot's eyes
 
-We wrote a short program we call the footprint sweep. A footprint is the robot's outline seen from above, here a rectangle the size of the real chassis. The sweep drives that rectangle through the simulator's houses. After every step it works out, from the house plan alone, how far the body could still move before it touches anything.
+We wrote a short program we call the footprint sweep. A footprint is the robot's outline seen from above, here a rectangle the size of the real chassis. The sweep drives the robot through the simulator's houses. After every step it uses that rectangle and the house plan alone to work out how far the body could still move before it touches anything.
 
 One sweep is thousands of short drives in three houses, forwards and backwards, each from a random start with something close by. The ruler borrows only the loop under test (ask the veto, then move). It ignores the robot's sensors, the safety code's geometry and the simulator's own collision check, and its geometry is written from scratch. A bug in any of those cannot hide inside the ruler.
 
@@ -47,11 +47,11 @@ These clues pointed elsewhere:
 
 - Run alone, the test was clean in 10 of 10 runs, at 19.5 cm. It failed only after other tests had run first.
 - In one sample the reading jumped from 24.0 to 18.0 cm. The robot moves about half a centimetre per sample, so the wall could not have come 6 cm closer.
-- Replayed offline, the depth readings in all eight parts of the camera's view matched one pose exactly. It was the robot with its camera turned 90 degrees to the left.
+- The depth camera reports eight distances, one per slice of its view. Replayed offline, all eight matched the robot's real position only if the camera was turned 90 degrees to the left.
 
-An earlier test had cut a search short while the camera was turned aside for a look, and nothing turned it back. The cone was cast along the camera. So the robot drove north, guarded by a cone looking west. The "18.0 cm" was the west wall, seen at a slant. By the ruler, the real distance to the wall ahead was 25.4 cm.
+The camera can swing sideways to look around. An earlier test had cut a search short in the middle of such a look, and nothing swung it back. The cone was cast along the camera. So the robot drove north, guarded by a cone looking west. The "18.0 cm" was the west wall, seen at a slant. By the ruler, the real distance to the wall ahead was 25.4 cm.
 
-With the camera turned right, it was worse. The same drive went on until the simulator's collision check stopped it, 3.1 cm from the wall, while the cone reported 30 cm clear to the east. By its own readings the veto was off by 1.5 cm. On ground truth it could drive to within 3 cm of a wall.
+With the camera turned right, it was worse. The same drive went on until the simulator's collision check stopped it, 3.1 cm from the wall, while the cone reported 30 cm clear to the east. By the veto's own readings, the stop looked only 1.5 cm short of its mark. On ground truth it could drive to within 3 cm of a wall.
 
 ## One fix closed both gaps
 
@@ -65,7 +65,7 @@ Every goal was confirmed failing on the old code before the fix was written. The
 |---|---|---|
 | Under 18 cm | 25 of 1,440 | 0 of 5,760 |
 | Touched | 9 | 0 |
-| Camera turned, under 18 cm | 42 and 43 of 144 | 0 and 0 |
+| Camera turned 90 degrees left and right, under 18 cm | 42 and 43 of 144 | 0 and 0 |
 | Wall test failing | 2 of 5 | 0 of 5 |
 
 A veto that refuses every move would also score zero there, so the fix had to keep the robot moving. Of the runs with room to travel, 98.8% still covered 25 cm in three seconds, against a goal of 95%. In the wall test the veto then read 19.7 to 19.9 cm, and the ruler 19.8 to 19.9 cm.
@@ -74,9 +74,9 @@ A veto that refuses every move would also score zero there, so the fix had to ke
 
 The simulator's sensors were instant. A real lidar spins about ten times a second, so the points in one scan are measured at different moments. The oldest can be about 150 ms old when the veto reads it.
 
-In October we built a fake lidar that sends data exactly as the real one does, and ran the ruler on it. We wrote down beforehand that a failure would be recorded and left untuned. Straight runs passed, with none of 432 under 18 cm. Turns on the spot did not. 105 of 120 came within 1 cm of furniture. At about 57 degrees a second, the robot had turned 6 to 9 degrees since its scan, and the turn check never allowed for it. Once it did, 0 of 120 came that close.
+In October we built a fake lidar for the simulator. It sends data exactly as the real one does, measuring every point at its own instant as the simulated robot moves, and we ran the ruler on it. We wrote down beforehand that a failure would be recorded and left untuned. Straight runs passed, with none of 432 under 18 cm. Turns on the spot did not. 105 of 120 came within 1 cm of furniture. The same turns on scans measured all at once gave none, so the cause was timing. At about 57 degrees a second, the robot had turned 6 to 9 degrees since its scan, and the turn check never allowed for it. Once it did, 0 of 120 came that close.
 
-On the Jetson the same setup passed all 18 of its tests. One goal, measured in the simulator, was missed and stays missed. 97.9% of the fake lidar's beams were within 3 cm, against a goal of 98%, because an edge thinner than the gap between two beams falls between them. On the real Rover, the lidar later read a taped wall at 182.5 cm against a measured 182.9 cm.
+On the Jetson the same setup passed all 18 of its tests (two sets of tests). One goal, measured in the simulator, was missed and stays missed. 97.9% of the fake lidar's beams were within 3 cm, against a goal of 98%, because an edge thinner than the gap between two beams falls between them. On the real Rover, the lidar later read a taped wall at 182.5 cm against a measured 182.9 cm.
 
 In December we added a physics simulator, one that models weight and grip, and ran the veto on the same ruler. The plain sweep passed, with 0 of 5,760 runs under 18 cm and the closest at 18.78 cm. A harsher version, with readings 250 to 350 ms old (estimated from the code, not measured), failed. 4 of 5,760 runs came under 18 cm, the closest at 17.86 cm, none touching. It is recorded as not met. A follow-up found the bar still held at 150 ms, by 0.01 cm, and put the limit between 150 and 200 ms.
 
@@ -86,6 +86,6 @@ The ruler knows every wall the simulator drew. It knows nothing the simulator le
 
 ## What it led to
 
-Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. The fake lidar and the physics simulator were judged that way. The work also left a question our simple simulator cannot answer. It is how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/)
+Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. The work also left a question our simple simulator cannot answer: how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/)
 
 The records behind these numbers are in the notebook entry, [How do you test a robot's safety check without trusting its own eyes?](../../notebook/judge-safety-on-ground-truth/).
