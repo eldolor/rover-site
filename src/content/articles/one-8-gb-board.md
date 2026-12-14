@@ -3,6 +3,11 @@ title: "I am building a robot that searches the house for whatever you name. Its
 description: "Rover searches a home for an object you name. Its detector, language model, map and safety checks all run on one 8 GB NVIDIA Jetson. This is how they share it."
 date: 2026-12-09
 alsoOn: { name: "LinkedIn", url: "https://lnkd.in/p/gzDzeDGs" }
+tldr:
+  - "Rover searches a home for an object you name. Its detector, language model, map and safety checks all run on one 8 GB NVIDIA Jetson at 15 W."
+  - "On the Jetson, spotting likely objects takes 61 ms a frame at the median. A small on-board language model gives the final verdict in 0.95 s."
+  - "On my bench, under full load, the board peaked at 68.8 °C against its 70 °C limit."
+  - "Since 26 November the real Rover has surveyed a real home on its own. It has not completed a real find yet."
 ---
 
 Most of us have walked around the house looking for our keys. You check the usual places first, then glance into each room. You stop when you see them. I am teaching a small robot to do the same.

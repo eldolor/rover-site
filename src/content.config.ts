@@ -24,6 +24,8 @@ const articles = defineCollection({
     description: z.string().max(200),
     date: z.coerce.date(),
     alsoOn: z.object({ name: z.string(), url: z.string().url() }).optional(),
+    // TL;DR: two to five short lines shown above the article.
+    tldr: z.array(z.string()).min(2).max(5),
     draft: z.boolean().default(false),
   }),
 });

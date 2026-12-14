@@ -2,6 +2,11 @@
 title: "Which cloud model should the robot ask when it is unsure?"
 description: "Four cloud vision models judged the same 452 recorded frames, and later a robotics model joined. The biggest effect was not the model but how the target was described."
 date: 2026-12-05
+tldr:
+  - "In September 2026 four cloud vision models judged the same 452 frames from recorded walks. They found a target that was there 88% to 100% of the time, and the model in use came last."
+  - "The words mattered more than the model. On one walk the model in use scored 57% because it rejected a charcoal bag described as grey."
+  - "In December a robotics model tied with the comparison model on a 50-frame pilot."
+  - "Both times we kept the model in use, Claude Opus 4.5. I would fix the target's description before paying for a better model."
 ---
 
 When the robot's own models cannot settle a question, it asks a large vision language model in the cloud, a model that reads a picture and answers in words. That call costs money and takes seconds, and at the end of a search its answer can decide whether the mission ends "found". So the model behind it matters, and new ones keep arriving.

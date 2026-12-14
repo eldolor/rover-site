@@ -2,6 +2,11 @@
 title: "What stops the robot when its own software fails?"
 description: "The robot's brain and body run as two programs, with three guards that each catch a failure the others cannot see. Breaking them on purpose showed where they still left gaps."
 date: 2026-12-08
+tldr:
+  - "The robot's brain and body run as two separate programs, so a stuck brain cannot block the watchdog that stops the motors."
+  - "Three guards each catch a failure the others cannot see. The motors left running, a cloud that stops answering, and a brain that is alive but stuck."
+  - "Breaking the software on purpose on the Jetson, with a simulated body, found two gaps. With the navigation software driving, stops took 2.80-3.33 s before the fix and 0.88-1.08 s after, against a 1.1 s goal."
+  - "How far the real robot travels on a real floor before a guard fires is still to be measured."
 ---
 
 In late August 2026 the robot's search ran inside a web page on a phone. The page took a picture, asked an AI model in the cloud what to do, and sent the move to the robot. It was fragile. Switch to another app and the search stopped. If the cloud failed to answer, the page noted the error and tried again on the next step. We were moving the search off the phone and onto the robot's own computer, and had to decide how it would sit beside the software that drives the motors.

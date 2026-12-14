@@ -2,6 +2,11 @@
 title: "Can a small robot find the thing you ask for?"
 description: "The whole project as of October 2026: a robot that searches a house for a named object, why a camera alone was not enough, and how a safety layer keeps it from hitting things."
 date: 2026-10-07
+tldr:
+  - "The goal is a small robot that searches a house it has never seen for an object you name."
+  - "Real photos showed that a camera can name a thing but cannot tell how far away it is. So the robot gained a lidar, and with it a map."
+  - "A small AI on the robot watches every frame, a cloud AI is asked only at key moments, and a separate safety layer can refuse any move."
+  - "As of 7 October 2026 it all worked in the simulator and the robot's computer had been tested. The robot's body was still on its way."
 ---
 
 "Go find my red backpack."

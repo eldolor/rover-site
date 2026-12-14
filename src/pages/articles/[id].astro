@@ -19,7 +19,7 @@ const day = fmtDate(post.data.date);
       <p class="crumb"><a href={url('/articles/')}>Articles</a></p>
       <h1>{post.data.title}</h1>
       <p class="meta dim"><time datetime={post.data.date.toISOString().slice(0, 10)}>{day}</time> · {minutes} min read</p>
-      <aside class="tldr" aria-label="In short"><strong>In short:</strong> {post.data.description}</aside>
+      <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><ul>{post.data.tldr.map((line) => <li>{line}</li>)}</ul></aside>
       {sections.length >= 3 && (
         <details class="toc">
           <summary>On this page: {sections.length} sections</summary>
@@ -46,7 +46,9 @@ const day = fmtDate(post.data.date);
   .crumb { font-size: 0.9rem; }
   .meta { font-size: 0.9rem; margin-top: -0.4em; }
   .tldr { display: block; margin: 20px 0 8px; padding: 14px 16px; border-left: 3px solid var(--accent-primary); background: var(--surface); border-radius: var(--radius-md); line-height: 1.55; }
-  .tldr strong { color: var(--text); }
+  .tldr-label { margin: 0 0 6px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--text); }
+  .tldr ul { margin: 0; padding-left: 1.2em; }
+  .tldr li { margin: 4px 0; }
   .toc { margin: 12px 0 28px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   .toc summary { cursor: pointer; font-weight: 600; padding: 4px 0; min-height: 32px; }
   .toc ol { margin: 8px 0 6px; padding-left: 1.4em; line-height: 1.5; }
