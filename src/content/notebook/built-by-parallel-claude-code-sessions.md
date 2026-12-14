@@ -19,7 +19,7 @@ Status, December 6, 2026. 5,466 commits on `dev` in 103 days · 346 plan section
 - Numbers are judged against bars written down before measuring. 158 of the 346 section files record a criterion that failed or was not met. They stay recorded as failed.
 - The cost limit is the weekly usage quota. An orchestrator session paces its workers against it.
 
-## 5,466 commits in 103 days
+## What 103 days produced
 
 | What | Number | How it was counted |
 |---|---:|---|
