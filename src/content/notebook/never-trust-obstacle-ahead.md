@@ -30,7 +30,7 @@ The obvious fix was a better question. The words sent with each picture are call
 | The original question | 59% | 0% | 77% |
 | "Obstacle in the next step?" | 32% | 100% | 100% |
 | "Next step, and walls?" | 45% | 95% | 100% |
-| "Is the center third of the floor clear?" | 59% | 9% | 82% |
+| "Is the centre third of the floor clear?" | 59% | 9% | 82% |
 | No obstacle question at all | 59% | 59% | 77% |
 
 Look at Sonnet's column. One new wording took it from never driving forward to always driving forward. Both are unsafe. A robot that never moves is useless, and a robot that always moves will hit something. Of the four wordings that asked about obstacles, every one left at least one model at an extreme, either almost never going forward or almost always.
