@@ -61,7 +61,7 @@ Our first runtime (the program that runs the model), llama.cpp, missed both goal
 
 NVIDIA's TensorRT Edge-LLM, a program that prepares a model to run fast on NVIDIA's chips, fixed the speed, with the model's language half at 4-bit (INT4 AWQ). Under the same load, nine in ten answers took 1.40 seconds or less. However, free memory got worse, down to 191 MB.
 
-So we trimmed the model. The biggest trim was to its vocabulary, the list of word pieces it can write (the output layer), cut from 151,936 to 17,920. A second trim stored its table of word meanings (the input embedding) more coarsely, in FP8, and together the two saved about 0.8 GB.
+So we trimmed the model. The biggest trim was to its vocabulary, the list of word pieces it can write, cut from 151,936 to 17,920 (a smaller output layer). A second trim stored its table of word meanings (the input embedding) more coarsely, in FP8, and together the two saved about 0.8 GB.
 
 Under the full robot load, nine in ten answers then took 1.32 seconds or less. Free memory bottomed at 606 MB.
 
@@ -115,8 +115,8 @@ For readers who build these systems.
 
 - Model: Qwen2.5-VL-3B-Instruct. The first try ran under llama.cpp with Q4_K_M weights and a Q8_0 vision projector, on the Jetson's GPU at 15 W.
 - What ships: TensorRT Edge-LLM v0.9.1 on JetPack 6.2.1. The language model is INT4 AWQ, the vision encoder FP16, the output vocabulary cut to 17,920 tokens, the input embedding in FP8, and a KV cache length of 1,024.
-- The yes rule: the model returns a box with a grounding score, and a score of 0.5 or more is a yes. Precision is right yeses over all yeses; recall is targets found over the 74 in view.
-- Timing: each p90 is per call, measured with the full robot software running beside the model.
+- The yes rule: the score is the probability, read from the model's token log-probabilities, that it opens a box rather than an empty list. A score of 0.5 or more is a yes. Precision is right yeses over all yeses; recall is targets found over the 74 in view.
+- Timing: each p90 is the time from sending the frame to the deciding token, per call, image encoding included, with the full robot software running beside the model.
 - Records and code on GitHub: the [first test](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/identity-348), the [runtime comparison](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/identity-378) and the [service that runs the model](https://github.com/eldolor/physical-ai-rover/tree/main/service/local_vlm).
 
 </aside>
