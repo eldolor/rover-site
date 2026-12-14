@@ -35,11 +35,11 @@ The test used 299 frames from four phone walks recorded on 7 September 2026. In 
 
 The cloud's answers were the ones Opus 4.5 gave during those walks, to the robot's navigation question. That question asks, among other things, whether the target is visible. Nobody asked the cloud again as an arrival check.
 
-The small model was asked to draw a box around the target if it was there, and a box counted as yes. The model scores how sure it is that it found the target, and 0.5 or more counted as yes. It was Qwen2.5-VL-3B, with about three billion parameters (the adjustable numbers a model learns).
+The small model was asked to draw a box around the target if it was there (visual grounding), and a box counted as yes. The model scores how sure it is that it found the target, and 0.5 or more counted as yes. It was Qwen2.5-VL-3B, with about three billion parameters (the adjustable numbers a model learns).
 
-Its full 16-bit weights take 7.51 GB, on a board with 7.6 GB of memory in all. A 4-bit version, its numbers stored more coarsely to take less room, loaded and ran on the Jetson.
+Its full 16-bit weights take 7.51 GB, on a board with 7.6 GB of memory in all. A 4-bit version (Q4_K_M), its numbers stored more coarsely to take less room, loaded and ran on the Jetson.
 
-The goal, written before the test, was precision of at least 95% and no lower than the cloud's. The table gives each answerer's precision, with the yeses behind it, and how many of the 74 targets in view it found. The cloud row is from the recorded walks; both small-model rows were measured on the Jetson, and the trimmed version comes in the next section.
+The goal, written before the test, was precision of at least 95% and no lower than the cloud's. The table gives each answerer's precision, with the yeses behind it, and how many of the 74 targets in view it found (recall). The cloud row is from the recorded walks; both small-model rows were measured on the Jetson, and the trimmed version comes in the next section.
 
 | Answerer | Right when yes | Found, of 74 |
 |---|---:|---:|
@@ -57,11 +57,11 @@ The only fair re-ask of a cloud model came in October 2026. GPT-6 Astra got the 
 
 Right answers were half the job. The answer also had to come fast, and the model had to share the Jetson's memory with everything else the robot runs.
 
-Our first runtime (the program that runs the model), llama.cpp, missed both goals. With the whole robot software running beside it, nine in ten answers took 3.64 seconds or less, against a goal of 3.6. Free memory fell as low as 296 MB, against a floor of 1 GB.
+Our first runtime (the program that runs the model), llama.cpp, missed both goals. With the whole robot software running beside it, nine in ten answers took 3.64 seconds or less (the p90), against a goal of 3.6. Free memory fell as low as 296 MB, against a floor of 1 GB.
 
-NVIDIA's TensorRT Edge-LLM, a program that prepares a model to run fast on NVIDIA's chips, fixed the speed. Under the same load, nine in ten answers took 1.40 seconds or less. However, free memory got worse, down to 191 MB.
+NVIDIA's TensorRT Edge-LLM, a program that prepares a model to run fast on NVIDIA's chips, fixed the speed, with the model's language half at 4-bit (INT4 AWQ). Under the same load, nine in ten answers took 1.40 seconds or less. However, free memory got worse, down to 191 MB.
 
-So we trimmed the model. The biggest trim was to its vocabulary, the list of word pieces it can write, cut from 151,936 to 17,920. A second trim stored its table of word meanings more coarsely, and together the two saved about 0.8 GB.
+So we trimmed the model. The biggest trim was to its vocabulary, the list of word pieces it can write (the output layer), cut from 151,936 to 17,920. A second trim stored its table of word meanings (the input embedding) more coarsely, in FP8, and together the two saved about 0.8 GB.
 
 Under the full robot load, nine in ten answers then took 1.32 seconds or less. Free memory bottomed at 606 MB.
 
@@ -106,5 +106,19 @@ The small model took the first word on identity, and Opus 4.5 stayed as the last
 In December 2026 a new question came up. At the full size of the Rover's camera frames, the small model missed its time and memory goals on the Jetson.
 
 Sending it a smaller copy of each frame, tried on 5 December, still missed the 1.5-second goal on one test and the memory goal on another, and the setting stays off. The question is open.
+
+<aside class="under-hood" aria-label="Under the hood">
+
+<p class="uh-title">Under the hood</p>
+
+For readers who build these systems.
+
+- Model: Qwen2.5-VL-3B-Instruct. The first try ran under llama.cpp with Q4_K_M weights and a Q8_0 vision projector, on the Jetson's GPU at 15 W.
+- What ships: TensorRT Edge-LLM v0.9.1 on JetPack 6.2.1. The language model is INT4 AWQ, the vision encoder FP16, the output vocabulary cut to 17,920 tokens, the input embedding in FP8, and a KV cache length of 1,024.
+- The yes rule: the model returns a box with a grounding score, and a score of 0.5 or more is a yes. Precision is right yeses over all yeses; recall is targets found over the 74 in view.
+- Timing: each p90 is per call, measured with the full robot software running beside the model.
+- Records and code on GitHub: the [first test](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/identity-348), the [runtime comparison](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/identity-378) and the [service that runs the model](https://github.com/eldolor/physical-ai-rover/tree/main/service/local_vlm).
+
+</aside>
 
 This story first appeared in the notebook entry, [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/).

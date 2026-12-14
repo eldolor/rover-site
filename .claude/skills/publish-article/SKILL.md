@@ -63,6 +63,29 @@ Add `alsoOn: { name: "LinkedIn", url: "<link>" }` only after the LinkedIn copy i
 13. End with "What it led to": what changed, and the next question, linking the next notebook entry.
 14. 900 to 1,800 words.
 
+### A technical layer for readers who know the field (the owner, 2026-12-14)
+
+The story stays newcomer-first. Two light additions keep a practitioner comfortable.
+
+- Bracketed terms. Where the plain words describe a technique, add the field's name in brackets at its first use: "a 4-bit version (Q4_K_M)", "nine in ten took 1.32 s or less (the p90)", "its table of word meanings (the input embedding)". One term per idea, once. Skip it where the plain word already is the term (lidar, median, precision).
+- An "Under the hood" box after "What it led to" and before the closing records line. At most six bullets: the exact models, runtimes, versions and settings; how each metric is defined; the test setup in one line; and links to the public GitHub folders that hold the records or the code (`https://github.com/eldolor/physical-ai-rover/tree/main/...`, folders that exist on `main`). Leave the box out when a practitioner would miss nothing. Markup:
+
+  ```html
+  <aside class="under-hood" aria-label="Under the hood">
+
+  <p class="uh-title">Under the hood</p>
+
+  For readers who build these systems.
+
+  - ...
+
+  </aside>
+  ```
+
+- Technical terms follow the same rule as numbers: each comes from the records. If a record says "breeding" and never names the method, the article does not name one.
+- The TL;DR stays plain. The box does not count toward the 900 to 1,800 words.
+- GitHub links go in the box only. The story keeps no plan numbers or file paths, and the box keeps no plan numbers.
+
 ### Labels and the rules that leave no room
 
 - Label every number with its source. One blanket line ("every result comes from the simulator") is wrong if a single timing came from the Jetson; say both.
@@ -120,6 +143,7 @@ Ask for a MUST FIX list and a SHOULD FIX list, each item with the quoted line, w
 - every number against the records, and every source label;
 - that the TL;DR matches the article;
 - where a newcomer would get lost, and any term used before it is explained;
+- every bracketed term and every line of the "Under the hood" box against the records, and that each GitHub link resolves on `main`;
 - voice, line by line;
 - table width and the two-table limit;
 - privacy, price, time of day, employer, and no claimed find on the Rover.
@@ -166,6 +190,7 @@ The text below the `---` is what gets pasted. Edits allowed:
 - Relative links become absolute site links with the same UTM tags. Never tag other sites.
 - The forward reference in "What it led to" links its notebook entry, tagged.
 - Drop the closing "records are in the notebook entry" line; the first line covers it.
+- Keep the "Under the hood" box as a short section titled "Under the hood", its links untagged (they go to GitHub, not the site).
 - Last line: `A personal project; views are my own.`
 
 Then a sheet row in "Rover campaign log", tab Posts, before it goes up, and the owner's yes for that article.
