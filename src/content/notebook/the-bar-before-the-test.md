@@ -78,3 +78,18 @@ Some bars reuse houses earlier tests used; the records say so. The real robot ha
 ## What it led to
 
 Every piece of work now opens with its bars and with what each result will lead to, decided before the first run. How the AI sessions are held to these bars, and to each other, is in [The rules that keep parallel Claude Code sessions apart](../built-by-parallel-claude-code-sessions/). The next question is how we hold both people and AI sessions to the same written bars when the real robot's own frames arrive.
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- The project's orientation notes, section 7: the five rules, written down on September 25, 2026.
+- The archived orientation notes of October 6, 2026: 98 turns in 120 steps.
+- Plan section 3.66, ProcTHOR houses: 84 of 100 against a bar of 90.
+- Plan section 3.80, tiered identity: 1.169 s, a bar met by 6 ms.
+- Plan section 3.214, the teacher probe: 94.92%, and $8.15 of a $12 budget.
+- Plan section 3.308, VLM frame size: the December bars, with 2,357 ms and 2,393 ms at the 90th percentile in the runs ruled invalid.
+- Plan section 3.190, a prior at the start: the simulator house's first goal and the 4.24 m frontier.
+
+</details>

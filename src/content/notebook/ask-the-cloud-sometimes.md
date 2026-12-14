@@ -71,3 +71,18 @@ In December 2026 a later model comparison was stopped early. One reason recorded
 The rule held. Cheap checks run on every photo, a free local model comes next, and a paid cloud model is asked only when something has changed. Distance comes only from the lidar, a spinning laser that measures distance. The cloud model itself stayed the same, and Opus 4.5 stayed in use. The whole design, tier by tier, is in [How the robot's models share the work](../perception-on-the-car/).
 
 It left a narrower question. If a small model on the robot can take the questions first, can it answer the most important one ("is this really the target?") better than the cloud? That is [Could a small model on the robot beat the cloud at one yes-or-no question?](../small-model-yes-no/)
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- Plan section 3.80, tiered identity: 765 cloud calls down to 0 across 21 simulator houses, with finds falling from 2 to 0; later 765 down to 6, with arrivals rising from 2 to 16.
+- The GPU pacing evaluation and the on-board perception plan: waiting for the cloud against driving on, 100 and 94 calls, 12 of 15 and 14 of 15, 4 and 2 frames.
+- Plan section 3.56, cloud health: 98 calls, the slowest 6.78 s.
+- Evaluation report, September 22, 2026: a median of 2.9 s for the cloud model in use, on 452 frames, and $5.31 for the run.
+- Plan section 3.48, local identity, and the perception architecture: 44 frames, 34 of them the teal bin.
+- The project's orientation notes: 61 ms a frame on the Jetson, against a 250 ms budget. Plan section 3.33: 83 ms with the whole stack running.
+- The policy engineering spec: which frames trigger a cloud call, and that the call runs without stopping the robot.
+
+</details>

@@ -79,3 +79,14 @@ In December we added a physics simulator, one that models weight and grip, and r
 ## What it led to
 
 Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. Later safety work was judged the same way, including the fake lidar and the physics simulator. The work also left a question our simple simulator cannot answer. It is how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- Plan section 3.18, the two safety findings: the 18 cm bar, 25 of 1,440, 214 of 1,440 with the deepest at 8.0 cm, 0 of 5,760, 2 of 5 at 18.0 cm with 63 ms, 10 of 10 at 19.5 cm, 25.4 cm of truth under an 18.0 cm reading, and 98.8%.
+- Plan section 3.42, the D500 lidar: 0 of 432, 105 of 120, 6 to 9 degrees, 18 of 18 on the Jetson, and 97.9%.
+- Plan section 3.329, the MuJoCo contact body: 0 of 5,760 with the closest at 18.78 cm, then 4 of 5,760 with the closest at 17.86 cm, with readings 250 to 350 ms old.
+
+</details>

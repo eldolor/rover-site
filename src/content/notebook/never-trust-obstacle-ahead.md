@@ -71,6 +71,7 @@ The rule split the robot's thinking in two. Models judge what things are, and se
 
 *Project notes, September 2026: the archived working notes' record of what the gate showed (as of August 30, with later notes to September 7). The record continues past this excerpt; the rest concerns later walks. Walk ids held the time each walk was recorded; here they keep only the date, or read as walk numbers in time order.*
 
+**The corpus every finding below was measured on was DELETED on
 2026-09-07** -- all 39 walks, from S3 and from the local backup, on purpose.
 They were invalid by their own viewpoint (standing height, target on
 furniture), so their numbers were suspect regardless, and an invalid corpus

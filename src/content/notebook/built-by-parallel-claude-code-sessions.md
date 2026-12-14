@@ -167,3 +167,17 @@ The orchestrator decides almost everything on the evidence and records each deci
 Commits: the GitHub API on `dev`, read December 6, 2026. Plan, test and failure counts: a clone of `dev` on the same day. Code size: the README's `cloc` table. Review numbers: the project's bug-pass rubric. Quota figures: the orchestrator skill's records. Incidents: the *Why* paragraphs in `PARALLEL-SESSIONS.md` and the section files cited.
 
 The repository is public: [eldolor/physical-ai-rover](https://github.com/eldolor/physical-ai-rover).
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- The commit, plan-section, test and line counts were taken from the repository itself when this entry was written, as the story says.
+- The bug-pass rubric: 18 real bugs; one review found 17 of them, the other 15.
+- The repository README: the line counts for the product, the tests and everything.
+- The parallel-sessions guide: its numbered rules, and the incidents behind them.
+- The archived orientation notes of October 6, November 4 and December 8, 2026: 283 tests on August 29, and the room-label result of 46 of 90 against a 95% bar.
+- Plan sections 3.75, 3.93, 3.128 and 3.139: the board lock, the desktop lock and claims.
+
+</details>

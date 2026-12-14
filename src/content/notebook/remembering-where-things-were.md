@@ -73,3 +73,14 @@ One limit applies to all of this on the real robot. On real camera frames, the r
 ## What it led to
 
 A reviewer put the problem well: an object seen in the kitchen on Tuesday is a different memory from the same object seen in the hallway on Friday. One confidence number cannot hold that. The next step keeps a short history for each spot: seen, looked and empty, or could not get there, with the date and the room. A trip that never arrives moves that spot down the order of trips and leaves its confidence alone. After that, confidence will fade with time, quickly for things people carry and slowly for furniture. How quickly a mug or a backpack really moves in a home is something only the Rover's own runs can measure.
+
+<details class="notes">
+<summary>Sources, as recorded</summary>
+
+*This entry draws on several records in the project's repository, so this block lists them, with the numbers each one holds, in place of a single record.*
+
+- Plan section 3.175, memory when things move: 41 of 75, 30 down to 23, 11 of 23, 0.98 with three misses, 47 of 47, 25 of 25, a p95 of 11.1 ms, its bars A1 to A7, and the two fixes.
+- Plan section 3.172, autonomy rehearsal fixes: 6 of 8 in 502 s, then 8 of 8 in 134 s.
+- Plan section 3.205, a carried map with no memory: 12 of 20 runs ended with nowhere left to look, then 20 of 20.
+
+</details>
