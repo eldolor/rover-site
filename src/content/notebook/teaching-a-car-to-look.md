@@ -77,15 +77,15 @@ The robot's brain talks to its body through one fixed set of commands. It can mo
 
 One of those bodies is a person. In the phone app's Guide mode, the phone's camera is the robot's eyes and an arrow shows the move. You walk where it points, which tests the idea in real rooms with no hardware.
 
-As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). In the simulator, with one wheel sensor made 3% wrong on purpose, the position from wheel counts alone was off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm. On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner, treating the robot as a circle, found a gap between chairs that the driving controller, which knows it is a rectangle, refused.
+As it drives, the robot also draws its own floor plan from the laser, using SLAM (mapping a place and working out where you are in it, at the same time). In the simulator, with one wheel sensor made 3% wrong on purpose, the position from wheel counts alone was off by up to 99 cm. With the map correcting it, the error stayed between 1 and 4.5 cm. On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner treats the robot as a circle, and it found a gap between chairs. The driving controller knows the robot is a rectangle, and refused that gap.
 
 "Done" is decided by numbers written down first. The measure and the passing score are recorded before a feature is built. Then it runs hundreds of times, because one good run can hide the one attempt in ten that drives into a door frame. A missed mark stays missed.
 
 ## The robot's parts, and what is still hard
 
-The NVIDIA Jetson Orin Nano Super is a palm-sized computer with a graphics chip that runs the AI on board. On the Jetson, at its 15-watt power setting, the on-board AI takes a median of 61 ms per frame. The robot's control loop missed zero of 14,289 deadlines with mapping, route planning and the AI all running together. The Waveshare UGV Rover is a wheeled base that turns on the spot, with a laser scanner, a depth camera and a camera that pans and tilts. As of early October it was still on its way.
+The NVIDIA Jetson Orin Nano Super is a palm-sized computer with a graphics chip that runs the AI on board. On the Jetson, at its 15-watt power setting, the on-board AI takes a median of 61 ms per frame. With mapping, route planning and the AI all running together, the robot's control loop met all 14,289 of its deadlines. The Waveshare UGV Rover is a wheeled base that turns on the spot, with a laser scanner, a depth camera and a camera that pans and tilts. As of early October it was still on its way.
 
-A simulator is kinder than a real floor, and we already know some of the ways.
+A simulator is kinder than a real floor. We already know four ways.
 
 - A laser sees one slice. It catches chair legs and misses a cable on the floor or a tabletop above.
 - Rendered rooms are fake. In the simulator, sightings are supplied directly, so it says nothing about how well the AI sees.

@@ -9,7 +9,7 @@ In late August 2026 the robot's search ran inside a web page on a phone. The pag
 
 Think of a lawnmower whose blade turns only while you hold the handle. Let go, and it stops. That stops the mower when you trip. It keeps cutting when you grip the handle, stare at your phone and walk into the flowerbed. For that you need a second person watching what you are doing. Each guard catches one failure and is blind to the other. On the robot, the hold-to-run handle is the watchdog, and the second person is the brain's own guards.
 
-So we made a rule that still holds. The robot's brain and its body run as two separate programs, even on one computer, and three separate guards each stop the robot for a failure the other two cannot see. We have never merged them. The results here come from the simulator, and from the Jetson, the robot's on-board computer, running the real software with a simulated body. The real Rover gave none of them.
+So we made a rule that still holds. The robot's brain and its body run as two separate programs, even on one computer, and three separate guards each stop the robot for a failure the other two cannot see. We have kept them separate. The results here come from the simulator, and from the Jetson, the robot's on-board computer, running the real software with a simulated body. The real Rover gave none of them.
 
 ## One program would have been less code, and would have blinded the watchdog
 
@@ -33,7 +33,7 @@ The last two guards cannot be triggered by pressing anything, short of cutting t
 
 ## Breaking the software on the robot's computer found two gaps
 
-Drills test one guard at a time. In November 2026 we broke the software from outside, on the Jetson, with everything running and a simulated body (a copy of the motor board's software and a simulated lidar). Every stop was judged by where the simulated robot really was, never by the sensors the guards use. The faults were blunt. We killed the brain's program outright, or froze it for 30 seconds and then let it go. The goals were written before the runs. The wheels had to be at zero within 1.1 seconds, with no more than 15 cm of travel in the 6 seconds after the fault.
+Drills test one guard at a time. In November 2026 we broke the software from outside. We ran everything on the Jetson with a simulated body (a copy of the motor board's software and a simulated lidar). We judged every stop by where the simulated robot really was, and ignored the sensors the guards use. The faults were blunt. We killed the brain's program outright, or froze it for 30 seconds and then let it go. The goals were written before the runs. The wheels had to be at zero within 1.1 seconds, with no more than 15 cm of travel in the 6 seconds after the fault.
 
 The watchdog did its plain job. When a person driving from the phone lost the link, the wheels stopped in 0.95 seconds (one trial run on the Jetson). With the watchdog switched off, on a desktop simulator, they never stopped and the robot drove 119.6 cm.
 
@@ -64,4 +64,4 @@ We cut it to 200 milliseconds and made the robot keep more room at speed to cove
 
 ## What it led to
 
-Each blind spot got its own new check. We never merged them into one bigger guard. The watchdog still waits one second for silence, and the board's timer watches the link below it. The same thinking keeps ROS 2 apart: [What is ROS 2, and why does this robot keep it in a box?](../ros2-for-rover/) The question these tests hand on is one only the real robot can answer. How far does it travel on a real floor in the moment before a guard fires?
+Each blind spot got its own new check. We kept them separate instead of building one bigger guard. The watchdog still waits one second for silence, and the board's timer watches the link below it. The same thinking keeps ROS 2 apart: [What is ROS 2, and why does this robot keep it in a box?](../ros2-for-rover/) The question these tests hand on is one only the real robot can answer. How far does it travel on a real floor in the moment before a guard fires?

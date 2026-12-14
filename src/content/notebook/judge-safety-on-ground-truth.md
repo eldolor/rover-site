@@ -5,11 +5,11 @@ date: 2026-12-08
 tags: [safety, simulation, design-decisions, lidar, testing]
 ---
 
-In September 2026 our robot drove only in the simulator, a house made of software that answers the robot's sensors as a real house would. Every move it made, whoever asked for it, passed one safety check in the robot's own server: a veto (a final say that can refuse any move) that reads the sensors and will not let the robot drive closer than 20 cm to anything. The veto's first check reads the robot's depth camera (a camera that reports the distance to whatever is in each part of its view), looking through a narrow cone straight ahead, about 15 degrees either side. How would we know the veto works?
+In September 2026 our robot drove only in the simulator, a house made of software that answers the robot's sensors as a real house would. Every move it made, whoever asked for it, passed one safety check in the robot's own server. That check is a veto (a final say that can refuse any move). It reads the sensors and will not let the robot drive closer than 20 cm to anything. The veto's first check reads the robot's depth camera (a camera that reports the distance to whatever is in each part of its view), looking through a narrow cone straight ahead, about 15 degrees either side. How would we know the veto works?
 
 You cannot check a bathroom scale by asking the same scale. If it reads two kilos light, it will agree with itself every time you step on it. You check it with a known weight. A safety check that runs on sensor readings has the same weakness. If a reading is wrong, the check is fooled. The same reading will then tell you all is well.
 
-So we made a rule. Every change to safety is judged on ground truth, never on the readings the veto itself uses. Ground truth is the true position of every wall and chair, which the simulator knows exactly because it drew them. The case that taught us was a test where the veto reported 18.0 cm of clearance to a wall. By the simulator's own plan of the house the real distance was 25.4 cm. The veto had been looking sideways, because the robot's camera was turned aside. The results here come from the simulator and from the Jetson, the robot's on-board computer, with one accuracy check on the real Rover of its lidar (a spinning laser that measures distance all around the robot).
+So we made a rule. Every change to safety is judged on ground truth, never on the readings the veto itself uses. Ground truth is the true position of every wall and chair, which the simulator knows exactly because it drew them. The case that taught us was a test where the veto reported 18.0 cm of clearance to a wall. By the simulator's own plan of the house the real distance was 25.4 cm. The veto had been looking sideways, because the robot's camera was turned aside. The results here come from the simulator and from the Jetson, the robot's on-board computer. One accuracy check ran on the real Rover's lidar (a spinning laser that measures distance all around the robot).
 
 ## A ruler that shares nothing with what it measures
 
@@ -19,7 +19,7 @@ The bar is 18 cm. That is the veto's 20 cm line, less the half centimetre the ro
 
 One sweep is thousands of short drives in three houses, forwards and backwards, from random starts with something close by.
 
-What matters most is what the sweep leaves out. The part that measures ignores the robot's sensors, the safety code's geometry and the simulator's own collision check. Only the loop being tested (ask the veto, then move) is borrowed. Its geometry is written from scratch, so a bug in any of those cannot hide inside the ruler.
+The sweep shares almost nothing with the code it judges. The part that measures ignores the robot's sensors, the safety code's geometry and the simulator's own collision check. Only the loop being tested (ask the veto, then move) is borrowed. Its geometry is written from scratch, so a bug in any of those cannot hide inside the ruler.
 
 ## The sensor said 40 cm while the robot was inside the furniture
 
@@ -31,7 +31,7 @@ The ruler also caught the simulator itself. Its collision check was a single lin
 
 ## The flaky 18.0 cm was a camera looking sideways
 
-An earlier test drove the robot slowly into a wall and checked that it stopped at least 19.4 cm away. It had passed. Run again five times as part of the full test suite, it read 18.0 cm in three of the five, and did the same on the previous version of the code, so the fault was older than the work that found it. 18.0 is exactly one step of the simulator's distance measurement below 19.5 cm, the usual stopping distance.
+An earlier test drove the robot slowly into a wall and checked that it stopped at least 19.4 cm away. It had passed. Run again five times as part of the full test suite, it read 18.0 cm in three of the five. It did the same on the previous version of the code, so the fault was older than the work that found it. 18.0 is exactly one step of the simulator's distance measurement below 19.5 cm, the usual stopping distance.
 
 We first guessed a late control step. If a step ran late, the robot would travel further than was checked. Before fixing anything we measured it. We added a readout of each step's lateness and repeated the five suite runs. The wall stop read 18.0 cm in two of five runs with zero late steps, and the slowest step took 63 ms. The timing guess was wrong.
 
@@ -78,4 +78,4 @@ In December we added a physics simulator, one that models weight and grip, and r
 
 ## What it led to
 
-Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. Later safety work was judged the same way, including the fake lidar and the physics simulator. The work also handed on a question beyond our simple simulator, how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)
+Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. Later safety work was judged the same way, including the fake lidar and the physics simulator. The work also left a question our simple simulator cannot answer. It is how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)

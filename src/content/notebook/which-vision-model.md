@@ -43,7 +43,7 @@ On one walk Opus 4.5 scored 57%. Every miss read the same way. "I see a black ba
 
 The false positives told a similar story. Every one, across all four models, was the same object. It was black luggage on a dresser with a small red tag, just visible at the top edge of the frame. Three models called it "the red backpack". Zooming in confirmed a luggage tag. Only Opus 5 never fell for it.
 
-So two of the four models' worst habits came from how the target was named. Before paying for a better model, fix the description. Use an unambiguous colour, or no colour at all.
+So the worst habits of two models came from how the target was named. I would fix the description first, with an unambiguous colour or none, before paying for a better model.
 
 ## The same picture has different prices
 
@@ -72,7 +72,7 @@ I had written the bars for the full run before any call. I dropped the full run 
 
 ## What it led to
 
-The cloud model in use stayed. Describe the target well, because the words changed the scores more than the choice of model did. Both tests also showed the same weakness (a model claiming a target that is absent), which is why the robot treats the cloud as a last resort behind its own stricter checks. With the robot's eyes and brain chosen, the next chapter, "Wiring it together", turns to how the phone, the brain, the robot and its navigation software talk to each other.
+The cloud model in use stayed. The words changed the scores more than the choice of model did. Both tests also showed the same weakness, a model claiming a target that is absent. That is why the robot treats the cloud as a last resort behind its own stricter checks. With the robot's eyes and brain chosen, the next chapter, "Wiring it together", turns to how the phone, the brain, the robot and its navigation software talk to each other.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
