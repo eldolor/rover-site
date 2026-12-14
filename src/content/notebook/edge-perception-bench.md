@@ -62,7 +62,7 @@ Our first report scored only four of the eight labeled walks, and said OWLv2 cau
 
 OWLv2 fell from 96% to 82%. Our old detector fell further, from 85% to 58%. So OWLv2's lead widened from 11 points to 24, at about a ninth of the time. Grounding DINO earned a different kind of credit. It was the best when no false alarm at all was allowed, which makes it a good second opinion.
 
-On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no box on any bin. Real sightings scored 0.73 to 0.76. The bins topped out at 0.035. The cloud model, on the same frames, found all 10 too, but with 23% precision.
+On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no box on any bin. Real sightings scored 0.73 to 0.76. The bins topped out at 0.035. The cloud model, on the same frames, found all 10 too, but with 23% precision (the share of its claims that were right).
 
 ## OWLv2 failed on the cheap chip
 
@@ -85,7 +85,7 @@ The difference came down to one link, a model that can say "the target might be 
 
 ## A bigger board brings its own problems
 
-The Jetson is a small NVIDIA computer with a graphics processor (GPU) built in. Earlier plans had it running a vision-language model with billions of parameters, too big to share its 8 GB of memory with the mapping and route-planning software. OWLv2 has about 150 million parameters, so that worry went away.
+The Jetson is a small NVIDIA computer with a graphics processor (GPU) built in. Earlier plans had it running a vision-language model with billions of parameters (the numbers a model learns in training), too big to share its 8 GB of memory with the mapping and route-planning software. OWLv2 has about 150 million parameters, so that worry went away.
 
 New ones arrived. OWLv2 took 2.1 seconds a frame on a laptop. At 0.3 meters a second, that is 63 cm of travel between looks, far too slow to steer by. So a fast detector, YOLO, keeps the steering job, 15 to 30 times a second. On the Jetson both models must then share one GPU, and one OWLv2 look lasts as long as 63 steering frames.
 

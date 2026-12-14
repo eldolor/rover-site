@@ -8,7 +8,7 @@ draft: false
 
 In September 2026, when the robot was unsure whether it was looking at the thing it had been sent to find, it asked a large vision language model in the cloud, a model that reads a picture and answers in words. Since late August that model had been Claude Opus 4.5. Three newer models had just become available, and we tested all four on the same pictures to see whether one of them should take over. Opus 4.5 came last on accuracy, and on one walk it found only 57% of the targets in view.
 
-That looked like a reason to switch. However, ask a friend to fetch "the grey jumper" from a pile of clothes, and a careful friend may come back empty-handed because the only sweater there is charcoal. The friend saw it perfectly well. They took your word more literally than you meant it.
+That looked like a reason to switch. However, ask a friend to fetch "the gray sweater" from a pile of clothes, and a careful friend may come back empty-handed because the only sweater there is charcoal. The friend saw it perfectly well. They took your word more literally than you meant it.
 
 We found the same thing when we read the models' reasons instead of their scores. The worst results came from how we had named the target. The models could see it. Every number here comes from recorded phone walks, re-asked in the cloud. The Rover played no part, and the models only answered questions.
 

@@ -71,7 +71,7 @@ We chose to measure first, testing more weight on the cloud's guess, with six ba
 
 The method has a cost. A bar that later looks wrong cannot be moved. It needs a new test with new bars, which costs time and sometimes money.
 
-It also files good work under "failed". The large teacher model made half as many mistakes as the robot's own model and is still recorded as a failure, because the bars asked for more than fewer mistakes. They asked for precision at 95% and no object doing worse. It cut the misses (frames where the target was in view but it said no, 12 against 53) while its wrong yeses came to 28 against 26.
+It also files good work under "failed." The large teacher model made half as many mistakes as the robot's own model and is still recorded as a failure, because the bars asked for more than fewer mistakes. They asked for precision at 95% and no object doing worse. It cut the misses (frames where the target was in view but it said no, 12 against 53) while its wrong yeses came to 28 against 26.
 
 Some bars reuse houses earlier tests used; the records say so. The real robot has driven surveys in a real home, but none of its searches has yet ended in a confirmed find, and none of the results above is from it. Its own tests, with their own bars, are still to come. With AI coding sessions building the project, the rule matters more. Any worker, human or AI, can find a reading of the numbers in which the work looks finished. A bar written earlier takes that reading away.
 

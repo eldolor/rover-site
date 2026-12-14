@@ -14,20 +14,20 @@ I stayed with the Jetson. The Raspberry Pi route saves money, somewhere between 
 
 ## The Pi was cheaper, by less than it first seems
 
-On a like-for-like build, counting tax and shipping as read on September 17, 2026, the Jetson came out $86 dearer. The Pi needs some things the Jetson already includes. It needs a cooler, a separate accelerator, and a converter to turn the battery's voltage into the Pi's 5 V. The Jetson takes 9 to 20 V directly.
+On a like-for-like build, counting tax and shipping as read on September 17, 2026, the Jetson cost $86 more. The Pi needs some things the Jetson already includes. It needs a cooler, a separate accelerator, and a converter to turn the battery's voltage into the Pi's 5 V. The Jetson takes 9 to 20 V directly.
 
 On the Waveshare UGV Rover, the chassis we had just ordered, the gap is probably wider. The Rover's power supply is good for about 5 A. A Jetson running at its full 25 W might need its own battery, around $100 to $110 (list price, September 2026). A Pi draws about 10 to 15 W and might run from the Rover's supply alone. That would put the difference at roughly $200 to $250 in the Pi's favor.
 
-## What the Pi would have given us
+## The Pi would have saved money and power
 
 The case for the Pi was real, and the note set it down fairly.
 
 * Money. At least $86, perhaps about $250 on the Rover, at September 2026 prices.
-* Power. About half the draw, which eases the Rover's weakest point. It also removes a worry. A three-cell battery pack runs down to 9.9 V, only 0.9 V above the Jetson's 9 V floor, so the Jetson needs software that shuts it down before the battery sags too far.
+* Power. About half the draw, which eases the load on the Rover's power supply. It also removes a worry. A three-cell battery pack runs down to 9.9 V, only 0.9 V above the Jetson's 9 V floor, so the Jetson needs software that shuts it down before the battery sags too far.
 * Fewer setup risks. The AI libraries install cleanly, there is no first firmware update to get through, and the community to ask is larger. On the Jetson's own operating system, the libraries were an open question.
 * Speed on fixed models. A Hailo-8L runs a standard detector at about 92 frames a second, far above the 15 to 30 the robot needs.
 
-## What the Pi would have taken away
+## The Pi would have cost us the detector
 
 The losses were heavier, and the first one decided it.
 
@@ -58,7 +58,7 @@ The note named the one measurement that could have changed the answer back then.
 
 However, I had closed the Hailo road on September 19, 2026, before this note, and I would pay for no further Hailo test. The note left that decision standing. The Jetson was opened in early October and kept on October 5, 2026. The Pi and Hailo path is closed.
 
-## Running the Jetson at 15 W
+## The Jetson runs at 15 W by default
 
 The note then turned to power, the Pi's strongest card. The Jetson has four power modes: 7 W, 15 W, 25 W and an uncapped top mode. A lower mode keeps everything working. It slows some jobs down. The clock speeds behind each mode were recalled from memory and unchecked on a board. The slowdowns were estimates from clock speed.
 
@@ -69,7 +69,7 @@ The recommendation was to run at 15 W by default.
 * Power is where it pays. At 15 W the Jetson draws about 1.4 A from an 11 V pack instead of about 2.3 A. With motors, lidar, camera and servos, the robot's total comes to about 40 W, around 3.6 A. That is under the roughly 5 A the Rover's supply was quoted for. If it holds, most of the Pi's power advantage disappears, and so might the separate battery.
 * The 9 V floor still matters. Lower current means less sag, but a dying pack can still pull the board under, so the software cutoff stays.
 
-Update, December 2026. The 15 W mode was measured on the Jetson, the robot's computer, in October 2026, and it cost recognition nothing. The median was 61 ms a frame and 110 ms at the 90th percentile, well inside the 250 ms budget set before the test. 25 W was no faster (64 ms), because that mode caps the main processor lower, at 1.344 GHz against 1.498 GHz. The board has run at 15 W since. Its power draw was still unmeasured as of December 2026, so the current figures above are still estimates.
+Update, December 2026. The 15 W mode was measured on the Jetson, the robot's computer, in October 2026, and it cost recognition nothing. The median was 61 ms a frame and 110 ms at the 90th percentile (nine frames in ten were faster), well inside the 250 ms budget set before the test. 25 W was no faster (64 ms), because that mode caps the main processor lower, at 1.344 GHz against 1.498 GHz. The board has run at 15 W since. Its power draw was still unmeasured as of December 2026, so the current figures above are still estimates.
 
 7 W was treated as a battery saver, kept out of driving on its own, because its four slower cores could make the wheel-control loop run late. The plan was to test 15 W on the Rover's own supply under a mission load, logging the voltage, before buying a second battery.
 

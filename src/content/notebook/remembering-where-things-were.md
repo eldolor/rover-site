@@ -42,7 +42,7 @@ The second fix sent the robot back to try from a different point. That made thin
 
 The third fix counted a trip that never arrived as an empty look. Return trips fell to zero. However, it failed two other bars. Of the 23 trials where the first search had found the thing, the robot could not reach 11 because the planner gave up, and the fix would have made it forget all 11. And fewer moved things were found.
 
-| Version | Return trips to the old spot (of 75) | Moved thing found on the next search (of 56) | Found on the search after (of 56) |
+| Version | Return trips (of 75) | Found next search (of 56) | Found search after (of 56) |
 |---|---|---|---|
 | No memory at all | - | 23 | 23 |
 | Memory, before any fix | 41 | 21 | 20 |
@@ -66,7 +66,7 @@ There is a caveat. The route planner in these sweeps is a simple stand-in. Wheth
 
 The first gap was a search on a saved map with no memory of its target. It looked at the unseen floor once from the middle, found nothing left to explore, and stopped with most of the house unseen. In 20 simulated searches, 12 ended that way. Now the robot treats floor its camera has not seen as unexplored. It found all 20.
 
-The second piece answers "where did you last see it?" without driving. The robot reads its memory and gives the place, the room, how long ago, and a small picture from that sighting. In the simulator it named the right place for 47 of 47 remembered things and said "not seen" for all 25 things it had never seen. The answer took 11.1 ms or less in 95% of asks, and the robot did not move.
+The second piece answers "where did you last see it?" without driving. The robot reads its memory and gives the place, the room, how long ago, and a small picture from that sighting. In the simulator it named the right place for 47 of 47 remembered things and said "not seen" for all 25 things it had never seen. The answer took 11.1 milliseconds or less in 95% of asks, and the robot did not move.
 
 One limit applies to all of this on the real robot. On real camera frames, the robot looks only for the thing it was sent to find. So its memory there holds only things someone has searched for.
 

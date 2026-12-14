@@ -26,7 +26,7 @@ That shared format is why ROS 2 was adopted. The free mapper (slam_toolbox) and 
 
 The cheapest way to track position is to count wheel turns. Both sides turned ten times, each wheel is 25 cm round, so the robot moved 2.5 m. This is odometry. It is instant and smooth. However, small errors add up and stay. In the simulator we made one wheel counter over-read by 3%. After a single lap of the house, odometry was up to 99 cm and 54 degrees off.
 
-The fix is SLAM, which stands for simultaneous localization and mapping. It draws a map and works out where the robot is on it, both at once, from the laser. It is like walking a dark house with a torch and recognizing a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices and spreads the built-up error around the whole loop, so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
+The fix is SLAM, which stands for simultaneous localization and mapping. It draws a map and works out where the robot is on it, both at once, from the laser. It is like walking a dark house with a flashlight and recognizing a corner you passed earlier. Each new laser scan is slid and turned until its walls line up with the map so far. When the robot comes back to a place it has been, the mapper notices and spreads the built-up error around the whole loop, so the map snaps straight. In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
 
 With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot. That is why narrow doors matter. Grow both sides of a tight doorway, and it closes on the planner's map.
 
@@ -45,7 +45,7 @@ All the ROS 2 programs run together in one container, a sealed software package 
      │      │               │ speeds
      │      └──► ROS 2 container
      ▼           maps, routes,
-   Body          wheel maths
+   Body          wheel math
  (simulator
   or motors)
 ```
@@ -60,14 +60,14 @@ The rule for what goes in the box is short. Solved problems, where ROS 2's parts
 
 | Piece | Inside ROS 2? |
 |---|---|
-| Wheel maths, mapping, route planning | Yes |
+| Wheel math, mapping, route planning | Yes |
 | Object recognition | No, for now |
 | Deciding where to search, asking an AI model | No |
 | Safety checks, watchdog, who is driving | No, never |
 
 Safety stays out because a safety check is only useful if it works when everything else has failed. If ROS 2 hangs, a check inside it hangs too.
 
-The motor board's cable stays out too. The usual ROS 2 arrangement hands it to a ROS plug-in. Here it belongs to the robot server, and ROS 2 sends its wheel speeds there like any other driver. Think of the motor board as a building's locked plant room and the safety check as the one engineer who holds its key. ROS 2 asks the engineer to go in, like everyone else, instead of holding a key of its own. If ROS 2 fails, a person can still drive the robot by hand.
+The motor board's cable stays out too. The usual ROS 2 arrangement hands it to a ROS plug-in. Here it belongs to the robot server, and ROS 2 sends its wheel speeds there like any other driver. Think of the motor board as a building's locked mechanical room and the safety check as the one engineer who holds its key. ROS 2 asks the engineer to go in, like everyone else, instead of holding a key of its own. If ROS 2 fails, a person can still drive the robot by hand.
 
 The brain stays out because ROS 2 has nothing for it. ROS 2 lacks a standard part for "decide where to search next and ask an AI model". The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help. ROS 2 even ships a ready-made explorer. However, it maps the whole house and stops only when it runs out of places. Finding the backpack means nothing to it.
 

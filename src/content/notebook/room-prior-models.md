@@ -8,7 +8,7 @@ sourceArtifact: "5a2408ce-910d-47d8-a994-d07128ba1ecd"
 
 Ask a person to find a toothbrush and they start in the bathroom. The robot can be set up to do something similar. At the start of a search, it asks a cloud AI model one question. Which kinds of room usually hold this object, and how likely is each? The answer is a short list of chances, room by room, and the robot uses it to decide where to look first. We call that list a room prior. It is what the robot believes about the target's room before it has seen anything.
 
-The robot pays for every meter it drives. A good guess sends it to the likeliest rooms first, and a poor one sends it the long way round. The question is asked about once per new target, so the choice of model is a small cost, but it has a real effect on every search that uses it.
+The robot pays for every meter it drives. A good guess sends it to the likeliest rooms first, and a poor one sends it the long way around. The question is asked about once per new target, so the choice of model is a small cost, but it has a real effect on every search that uses it.
 
 Several cloud models could answer. We compared every one we could reach, on the same 40 targets and the same 588 simulated houses. Claude Opus 5.5 stays the default. Sonnet 5 ties it at about half the cost. Fable 5.1 answers just as well on paper, and steers the robot measurably worse. All search results here are from the simulator.
 
@@ -26,7 +26,7 @@ The second test asked whether a model's guess makes the robot search better. Eac
 
 ## Every model passed the first test, so it picked no winner
 
-| Model | Valid (of 40) | Right room (of 20) | Informative (of 40) | Found (of 588) | Mean reward | Cost per call, Nov 2026 |
+| Model | Valid /40 | Right /20 | Informative /40 | Found /588 | Reward | $/call (Nov) |
 |---|---:|---:|---:|---:|---:|---:|
 | Opus 5.5 (default) | 40 | 20 | 39 | 574 | 0.524 | $0.0018 |
 | Fable 5.1 | 40 | 20 | 40 | 576 | 0.495 | $0.0046 |

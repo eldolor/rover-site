@@ -10,7 +10,7 @@ By September 2026 the robot's search had a clear shape. It works in a loop. It t
 
 The obvious design is to ask it about every photo. For a robot that has to find a bag in a strange house, a better answer on every step sounds like a better search.
 
-A hospital ward works the other way. A nurse checks every patient on every round, and pages the consultant only when a reading changes. The consultant knows more, but is slower to reach and costs more. Paging them for every normal reading would waste both.
+A hospital ward works the other way. A nurse checks every patient on every round, and pages the specialist only when a reading changes. The specialist knows more, but is slower to reach and costs more. Paging them for every normal reading would waste both.
 
 Our robot does the same. A free check on its own computer runs on every photo, and the cloud is asked only when something has changed. Asking it every time would be slow and costly. On our recorded walks it was also sometimes wrong. The timings below come from the Jetson, the robot's on-board computer. The cloud's speed and mistakes come from recorded phone walks, and the call counts from the simulator.
 

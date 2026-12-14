@@ -6,7 +6,7 @@ tags: [simulator, physics-engines, evaluation]
 sourceArtifact: "2eb06a55-c09b-4833-8920-bd17b77af326"
 ---
 
-To choose a physics engine for the Rover's simulator, I had set nine pass marks. They asked how fast an engine runs, whether it stays stable, and whether a run repeats exactly. They also asked whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
+To choose a physics engine (the code that works out how bodies move, collide and slip) for the Rover's simulator, I had set nine pass marks. They asked how fast an engine runs, whether it stays stable, and whether a run repeats exactly. They also asked whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
 
 The pass marks were written before anything was measured, as they should be. However, they were also written before the real Rover had driven anywhere, so most of them were judgment. It was like a driving test written before anyone had driven the car. It looked sensible on paper, and the car was still an unknown.
 

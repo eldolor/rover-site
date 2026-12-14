@@ -20,7 +20,7 @@ What we most need to practice is contact, where wheels meet the world. The Rover
 
 * Rug and mat edges a few millimeters high. Does the Rover climb a 6 or 12 mm lip, or sit with its wheels spinning?
 * Soft floors like shag carpet, where the wheels sink in and slip, so the Rover moves less than its wheels turned.
-* Braking on slippery hardwood, where the Rover slides further before it stops, and the safety code must start braking early enough.
+* Braking on slippery hardwood, where the Rover slides farther before it stops, and the safety code must start braking early enough.
 * Things that move, like a balance board whose deck rocks and rises when pushed while its base stays below where the lidar (the spinning laser on top that measures distance) can see.
 
 <div class="clips">
@@ -59,7 +59,7 @@ Two caveats traveled with the win. The deepest contact sat at 1.98 mm against a 
 
 The next contest was wider. It used the Rover's real shape from the maker's design drawings (six 80 mm wheels, the outer four driven; the drawings say 3.92 kg, but in early December the real Rover weighed about 2.9 kg), in household scenes from our list of fifty hurdles, with every sensor on.
 
-It left the engines unranked. Almost every failure, on every engine, came from two checks in the shared scoring code, the judge. One checks how far things sink into each other, and one checks recovery after contact. A failure caused by the judge instead of the engine is a judge artefact. A separate probe on MuJoCo's braking scene proved one. Failing every engine alike, those checks could not tell their physics apart. Our written rule says a harness fault is fixed and re-run, never counted against an engine, so the sweep stopped there and MuJoCo's contest result stands.
+It left the engines unranked. Almost every failure, on every engine, came from two checks in the shared scoring code, the judge. One checks how far things sink into each other, and one checks recovery after contact. A failure caused by the judge instead of the engine is a judge artifact. A separate probe on MuJoCo's braking scene proved one. Failing every engine alike, those checks could not tell their physics apart. Our written rule says a harness fault is fixed and re-run, never counted against an engine, so the sweep stopped there and MuJoCo's contest result stands.
 
 On what it could measure, MuJoCo was again the fastest, the most stable and the best at simulated sensors. Drake is the runner-up. Chrono failed its setup checks.
 
@@ -69,7 +69,7 @@ The real shape also brought a surprise. With all six wheel bottoms in one plane 
 
 The plan runs in two loops.
 
-The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, every unmeasured value marked as a placeholder, and plug it in behind the same commands the real robot answers, so the brain, the safety code and the phone app drive it as they will drive the real one. Build the hard scenes beyond the old simulator's reach. They are rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
+The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, every unmeasured value marked as a placeholder, and plug it in behind the same commands the real robot answers, so the brain, the safety code and the phone app drive it as they will drive the real one. Build the hard scenes beyond the old simulator's reach. They are rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, braking on a slippery floor. Run the real code through them hundreds of times, each run fixed by a seed (a number that fixes every random choice) so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test. Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
 
 The second loop keeps the simulator honest. Write down what the simulator predicts before the real Rover is tested, so it cannot be quietly adjusted to match afterwards. Run the real Rover on the same edges, floors and speeds. Tune the simulator on half of those runs and judge it on the other half, which the tuning never saw. Each situation ends marked "trusted" or "flagged: the simulator is wrong here". A real run with no prediction written first may tune the simulator, never judge it.
 

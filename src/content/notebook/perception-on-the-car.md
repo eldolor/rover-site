@@ -52,9 +52,9 @@ If the identity check is out of reach, the robot is parked at the target and the
 
 The middle tier is the newest. It is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question. With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since October 26, 2026. On the laptop and in the simulator it stays off unless set.
 
-On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running.
+On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames, it was right 97.2% of the times it said yes, against 67.9% for the cloud. These accuracy numbers come from recorded phone walks. The timings and memory are from the Jetson with the whole robot stack running. The 90th percentile is the time that nine answers in ten beat.
 
-| Is this really the target? | Cloud model | Qwen, first try (llama.cpp) | Qwen, trimmed (TensorRT) | Goal |
+| Is it the target? | Cloud | Qwen, llama.cpp | Qwen, TensorRT | Goal |
 |---|---|---|---|---|
 | Right when it says yes (precision) | 67.9% | 97.1% | 97.2% | 95% |
 | Time to its yes or no, 90th percentile | about 3 s (median 2.9 s) | 3.64 s, missed | 1.32 s, met | 3.6 s |

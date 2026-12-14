@@ -26,14 +26,14 @@ We also kept a known flaw out of the score. Most frame labels were proposed by a
 
 All 1,808 calls came back with no errors. The costs below are at the rates this account was billed in September 2026.
 
-| Model | Recall (212 frames) | False positives (157 empty frames) | Median time | Cost, 452 frames |
+| Model | Recall (of 212) | False yes (of 157) | Median | Cost, 452 frames |
 |---|---:|---:|---:|---:|
 | Opus 4.5 (then in use) | 88% | 2 | 2.9 s | $5.31 |
 | Opus 5 | 92% | 0 | 3.0 s | $6.46 |
 | Fable 5.1 | 100% | 1 | 4.2 s | $12.40 |
 | GPT-6 Astra | 99% | 5 | 4.3 s | $7.77 |
 
-Fable 5.1 found the target in all 212 frames, at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a missing target, at the same speed. GPT-6 Astra traded the other way. Its recall was almost perfect. However, 5 of the run's false positives were its, and it was the slowest at the 90th percentile (7.0 seconds), which matters for a robot waiting on an answer. Opus 4.5 was last on recall, though cheapest and fastest.
+Fable 5.1 found the target in all 212 frames, at 2.3 times the cost of the model in use. Opus 5 was the only one that never claimed a missing target, at the same speed. GPT-6 Astra traded the other way. Its recall was almost perfect. However, 5 of the run's false positives were its, and it was the slowest of the four at the 90th percentile, the time nine answers in ten beat (7.0 seconds), which matters for a robot waiting on an answer. Opus 4.5 was last on recall, though cheapest and fastest.
 
 ## The worst scores came from the words
 
@@ -61,7 +61,7 @@ In December the robot's live route still used Claude Opus 4.5. For this test I p
 
 This time the test frames were labeled entirely by people, and the empty frames included seven of the teal storage bin that an earlier cloud model had mistaken for a blue bottle 34 times. A 50-frame pilot came first, to size the full run.
 
-| Pilot, 50 frames | Found the target (of 25) | False positives (of 25) | ...of them the teal bin | Median time |
+| Pilot, 50 frames | Found (of 25) | False yes (of 25) | Teal bin | Median |
 |---|---:|---:|---:|---:|
 | Opus 5.5 (comparison) | 25 | 4 | 4 | 2.35 s |
 | Gemini Robotics-ER 2 (preview) | 24 | 5 | 5 | 3.17 s |

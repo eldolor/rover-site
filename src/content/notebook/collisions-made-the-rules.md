@@ -8,13 +8,13 @@ draft: false
 
 By October 2026 Rover's code was being written by Claude Code sessions, several at the same time. A session is one AI coding agent with its own copy of the code and its own task from a shared written plan. It learns about the other sessions only when something tells it. I set the goals and kept the hardware. On November 21 I ran ten sessions in one day.
 
-Think of a shared house. Nobody means to get in anyone's way. However, there is one bathroom and one washing machine. The rota on the fridge and the lock on the bathroom door go up later, each after a particular bad morning.
+Think of a shared house. Nobody means to get in anyone's way. However, there is one bathroom and one washing machine. The chore chart on the fridge and the lock on the bathroom door go up later, each after a particular bad morning.
 
 Rover's rules came the same way. Almost every rule the sessions follow today answers one collision, with a date, and a tool or a test enforces most of them, so no session has to remember them. Everything here comes from the project's own records, the rule book the sessions read and the plan entries for each fix. None of it is a robot result.
 
 ## The first collisions were over files
 
-The plan was one long document, about 5,000 lines at the end, and every session added its new piece of work at the same spot at the end. So every pair of sessions working at once had a merge conflict. The plan was split into one file per piece of work.
+The plan was one long document, about 5,000 lines at the end, and every session added its new piece of work at the same spot at the end. So every pair of sessions working at once had a merge conflict (two edits to the same lines that git, the version-control tool, cannot combine on its own). The plan was split into one file per piece of work.
 
 The next few came quickly.
 
@@ -42,7 +42,7 @@ Many of Rover's pass marks are timing numbers, such as how many ticks of the 20-
 
 On October 31 one session's test suite, on six parallel workers, ran during another session's live simulator run on my 12-core desktop. During that run the load, a count of the jobs waiting for the processor, read 3.7 to 5.8. The project's bar is about 4, so the run was over it for about three minutes, with the processor clock at 2.8 to 3.2 GHz instead of about 4.0. The run had to be redone.
 
-I asked that jobs whose results depend on timing get the machine alone, and that other heavy work share it. The answer was one lock with two ways to hold it. A timed run holds it alone. Test suites, training and builds hold it together. A timed run waiting in line goes before any new shared job, so a stream of test runs cannot keep it waiting for ever.
+I asked that jobs whose results depend on timing get the machine alone, and that other heavy work share it. The answer was one lock with two ways to hold it. A timed run holds it alone. Test suites, training and builds hold it together. A timed run waiting in line goes before any new shared job, so a stream of test runs cannot keep it waiting forever.
 
 The Jetson, the small computer that rides on the robot, got its own lock earlier. On October 22 I told the sessions that others might be using the board and to find a way to have it to themselves when they needed to. The session that built the lock found another session already holding one it had made up by hand, a lock file and a one-line note of who held it and why. The new tool kept that same file and note, so a lock taken by hand and one taken by the tool still keep each other out. A hold ends by itself when its session dies, after 90 seconds without a heartbeat, or after four hours by default.
 

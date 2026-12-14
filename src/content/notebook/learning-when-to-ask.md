@@ -37,7 +37,7 @@ The robot could now tell it was looking at the wrong bag. However, nothing told 
 
 A replay also has a limit. It feeds recorded frames into new rules, so it tests their answers on real pictures. Where they would have driven stays untested, because the old decisions fixed the camera's path. This is called open loop. The replay proves the local model rejects the look-alike. Only a live walk can show the robot turning away from it.
 
-## Little data, and a blind simulator
+## Data is scarce, and the simulator is blind
 
 Every learning method needs examples, and this project has few of the right kind. There are 299 labeled photos for the "is this it?" question, 100 for steering, and about 300 frames from the four replayed walks. The simulator offers endless missions in 1,000 houses, but its camera draws flat walls and writes the target's name as text, so the real detectors cannot run in it. I costed a realistic simulator and put it on hold, because the real robot's own pictures will come first.
 
@@ -45,7 +45,7 @@ A second problem is harder to see. The current rules always make the same choice
 
 Those limits set one rule above the rest. Learning chooses and rules forbid. Anything learned may only pick among moves the safety rules already allow. The safety check on every move, a person's Stop, the laser rule for arrival, and the rule that only the cloud can confirm a find led by the local model all stay in place. A bad lesson can waste time or money. It can never cause a crash or a false "found". Researchers call such a filter a shield. The robot's learned goal chooser already works this way. It only reorders places the rules would have offered anyway.
 
-## Twelve approaches, cheapest first
+## The twelve approaches start with the cheapest
 
 The twelve run from a formula that needs no training to full reinforcement learning, where a robot learns a strategy by trial and error over many attempts. They fall into groups by when they could start.
 

@@ -59,14 +59,14 @@ Sorting the fifty by what an engine must be able to do with them gave ten jobs. 
 
 The contest had covered the first three rows: a 12 mm lip for rigid steps, a shag patch for soft floors, and the board for free objects. It never asked an engine for cables, cloth, rollers, slippery spills, getting caught underneath, drops or moving pets. Thirty-one of the fifty hurdles need at least one of those.
 
-The engines differ most in exactly the places nobody had looked, such as cloth, cables and many loose objects at once. We wrote down what each engine's documentation offers for each job. We did it from memory, so every cell is marked unverified until the scene is actually built in each engine.
+The engines differ most on the jobs the contest never tested, such as cloth, cables and many loose objects at once. We wrote down what each engine's documentation offers for each job. We did it from memory, so every cell is marked unverified until the scene is actually built in each engine.
 
 ## Some knock-outs rested on tests that missed what the real Rover does
 
 We went back over each engine's exit and held it against what the real Rover had shown.
 
 * Genesis went out partly because, when the simulated Rover pushed the balance board, the board's deck rose too little. However, a board that holds still is what the real Rover saw. It also missed a speed bar of five times faster than real time, when the real need is two.
-* Chrono went out for being too slow, at 0.29 times real time. The tiny time step that made it slow came from how our own test harness drove its motors, from outside the engine's solver. The fault was ours.
+* Chrono went out for being too slow, at 0.29 times real time. The tiny time step that made it slow came from how our own test harness drove its motors, from outside the engine's solver (the part that works out the forces at each step). The fault was ours.
 * Drake went out for speed too, using its smooth but expensive contact model. We never tried its faster, simpler contact model.
 * MuJoCo's first-round failure on the board looks unfair for the same reason as Genesis's.
 

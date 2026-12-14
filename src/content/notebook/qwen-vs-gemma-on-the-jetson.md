@@ -6,7 +6,7 @@ tags: [vision-models, jetson, inventory, evaluation]
 sourceArtifact: "27895554-568b-497d-b08c-0f509c2c6dc5"
 ---
 
-While the robot searches a house for one thing, it drives past dozens of others. A shoe by the door, a basket in the corner, a backpack under a table. As of October 2026, it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterwards what it saw.
+While the robot searches a house for one thing, it drives past dozens of others. A shoe by the door, a basket in the corner, a backpack under a table. As of October 2026, it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterward what it saw.
 
 That memory needs a model on the robot that can look at a picture and name every object in it. It has to do that quickly, without crowding out the rest of the robot's software on a small computer. We tested three small vision models for the job. We measured the one most likely to fit on the robot's own computer, an NVIDIA Jetson, while the robot's whole software ran beside it in simulation.
 
@@ -61,7 +61,7 @@ I had written a stopping rule before grading. We would go on to the full 300 fra
 
 Naming everything is the inventory's job. The search has a narrower one, finding the one object you asked for. On the robot, YOLOE proposes regions and CLIP checks each against your words. We tested whether Gemma could do that better.
 
-We ran both on the Jetson over six recorded walks, 685 frames, each marked by a person as "target visible" or not. Gemma E2B found 98.4% of the target frames, against 80.8% for YOLOE and CLIP. However, it raised 72 false alarms, against none, and took about 5 seconds a frame against 69 milliseconds. Forty-five of its false alarms were one teal storage bin behind a sofa that it kept calling the "blue bottle". I had set a rule beforehand, and Gemma missed it. YOLOE and CLIP stay.
+We ran both on the Jetson over six recorded walks, 685 frames, each marked by a person as "target visible" or not. Gemma E2B found 98.4% of the target frames, against 80.8% for YOLOE and CLIP. However, it raised 72 false alarms, against none, and took about 5 seconds a frame against 69 milliseconds. Forty-five of its false alarms were one teal storage bin that it kept calling the "blue bottle". I had set a rule beforehand, and Gemma missed it. YOLOE and CLIP stay.
 
 ## Remember what things look like, and skip the names
 

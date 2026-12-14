@@ -26,7 +26,7 @@ So the plan was to write two plug-ins. One talks to the simulator over the netwo
    │ mapping             │
    │ who drives          │
    │ collision check     │
-   │ wheel maths         │
+   │ wheel math          │
    └══ plug-in socket ═══┘
        │             │
    simulator    motor board
@@ -55,7 +55,7 @@ The plan was a ladder, and every rung had to ship something a person could see w
 
 First, make the simulator move like a real robot. It was a grid where the robot turned only in steps of 90 degrees, and nav2, ROS 2's route planner and driver, cannot drive that. The simulator needed a smooth position, and it had to take a speed for the left wheels and a speed for the right, the way the real board would. That one change was what everything else waited for.
 
-Then measure the old way of steering before replacing it. The brain's own steering flickered left and right around a target. Measuring that first gave a baseline, so the later comparison with nav2 would be a number.
+Then measure the old way of steering before replacing it. The brain (the program that picks each move) had its own steering, and it flickered left and right around a target. Measuring that first gave a baseline, so the later comparison with nav2 would be a number.
 
 Then give ROS 2 something to read. The robot server gets three new routes. They carry the wheels, the simulated laser's 360 readings, and the true position, sim-only and named so. On real hardware the true position must come back as "unavailable", never a plausible guess.
 

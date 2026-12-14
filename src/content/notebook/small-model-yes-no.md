@@ -10,7 +10,11 @@ In October 2026 a search could end only one way that counted. The robot drives u
 
 A wrong "yes" there ends the mission "found" beside the wrong object. So I asked whether a small model on the robot's own computer, the Jetson, could answer it instead. It would be free and work offline, and it had to be at least as trustworthy.
 
-Think of an identity parade. A witness who says "I'm not sure" when unsure is worth more than a confident one who picks someone every time. On 299 frames from recorded phone walks, a small model running on the Jetson was right 97.2% of the times it said yes. The cloud's answers on the same frames were right 67.9% of the times. The contest was uneven. The cloud's answers were the ones it gave in September to the robot's navigation question, never re-asked as an arrival check. Every one of its 34 wrong yeses was the same teal storage bin on one walk. The small model looked far more careful on these frames. It took two attempts to make it fast and small enough to sit beside the rest of the robot. It still cannot search.
+Think of a police lineup. A witness who says "I'm not sure" when unsure is worth more than a confident one who picks someone every time.
+
+On 299 frames from recorded phone walks, a small model running on the Jetson was right 97.2% of the times it said yes. The cloud's answers on the same frames were right 67.9% of the times. The contest was uneven. The cloud's answers were the ones it gave in September to the robot's navigation question, never re-asked as an arrival check. Every one of its 34 wrong yeses was the same teal storage bin on one walk.
+
+The small model looked far more careful on these frames. It took two attempts to make it fast and small enough to sit beside the rest of the robot. It still cannot search.
 
 ## The costly mistake is a wrong yes
 
@@ -36,7 +40,7 @@ The goal, written before the test, was at least 95%, and no worse than the cloud
 
 ## Right answers had to come fast and fit in memory
 
-Our first runtime, llama.cpp, got the answers right and missed both practical goals. With the whole robot software running beside it, nine in ten answers took up to 3.64 seconds, against a goal of 3.6. Free memory on the Jetson fell as low as 296 MB, against a floor of 1 GB.
+Our first runtime (the program that runs the model), llama.cpp, got the answers right and missed both practical goals. With the whole robot software running beside it, nine in ten answers took up to 3.64 seconds, against a goal of 3.6. Free memory on the Jetson fell as low as 296 MB, against a floor of 1 GB.
 
 NVIDIA's TensorRT Edge-LLM, a program that prepares a model to run fast on NVIDIA's chips, did better with a trimmed version of the same model. The biggest trim was to its vocabulary, the list of word pieces it can write, cut to the 17,920 it actually uses. Together the trims saved about 0.8 GB.
 

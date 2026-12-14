@@ -6,7 +6,7 @@ tags: [hardware, hailo, raspberry-pi, prices]
 sourceArtifact: "f5e99cb4-321d-4b0e-9f7b-3c171087bfcb"
 ---
 
-After the first benchmarks, one road was still open. The older Hailo chip could not run the search model we wanted. However, Hailo had a newer one, the Hailo-10H, with its own memory on board. If it was cheap to buy, a Raspberry Pi with that chip could still beat the bigger, dearer NVIDIA Jetson as the robot's brain.
+After the first benchmarks, one road was still open. The older Hailo chip could not run the search model we wanted. However, Hailo had a newer one, the Hailo-10H, with its own memory on board. If it was cheap to buy, a Raspberry Pi with that chip could still beat the bigger, pricier NVIDIA Jetson as the robot's brain.
 
 So on September 17 and 18, 2026 we did the dull part. Where can you buy one? In what form? At what price? Does it fit?
 

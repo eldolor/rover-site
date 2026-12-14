@@ -58,7 +58,7 @@ TurtleBot3 is sold with a Raspberry Pi 4 as its computer and the LDS-02 lidar. T
 
 To match the Waveshare kit, each TurtleBot3 would need servos for a pan or pan-tilt, a bigger battery for the Jetson, mounts and leads, and, for the full match, an OAK-D Lite depth camera. We worked out four such builds, from a Burger with one pan servo and no depth camera to a Waffle Pi with a pan-tilt and a depth camera. Every one still needed a servo adapter and a bracket on top, and the wiring from battery to computer would be ours to do.
 
-TurtleBot3 passes every one of the project's hard rules. Its wheel sensors are servo encoders instead of the usual kind, and they are better for odometry. It loses on what it carries and how fast it moves. Update, December 2026: the Rover is in hand, its bring-up checks have begun, and since November 26, 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. The figures above are still the makers' figures.
+TurtleBot3 fails none of the project's hard rules outright. The one difference is that its wheel sensors are servo encoders instead of the usual kind, and they are better for odometry (tracking how far the robot has moved from its wheel turns). It loses on what it carries and how fast it moves. Update, December 2026: the Rover is in hand, its bring-up checks have begun, and since November 26, 2026 it has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. The figures above are still the makers' figures.
 
 ## What it led to
 

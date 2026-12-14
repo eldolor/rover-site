@@ -16,7 +16,7 @@ On paper, three cables carry everything. ROS 2 sits in one sealed box that the r
 
 The computer is an NVIDIA Jetson, a credit-card-sized board with a graphics chip for running AI models. In this first drawing it had three connections. A ribbon cable went straight to the camera. A USB hub carried the other two, one to the lidar (a spinning laser that measures the distance to everything around it) and one to the motor board.
 
-The motor board does most of the low-level work. It carries an ESP32, a small, cheap microcontroller. The ESP32 runs the motors, counts wheel turns, reads a motion sensor and the battery, and moves the servo that pans the camera. Everything it knows comes back to the Jetson as a single stream of short text messages.
+The motor board does most of the low-level work. It carries an ESP32, a small, cheap microcontroller (a whole computer on one chip). The ESP32 runs the motors, counts wheel turns, reads a motion sensor and the battery, and moves the servo that pans the camera. Everything it knows comes back to the Jetson as a single stream of short text messages.
 
 From the Jetson, then, the links run like this.
 

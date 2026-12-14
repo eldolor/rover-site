@@ -30,7 +30,7 @@ The obvious fix was a better question. The words sent with each picture are call
 | The original question | 59% | 0% | 77% |
 | "Obstacle in the next step?" | 32% | 100% | 100% |
 | "Next step, and walls?" | 45% | 95% | 100% |
-| "Is the centre third of the floor clear?" | 59% | 9% | 82% |
+| "Is the center third of the floor clear?" | 59% | 9% | 82% |
 | No obstacle question at all | 59% | 59% | 77% |
 
 Look at Sonnet's column. One new wording took it from never driving forward to always driving forward. Both are unsafe. A robot that never moves is useless, and a robot that always moves will hit something. Of the four wordings that asked about obstacles, every one left at least one model at an extreme, either almost never going forward or almost always.
@@ -60,7 +60,7 @@ Every move goes through one safety check in the robot's own server, the program 
 
 A search ends only when the target is centered in the picture and the lidar reads under 40 cm, for two frames in a row.
 
-The vision models kept the job they are good at, which is judging what things are. Today the first look happens on the robot itself. A small program draws a box around anything in the picture that might be an object. A second program checks whether a box looks like the target. Together they take a median of about 60 ms a frame on the Jetson, the robot's on-board computer. A small vision-language model (an AI that answers questions about a picture), also on the robot, then answers "is this really it?" A cloud model is asked only when that one cannot decide. A model's opinion of the floor can still appear in a reply. The robot ignores it.
+The vision models kept the job they are good at, which is judging what things are. Today the first look happens on the robot itself. A small program draws a box around anything in the picture that might be an object. A second program checks whether a box looks like the target. Together they take a median of about 60 milliseconds a frame on the Jetson, the robot's on-board computer. A small vision-language model (an AI that answers questions about a picture), also on the robot, then answers "is this really it?" A cloud model is asked only when that one cannot decide. A model's opinion of the floor can still appear in a reply. The robot ignores it.
 
 ## What it led to
 

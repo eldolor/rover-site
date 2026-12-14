@@ -54,13 +54,13 @@ The build has two real advantages. The RoboClaw is a long-standing controller, w
 
 ## The key part was out of stock
 
-A plan is only a plan if you can buy the parts.
+Then I checked whether the parts could be bought.
 
 The RoboClaw 2x7A was out of stock, with backorder, at Pololu, and sold out at goBILDA, ServoCity and RobotShop, as read on December 4, 2026. A fifth store, SuperDroid Robots, listed it with no stock figure. Without the controller there is no build. Swapping in a different controller would mean starting the comparison again.
 
 The optional depth camera had a smaller warning sign. SparkFun has retired the OAK-D Lite, though its maker, Luxonis, still sells it.
 
-The chassis has gaps of its own. Yahboom's sales page leaves out the motor voltage, the encoder resolution and the deck size. Each would need checking before ordering. The deck size matters most, because it decides whether the Jetson and the lidar fit on top with a clear view all round.
+The chassis has gaps of its own. Yahboom's sales page leaves out the motor voltage, the encoder resolution and the deck size. Each would need checking before ordering. The deck size matters most, because it decides whether the Jetson and the lidar fit on top with a clear view all around.
 
 ## The kit does work we would otherwise do ourselves
 

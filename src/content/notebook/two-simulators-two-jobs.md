@@ -9,7 +9,7 @@ By December the Rover had two simulators. One is the grid simulator the search h
 
 MuJoCo is more realistic, and in robotics it is mostly used for training. So should everything move there? Should the robot start learning in it now?
 
-Think of how a driving school trains. Road rules and route choices can be drilled on a screen, a thousand junctions an hour, because a wrong turn is the same mistake on any road surface. The feel of braking on a wet road can only be learned on a test track, and the track is only worth practicing on if its surface behaves like a real road.
+Think of how a driving school trains. Road rules and route choices can be drilled on a screen, a thousand intersections an hour, because a wrong turn is the same mistake on any road surface. The feel of braking on a wet road can only be learned on a test track, and the track is only worth practicing on if its surface behaves like a real road.
 
 I wrote the answer down on December 7, 2026. Each simulator keeps its own job. The grid is the screen, where decisions are learned. MuJoCo is the test track, and it becomes a training ground only after it has been checked against the real Rover. The search results below come from the simulators. Where I quote a record of the real Rover, it is labeled.
 

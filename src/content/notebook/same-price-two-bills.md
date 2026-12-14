@@ -10,7 +10,7 @@ In September 2026 the robot's cloud model was Claude Opus 4.5, a large vision la
 
 One result made no sense at first. Claude Opus 5 and Opus 4.5 were billed at exactly the same rate. Yet for the same pictures, the same instructions and the same question, Opus 5's bill was 22% higher. The robot pays for every question it asks, so a fifth more on each one matters.
 
-Picture two taxis with the same fare per mile. One still charges more for the same trip, because its meter counts the distance differently and it takes a longer way round. That is what happened here. The price per token was the same. However, the newer model counted more tokens for the same prompt and wrote longer answers. Every number in this entry comes from recorded phone walks, re-asked in the cloud, at the rates this account was billed in September 2026. The Rover played no part.
+Picture two taxis with the same fare per mile. One still charges more for the same trip, because its meter counts the distance differently and it takes a longer way around. That is what happened here. The price per token was the same. However, the newer model counted more tokens for the same prompt and wrote longer answers. Every number in this entry comes from recorded phone walks, re-asked in the cloud, at the rates this account was billed in September 2026. The Rover played no part.
 
 ## Models are billed by the token
 
@@ -55,7 +55,7 @@ Cost per question is one column among several, and these results have limits.
 
 - Billed rates, one account. The prices are what this account was charged in September 2026, read from its own billing records. Another buyer's will differ.
 - One room. The 452 pictures come from six walks in one room in one session. A different prompt or a busier room would change the token counts.
-- Cost and quality are separate columns. Opus 5 was dearer. It was also the only model that never claimed a target that was missing. Opus 4.5 was the cheapest and the fastest, and last on accuracy.
+- Cost and quality are separate columns. Opus 5 was more expensive. It was also the only model that never claimed a target that was missing. Opus 4.5 was the cheapest and the fastest, and last on accuracy.
 
 The same thing showed up again in December 2026, in a 50-picture pilot comparing Google's Gemini Robotics-ER 2 with Claude Opus 5.5, the model chosen to compare it against. At that month's prices Gemini cost less than half as much per call. Yet it wrote about 535 output tokens per picture against Opus 5.5's 129, thinking included. It was cheaper only because its price per token was lower, and that price was due to double in January 2027.
 
