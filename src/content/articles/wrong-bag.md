@@ -23,10 +23,10 @@ The real Rover played no part.
 
 ## Three layers decide, and only the cheapest one steered
 
-To see why a right answer was ignored, start with how the robot decides what it is looking at. It checks in three layers (a tier ladder), each slower and smarter than the one before.
+To see why a right answer was ignored, start with how the robot decides what it is looking at. It checks in three layers, each slower and smarter than the one before.
 
 1. Spot. A small detector (the spotter, YOLOE) finds objects in every camera frame, and a matcher (CLIP) scores how well each one fits the words "red backpack". On the Jetson this took a median of 124 milliseconds a frame when replayed on its own, and 413 milliseconds inside the full running software, more than three times slower.
-2. Ask locally. A small vision-language model (VLM, an AI that reads a picture and answers a question about it in words) answers "is this it?" for free. On the Jetson a "no" took about 1.1 seconds and a "yes" about 2.2 (the p50).
+2. Ask locally. A small vision-language model (VLM, an AI that reads a picture and answers a question about it in words) answers "is this it?" for free. On the Jetson the median (p50) "no" took about 1.1 seconds and the median "yes" about 2.2.
 3. Ask the cloud. A large model in the cloud is asked only when the local model cannot tell, or is down. Each question costs money.
 
 The steering came from the first layer. When the spotter saw a likely target, it pointed the robot at it. The smarter layers could add their opinion, but they had no way to take the wheel back.
@@ -118,7 +118,7 @@ For readers who build these systems.
 - Test setup: four phone walks recorded on October 21, 2026, their 96, 113, 89 and 121 decided frames replayed in order through the robot's real tiered vision code, open loop, with the cloud as a stub that returned each walk's recorded answers.
 - Paid calls are the cloud questions the replay would have sent, per walk, against the live walk's count. A local "no" is a score of 0.1 or less. The look-alike and real-bag rates count local answers on frames the spotter called DETECTED.
 - Steers after the first "no" count later DETECTED frames on which the policy pointed the robot at the taupe bag.
-- Records and code on GitHub: the [replays and their results](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/tier-fusion-391), the [decision code](https://github.com/eldolor/physical-ai-rover/tree/main/brain) and the [learning survey](https://github.com/eldolor/physical-ai-rover/tree/main/docs/evaluations).
+- Records and code on GitHub: the [replays and their results](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/tier-fusion-391), the [decision code](https://github.com/eldolor/physical-ai-rover/tree/main/brain) and the [learning survey](https://github.com/eldolor/physical-ai-rover/blob/main/docs/evaluations/LEARNING-APPROACHES-2026-10-22.md).
 
 </aside>
 
