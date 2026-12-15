@@ -21,6 +21,8 @@ So we made a rule. Every safety change is judged on ground truth, the true posit
 
 Two bugs taught us why. The results come from the simulator and from the Jetson, the robot's on-board computer. One accuracy check ran on the real Rover.
 
+https://youtu.be/68tqIBD7sAg
+
 ## Two bugs hid behind the veto's own readings
 
 The veto's main check read the depth camera (a camera that reports how far away things are across its view). It looked through a narrow cone straight ahead, about 15 degrees either side. In late September, tests turned up two problems with it.

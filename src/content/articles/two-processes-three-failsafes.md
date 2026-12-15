@@ -21,6 +21,8 @@ So we made a rule that still holds. The robot's brain and its body run as two se
 
 The results here come from the simulator, and from the Jetson, the robot's on-board computer, running the real software with a simulated body. The real Rover gave none of them.
 
+https://youtu.be/PHcMyo_7vCI
+
 ## One program would have been less code, and would have blinded the watchdog
 
 The body is the robot server, the program that drives the motors and checks every move against the lidar (a spinning laser that measures distance) and the camera. The brain runs the search. It looks at pictures, asks the AI models, and picks the next move.

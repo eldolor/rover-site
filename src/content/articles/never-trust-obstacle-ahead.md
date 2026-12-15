@@ -21,6 +21,8 @@ So I made a rule that still holds. An AI model may say what it sees, and whether
 
 The model results below come from recorded phone walks, replayed through the models in August and early September 2026, before the robot drove anywhere. The one speed figure near the end was measured on the robot's on-board computer.
 
+https://youtu.be/2KL57IlpkrM
+
 ## Every model found the backpack, and they split on the floor
 
 The test needed no robot. A phone was carried along the route a robot would take, filming as it went. Each picture (a frame) was later sent to four vision models, AI models that read a picture and answer questions about it in words.
