@@ -19,8 +19,6 @@ The short answer, as of October 7, 2026, is a split of jobs. A camera says what 
 
 All of it works in a simulator, and the robot's computer has been tested. As of early October, the robot's body was still on its way.
 
-https://youtube.com/shorts/GZQPCN2e-Ik
-
 ## Real photos proved the first idea wrong
 
 The project began with no map at all. The robot would take one photo, ask a vision model (an AI that looks at an image and answers a question about it in words) which way the backpack was, make one move, and repeat.
