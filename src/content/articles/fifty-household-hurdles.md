@@ -21,6 +21,8 @@ That is a driving test held in an empty car park. Passing it says little about r
 
 So by December 4 we had listed fifty things a real house puts in the Rover's way, and asked what physics each one needs. They come down to ten physics jobs, and the contest had tested three. The evidence comes from the real Rover's recorded first drives in a real home, which met eight of the fifty, and from our simulator runs.
 
+https://youtu.be/_YJRff6rnjg
+
 ## A few centimeters decide what stops a robot this size
 
 Whether a thing is trouble depends on its size against three numbers on the Rover. Its wheels are 40 mm in radius. Its lidar (a spinning laser that measures distance all around, in one flat slice) sits 12 cm up.

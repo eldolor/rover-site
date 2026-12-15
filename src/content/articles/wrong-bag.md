@@ -21,6 +21,8 @@ Every number here comes from replays of four walks recorded with a phone on Octo
 
 The real Rover played no part.
 
+https://youtu.be/U-N8XphJ0F8
+
 ## Three layers decide, and only the cheapest one steered
 
 To see why a right answer was ignored, start with how the robot decides what it is looking at. It checks in three layers, each slower and smarter than the one before.

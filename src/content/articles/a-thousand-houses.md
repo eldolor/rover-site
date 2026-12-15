@@ -20,6 +20,8 @@ So we borrowed a thousand floor plans, checked our copies against them, and sent
 
 Every search result here comes from the simulator. The timings come from the Jetson, the robot's on-board computer. The real robot had not yet run a search when this was written.
 
+https://youtu.be/m_nxqD23Hn8
+
 ## The simulator is a paper map, on purpose
 
 A simulator is a house made of software. The robot's brain drives it as it will drive the real robot, and it answers with what the sensors would see.

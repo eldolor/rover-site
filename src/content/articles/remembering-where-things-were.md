@@ -21,6 +21,8 @@ The first half works. The second half has failed three fixes so far.
 
 Every search in this article ran in the simulator. The real Rover has run missions in a real home since November 26, but nothing in this article was measured on it.
 
+https://youtu.be/FqyCuwGVggA
+
 ## Going first to the last place cut a search from 502 seconds to 134
 
 Each entry in the list has a confidence score (a belief) between 0 and 1. A sighting from a new viewpoint raises it. Looking at the spot and seeing nothing lowers it (a miss).

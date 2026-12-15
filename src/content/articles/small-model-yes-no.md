@@ -21,6 +21,8 @@ On the frames we had, the small model was the more careful witness. On 299 frame
 
 Making the small model fast enough, and small enough to share the Jetson, took two attempts. It still cannot search.
 
+https://youtu.be/w8MGTV4HBZc
+
 ## A wrong yes costs more than a miss
 
 Arrival takes two answers. First the robot's own fast check must see the target straight ahead while the lidar (a spinning laser that measures distance) reads 0.40 meters or less, on two frames in a row. Then a model is asked whether this is the target, and only a clear yes ends the search as found.

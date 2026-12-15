@@ -8,9 +8,14 @@ export const VIDEOS = {
   '68tqIBD7sAg': { title: "Rover: how do you test a robot's safety check without trusting its own eyes? (explainer)", poster: 'media/explainer-4-poster.jpg' },
   '8ObxvHJPgYs': { title: 'Rover: an open-source robot driving itself in a real home (autonomous, real-time)', poster: 'media/real-run-poster.jpg' },
   'F2N3-9Rl840': { title: 'Rover: which cloud model should the robot ask when it is unsure? (explainer)', poster: 'media/explainer-5-poster.jpg' },
+  'FqyCuwGVggA': { title: 'Rover: the robot remembers where it saw things. What should it do when they move? (explainer)', poster: 'media/explainer-10-poster.jpg' },
   'O32XvGMCSqU': { title: 'Rover: can a small robot find the thing you ask for? (explainer)', poster: 'media/explainer-1-poster.jpg' },
   'PHcMyo_7vCI': { title: 'Rover: what stops the robot when its own software fails? (explainer)', poster: 'media/explainer-3-poster.jpg' },
+  'U-N8XphJ0F8': { title: "Rover: the on-board model said 'wrong bag' every time. Why did the steering ignore it? (explainer)", poster: 'media/explainer-9-poster.jpg' },
   'YV2kXwWJZT4': { title: 'Rover: find the blue running shoes (autonomous, real-time)', poster: 'media/blue-shoes-poster.jpg' },
+  '_YJRff6rnjg': { title: 'Rover: what can stop a small robot on a house floor? (explainer)', poster: 'media/explainer-8-poster.jpg' },
+  'm_nxqD23Hn8': { title: 'Rover: how the robot learned where to look, in a thousand practice houses (explainer)', poster: 'media/explainer-7-poster.jpg' },
+  'w8MGTV4HBZc': { title: "Rover: did a small model on the robot say 'yes, that's it' more carefully than the cloud?", poster: 'media/explainer-6-poster.jpg' },
 };
 
 /** The video id in a YouTube link, or undefined.
