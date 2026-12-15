@@ -10,7 +10,7 @@
     f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
-    f.className = 'yt-frame';
+    f.className = a.classList.contains('yt-square') ? 'yt-frame yt-square' : 'yt-frame';
     a.replaceWith(f);
     f.focus();
   });

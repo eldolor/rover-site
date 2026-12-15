@@ -97,3 +97,5 @@ th { color: var(--text-dim); font-weight: 600; font-size: 0.82rem; text-transfor
     border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; }
   .yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { background: #e00; }
   .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+  .yt-facade.yt-square, .yt-frame.yt-square { aspect-ratio: 1 / 1; max-width: 480px; margin-inline: auto; }
+  .yt-square .yt-play { top: 68%; }

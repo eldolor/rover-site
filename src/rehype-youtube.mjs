@@ -16,9 +16,9 @@ export default function rehypeYoutube({ base = '/' } = {}) {
         if (v) {
           return {
             type: 'element', tagName: 'a',
-            properties: { className: ['yt-facade'], href: `https://youtu.be/${id}`, dataYt: id, dataTitle: v.title, ariaLabel: `Play video: ${v.title}` },
+            properties: { className: v.square ? ['yt-facade', 'yt-square'] : ['yt-facade'], href: `https://youtu.be/${id}`, dataYt: id, dataTitle: v.title, ariaLabel: `Play video: ${v.title}` },
             children: [
-              { type: 'element', tagName: 'img', properties: { src: `${root}/${v.poster}`, alt: '', width: 640, height: 360, loading: 'lazy', decoding: 'async' }, children: [] },
+              { type: 'element', tagName: 'img', properties: { src: `${root}/${v.poster}`, alt: '', width: 640, height: v.square ? 640 : 360, loading: 'lazy', decoding: 'async' }, children: [] },
               { type: 'element', tagName: 'span', properties: { className: ['yt-play'], ariaHidden: 'true' }, children: [] },
             ],
           };

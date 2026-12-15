@@ -14,9 +14,10 @@ interface Props {
 const { id } = Astro.props;
 const title = Astro.props.title ?? VIDEOS[id]?.title ?? 'YouTube video';
 const poster = Astro.props.poster ?? VIDEOS[id]?.poster ?? 'og-rover.jpg';
+const square = VIDEOS[id]?.square ?? false;
 ---
-<a class="yt-facade" href={`https://youtu.be/${id}`} data-yt={id} data-title={title} aria-label={`Play video: ${title}`}>
-  <img src={url(poster)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+<a class:list={['yt-facade', { 'yt-square': square }]} href={`https://youtu.be/${id}`} data-yt={id} data-title={title} aria-label={`Play video: ${title}`}>
+  <img src={url(poster)} alt="" width="640" height={square ? 640 : 360} loading="lazy" decoding="async" />
   <span class="yt-play" aria-hidden="true"></span>
 </a>
 
