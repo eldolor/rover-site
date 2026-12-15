@@ -17,6 +17,8 @@ In December 2026 I asked the same of Google's robotics model. For that test I ch
 
 Both times the evidence said keep what we have. One new model never missed a target, and another never claimed one that was absent. However, the biggest effect we measured came from how the target was described, more than from the model.
 
+https://youtu.be/F2N3-9Rl840
+
 ## Replaying the same pictures to every model
 
 Comparing two live searches by two models is an unfair test. Whichever model is answering steers the path a search takes. A difference in results then mixes the model's skill with where the camera happened to point.
@@ -100,3 +102,5 @@ Both tests also showed the same weakness, a model claiming a target that is abse
 With the robot's eyes and brain chosen, the next chapter, "Wiring it together", turns to how the phone, the brain, the robot and its navigation software talk to each other.
 
 The records behind these numbers are in the notebook entry, [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/).
+
+Update, December 2026. Amazon Bedrock marked Claude Opus 4.5 as a legacy model on November 23, 2026. In December the robot's live route moved to Claude Opus 5.5, the comparison model in the December pilot.

@@ -5,6 +5,7 @@
  * @type {Record<string, { title: string, poster: string, square?: boolean }>} */
 export const VIDEOS = {
   '8ObxvHJPgYs': { title: 'Rover: an open-source robot driving itself in a real home (autonomous, real-time)', poster: 'media/real-run-poster.jpg' },
+  'F2N3-9Rl840': { title: 'Rover: which cloud model should the robot ask when it is unsure? (explainer)', poster: 'media/explainer-5-poster.jpg' },
   'O32XvGMCSqU': { title: 'Rover: can a small robot find the thing you ask for? (explainer)', poster: 'media/explainer-1-poster.jpg' },
   'YV2kXwWJZT4': { title: 'Rover: find the blue running shoes (autonomous, real-time)', poster: 'media/blue-shoes-poster.jpg' },
 };
