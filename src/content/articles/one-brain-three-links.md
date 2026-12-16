@@ -17,15 +17,19 @@ Two questions shaped the drawing. One was how many cables the computer needs. Th
 
 ROS 2 is the robotics industry's standard toolkit. It gives you free, well-tested programs for drawing maps and planning routes, which I wanted to reuse instead of writing.
 
-Think of a restaurant kitchen with a pass, the counter where orders go in and plates come out. Waiters hand orders across and never walk into the kitchen. That works well for orders. It works badly for a job that needs a quick back-and-forth across the counter, many times a second.
+Think of a restaurant kitchen with a pass, the counter where orders go in and plates come out. Waiters hand orders across and never walk into the kitchen.
 
-On paper, three cables carry everything, and ROS 2 sits in one sealed box that the rest of the robot can only ask three simple questions. The drawing also showed that box's fence cutting through the loop that steers the wheels, and it flagged that as the decision most worth re-opening.
+That works well for orders. It works badly for a job that needs a quick back-and-forth across the counter, many times a second.
 
-Every figure here comes from that design note, written before any hardware arrived, except one December update checked in the simulator. Some are the project's own figures and some are rough estimates. I say which as they come.
+On paper, three cables carry everything, and ROS 2 sits in one sealed box that the rest of the robot can only ask three simple questions. The box has a fence, the rule that only those three requests may cross. The drawing showed that fence cutting through the loop that steers the wheels, and it flagged that as the decision most worth re-opening.
+
+Every figure here comes from that design note, written before any hardware arrived, except one December update checked in the simulator. Some are the project's own figures and some are design estimates. I say which as they come.
 
 ## Every sensor reaches the computer over three cables
 
-The computer is an NVIDIA Jetson, a credit-card-sized board with a graphics chip for running AI models. In this first drawing it had three connections. A ribbon cable went straight to the camera. A USB hub carried the other two, one to the lidar (a spinning laser that measures the distance to everything around it) and one to the motor board.
+The computer is an NVIDIA Jetson, a credit-card-sized board with a graphics chip for running AI models. In this first drawing it had three connections.
+
+A ribbon cable went straight to the camera. A USB hub carried the other two, one to the lidar (a spinning laser that measures the distance to everything around it) and one to the motor board.
 
 The motor board does most of the low-level work. It carries an ESP32, a small, cheap microcontroller (a whole computer on one chip).
 
@@ -37,7 +41,9 @@ From the Jetson, then, the links run like this.
 * USB hub, first link, to the lidar.
 * USB hub, second link, to the motor board, which looks after the motors, wheel counters, motion sensor, battery and the camera's pan servo.
 
-That is three device drivers, with nothing to referee between them. The specific lidar and camera in this drawing were the plan at the time. Later entries in this chapter describe the robot with a different lidar and a depth camera. The shape stayed the same.
+That is three device drivers, with nothing to referee between them. The specific lidar and camera in this drawing were the plan at the time.
+
+Later entries in this chapter describe the robot with a different lidar and a depth camera. The shape stayed the same.
 
 ## ROS 2 is fenced into one box, and a test guards the fence
 
@@ -69,7 +75,9 @@ The drawing set out three options.
 * Let the route-planner run in a weakened form.
 * Move the motor board's cable inside the box, which only moves the fence.
 
-The cleanest idea was a read-only fence. The rest of the robot reads the map and position from ROS 2, and planning stays on our side, next to the safety code. The note advised arguing the choice on who owns the control loop. Speed was the wrong argument.
+The cleanest idea was a read-only fence. The rest of the robot reads the map and position from ROS 2, and planning stays on our side, next to the safety code.
+
+The note advised arguing the choice on who owns the control loop. Speed was the wrong argument.
 
 ## Faster messaging would have changed little
 
@@ -84,9 +92,9 @@ In the table below, each row is one hop on the way from a decision to a motor, w
 | Serial cable to the motor board | 5–15 ms |
 | One full lidar sweep | 100 ms |
 
-The fence adds a few milliseconds. The cable that cannot be removed costs more, and the lidar sweep costs far more. Against a reaction budget of 250–300 ms, a 1–3 ms web request is well under one percent.
+The fence adds a few milliseconds. The cable that cannot be removed costs more, and the lidar sweep costs far more. Against a reaction budget of 250–300 ms, a 1–3 ms web request is about one percent or less.
 
-The figures for messaging and web requests were rough estimates, unmeasured on this hardware. The serial and lidar figures were the project's own.
+The figures for messaging and web requests were design estimates, unmeasured on this hardware. The serial and lidar figures were the project's own.
 
 The real problems were three other things.
 
@@ -117,7 +125,7 @@ The note ended with open items.
 * Whether a silent computer really stops the motors was marked unverified.
 * Some low-level setup of the motor board was still to do.
 
-Update, December 2026. The board now stops the wheels within 200 milliseconds of silence from the computer. It was 1.5 seconds until late November 2026. A watchdog in the robot's server software also stops the motors when commands stop arriving.
+In a December 2026 update, the board stops the wheels within 200 milliseconds of silence from the computer. The board's earlier setting was 1.5 seconds, until late November 2026. A watchdog in the robot's server software also stops the motors when commands stop arriving.
 
 The 200 ms stop has been checked in the simulator, whose copy of the board runs the board's own program. Confirming it on the real board is still to do, so that question is half answered.
 

@@ -19,7 +19,9 @@ Vision models, AI models that read pictures and answer questions about them, loo
 
 I asked them all the same steering question, on the same frames, and scored the answers against labels written down before any model ran. The in-view frames are photos from walks recorded with a phone, and the out-of-view frames come from the simulator. No model drove the real Rover.
 
-The answer came in two halves. Turning toward a target the camera can see is solved. The best combination on the Jetson was right 53 times out of 60. Knowing where to search when the target is out of sight is unsolved, by every model on the robot and in the cloud. That answer has to come from the map.
+The answer came in two halves. Turning toward a target the camera can see is solved. The best combination on the Jetson was right 53 times out of 60.
+
+Knowing where to search when the target is out of sight is unsolved, by every model on the robot and in the cloud. That answer has to come from the map.
 
 ## The test: 60 frames with the target, 42 without
 
@@ -39,7 +41,7 @@ Four more small models were tried later. All four also said forward on every fra
 
 A different question worked much better. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered.
 
-The best single tier on the Jetson was outside the language models. It was YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered.
+The best single local tier was outside the language models. It was YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered.
 
 Both fell short of the bar alone, because both sometimes stayed silent. On the frames where the target sat clearly inside one third, every box that answered was right. Their misses were silence.
 
@@ -47,7 +49,7 @@ Both fell short of the bar alone, because both sometimes stayed silent. On the f
 
 The cloud models had the same test. Opus 4.5, the model the project used in the cloud, read the target's direction right on 46 of 60, and its chosen move on 42.
 
-Opus 5.5 was right every time it named a direction. On 11 frames, though, it said the target was out of view. GPT-6 Astra was the first model of any kind to reach the bar with the target in view, with 56 of 60.
+Opus 5.5 was right every time it named a direction. On 11 frames, though, it said the target was out of view. GPT-6 Astra did best, with 56 of 60, and Opus 5.5's 49 also cleared the bar.
 
 In this design the cloud has a different job from steering. Its job is the final check before the robot reports it found something ("is this really the target?").
 
@@ -76,11 +78,13 @@ So we built a gate. YOLOE plus CLIP runs on every frame, and if it sees the targ
 
 On the Jetson, the gate was right on 53 of 60 and answered on only 2 of the 40 empty frames. On the frames where Florence-2 was asked, nine answers in ten came within 0.81 s (the p90). All three met their bars.
 
-Then came the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request (an out-of-memory kill).
+Then came the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request (an OOM kill).
 
 The Jetson can hold one or the other. Qwen checks identity but steers less well. Florence-2 behind the gate steers better but sends every identity check to the paid cloud.
 
-A second problem showed up when the photos were shrunk toward the size the robot's own camera produces. At 640 pixels wide the gate dropped to 48 of 60, a fail, because YOLOE plus CLIP spotted the target less often. I left the gate out, and that choice waits for frames from the Rover's own camera.
+A second problem showed up when the photos were shrunk toward the size the robot's own camera produces.
+
+At 640 pixels wide the gate dropped to 48 of 60, five below its score on the full-size photos, where its bar allowed three. YOLOE plus CLIP spotted the target less often, so the gate opened less often. I left the gate out, and that choice waits for frames from the Rover's own camera.
 
 The test also caught a bug. The robot's client for Qwen had assumed the wrong image size, so on large phone frames every box landed at 0.65 of its true position. It was fixed and pinned by a test, and the scores above use the corrected boxes.
 

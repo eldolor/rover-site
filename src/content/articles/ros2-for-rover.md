@@ -17,11 +17,13 @@ A robot is made of a dozen small programs that pass information to each other ma
 
 For most robots that something is ROS 2. Despite the name, it is plumbing between robot programs, plus a large library of free, well-tested parts that already plug into it. Writing the mapper or the route planner from scratch would take a small team years.
 
-So we use ROS 2. However, we keep it in one sealed box, reached through one small door, and we keep the robot's judgment and its safety outside the box. The search and mapping results here come from the simulator. The real Rover had not yet run a search when this was written.
+So we use ROS 2. However, we keep it in one sealed box, reached through one small door, and we keep the robot's judgment and its safety outside the box.
+
+The search and mapping results here come from the simulator. The real Rover had not yet run a search when this was written.
 
 ## ROS 2 is a group chat for robot programs
 
-Start with what ROS 2 does all day. Picture the robot as a small company where each employee has one job. ROS 2 works like the company's chat app.
+First, what ROS 2 does. Picture the robot as a small company where each employee has one job. ROS 2 works like the company's chat app.
 
 - Each program is a node, an employee.
 - Nodes post to named topics, the channels. The laser posts its readings to a channel called /scan ten times a second, and anyone who needs them subscribes. The poster has no idea who is listening.
@@ -41,7 +43,9 @@ The fix is SLAM, which stands for simultaneous localization and mapping. It draw
 
 Each new laser scan is slid and turned until its walls line up with the map so far (scan matching). When the robot comes back to a place it has been, the mapper notices and spreads the built-up error around the whole loop, so the map snaps straight (loop closure). In the simulator, on the same lap where odometry ended 99 cm off, SLAM stayed within 5 cm.
 
-With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot (inflation). That is why narrow doors matter. Grow both sides of a tight doorway, and it closes on the planner's map.
+With a map and a position, nav2 can plan. It first grows every wall and chair by half the robot's width, so it can treat the robot as a dot (inflation).
+
+That is why narrow doors matter. Grow both sides of a tight doorway, and it closes on the planner's map.
 
 ## The fence: ROS 2 lives in one box with one small door
 
@@ -90,7 +94,7 @@ The motor board's cable stays out too. The usual ROS 2 arrangement hands it to a
 
 Think of the motor board as a building's locked mechanical room and the safety check as the one engineer who holds its key. ROS 2 asks the engineer to go in, like everyone else, instead of holding a key of its own. If ROS 2 fails, a person can still drive the robot by hand.
 
-The brain stays out because ROS 2 has nothing for it. ROS 2 lacks a standard part for "decide where to search next and ask an AI model". The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help.
+The brain stays out because ROS 2 has nothing for it. ROS 2 lacks a standard part for "decide where to search next and ask an AI model." The brain makes a few decisions a second and often waits seconds for the cloud, so ROS 2's fast messaging is no help.
 
 ROS 2 even ships a ready-made explorer (explore_lite). However, it maps the whole house and stops only when it runs out of places. Finding the backpack means nothing to it.
 
@@ -98,7 +102,7 @@ So in a search the brain decides where to go, and ROS 2 works out how to get the
 
 ## Two safety checks in a row, and silence means stop
 
-Keeping safety outside the box does not stop ROS 2 from braking too. Every speed ROS 2 sends to the wheels passes two separate checks.
+ROS 2 brakes too, and the robot server checks after it. Every speed ROS 2 sends to the wheels passes two separate checks.
 
 First, ROS 2's own collision monitor slides the robot's outline along the commanded motion and slows anything that would touch something within one second. Then the robot server refuses to move forward or back with anything inside 20 cm. Each check can only slow or stop a command, so the stricter one always wins.
 

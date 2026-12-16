@@ -11,7 +11,7 @@ On September 24, 2026, before I had ordered a single part, I drew how the robot'
 
 Think of a restaurant kitchen with a pass. Waiters hand orders across the counter and never walk in. That works for orders, and badly for a job that needs a quick back-and-forth many times a second.
 
-On paper, three cables carry everything, and ROS 2 sits in one sealed box that the rest of the robot can only ask three simple questions. The fence cut through the loop that steers the wheels. Every figure comes from that design note, written before any hardware arrived.
+On paper, three cables carry everything, and ROS 2 sits in one sealed box that the rest of the robot can only ask three simple questions. The box's fence, the rule that only those three requests may cross, cut through the loop that steers the wheels.
 
 ## Three cables, and a fence guarded by a test
 
@@ -23,7 +23,7 @@ ROS 2 runs in one container, reached by three web requests. An automated test fa
 
 Reading the map was cheap. However, nav2, ROS 2's route-planner, sends speed commands ten to twenty times a second, and the fence had no route for them.
 
-Speed was the wrong argument. A web request costs an estimated 1–3 ms against a reaction budget of 250–300 ms. The trouble was who owns the control loop.
+The design note estimated 1–3 ms for a web request against a reaction budget of 250–300 ms, about one percent or less. Both are design estimates, with nothing measured on hardware, and the note argued the choice on who owns the control loop.
 
 That pointed to a middle path. Let ROS 2 own the map and route layer down to wheel speeds, and keep the fence read-only for the brain above it.
 
@@ -31,7 +31,7 @@ The full story is in the article [Three cables and a fence: how the robot's part
 
 ## What it led to
 
-I took the middle path seriously the very next day, in [Letting ROS 2 drive the simulator before buying any hardware](../../notebook/the-twin-drives-the-nav-stack/). The next entry asks what stops the wheels when the robot's own software fails, in [What stops the robot when its own software fails?](../../notebook/two-processes-three-failsafes/).
+I took the middle path seriously the very next day, in [Letting ROS 2 drive the simulator before buying any hardware](../../notebook/the-twin-drives-the-nav-stack/). The next entry, [What stops the robot when its own software fails?](../../notebook/two-processes-three-failsafes/), looks at the guards on our side of the fence.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

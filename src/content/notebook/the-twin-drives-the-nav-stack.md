@@ -11,11 +11,13 @@ On September 25, 2026 we wanted ROS 2, the robotics industry's standard toolkit,
 
 Think of a lamp and a wall socket. The lamp works the same in any house, and the wiring behind the wall can change without the lamp knowing.
 
-The answer was yes. ROS 2 has a standard socket where a robot's motors plug in. The simulator plugs in today and the real motor board on hardware day, and everything above the socket is written once. This is a plan; nothing had been ordered or measured when it was written.
+The answer was yes. ROS 2 has a standard socket where a robot's motors plug in. The simulator plugs in today and the real motor board on hardware day, and everything above the socket is written once.
 
-## The simulator can grade the map, and a real house cannot
+This is a plan; nothing had been ordered when it was written.
 
-ROS 2's motor framework, ros2_control, talks to the body through a small plug-in that reads how far each wheel has turned and writes how fast each should spin. So the plan was two plug-ins, one for the simulator and one for the real board. I chose against Gazebo, a second simulator that could disagree with the first.
+## The simulator knows the answer, and a real house keeps it hidden
+
+ROS 2's motor framework, ros2_control, talks to the body through a small plug-in that reads how far each wheel has turned and writes how fast each should spin. So the plan was two adapters that fit that socket, one for the simulator and one for the real board. I chose against Gazebo, a second simulator that could disagree with the first.
 
 The simulator knows where the robot really is. So the twin can draw the estimated position beside the true one and show the error in meters, every frame. On real hardware you can only judge whether a map looks right.
 
@@ -23,13 +25,13 @@ The simulator knows where the robot really is. So the twin can draw the estimate
 
 First the simulator had to move smoothly. It turned only in steps of 90 degrees, and nav2, ROS 2's route planner, cannot drive that. Then the robot server would publish the simulated laser's 360 readings and the true position, and the ROS 2 parts would go in one at a time.
 
-The eighth phase is a fake motor board, so the real plug-in can be tested before the board exists. Only the last two phases need the robot. The plan left five physical questions for that day, such as how the laser behaves on glass.
+The eighth phase is a fake motor board, so the real adapter can be tested before the board exists. Only the last two phases need the robot. The plan left five physical questions for that day, such as how the laser behaves on glass.
 
-The full story is in the article [Letting ROS 2 drive the simulator before buying any hardware](../../articles/the-twin-drives-the-nav-stack/). It adds how each phase was meant to be checked on the phone, the questions only hardware can answer, and notes for practitioners.
+The full story is in the article [Letting ROS 2 drive the simulator before buying any hardware](../../articles/the-twin-drives-the-nav-stack/). It adds each phase in order, the five questions only hardware can answer, and notes for practitioners.
 
 ## What it led to
 
-This plan became the route the project followed. The simulator plug-in, the driver ranking, the mapper and nav2 all came to run against the simulated house, with our own safety code holding the last check outside the container. By November it needed explaining from the ground up, in the next entry, [What is ROS 2, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/)
+This plan became the route the project followed. The simulator adapter, the driver ranking, the mapper and nav2 all came to run against the simulated house, with our own safety code holding the last check outside the container. By November it needed explaining from the ground up, in the next entry, [What is ROS 2, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
