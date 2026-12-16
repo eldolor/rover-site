@@ -4,73 +4,38 @@ description: "Hand-written rules decide when a free on-board answer is enough. A
 date: 2026-11-23
 tags: [learning, perception, cloud-models, planning]
 sourceArtifact: "fe35b867-0c10-46e3-a0e5-c990f0d0654b"
+short: true
 ---
 
-As the robot searches, it keeps asking itself one question about what its camera sees: is this the thing I was sent to find? It can answer for free, with small AI models running on its own computer, or it can pay to ask a large model in the cloud, which is slower and costs money every time. Ask the cloud too often and a search gets expensive. Ask too rarely and the robot trusts a wrong answer.
+In October 2026 the robot's search kept asking itself whether the thing in view was its target. It could answer for free, with small AI models on its own computer, or pay to ask a large model in the cloud. Ask the cloud too often and a search gets expensive; ask too rarely and the robot trusts a wrong answer.
 
-Today, hand-written rules decide when a free answer is enough and when to pay. They work, up to a point. A replay of recorded walks showed they can bring the cloud bill to zero. It also showed a gap that settings alone leave open. The robot can know it is looking at the wrong bag and still steer toward it.
+Think of a family doctor who can refer a patient to a specialist. Refer everyone and the bill grows. Refer no one and the rare hard case gets missed.
 
-So we surveyed twelve ways the robot could learn these rules instead of having them written by hand, and put them in order. As of this entry, the answer is to start with the cheapest and most certain, which needs no training at all. Full trial-and-error learning waits until there are many real missions. All twelve are still unbuilt. The results here come from recorded walks, filmed by a phone pushed on a rig.
-
-## A ladder of three opinions
-
-Every camera frame climbs a ladder. Each step costs more than the one before, so the robot climbs only as high as it has to.
-
-1. Spot. A small detector and a matcher on the robot check every frame for anything that might be the target. Free, about a tenth of a second.
-2. Ask locally. A small vision-language model (an AI that reads a picture and answers a question about it) runs on the robot and answers "is this it?" Free, about 1 to 2 seconds.
-3. Ask the cloud. A large model in the cloud is asked only after the local model has said "can't tell" twice, or when it is down. Each question costs money.
-
-The numbers on that ladder, such as how sure counts as sure and how often to ask, are settings anyone can change. There are 23 of them. The shape of the ladder is fixed. Who gets asked in what order, and what each answer makes the robot do, is written into the code.
+Hand-written rules made that call. We surveyed twelve ways the robot could learn them instead, and the answer is to start with the cheapest, which needs no training. None of the twelve is built yet, and every number here comes from recorded walks, filmed by a phone pushed on a rig.
 
 ## The replay cut the bill to zero, and found a gap
 
-Four recorded phone walks were played back through the full ladder, with the local model switched on. On the original walks it had been off, so every question had gone to the cloud.
+Four recorded phone walks were played back with the on-board model switched on. Paid cloud calls fell to zero on all four, from 11, 12, 9 and 10. The on-board model said "no" to a look-alike taupe bag 18 of 18 times.
 
-| Measure | Result |
-|---|---|
-| Paid cloud calls | 0 on all four walks (originally 11, 12, 9 and 10) |
-| The look-alike bag | The local model said "no" 18 of 18 times, to a taupe bag the matcher kept calling "red backpack" |
-| The real red bag | "Yes" 16 of 19 times. The 3 "no" answers came from far away or from close-ups of fabric |
-| After that "no" | The robot still steered toward the taupe bag on 54 of 54 frames (missed) |
+However, the robot still steered toward that bag on 54 of 54 frames. No setting could fix that, because the rule itself was missing. That started the question of which rules could be learned instead of written.
 
-The robot could now tell it was looking at the wrong bag. However, nothing told it to stop driving toward it. A setting could never fix that, because the rule itself was missing. That started the question of which rules could be learned instead of written.
+A replay tests answers on real pictures. The old decisions fixed the camera's path (open loop), so only a live walk can show the robot turning away.
 
-A replay also has a limit. It feeds recorded frames into new rules, so it tests their answers on real pictures. Where they would have driven stays untested, because the old decisions fixed the camera's path. This is called open loop. The replay proves the local model rejects the look-alike. Only a live walk can show the robot turning away from it.
+## The cheapest approach comes first
 
-## Data is scarce, and the simulator is blind
+Real data is scarce, with 299 labeled photos for "is this it?" and 100 for steering. The simulator's camera writes the target's name as text, so the real detectors cannot run in it. Anything learned may only choose among moves the safety rules already allow.
 
-Every learning method needs examples, and this project has few of the right kind. There are 299 labeled photos for the "is this it?" question, 100 for steering, and about 300 frames from the four replayed walks. The simulator offers endless missions in 1,000 houses, but its camera draws flat walls and writes the target's name as text, so the real detectors cannot run in it. I costed a realistic simulator and put it on hold, because the real robot's own pictures will come first.
+First, make each model's stated confidence honest, so "90% sure" is right 90% of the time. Then pay the cloud only when its answer would change what the robot does. A one-number correction can do the first part from under 100 labeled photos.
 
-A second problem is harder to see. The current rules always make the same choice in the same situation, so the logs never show what the other choice would have led to. Where the local model was confident, nobody ever asked the cloud, so the logs hold nothing to compare against.
+Next comes a behavior tree whose numbers are tuned in a simulator that fakes the detectors' reports. For steering, a larger open model makes a good teacher to copy, right on 56 of 60 photos. Full reinforcement learning waits for many real missions or a simulator that can see.
 
-Those limits set one rule above the rest. Learning chooses and rules forbid. Anything learned may only pick among moves the safety rules already allow. The safety check on every move, a person's Stop, the laser rule for arrival, and the rule that only the cloud can confirm a find led by the local model all stay in place. A bad lesson can waste time or money. It can never cause a crash or a false "found". Researchers call such a filter a shield. The robot's learned goal chooser already works this way. It only reorders places the rules would have offered anyway.
-
-## The twelve approaches start with the cheapest
-
-The twelve run from a formula that needs no training to full reinforcement learning, where a robot learns a strategy by trial and error over many attempts. They fall into groups by when they could start.
-
-Two could start now, on photos already in hand. The first is to ask only when the answer is worth the price. If the local model says "no" and is right 99% of the time at that confidence, the cloud's answer would almost never change what the robot does, so it is a waste of money. At 60% it often would. For this to work, a stated confidence must mean what it says. "90% sure" must be right 90% of the time. A one-number correction can fix that from under 100 labeled photos. It needs no training loop, explains every decision, and would replace the hand-set "two 'can't tell' answers, then the cloud".
-
-The second is to copy a teacher, training the robot's cheap model to imitate an expensive one. The choice of teacher mattered more than I expected. On the 299 labeled photos, the local model is right on 97% of its "yes" answers. Two cloud models were right on 68% and 56%, so copying them would teach it new mistakes. In November, two larger open models were measured as teachers on rented graphics cards. The larger of the two said a wrong "yes" more often than the local model, and called a look-alike bin a blue bottle on 8 of 34 photos. The other made half the local model's mistakes and matched the best cloud model at steering, right on 56 of 60 test photos. We chose it as the teacher, only on photos a person has already marked as showing the target, where a wrong "yes" is impossible.
-
-The next design step is a behavior tree. It breaks the ladder into small, named steps, each with its own settings. Its shape stays hand-written and only its numbers are tuned, by searching in the simulator. The simulator is blind, so it would fake what the detectors would report instead, at rates measured on real photos, including look-alikes, far views and outages. One trap was spotted in advance. A fake error must stick to an object, the way the local model rejected the taupe bag on every single frame. Errors rolled fresh each frame would make "just ask again" look like a cure.
-
-Three more wait on the robot. They become possible once its own camera supplies labeled photos. One is a guaranteed error rate, where the robot asks for help whenever more than one answer remains possible. Another is a small learned router that predicts when the local model is about to be wrong. The third is learning from logs, which first needs a small, recorded share of choices made at random so the logs show both options. Retraining the local model itself comes only if it falls short on the robot's photos. On the per-frame "is this it?" question it sits at 94.9% against a bar of 95%, across 2,261 labeled phone photos.
-
-The rest come much later. Learning a whole policy from logs, learning from a person's preferences between two clips, planning under uncertainty, and full end-to-end reinforcement learning all need either many real missions or a simulator that can see. Both of the project's earlier learned searches looked good in training and fell short on new simulated houses. That is a reason to wait.
-
-| When | Step |
-|---|---|
-| Now, no cost | Make each tier's confidence honest on the photos in hand, and pay the cloud only when its answer is worth it |
-| Next, no cost | Turn the ladder into a behavior tree and tune its numbers in a simulator that fakes the detectors' reports, worst case first |
-| On the robot | Refit on the robot's camera, set guaranteed error rates, and start logging a small random share of choices |
-| After that | Copy the best steerer into the robot's own model |
-| Only if needed | Retrain the local model |
-| Much later | Full reinforcement learning, after many robot missions or a realistic simulator |
+The full story is in the article [When should the robot pay to ask a cloud model?](../../articles/learning-when-to-ask/). It adds the ladder the robot climbs before it pays and all twelve approaches in order.
 
 ## What it led to
 
-This entry closes the chapter on learning to search with a plan instead of a result. In the simulator, a learned model now chooses where the robot looks next, and a cloud model can suggest which room to try first. On recorded walks, the on-board model brought the cloud bill to zero. Almost every next step here waits on the same thing, photos and missions from the robot's own camera in a real house. Every photo measurement in this entry comes from a phone on a rig, and nothing trained on phone photos goes on the robot before it is measured again there. Getting the robot and its simulator ready for that is the next chapter, Getting ready for the real world.
+Almost every next step waits on photos and missions from the robot's own camera. Nothing trained on phone photos goes on the robot before it is measured again there.
+
+The gap the replay found comes next, in [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../wrong-bag/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
