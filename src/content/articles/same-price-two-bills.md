@@ -6,14 +6,14 @@ tldr:
   - "In September 2026 we sent four cloud vision models the same 452 pictures from recorded phone walks. Claude Opus 5 and Opus 4.5 were billed at the same rate per token, yet Opus 5's bill was 22% higher."
   - "Opus 5 counted the same instructions as 646 tokens where Opus 4.5 counted 491, and it wrote 150 output tokens per picture against 88."
   - "A second pair, GPT-6 Astra and Fable 5.1, also shared a rate. Astra cost $7.77 and Fable $12.40, mainly because Astra counted each picture as 610 tokens against about 1,200."
-  - "Smaller pictures cut Fable's cost per picture by 36%, but that was checked on one easy close-up only. Every number is from recorded walks re-asked in the cloud, at the rates this account was billed at the time."
+  - "Halving the picture's width and height cut Fable's cost per picture by 36%, but that was checked on one easy close-up only. Every number is from recorded walks re-asked in the cloud, at the rates this account was billed at the time."
 ---
 
 In September 2026 the robot's cloud model was Claude Opus 4.5. It is a large vision language model, a model that reads a picture and answers in words. The robot asks it when it is unsure what it is looking at, and every question is paid for.
 
 Three newer models had just become available. We sent all four the same 452 recorded pictures to compare them, and recorded what each run cost.
 
-One result made no sense at first. Opus 5 and Opus 4.5 were billed at exactly the same rate. Yet for the same pictures, the same instructions and the same question, Opus 5's bill was 22% higher. A robot pays for every question it asks, so a fifth more on each one adds up.
+One result made no sense at first. Opus 5 and Opus 4.5 were billed at exactly the same rate. Yet for the same pictures and the same instructions, Opus 5's bill was 22% higher. A robot pays for every question it asks, so a fifth more on each one adds up.
 
 Picture two taxis with the same fare per mile. One still charges more for the same trip, because its meter counts the distance differently and it takes a longer way around. That is what happened here.
 
@@ -40,7 +40,7 @@ So the bill for one question depends on more than the price list. It also depend
 
 To see where the tokens went, we sent each model the same instructions twice, once with the picture and once without. Then we subtracted. The difference is what the picture cost in tokens, and the rest is the text.
 
-The next table shows the input tokens each model counted for one picture of 1280 by 720 pixels, with byte-identical instructions.
+The next table shows the input tokens each model counted for one picture of 1280 by 720 pixels, with identical instructions.
 
 | Model | Text | Picture | Total |
 |---|---:|---:|---:|
@@ -81,17 +81,17 @@ Cost per question is one column among several, and these results have limits.
 - One room. The 452 pictures come from six walks in one room in one session. A different prompt or a busier room would change the token counts.
 - Cost and quality are separate columns. Opus 5 was more expensive. It was also the only one of the four that never claimed a target that was missing. Opus 4.5 was the cheapest and the fastest, and last on finding targets.
 
-## Three months later, the same pattern
+## In December, a lower price hid a longer answer
 
 The same thing showed up in December 2026. We ran a 50-picture pilot (a small first run, to size the full test) of Google's Gemini Robotics-ER 2 against Claude Opus 5.5, the model I chose to compare it with.
 
-At that month's prices Gemini cost $0.0044 a call and Opus 5.5 $0.0109, less than half. However, Gemini wrote a median of 535 output tokens per picture, its thinking included, against Opus 5.5's 129. It was cheaper only because its price per token was lower.
+At that month's prices Gemini cost $0.0044 a call and Opus 5.5 $0.0109, less than half. However, Gemini wrote a median (the middle value) of 535 output tokens per picture, counting the tokens it spent thinking before it answered. Opus 5.5 wrote 129. It was cheaper only because its price per token was lower.
 
 That price was due to double in January 2027. At the new price Gemini would still be about 20% cheaper a call than Opus 5.5.
 
 ## What it led to
 
-The robot's cloud model stayed the same. Opus 4.5 remained the cheapest of the four on this test.
+In September the robot's cloud model stayed the same. Opus 4.5 remained the cheapest of the four on this test.
 
 What changed was how we compare costs. We now run each model on our own pictures and our own instructions to see what a question costs, instead of reading it off the price list.
 
