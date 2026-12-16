@@ -142,4 +142,4 @@ For readers who build these systems.
 
 </aside>
 
-This story first appeared in the notebook entry, [The robot remembers where it saw things. What should it do when they move?](../../notebook/remembering-where-things-were/).
+The records behind these numbers are in the notebook entry, [The robot remembers where it saw things. What should it do when they move?](../../notebook/remembering-where-things-were/).
