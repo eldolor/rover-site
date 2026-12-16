@@ -18,7 +18,7 @@ On the Jetson, a detector and a second model that matches each object to your wo
 
 A small network learned where to look next in the simulator, on 570 floor plans, and was tested on 1,000 others.
 
-The wheels keep time while all of this runs. On the real Rover, over one session of supervised surveys, 1 of 12,632 wheel-loop ticks was late.
+The wheels keep time while all of this runs. On the real Rover, 1 of 12,632 wheel-loop ticks was late.
 
 ## The limits are still real
 
@@ -32,12 +32,12 @@ The full story is in the article [I am building a robot that searches the house 
 
 ## What it led to
 
-This was the first article I posted on LinkedIn, on December 9. The next question is the one it ends on: a real find on the Rover. Why the Rover saw a pair of shoes and still never said "found" is in [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/).
+I posted this on LinkedIn on December 9. The next question is the one it ends on: a real find on the Rover. Why the Rover saw a pair of shoes and still never said "found" is in [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/).
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
-*This entry draws on the source lists written for the article before it went out on December 9: the table of where each number comes from (with its "If asked" note), then the sources for the heat and memory sections. Both are copied as written, with one clock time removed.*
+*This entry draws on the source lists written for the article before it went out on December 9: the table of where each number comes from (with its "If asked" note), then the sources for the heat and memory sections. Both are copied as written, with one clock time and one time in a folder name removed.*
 
 ## Where each number comes from (physical-ai-rover plans)
 
