@@ -17,21 +17,21 @@ As of October 7, 2026, a camera tells the robot what a thing is, a laser tells i
 
 ## A photo names the backpack, and the laser measures it
 
-Every vision model we tried (an AI that looks at an image and answers in words) could pick out a red backpack in those photos. None could reliably say how far. So the robot gained a lidar, a spinning laser that measures distance in every direction.
+Every vision model we tried (an AI that looks at an image and answers in words) could pick out a red backpack in those photos. None could reliably say how far. So the robot gained a lidar, a spinning laser that measures distance all around.
 
-A small AI on board watches every frame, and a large AI in the cloud is asked only at key moments. On 1,234 labeled photos, the on-board AI found the target in 82% of the frames that showed it. On the Jetson it took a median of 61 ms per frame.
+A small AI on board watches every frame. On 1,234 labeled photos it found the target in 82% of the frames that showed it, with 3 false-alarm frames allowed. On the Jetson it took a median of 61 milliseconds per frame, one camera image.
 
-The robot declares "found" only when the camera, the lidar and a vision model agree. In the simulator, 676 of 678 arrivals ended "found", none from more than 0.386 m away. The safety layer, judged on where things really are, allowed 0 contacts in 5,760 approaches at awkward angles.
+The robot declares "found" only when the camera, the lidar and a vision model agree. With the detector made to miss 10-20% of frames on purpose, 676 of 678 simulated arrivals ended "found", none judged from more than 0.386 m away. In the simulator, the safety layer allowed 0 contacts in 5,760 approaches at awkward angles.
 
 ## A simulator is kinder than a real floor
 
 The simulator supplies sightings directly, so it says nothing about how well the AI sees. The laser sees one slice and misses a cable on the floor. In a furnished model house the map slid by 0.45-0.86 m in large rooms.
 
-The full story is in the article [Can a small robot find the thing you ask for?](../../articles/teaching-a-car-to-look/). It adds the four safety guards, the map, and the door frame that taught us to distrust a single laser beam.
+The full story is in the article [Can a small robot find the thing you ask for?](../../articles/teaching-a-car-to-look/). It adds the four safety guards and the map. It also tells how a door frame taught us to distrust a single laser beam.
 
 ## What it led to
 
-The first lesson here, that a photo can name a thing and cannot measure it, reshaped the robot around a laser and a map. The next entry goes back to before there was any robot to drive: The first version ran on a phone, with a person as the wheels.
+The first lesson, that a photo names a thing and a laser measures it, reshaped the robot around a laser and a map. The next entry, "The first version ran on a phone, with a person as the wheels", goes back to before there was any robot to drive.
 
 Update, December 2026. The real Rover arrived in November and has since run autonomous surveys and its first searches in a real home. None has reached "found" yet. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why, and the fix.
 

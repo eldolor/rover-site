@@ -7,31 +7,31 @@ sourceArtifact: "14944a07-f047-4c49-acb9-7e3cedce7934"
 short: true
 ---
 
-A robot that searches a house lives on the floor. Socks, cables and a doormat's raised edge mean nothing to an adult. A toddler trips on them, and a robot a few centimeters tall lives at the toddler's scale.
+A robot that searches a house lives on the floor. Socks, cables and a doormat's raised edge mean nothing to an adult, yet a toddler trips on a rug edge. A robot whose belly rides a few centimeters off the floor lives at the toddler's scale.
 
-We want the Rover to practice those encounters in a simulator, a program that pretends to be the robot and the house. That needs a physics engine (the part that works out how things move when they push on each other) that copies what a wheel does to a sock or a cable.
+We want the Rover to practice those encounters in a simulator, a program that pretends to be the robot and the house. That needs a physics engine (the part that works out how things move when pushed) that copies what a wheel does to a sock or a cable.
 
-As of December 4, 2026, we had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and three of them had been knocked out. However, the contest tested only a raised lip, shaggy carpet and a balance board. So we listed fifty things a house puts in the Rover's way.
+As of December 4, 2026, we had just held a contest between four free physics engines, MuJoCo, Drake, Genesis and Chrono, and knocked three out. However, the contest tested only a raised lip, shaggy carpet and a balance board. So we listed fifty things a house puts in the Rover's way.
 
-The fifty hurdles come down to ten physics jobs, and the contest had tested only three of them. Eight come from the real Rover's first runs in a real home, and the rest are ranked by judgment.
+The fifty hurdles come down to ten physics jobs, and the contest had tested only three of them. Eight come from the real Rover's short bring-up drives in a real home, November 27 to December 2, not searches. The rest are ranked by judgment.
 
 ## The contest had tested three jobs out of ten
 
-The Rover's wheels are 40 mm in radius, and its lidar (a spinning laser that measures distance) sits 12 cm up. Anything lower is invisible to it, so what happens next is pure physics.
+The Rover's wheels are 40 mm in radius, and its lidar (a spinning laser that measures distance) sits 12 cm up. Anything lower is invisible to it.
 
-In its runs, a doormat lip held the real Rover when it crept forward slowly, and chair legs wedged it.
+On those drives a doormat lip held the Rover at a slow creep, and chair legs wedged it.
 
 The contest covered rigid steps, soft floors and free objects. It never tested cables, cloth, rollers, spills, getting caught underneath, drops or moving pets. Thirty-one of the fifty hurdles need at least one of those.
 
 ## Some knock-outs rested on tests that missed what the real Rover does
 
-Genesis went out partly because the balance board's deck rose too little when pushed. However, the real Rover saw a board that holds still. Chrono went out for being too slow, and the tiny time step behind that came from our own test harness. The fault was ours.
+Genesis went out partly because the balance board's deck rose too little when pushed, yet the real Rover saw a board that holds still. Chrono went out for being slow. The tiny slices (0.1 ms) our harness cut each second into most likely caused that, and we have not re-run it to confirm.
 
-So we drafted a fairer re-run, pass marks written first. An engine goes out only for a defect that tuning to real measurements cannot fix.
+So we drafted a fairer re-run, with the goals written before any test. An engine goes out only for a defect that tuning to real measurements cannot fix.
 
-One limit stands. The simulated Rover high-centered (its belly landed on the edge and lifted the wheels) on a rigid 6 mm edge in MuJoCo and Drake, while the real Rover crossed its doormat lip 7 times out of 7. No edge result counts as evidence until the weight on each axle is measured on the real Rover.
+The simulated Rover high-centered (its belly caught and lifted the wheels) on a rigid 6 mm edge in MuJoCo and Drake, while the real Rover crossed its doormat lip 7 times out of 7 at about 0.3 m/s. No edge result counts as evidence until the weight on each axle is measured on the real Rover.
 
-The full story is in the article [What can stop a small robot on a house floor?](../../articles/fifty-household-hurdles/). It adds the four height bands, the table of all ten physics jobs and how the re-run went.
+The full story is in the article [What can stop a small robot on a house floor?](../../articles/fifty-household-hurdles/). It adds the height bands, all ten physics jobs and how the re-run went.
 
 ## What it led to
 
