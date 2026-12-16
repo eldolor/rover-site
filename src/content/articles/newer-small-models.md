@@ -132,4 +132,4 @@ For readers who build these systems.
 
 </aside>
 
-This story first appeared in the notebook entry, [Could a newer small model replace the one on the robot?](../../notebook/newer-small-models/).
+The records behind these numbers are in the notebook entry, [Could a newer small model replace the one on the robot?](../../notebook/newer-small-models/).

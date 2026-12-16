@@ -11,6 +11,9 @@ const notebook = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     sourceArtifact: z.string().optional(),
+    // A short entry: its full story is on the Articles page of the same slug
+    // (the owner, 2026-12-16; STORY-GUIDE.md "Short entries").
+    short: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

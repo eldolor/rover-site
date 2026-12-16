@@ -101,14 +101,25 @@ The story stays newcomer-first. Two light additions keep a practitioner comforta
 
 ### Links, tables and videos
 
-- Links to notebook entries are relative: `[Title](../../notebook/<slug>/)`. End the page with: `The records behind these numbers are in the notebook entry, [<title>](../../notebook/<slug>/).` If the entry has no notes block, that line is false; end with `This story first appeared in the notebook entry, [<title>](../../notebook/<slug>/).` instead. The Articles page then names its notebook entry as search's main copy (rel=canonical) automatically.
+- Links to notebook entries are relative: `[Title](../../notebook/<slug>/)`. End the page with: `The records behind these numbers are in the notebook entry, [<title>](../../notebook/<slug>/).` If the entry has no notes block, that line is false; end with `This story first appeared in the notebook entry, [<title>](../../notebook/<slug>/).` instead. While the notebook entry is long, the Articles page names it as search's main copy (rel=canonical) automatically; once the entry is short (step 2b), the Articles page is its own main copy.
 - At most two tables. Short column and row names. Say what the numbers mean in the sentence before the table. Put the goal beside the result when there was one.
 - A video: the bare YouTube link on a line of its own; add its title and poster to `src/videos.mjs`.
 - If the title changed, run `npm run og` and commit the social card that changes.
 
+## 2b. Shorten the notebook entry (the owner, 2026-12-16)
+
+Every notebook entry with an Articles page is short, and the full story lives on the Articles page. Follow `STORY-GUIDE.md`, "Short entries":
+
+- Add `short: true` to its front matter. Change no other field but `title` and `description`.
+- Keep the opening, then one or two sections with the result and its limits, a link to the article, and "What it led to". 300 to 500 words, no tables.
+- Every number must be in the entry's records block. Leave the block byte for byte as it was; check with a `diff` of everything from `<details class="notes">` on against `origin/dev`.
+- The review in step 5 covers the short entry too: its numbers against the records, and that it claims nothing the article does not.
+
+Site-only Articles pages do not count toward the two-posts-a-month pace; only a copy posted to LinkedIn or another channel does (the owner, 2026-12-16).
+
 ## 3. Write-as-me pass
 
-Run the write-as-me skill on the article and its TL;DR before any review. Things it caught before:
+Run the write-as-me skill on the article, its TL;DR and the short notebook entry before any review. Things it caught before:
 
 - paragraphs of four or more sentences;
 - negative phrasing ("will not let it drive closer than 20 cm" became "keeps it at least 20 cm from anything");

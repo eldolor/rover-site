@@ -52,6 +52,27 @@ never change `date`, `tags` or `sourceArtifact`.
 
 900-1,800 words for parts 1-5.
 
+## Short entries (the owner, 2026-12-16)
+
+An entry with an Articles page of the same slug is short; the full story
+lives on the Articles page, and the entry keeps the records. Every entry
+gets an Articles page in time, so every entry becomes short. Write one with
+the `publish-article` skill.
+
+1. **Front matter:** add `short: true`. The Articles page then becomes
+   search's main copy (rel=canonical); a long entry stays the main copy.
+2. **Opening, as above:** the situation in time, the everyday comparison,
+   the answer in one sentence and where the numbers come from.
+3. **One or two `##` sections that state their point:** the result with
+   its key numbers, then the limits. No tables; the article has them.
+4. **A link to the full story:** `The full story is in the article
+   [<title>](../../articles/<slug>/).`, with a sentence on what it adds.
+5. **`## What it led to`,** as above.
+6. **The full original,** untouched, as above.
+
+300-500 words for parts 2-5. Every number must be in the records block,
+like any entry.
+
 ## Voice
 
 Follow "Write as me" in `CLAUDE.md`.
