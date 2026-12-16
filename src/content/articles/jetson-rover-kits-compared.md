@@ -3,7 +3,7 @@ title: "Which body should carry the robot's brain?"
 description: "We checked eight complete rover kits against five hard rules. None beat the Waveshare UGV Rover, and only two others even report their wheel counts."
 date: 2026-12-05
 tldr:
-  - "In December 2026 we checked eight complete rover kits against five hard rules, to see whether the Waveshare UGV Rover was still the right body for the robot's Jetson."
+  - "In December 2026 we checked eight other complete rover kits against five hard rules, to see whether the Waveshare UGV Rover was still the right body for the robot's Jetson."
   - "The rule that sank most kits asks for the raw wheel encoder counts to reach the computer, and only two others, the AgileX LIMO Pro and the Yahboom ROSMASTER X3, send them."
   - "The LIMO Pro is sold only with its own Jetson and the ROSMASTER X3 drives on mecanum wheels, so the Waveshare kit still wins on our rules."
   - "Every figure comes from makers' and stores' pages read on December 5, 2026, plus one maker's answer of September 30, so the Waveshare kit passes on paper and the real Rover's checks have yet to confirm it."
@@ -13,7 +13,7 @@ In December 2026 the robot's brain was a Jetson Orin Nano Super, a palm-sized co
 
 A body is easy to buy and hard to change later. It is like the foundation of a house. Choosing it takes an afternoon, but once the walls are up, changing it means starting again.
 
-Every part of a robot that searches a house leans on it. The robot has to know how far its wheels have turned. It has to carry its sensors where they can see, and keep the computer powered for a whole search.
+Every part of a robot that searches a house leans on it. The robot has to know how far its wheels have turned, and keep the computer powered for a whole search.
 
 So in December 2026 we asked the question again, from scratch. If we were choosing then, which complete kit would we put the Jetson on? We checked eight others against the same rules.
 
@@ -33,9 +33,9 @@ It is tempting to compare robot kits by their spec sheets. I did the opposite an
 
 The first rule did most of the work. A product page rarely states it. However, it decides whether a robot can keep track of where it has been.
 
-Some kits failed it plainly. Hiwonder's boards report no encoder data at all, according to Hiwonder's answer of September 30. The Wheeltec R550's board sends only the robot's overall speed and keeps the counts behind it.
+Some kits failed it plainly. Hiwonder's board family reports no encoder data, according to Hiwonder's answer of September 30. The Wheeltec R550's board sends only the robot's overall speed.
 
-Two more kits, the Roboworks Trackbot and Waveshare's own tracked UGV Beast, left the reporting unstated. Under these rules that fails.
+Two more kits, the Roboworks Trackbot and Waveshare's own tracked UGV Beast, left the reporting unstated. Under these rules, unstated counts against a kit.
 
 Other kits failed elsewhere. Several drive on tracks instead of wheels. Hiwonder's ROSOrin offers a Jetson version, but it cannot power the computer at the 25 watts it can draw.
 
@@ -98,7 +98,7 @@ The next entry, [Would TurtleBot3, the classroom favorite, have been the better 
 
 For readers who build these systems.
 
-- Waveshare UGV Rover PT Jetson Kit Acce: six wheels, four driven, skid steer. Encoders on paper at 660 pulses per wheel turn, on 2 channels. D500 lidar, OAK-D Lite, a pan-tilt on two ST3215 servos, a 9-axis IMU, and a 3S UPS on three 18650 cells (not included).
+- Waveshare UGV Rover PT Jetson kit: six wheels, four driven, skid steer. Encoders on paper at 660 pulses per wheel turn, on 2 channels. D500 lidar, OAK-D Lite, a pan-tilt on two ST3215 servos, a 9-axis IMU, and a 3S UPS on three 18650 cells (not included).
 - AgileX LIMO Pro: 4WD differential, with mecanum and track modes. The base sends left and right cumulative wheel odometry, which the stock ROS 2 driver reads but does not use. EAI T-mini Pro lidar, Orbbec Dabai depth camera, a 10,000 mAh pack of unpublished voltage, a 4 kg payload.
 - Yahboom ROSMASTER X3: Yahboom's board reports four 32-bit encoder counts. SLAMTEC A1 or S2L lidar by kit, Orbbec Astra depth camera, MPU9250 9-axis IMU, a 12 V pack.
 - The others: the UGV Beast uses the same ESP32 board family as the Rover, the Roboworks Trackbot an STM32 board, and the TurtleBot 4 Lite an iRobot Create 3 base, which publishes wheel ticks.

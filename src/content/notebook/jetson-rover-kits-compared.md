@@ -21,7 +21,7 @@ I wrote the rules before any shopping. The first did most of the work. The wheel
 
 The other four ask for tank-style steering, a Jetson powered from the robot's own 3S battery, and a motor board on USB or a plain serial line with a written message format. They also ask for room on top for the Jetson and a clear view for the lidar.
 
-Hiwonder's boards report no encoder data, by Hiwonder's answer of September 30. The Wheeltec R550 sends only the robot's speed, and two more kits left it unstated. Of the eight, only the AgileX LIMO Pro and the Yahboom ROSMASTER X3 send per-wheel encoder data to the host.
+Hiwonder's board family reports no encoder data, according to Hiwonder's answer of September 30. The Wheeltec R550 sends only the robot's speed, and two more kits left it unstated. Of the eight, only the AgileX LIMO Pro and the Yahboom ROSMASTER X3 send per-wheel encoder data to the host.
 
 Both have a catch. The LIMO Pro is sold only with its own Orin Nano, and its battery voltage is unpublished. The ROSMASTER X3 drives on mecanum wheels, which slide sideways, and that breaks the steering rule.
 
@@ -31,7 +31,7 @@ The Waveshare kit meets every rule by its specifications, with 660 encoder pulse
 
 Since November 26, 2026 the Rover has run supervised autonomous surveys of a real home. No search on it has yet ended in a find.
 
-The full story is in the article [Which body should carry the robot's brain?](../../articles/jetson-rover-kits-compared/). It adds each rule explained, the table of all nine kits, what the store pages left open, and the sensors of the top three.
+The full story is in the article [Which body should carry the robot's brain?](../../articles/jetson-rover-kits-compared/). It adds each rule explained, the table of all nine kits and what the store pages left open.
 
 ## What it led to
 
