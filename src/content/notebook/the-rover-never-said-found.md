@@ -20,9 +20,9 @@ The robot declares "found" only when three witnesses agree. The camera sees the 
 
 On December 9 the on-board AI scored the shoes as high as 0.997 out of 1, against a bar of 0.8. The arrival check ran 0 times.
 
-On December 10 it ran 0 times in eight searches. The shoes' top met the laser's slice, so the readings flickered and the check read an edge. Closing in, the robot drove full 30 cm steps instead of waiting for a second frame, and two put its front onto the shoes.
+On December 10 it ran 0 times in eight searches. The shoes' top met the laser's slice, so the readings flickered. The arrival check does not log each frame, so the code suggests it read an edge. Closing in, the robot drove full 30 cm steps instead of waiting for a second frame, and two put its front onto the shoes.
 
-Most searches never got that close. Only 5 of 25 from December 6 to 11 reached the final approach; the robot's motion guards stopped the rest.
+Only 5 of 25 searches from December 6 to 11 reached the final approach; the robot's motion guards stopped the rest.
 
 ## The simulator showed the same failure, and the fix is still a plan
 
@@ -30,7 +30,7 @@ In the simulator, a target at laser height got the arrival check on 1 of 21 sear
 
 The planned fix tilts the camera down 15 degrees and trusts a laser return that agrees with the camera. Inside 0.6 m the robot steps 5 to 10 cm at a time. It is not built yet, and as of December 12, 2026 the Rover had not found an object.
 
-The full story is in the article [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/). It adds the first drives, what stopped each search, the bars the fix must meet, and notes for practitioners.
+The full story is in the article [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/). It adds the first drives, what stopped each search and the fix's bars.
 
 ## What it led to
 

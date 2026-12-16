@@ -72,7 +72,7 @@ The log and the code show what went wrong:
 - Turns asked for 5 to 19 degrees came out at 3.2 to 20.6. Holding a target within 3 degrees of center was hard with turns that uneven.
 - The camera's hazard detector also listed the shoes as hazards, so the robot refused some of its own turns beside them.
 
-One caveat. The arrival check does not log every frame, so some of this is read from the code, not from the log.
+One caveat. The arrival check does not log each frame, so why it read an edge is inferred from the code, not read from the log.
 
 ## The simulator showed the same failure
 
@@ -125,8 +125,8 @@ As of December 12, 2026, the Rover had not yet found an object. The October over
 
 For readers who build these systems.
 
-- On the Rover, December 9: one track of 70 frames, 62 over the 0.8 gate, a peak of 0.997, 11 approach goals; `arrivals_judged`, `local_vlm_asked` and `cloud_asked` were all 0. On December 10 the depth camera was off and the camera tilt was 0.
-- Camera geometry, from the design model (the xacro) and a 640x480 frame assumed, not measured: at tilt 0 the floor is visible from about 0.28 m to 5.3 m; at a tilt of -15 degrees, from 0.18 m to about 3.0 m. The tilt is open loop.
+- On the Rover, December 9: one track of 70 frames, 62 over the 0.8 gate, a peak of 0.997, 11 approach goals; `arrivals_judged`, `local_vlm_asked` and `cloud_asked` were all 0. In the one December 10 mission analyzed, the depth camera was off and the camera tilt was 0.
+- Camera geometry, from the design model (the xacro) and a 640x480 frame assumed, not measured: at tilt 0 the floor is visible from about 0.28 m to 5.3 m; at a tilt of -15 degrees, from 0.18 m to about 3.0 m. The tilt is open loop (commanded, not read back).
 - The simulator test ran in process through the real path (MissionRunner, the explore agent, the safety layer, the simulated robot), with sightings from perception, a lidar-only body as on the Rover with its depth camera off, 11 houses and 5 starts, and a 1,200 s limit. `found` counts only an arrival whose identity was confirmed.
 - The noise model: on each scan the target's top is in the lidar's plane with probability 0.5, and on such a scan each beam that reaches it returns with probability 0.7, else passes over to what stands behind. Seeded; a stand-in, not the Rover's rates.
 - On the 267 centered frames within 0.6 m of the laser-height target, arrival read "not yet within the radius" 191 times, "an edge" 53 times, and a streak of 1 that the next frame broke 22 times.
