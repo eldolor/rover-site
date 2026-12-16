@@ -51,7 +51,7 @@ That is why narrow doors matter. Grow both sides of a tight doorway, and it clos
 
 Those parts are worth having, and I still keep them at arm's length. All the ROS 2 programs run together in one container (a Docker container), a sealed software package that can be started, stopped or replaced as a unit. Its only door is a small web server we call the bridge.
 
-The phone, the brain and the robot server send the bridge ordinary web requests. An automated test fails the build if any code outside the box tries to use ROS 2 directly.
+The phone app, the brain (the program that decides where to search) and the robot server (the program that owns the wheels and the safety checks) send the bridge ordinary web requests. An automated test fails the build if any code outside the box tries to use ROS 2 directly.
 
 ```text
  Phone         Brain
@@ -69,13 +69,13 @@ The phone, the brain and the robot server send the bridge ordinary web requests.
   or motors)
 ```
 
-The main reason is change. The ROS 2 side is where this robot will change most, with new packages, newer releases, and NVIDIA's GPU-accelerated parts if they earn a place. Behind a fence it can be upgraded or replaced and the rest stays untouched, because the rest only sees the bridge's fixed routes.
+The main reason is change. The ROS 2 side is where this robot will change most, with new packages and newer releases, and perhaps NVIDIA's GPU-accelerated parts if they earn a place. Behind a fence it can be upgraded or replaced and the rest stays untouched, because the rest only sees the bridge's fixed routes.
 
 The simulator also runs without it. So the phone app works on a laptop, and the rest of the code is tested in minutes without ROS 2.
 
 The fence has costs, and we pay them on purpose. Some facts must exist on both sides, such as the wheel size, the robot's outline and the driver rankings, so a test checks that every such pair agrees.
 
-The bridge has a fixed list of routes and no "send anything anywhere" back door, so it cannot grow into a second copy of ROS 2. Speed costs almost nothing. A web request across the fence takes a few milliseconds, far inside the 50 ms a twenty-times-a-second control loop allows.
+The bridge has a fixed list of routes and no "send anything anywhere" back door, so it cannot grow into a second copy of ROS 2. Speed costs almost nothing. A web request across the fence takes a few milliseconds, far inside the 50 ms (one twentieth of a second) that a twenty-times-a-second control loop allows.
 
 ## Plumbing goes in, and judgment and safety stay out
 
@@ -108,7 +108,7 @@ First, ROS 2's own collision monitor slides the robot's outline along the comman
 
 Testing taught us one lesson that applies to both. A safety check must leave the way out open. An early version blocked every motion near a wall, including turning away from it, and the robot froze beside a door frame.
 
-Silence is treated as danger at every layer, so a crashed program can never leave the motors running. The times below are design settings, tested in the simulator.
+Silence is treated as danger at every layer, so a crashed program can never leave the motors running. The times below are the settings.
 
 | Layer | Stops the wheels after |
 |---|---:|
@@ -117,7 +117,7 @@ Silence is treated as danger at every layer, so a crashed program can never leav
 | Robot server's watchdog, when no command arrives | 1 s |
 | Motor board's own heartbeat | 1.5 s |
 
-Update, December 2026. The motor board's heartbeat has since been shortened to 0.2 s.
+Update, December 2026. The motor board's heartbeat, 1.5 s in the table, has since been shortened to 0.2 s.
 
 If ROS 2 stops answering altogether, only a person may drive until it returns.
 
