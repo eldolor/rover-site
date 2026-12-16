@@ -19,13 +19,13 @@ The free check is a pair of models, YOLOE and CLIP. On the Jetson's GPU it takes
 
 The small model is Qwen2.5-VL-3B. On 299 frames from recorded phone walks it was right 97.2% of the times it said yes, against 67.9% for the cloud's answers, which were recorded for a different question.
 
-On the Jetson, with the whole robot stack running, nine answers in ten took 1.32 seconds or less, with 606 MB of memory to spare. It has been asked first at arrival on the Jetson since October 26, 2026.
+On the Jetson, with the whole robot stack running, nine answers in ten took 1.32 seconds or less, with 606 MB of memory to spare. It has been asked first at arrival on the Jetson since October 26, 2026, a change made after the notes below, which still say off by default.
 
 ## It cannot search, and the simulator still fills gaps
 
 In 21 simulated houses with every question on the small model, cloud calls fell from 765 to 0, and finds fell from 2 to 0.
 
-Asked "left, right or forward?" on 40 real photos, it said "forward" every time. With the map-based explorer choosing where to look, arrivals at the true target rose to 16, with 6 cloud calls.
+Asked "left, right or forward?" on 40 real photos, it said "forward" every time. In the same simulated houses, with the map-based explorer choosing where to look, arrivals at the true target rose to 16, with 6 cloud calls.
 
 Surveys mapped 100 of 100 imported simulator houses. However, only 46 of 90 rooms were named well enough, a missed goal. On the real car, room names and the object list still have no working source.
 

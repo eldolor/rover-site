@@ -5,8 +5,8 @@ date: 2026-12-02
 tldr:
   - "By December 2026 the robot split its seeing into tiers. A free check runs on every photo, a small model on the robot answers when that check is unsure, a paid cloud model is the last resort, and the lidar alone judges distance."
   - "On the Jetson, the robot's computer, the free check takes 61 milliseconds per photo at the median, against a cloud answer of about 3 seconds."
-  - "On 299 frames from recorded phone walks, the small model was right 97.2% of the times it said yes, and the cloud's answers, recorded for a different question, 67.9%. On the Jetson, after its memory goal was lowered, nine in ten of the small model's answers took 1.32 seconds or less."
-  - "The small model cannot search on its own, and much of the rest is measured only in the simulator. There, surveys mapped 100 of 100 imported houses, but only 46 of 90 rooms were named well enough, a missed goal."
+  - "On 299 frames from recorded phone walks, the small model was right 97.2% of the times it said yes, and the cloud's answers, recorded for a different question, 67.9%. On the Jetson, nine in ten of the small model's answers took 1.32 seconds or less, with 606 MB of memory free against a goal lowered from 1 GB to 0.5 GB."
+  - "The small model cannot search on its own, and much of the rest is measured only in the simulator. There, surveys (the robot maps a whole house and names its rooms) mapped 100 of 100 imported houses, but only 46 of 90 rooms were named well enough, a missed goal."
 ---
 
 By December 2026 the robot's brain used four models and a laser to look for things.
@@ -15,7 +15,7 @@ Ask it to find your red backpack, and on every picture it has to say whether the
 
 No single AI model answers all three well, fast and cheaply on every picture. A big cloud model is clever. However, it is slow and paid for per call.
 
-A small model on the robot is free and less sure. Every camera model is also untrustworthy on how far away something is.
+A small model on the robot is free and less sure.
 
 So the robot splits the work into tiers. Think of a shop where a junior assistant handles most questions, a senior colleague handles the tricky ones, and the expensive specialist is phoned only when both are stuck.
 
@@ -40,7 +40,7 @@ Each photo ends in one of three states. Detected comes with a direction to turn.
 
 Unavailable means there was no usable photo. The last two are kept apart everywhere, because a dead camera must never look like an empty room.
 
-On the Jetson's graphics chip (GPU) this pair takes 61 milliseconds per photo at the median. Nine photos in ten take 110 milliseconds or less (the p90), and 138 with the whole robot stack running beside it, against a budget of 250.
+On the Jetson's graphics chip (GPU) this pair takes 61 milliseconds per photo at the median. Nine photos in ten take 110 milliseconds or less (the p90).
 
 ## The cloud is asked only when something has changed
 
@@ -52,12 +52,12 @@ A 20-minute search is over a thousand photos, so cost adds up fast. In 3 seconds
 
 The cloud also guesses when unsure. On one recorded walk it said "blue bottle" on 44 frames, and 34 of them were a teal storage bin in another room. YOLOE and CLIP rejected all 34, so the cheap tier also checks the expensive one.
 
-The cloud is asked only on a trigger.
+The cloud is asked only on one of these triggers:
 
-- at the start of a mission;
-- when YOLOE and CLIP first see the target two photos in a row;
-- after six photos without the target;
-- when its last advice is eight photos old.
+- At the start of a mission.
+- When YOLOE and CLIP first see the target two photos in a row.
+- After six photos without the target.
+- When its last advice is eight photos old.
 
 Only one question is ever in flight. The robot keeps driving while it waits, and when the answer lands, the suggested direction becomes a standing hint.
 
@@ -79,24 +79,24 @@ If the identity check is out of reach, the robot is parked at the target and the
 
 The middle tier is Qwen2.5-VL-3B, a small vision language model that runs on the Jetson itself, with no network and no cost per question.
 
-With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since October 26, 2026. On the laptop and in the simulator it stays off unless set.
+With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since October 26, 2026. On the laptop and in the simulator it stays off unless set. The notes behind this article were written before that change, so they still say off by default.
 
 On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames from recorded phone walks, it was right 97.2% of the times it said yes (its precision), against 67.9% for the cloud. The cloud's answers on those frames were recorded in September for a different question, so the contest was uneven, as [the entry on that test](../../notebook/small-model-yes-no/) explains.
 
-In the table, timings and memory are from the Jetson with the whole robot stack running, and free memory is the lowest it reached. Time is the p90 to Qwen's yes or no, under two programs, llama.cpp and TensorRT. The goals were written before the test.
+In the table, timings and memory are from the Jetson with the whole robot stack running, and free memory is the lowest it reached. Time is the p90 to Qwen's yes or no, under two programs that run the model, llama.cpp and TensorRT. The cloud's time is a median. The goals were written before the test.
 
 | Answered by | Precision | Time, p90 | Free memory |
 |---|---:|---:|---:|
-| Cloud | 67.9% | about 3 s | n/a |
+| Cloud | 67.9% | about 3 s (median) | n/a |
 | Qwen, llama.cpp | 97.1% | 3.64 s | 296 MB |
 | Qwen, TensorRT | 97.2% | 1.32 s | 606 MB |
-| Goal | 95% | 3.6 s | 0.5 GB |
+| Goal | 95% | 3.6 s | 0.5 GB (was 1 GB) |
 
 llama.cpp was accurate but too slow and too big beside the rest of the robot. NVIDIA's TensorRT Edge-LLM, with a trimmed version of the model, passed both.
 
 It passed only after two goals were relaxed. The memory goal fell from 1 GB to 0.5 GB, on the condition that the system kills Qwen first. TensorRT also said yes to 1 of 34 teal-bin frames against a goal of none, and I waived that goal.
 
-One trim cut the model's vocabulary of about 150,000 word pieces to the 17,920 it actually uses. Together the trims saved about 0.8 GB and changed no precision.
+Trimming the model's vocabulary and other parts saved about 0.8 GB and changed no precision.
 
 Nine other small models failed to replace it, and so did every model of October 18, 2026 that can draw a box around what it is asked about (a grounding model).
 
