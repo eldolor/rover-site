@@ -5,7 +5,7 @@ date: 2026-12-02
 tldr:
   - "By December 2026 the robot split its seeing into tiers: a free check on every photo, a small model on the robot when that check is unsure, and a paid cloud model as the last resort, with the lidar alone judging distance."
   - "On the Jetson, the robot's computer, the free check takes 61 milliseconds per photo at the median, against a cloud answer of about 3 seconds."
-  - "On 299 frames from recorded phone walks, the small model was right 97.2% of the times it said yes, and the cloud's answers, recorded for a different question, 67.9%. On the Jetson nine in ten of the small model's answers took 1.32 seconds or less."
+  - "On 299 frames from recorded phone walks, the small model was right 97.2% of the times it said yes, and the cloud's answers, recorded for a different question, 67.9%. On the Jetson, after its memory goal was lowered, nine in ten of the small model's answers took 1.32 seconds or less."
   - "The small model cannot search on its own, and much of the rest is measured only in the simulator: surveys mapped 100 of 100 imported houses, but only 46 of 90 rooms were named well enough, a missed goal."
 ---
 
@@ -94,7 +94,7 @@ In the table, timings and memory are from the Jetson with the whole robot stack 
 
 llama.cpp was accurate but too slow and too big beside the rest of the robot. NVIDIA's TensorRT Edge-LLM, with a trimmed version of the model, passed both.
 
-Two goals moved. The memory goal fell from 1 GB to 0.5 GB, on the condition that the system kills Qwen first. TensorRT also said yes to 1 of 34 teal-bin frames against a goal of none, and I waived that goal.
+It passed only after two goals were relaxed. The memory goal fell from 1 GB to 0.5 GB, on the condition that the system kills Qwen first. TensorRT also said yes to 1 of 34 teal-bin frames against a goal of none, and I waived that goal.
 
 One trim cut the model's vocabulary of about 150,000 word pieces to the 17,920 it actually uses. Together the trims saved about 0.8 GB and changed no precision.
 
