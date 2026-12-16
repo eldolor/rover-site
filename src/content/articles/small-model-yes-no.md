@@ -125,4 +125,4 @@ For readers who build these systems.
 
 </aside>
 
-This story first appeared in the notebook entry, [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/).
+The records behind these numbers are in the notebook entry, [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/).
