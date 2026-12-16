@@ -17,11 +17,11 @@ On December 9 it saw a pair of running shoes on 62 of 70 camera frames and drove
 
 Think of checking how far away something is with a flashlight held at ankle height. A wall lights up every time. A shoe on the floor sits under the beam, or catches it only along its top edge, on one frame and not the next.
 
-The laser that must confirm the distance sweeps a flat slice 12 cm above the floor (the lidar's plane), and a shoe barely reaches it. Everything below comes from the real Rover's logs, except one test, which ran in the simulator and is labeled as such.
+The robot confirms distance with a lidar, a spinning laser that measures distance. It sweeps a flat slice 12 cm above the floor (the lidar's plane), and a shoe barely reaches it. Everything below comes from the real Rover's logs, except one test, which ran in the simulator and is labeled as such.
 
 ## The first drives went well, and backing up was the problem
 
-On November 26 I checked the laser first, with the Rover on a stand facing a wall. My tape measure said 182.9 cm. The lidar, the spinning laser that measures distance, said 182.5 cm.
+On November 26 I checked the laser first, with the Rover on a stand facing a wall. My tape measure said 182.9 cm. The lidar said 182.5 cm.
 
 The same day I drove it across the floor from the phone for the first time, then let it run its first two surveys on its own. A survey has no target. The robot explores and draws a map.
 

@@ -17,7 +17,7 @@ Three stand, three should be tightened, and three rewarded behavior the Rover ha
 
 We ran three quick probes on MuJoCo, the engine that had passed the contest. Each changed one placeholder, a guessed value marked so it cannot pass for a fact.
 
-With the contest's soft placeholder motor, MuJoCo turned only 10 to 23 degrees of a commanded 90. With a stiff motor it turned 89 to 96 at ordinary grip. Braking from 0.5 m/s on a slippery floor moved with the motor too, from 67 mm to 276 mm.
+With the contest's soft placeholder motor, MuJoCo turned only 10 to 23 degrees of a commanded 90. With a stiff motor it turned 89 to 96 degrees, except on the grippiest floor tried. Braking from 0.5 m/s on a slippery floor moved with the motor too, from 67 mm to 276 mm.
 
 The board test passed MuJoCo because the board slid 41 to 50 cm ahead of the Rover. On thick shag the real Rover met a board that held like a wall. Its wheels turned 0.46 m while its body moved 1 cm.
 

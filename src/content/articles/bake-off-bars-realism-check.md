@@ -17,9 +17,9 @@ The pass marks were written before anything was measured, as they should be. How
 
 It was like a driving test written before anyone had driven the car. It looked sensible on paper, and the car was still an unknown.
 
-So I checked whether our tests asked for what the real robot actually does. A simulator that rewards the wrong behavior teaches a robot the wrong lessons before it ever searches a real room.
+So I checked whether our tests asked for what the real robot actually does. The Rover will practice in the simulator, so a test that rewards the wrong behavior would teach it the wrong lessons.
 
-Three tests stand, three should be tightened, and three rewarded behavior the Rover has never shown. One unmeasured number, how stiff the motors are, decided two of the verdicts on its own. Every engine number here comes from the simulator; every Rover number comes from the real Rover's own logs.
+Three tests stand, three should be tightened, and three rewarded behavior the Rover has never shown. One unmeasured number, how stiff the motors are, decided two of the verdicts on its own. Every engine number here comes from the simulator; every Rover number comes from the real Rover.
 
 ## The real Rover had shown only a little, but it was real
 
@@ -99,8 +99,17 @@ Finding out why became a task of its own. The later model built from the maker's
 
 The rest held up better.
 
-* Kept (3). Speed, at least five times faster than real time (a real-time factor of 5), when the real need is two with every sensor running in a full house; MuJoCo ran at 32 times. Exact repeatability (bit-identical runs), needed to replay any failure. And a lidar scan in under 2 ms; MuJoCo took 0.14 ms.
-* Tightened (3). How far hard surfaces may sink into each other (contact depth). The contest allowed 2 mm, but some planned lips are only 3 mm high, and a 2 mm sink would shrink one to about 1 mm. The proposal is 0.5 mm at rest and when rolling slowly. Braking, as above. Slip on shag keeps its direction, with more slip on softer carpet, and gains a progress check. The Rover must still move forward through deep pile.
+Three tests stand as they are.
+
+* Speed. An engine must run at least five times faster than real time (a real-time factor of 5), when the real need is two with every sensor running in a full house. MuJoCo ran at 32 times.
+* Exact repeatability (bit-identical runs), needed to replay any failure.
+* A lidar scan in under 2 ms. MuJoCo took 0.14 ms.
+
+Three tighten.
+
+* How far hard surfaces may sink into each other (contact depth). The contest allowed 2 mm, but some planned lips are only 3 mm high, and a 2 mm sink would shrink one to about 1 mm. The proposal is 0.5 mm at rest and when rolling slowly.
+* Braking, as above.
+* Slip on shag keeps its direction, with more slip on softer carpet, and gains a progress check. The Rover must still move forward through deep pile.
 
 One caution applies to all of this. The probes were run after the contest's numbers had been seen, so they count as descriptions. They are no test.
 
