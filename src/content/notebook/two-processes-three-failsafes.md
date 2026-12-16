@@ -6,35 +6,41 @@ tags: [safety, architecture, design-decisions, testing]
 short: true
 ---
 
-In late August 2026 the robot's search ran inside a web page on a phone. The page asked an AI model in the cloud for each move. Moving the search onto the robot's own computer meant deciding how it would sit beside the software that drives the motors.
+In late August 2026 the robot's search ran inside a web page on a phone. The page asked a cloud AI model for each move. Moving it onto the robot's own computer meant deciding how it would sit beside the software that drives the motors.
 
-Think of a lawnmower whose blade turns only while you hold the handle. Let go, and it stops. It keeps cutting when you grip the handle, stare at your phone and walk into the flowerbed. For that you need a second person watching.
+Think of a lawnmower whose blade turns only while you hold the handle. Let go, and it stops. It keeps cutting when you grip the handle and walk into the flowerbed. That needs a second person watching.
 
-We made a rule that still holds. The robot's brain and its body run as two separate programs, even on one computer, and three separate guards each stop the robot for a failure the other two cannot see.
+On the robot, the watchdog is the handle and the brain's own guards are the second person.
 
-The results here come from the simulator, and from the Jetson, the robot's on-board computer, running the real software with a simulated body. The real Rover gave none of them.
+We made a rule that still holds. The robot's brain and its body run as two separate programs, even on one computer, and three guards each stop the robot for a failure the other two cannot see.
+
+Every number here comes from the simulator, or from the Jetson, the robot's on-board computer, running the real software with a simulated body. None comes from the real Rover.
 
 ## Breaking the software found two gaps
 
-In November 2026 we killed the brain's program outright, or froze it for 30 seconds. The goals, written before the runs, were wheels at zero within 1.1 seconds and no more than 15 cm of travel.
+In November 2026 we killed the brain's program, or froze it. The goals, written before the runs, were wheels at zero within 1.1 seconds and no more than 15 cm of travel.
 
-The watchdog (a timer in the body that stops the motors when nobody has given a command for a second) did its plain job. When the phone's driving link dropped, the wheels stopped in 0.95 seconds on the Jetson.
+The watchdog (a timer in the body that stops the motors when nobody has given a command for a short, fixed time) did its job. When the phone's driving link dropped, the wheels stopped in 0.95 seconds in one Jetson run.
 
-Two cases failed, each at a guard's blind spot. When the brain died in the middle of a forward step, the robot traveled 23.8-24.8 cm. When it died while the navigation software drove, that software kept sending wheel commands, and those fed the watchdog.
+Two cases failed, each at a guard's blind spot. When the brain died midway through a short, fixed forward move, the robot traveled 23.8-24.8 cm on the Jetson. When it died while the navigation software drove, that software kept sending wheel commands, and those fed the watchdog.
 
 ## Each fix aimed at one blind spot
 
-The brain now sends an "I am alive" signal four times a second. If it stops for a second, the robot server ends the brain's route. On the Jetson, with the brain killed while navigation drove, the wheels stopped in 0.88-1.08 seconds instead of 2.80-3.33, after 6.47-7.83 cm of travel.
+The brain now sends a steady "I am alive" signal. If it goes quiet, the robot server stops the navigation software from driving. On the Jetson, with the brain killed while navigation drove, the wheels stopped in 0.88-1.08 seconds instead of 2.80-3.33, after 6.47-7.83 cm of travel.
 
-That is inside the goal by a thin margin, since the signal's one-second limit matches the watchdog's.
+That meets the goal by a thin margin, since the signal's limit equals the watchdog's.
 
-For the forward step, the robot server now ends the step when a killed brain's network connection closes. In the simulator, travel fell to 0.3-2.5 cm. A frozen brain keeps its connection open, so that case runs as before, and the repeat on the Jetson is still owed.
+For the forward move, the robot server now ends it when a killed brain's connection closes. In the simulator, travel fell to 0.3-2.5 cm.
 
-The full story is in the article [What stops the robot when its own software fails?](../../articles/two-processes-three-failsafes/). It adds why one program would have blinded the watchdog, the drills and the motor board's own timer.
+A frozen brain keeps its connection open, so that case is unchanged. The Jetson repeat is still owed.
+
+The full story is in the article [What stops the robot when its own software fails?](../../articles/two-processes-three-failsafes/). It adds why one program would have blinded the watchdog. It also covers the drills and the motor board's timer.
 
 ## What it led to
 
-Each blind spot got its own separate check. The same thinking keeps ROS 2 apart: [What is ROS 2, and why does this robot keep it in a box?](../ros2-for-rover/) Only the real robot can answer the next question. How far does it travel on a real floor before a guard fires?
+Each blind spot got its own check. The same thinking keeps ROS 2, the robot toolkit, in its own box.
+
+That story is [What is ROS 2, and why does this robot keep it in a box?](../ros2-for-rover/) Only the real robot can show how far it travels on a real floor before a guard fires.
 
 <details class="notes">
 <summary>Sources, as recorded</summary>
