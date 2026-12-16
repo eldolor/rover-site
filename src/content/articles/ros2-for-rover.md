@@ -146,7 +146,7 @@ When the camera sees something, which way should the robot turn? When it sees no
 For readers who build these systems.
 
 - Stack: ROS 2 Humble on Ubuntu 22.04, the release that matches the Jetson's JetPack 6, with Cyclone DDS in place of the default Fast DDS. About 13 ROS processes run in the one container.
-- Mapping: slam_toolbox maps and localizes, and reloads its saved map in localization mode at the next start. The bent-map fix cut `correlation_search_space_smear_deviation` from 10 cm to 3 cm; stamping each scan at capture also cut its timing error from 21 to 7 ms.
+- Mapping: slam_toolbox maps and localizes, and reloads its saved map in localization mode at the next start. The bent-map fix cut <code>correlation_<wbr>search_<wbr>space_<wbr>smear_<wbr>deviation</code> from 10 cm to 3 cm; stamping each scan at capture also cut its timing error from 21 to 7 ms.
 - Navigation: nav2 with the NavFn planner and the Regulated Pure Pursuit controller at 20 Hz, on global and local costmaps with an inflation layer.
 - Drive chain: twist_mux (a person ranks 100, the brain and nav2 50), then collision_monitor (time to contact, 1 s), then diff_drive_controller (wheel radius 0.040 m, track 0.172 m). Our own ros2_control plug-in posts the wheel speeds over HTTP to the robot server, which vets them again.
 - Code on GitHub: the [ROS 2 container's README](https://github.com/eldolor/physical-ai-rover/blob/main/service/slam/README.md), the [mapper's settings](https://github.com/eldolor/physical-ai-rover/blob/main/service/slam/src/picar_bringup/config/slam.yaml) and the [test that keeps ROS 2 in its box](https://github.com/eldolor/physical-ai-rover/blob/main/tests/test_ros_containment.py).
