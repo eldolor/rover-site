@@ -11,7 +11,7 @@ tldr:
 
 In early September 2026 the robot was still a plan, a small wheeled car kit on a Raspberry Pi. We had no hardware yet. On September 2 we read the design notes of Microduck, an open-source robot from Pollen Robotics, and took six ideas from them.
 
-A good way to avoid a mistake is to read the notes of someone who already made it.
+Before buying hardware, we read how another team had answered questions we were about to face.
 
 That matters for a robot that searches a house. Seeing and steering are hard, and so are the quiet questions of running a machine.
 
@@ -39,11 +39,11 @@ What carries over is the design record. Its pages explain what was decided, and 
 | A health check that gives a verdict, then a description | Two health pages with no verdict, and nothing a deploy could check |
 | Updates swapped in safely, checked, and rolled back if unhealthy | A plan to restart the program if it crashed, and no answer for a bad update |
 
-The six ideas fell into three groups by when they could be built. One of them split in two, a test now and the code later.
+The six ideas fell into three groups by when they could be built. One idea, the start that never moves the robot, split in two: a test now and the code later, so the groups hold seven parts.
 
-- Before any hardware (4): ask the camera only for direction, say why a move was refused and let a person take over, one health check, and a test that a start never moves the robot.
-- On hardware day (2): a camera that cannot block "stop", and a small updater.
-- On the buy list (1): a depth sensor that answers "is the way clear?"
+- Before any hardware (four parts): ask the camera only for direction, say why a move was refused and let a person take over, one health check, and a test that a start never moves the robot.
+- On hardware day (two parts): a camera that cannot block "stop", and a small updater.
+- On the buy list (one part): a depth sensor that answers "is the way clear?"
 
 ## Ask the camera only what a camera can answer
 
@@ -55,19 +55,19 @@ Microduck's rule supplied that shape. The camera gives direction and a depth sen
 
 So I decided to ask the vision model only for the direction and the room, and to let a sensor answer "is the way clear?" The first step was a version of the question with the obstacle part removed and every other question left exactly as it was. A test would pin that, so nothing else could drift.
 
-The plan also called for a small depth sensor, a grid of 8 by 8 distance readings (a ToF sensor), so that clearance came from hardware instead of a question to an AI.
+The plan also called for a small depth sensor, a grid of 8 by 8 distance readings (a time-of-flight sensor, which measures distance by timing light), so that clearance came from hardware instead of a question to an AI.
 
 ## Say why a move was refused, and let a person take over
 
-Microduck's notes make a point that sounds small. When the robot refuses a move, it must say so, with a reason. A remote control screen that shows the stick pushed forward while the robot sits still is useless if nobody can see why.
+Microduck's notes insist on one detail. When the robot refuses a move, it must say so, with a reason. A remote control screen that shows the stick pushed forward while the robot sits still is useless if nobody can see why.
 
 Here, a refused move showed up only as a line in a log file.
 
-The same notes treat one question as a decision to make on purpose. Who outranks whom, among the physical controls, the app and the autonomous brain (authority arbitration)?
+The same notes say to decide on purpose who outranks whom (authority arbitration) among the physical controls, the app and the autonomous brain, the software that decides where to go.
 
 Here, the phone's arrow pad could talk straight to the robot during a search, and the robot had no idea there were two drivers. Whoever spoke last won (last-writer-wins).
 
-I wrote the order down. Stop comes first, then a person on the arrow pad, then a remote search, then a brain running in the page. A person always beats automation.
+I wrote the order down. Stop comes first, then a person on the arrow pad, then a search started from the phone, then a brain running in the page. A person always beats automation.
 
 Every command would name its driver. Every refusal would carry a reason, such as the watchdog (a timer that stops the motors when commands stop arriving) or the safety distance. A search interrupted by a person would end as "preempted", with the robot stopped.
 
@@ -75,7 +75,7 @@ The plan named its check. Start a remote search, tap the arrow pad, and the sear
 
 ## One honest health check, and a start that never moves the robot
 
-You only know whether "What is wrong with this robot?" is a hardware or a software question after you answer it. So Microduck answers it with one command that fails (exits non-zero) when the robot is unhealthy or unreachable.
+Microduck's notes say you cannot sort "What is wrong with this robot?" into hardware or software until it has been answered. So Microduck answers it with one command that fails (exits non-zero) when the robot is unhealthy or unreachable.
 
 The subtle part is what may count. Only conditions a new software release could be blamed for decide the verdict.
 
@@ -130,7 +130,7 @@ For readers who build these systems.
 - Who drives: stop > manual arrow pad > remote mission > local brain. Every command carries a driver name in a header (`twin-dpad`, `brain`, `teleop`), and every refusal a reason (`watchdog`, `safety_distance`, `mission_ended`, `preempted`).
 - Health: `python -m control.health` asks the robot's `/health` and the brain's `/status` and exits non-zero if either is unhealthy or unreachable. The verdict reads only reachability, the watchdog loop's last poll and the brain's tick rate against its target. Both servers log an identity line first: service, git revision, executable path, config path.
 - Updates: installs land in `releases/<git-rev>/` under a `current` symlink, one previous release kept, config outside the release directory. A timer runs the health check a minute after boot, and journald keeps its logs on disk with a size cap.
-- Records on GitHub: the [plan](https://github.com/eldolor/physical-ai-rover/blob/main/docs/plans/PLAN-microduck-transplants.md) and the [health command](https://github.com/eldolor/physical-ai-rover/blob/main/control/health.py).
+- Records on GitHub: the [plan](https://github.com/eldolor/physical-ai-rover/blob/main/docs/plans/PLAN-microduck-transplants.md) and the [health command](https://github.com/eldolor/physical-ai-rover/blob/main/control/health.py). The plan has grown since; this article follows its first version of September 2, 2026.
 
 </aside>
 
