@@ -1,6 +1,6 @@
 ---
 title: "Which cloud model should the robot ask when it is unsure?"
-description: "Four cloud vision models judged the same 452 recorded frames, and later a robotics model joined. The biggest effect was not the model but how the target was described."
+description: "Four cloud vision models judged the same 452 recorded frames, and later a robotics model joined. The biggest effect came from how the target was described, more than from the model."
 date: 2026-12-05
 tags: [vision-models, evaluation, perception, cost]
 sourceArtifact: "3b0d2a21-ab2f-40de-8369-b00d8ef1d041"
@@ -9,19 +9,23 @@ short: true
 
 When the robot's own models cannot settle a question, it asks a large vision language model in the cloud, a model that reads a picture and answers in words. At the end of a search its answer can decide whether the mission ends "found".
 
-In September 2026 three new models became available on Amazon Bedrock, the service the robot calls. I asked whether one should replace Claude Opus 4.5, the model in use. In December 2026 I asked the same of Google's robotics model, Gemini Robotics-ER 2, against Claude Opus 5.5.
+In September 2026 three new models became available on Amazon Bedrock. I asked whether one should replace Claude Opus 4.5, the model in use. In December 2026 I asked the same of Google's robotics model, Gemini Robotics-ER 2, against Claude Opus 5.5.
 
 Send two people to fetch "the gray bag" when the bag is charcoal. One brings it back. The other reports no gray bag in the room.
 
-Both times the evidence said keep what we have. The biggest effect we measured came from how the target was described, more than from the model. Every number comes from frames, single camera pictures, of recorded phone walks, where a person pushes a phone on a low wheeled rig through a room.
+The two people are two models, and the target words moved the scores more than the choice of model. Both times the evidence said keep what we have.
+
+Every number comes from frames (single camera pictures) of recorded phone walks, a person pushing a phone on a low wheeled rig. No model drove the simulator or the Rover.
 
 ## The words moved the scores more than the model
 
-Every model judged the same 452 frames, with the same target words. The target was in view on 212. Another 157, checked by eye, had none, so any "yes" there was a real false positive.
+Every model judged the same 452 frames. The target was in view on 212. Another 157, checked by eye, had none, so any "yes" there was a real false positive.
 
-Fable 5.1 found the target in all 212, at 2.3 times the cost. Opus 5 never claimed a missing target. GPT-6 Astra found 99% of targets, but made 5 false positives. Opus 4.5 came last, finding 88%, though it was the cheapest.
+Fable 5.1 found the target in all 212, at 2.3 times Opus 4.5's cost as of September 2026. Opus 5 never claimed a missing target. GPT-6 Astra found 99% of targets, but made 5 false positives. Opus 4.5 came last on accuracy, finding 88%.
 
-On one walk Opus 4.5 scored 57%. It found the bag every time, then rejected it because the words said grey and the bag looked black. Every false positive from all four models was the same black luggage with a small red tag at the edge of the frame, taken for "the red backpack".
+On one walk Opus 4.5 scored 57%. It found the bag every time, then rejected it because the words said grey and the bag looked black.
+
+Every clean false positive, across all four models, was the same black luggage with a small red tag at the edge of the frame. Three models took it for "the red backpack".
 
 ## The robotics model tied, on a small test
 
@@ -29,7 +33,7 @@ In December a 50-frame pilot followed, labeled by people. Opus 5.5 found the tar
 
 I dropped the full run on December 5. The pilot read as a tie, and nothing was switched.
 
-These tests are small. The September walks were six, in one room, and almost the entire spread between models came from two walks with an ambiguous color word.
+The September walks were six, in one room, and almost the entire spread between models came from two walks with an ambiguous color word.
 
 The full story is in the article [Which cloud model should the robot ask when it is unsure?](../../articles/which-vision-model/). It adds the tables and why the same picture costs more on some models.
 

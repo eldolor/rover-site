@@ -8,7 +8,7 @@ short: true
 
 In August 2026 the robot's brain was a large AI model in the cloud. With every camera picture, the robot asked it whether the target was in view and whether there was an obstacle directly ahead.
 
-Imagine asking four people whether the way is clear in the same photos of a hallway. One says "blocked" to almost every photo, and another says "clear" to almost every photo. A robot that trusts the first never moves, and one that trusts the second drives into walls.
+Imagine asking four people whether the way is clear in the same photos of a hallway. One says "blocked" to almost every photo, and another says "clear" to almost every photo. A robot that trusts the first person never moves. One that trusts the second drives into walls.
 
 So I made a rule that still holds. An AI model may say what it sees, and the lidar (a spinning laser that measures the distance to everything around the robot) alone decides whether the robot may move. The results come from recorded phone walks replayed through the models in August and early September 2026, before the robot drove anywhere.
 
@@ -18,15 +18,17 @@ A replay sends the same recorded frames to every model. The four vision models, 
 
 All four picked out the red backpack we were searching for. On the same frames, Opus answered "obstacle ahead" about 100% of the time and Qwen about 0%.
 
-Rewording the question only moved the failure. On 22 frames, one new wording took Sonnet from never driving forward to always driving forward.
+Rewording the question only moved the failure. On 22 frames, one new wording took Sonnet from never moving ahead to always moving ahead.
 
-Across eight walks, Opus called the path blocked on 66% of frames and Qwen on 5%. However, Qwen agreed on all 32 frames Opus called open. Both ranked the pictures in the same order and drew the line between go and stop in different places, and no wording tells a model where that line belongs.
+Across eight recorded walks, Opus called the path blocked on 66% of frames and Qwen on 5%. However, Qwen agreed on all 32 frames Opus called open, and of the 63 Opus called blocked, Qwen called 58 open.
+
+The two read each picture the same way and drew the line between go and stop in different places. No wording tells a model where that line belongs.
 
 ## The numbers are early, and the rule rests on more
 
-Those walks were filmed from standing height, and we later threw them out for walks with a phone on a rig at floor height. The comparisons are unrepeated on the new walks. The rule rests on a simpler fact. A single camera picture cannot measure distance in centimeters, and a laser can.
+Those walks were filmed from standing height, and we later threw them out as invalid, for walks with a phone on a rig at floor height. We have not repeated these comparisons on the new walks. The rule rests on a simpler fact. A single camera picture cannot measure distance in centimeters, and a laser can.
 
-The full story is in the article [Why the robot never asks an AI model whether the way is clear](../../articles/never-trust-obstacle-ahead/). It adds the table of five wordings across three models, the detective work on Qwen's answers, and the safety check every move now passes.
+The full story is in the article [Why the robot never asks an AI model whether the way is clear](../../articles/never-trust-obstacle-ahead/). It adds the table of five wordings across three models.
 
 ## What it led to
 
