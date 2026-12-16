@@ -6,33 +6,33 @@ tags: [safety, simulation, design-decisions, lidar, testing]
 short: true
 ---
 
-In September 2026 our robot drove only in the simulator, a house made of software that answers the robot's sensors as a real house would. Every move passed a veto (a final say that can refuse any move) that keeps the robot at least 20 cm from anything. Its first check reads the depth camera (a camera that reports the distance to whatever is in each part of its view), through a narrow cone straight ahead.
+In September 2026 our robot drove only in the simulator, a house made of software. Every move passed a veto (a final say that can refuse any move) that keeps the robot at least 20 cm from anything. Its first check reads the depth camera (a camera that measures distance across its whole view), through a narrow cone straight ahead.
 
-You cannot check a bathroom scale by asking the same scale. If it reads a few pounds light, it agrees with itself every time. You check it with a known weight.
+You cannot check a bathroom scale by asking the same scale. You check it with a known weight.
 
 So we made a rule. Every change to safety is judged on ground truth, the true position of every wall and chair, which the simulator knows because it drew them. Every number here comes from the simulator.
 
-## The flaky 18.0 cm was a camera looking sideways
+## The unreliable 18.0 cm was a camera looking sideways
 
-Our ruler, a short program, places a rectangle the size of the chassis in the simulator's houses. From the house plan alone, it works out how far the body could move before touching anything. The bar is 18 cm.
+We built a ruler for this, a short program. It places a rectangle the size of the robot's body in the simulator's houses and works out how far the body could move before touching anything. The pass mark is 18 cm, set inside the veto's line to allow for sensor error and the distance moved between checks.
 
-One test drove the robot slowly into a wall. Run as part of the full test suite, it read 18.0 cm in two of five runs. Run alone, it read 19.5 cm every time.
+One test drove the robot slowly into a wall. Run with all our automated tests together, it read 18.0 cm in two of five runs. Run alone, it read 19.5 cm every time.
 
-We first guessed a late control step and measured it. The slowest step took 63 ms, so the guess was wrong. Another test had left the camera turned aside.
+We first guessed a late control step and measured it. No step ran late, and the slowest took 63 ms, so the guess was wrong. A test had left the camera turned aside.
 
 The veto's cone was cast along the camera, so the robot drove north guarded by a cone looking west. By the ruler, the true distance to the wall ahead was 25.4 cm.
 
-The fix added a second check, fixed to the robot's body, on the lidar (a spinning laser that measures distance all around the robot). Simulator runs that ended under the 18 cm bar fell from 25 of 1,440 to 0 of 5,760. Of the runs with room to travel, 98.8% still covered 25 cm in three seconds.
+The fix added a second check, fixed to the robot's body, on the lidar (a spinning laser that measures distance all around). Runs that ended under the 18 cm bar fell from 25 of 1,440 to 0 of 5,760 (the second sweep was four times larger). Of the runs with room to travel, 98.8% still covered 25 cm in three seconds.
 
 ## The ruler is only as true as the simulated house
 
-The ruler knows only the walls the simulator drew, and a real home has no perfect map to check against. How far the real Rover slides before stopping on a real floor is still unmeasured.
+The ruler knows only the walls the simulator drew, and a real home has no perfect map. How far the real Rover slides before stopping on a real floor is still unmeasured. A later, harsher test in a physics simulator missed the bar in 4 of 5,760 runs, and stays missed.
 
-The full story is in the article [How do you test a robot's safety check without trusting its own eyes?](../../articles/judge-safety-on-ground-truth/). It adds the detective work, the tables, a timing fix for the real lidar and later tests in a physics simulator.
+The full story is in the article [How do you test a robot's safety check without trusting its own eyes?](../../articles/judge-safety-on-ground-truth/). It adds the detective work, the tables and a timing fix for the lidar.
 
 ## What it led to
 
-Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first. The work also left a question our simple simulator cannot answer, how the body behaves where the wheels meet a real floor. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)
+Since then, every safety change is judged by a ruler that shares no code with it, with the goal written first. The work also left one thing our simple simulator cannot tell us, which is how the body behaves where the wheels meet a real floor. That is the subject of [Why does the Rover need two simulators?](../two-simulators-two-jobs/)
 
 <details class="notes">
 <summary>Sources, as recorded</summary>
