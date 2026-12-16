@@ -7,35 +7,35 @@ short: true
 draft: false
 ---
 
-In October 2026 the robot ended a search by asking whether the thing in front of it was the target. That question went to Claude Opus 4.5, a vision language model in the cloud that reads a picture and answers in words. It was paid per call, and out of reach with the network down.
+In October 2026 the robot ended a search by asking whether the object ahead was the target. It asked Claude Opus 4.5, a cloud model that reads a picture and answers in words. It was paid per call, and out of reach with the network down.
 
 A wrong "yes" ends the mission "found" beside the wrong object. So I asked whether a small model on the robot's own computer, the Jetson, could answer instead, and be at least as trustworthy.
 
 Think of a police lineup. A witness who says "I'm not sure" when unsure is worth more than a confident one who picks someone every time.
 
-On 299 frames from recorded phone walks, a small model on the Jetson was right 97.2% of the times it said yes. The cloud's recorded answers, to a different question, were right 67.9% of the times.
+On 299 frames from recorded phone walks (a phone pushed on a low wheeled rig), a small model on the Jetson was right 97.2% of the times it said yes. The cloud's recorded answers, to a different question, were right 67.9% of the time.
 
 ## The small model's yeses looked far more careful
 
 The small model was Qwen2.5-VL-3B. Of 74 frames with the target in view, it found 70, and 70 of its 72 yeses were right. The goal, written before the test, was at least 95%.
 
-The cloud found 72, but said yes 106 times to do it. All 34 of its wrong yeses were one teal storage bin. Those answers came in September, to the robot's navigation question, so the contest was uneven.
+The cloud found 72, but said yes 106 times. All 34 of its wrong yeses were one teal storage bin. Those answers came in September, to the robot's navigation question, so the test was uneven.
 
-Speed and memory took a second runtime (the program that runs the model), NVIDIA's TensorRT Edge-LLM. Under full robot load, nine in ten answers then took 1.32 seconds or less. Free memory bottomed at 606 MB, which passed only after I lowered the floor from 1 GB to 0.5 GB.
+Making it fast and small enough took a second runtime (the program that runs the model), NVIDIA's TensorRT Edge-LLM. On the Jetson under full robot load, nine in ten answers then took 1.32 seconds or less. Free memory bottomed at 606 MB, which passed only once I lowered the minimum free memory I require from 1 GB to 0.5 GB.
 
 ## It confirms well, and it cannot search
 
-The 299 frames span all distances, and a real arrival is close and centered. That case is still unmeasured, and so is the check on the real Rover.
+The frames span all distances, and a real arrival is close. That case is still unmeasured, and so is the check on the real Rover, the physical robot.
 
-With every question sent to the small model, 21 simulated searches found nothing. Asked "left, right or forward?" on 40 real photos, it said "forward" every time.
+With every question sent to the small model, 21 simulated searches found nothing. Asked "left, right or forward?" on 40 frames from recorded walks, it said "forward" every time.
 
-The full story is in the article [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../articles/small-model-yes-no/). It adds the tables, and the order in which the robot now asks its models.
+The full story is in the article [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../articles/small-model-yes-no/). It adds the tables and how the robot orders its models.
 
 ## What it led to
 
-The small model took the first word on identity, and Opus 4.5 stayed as the last resort. The whole design is in [How the robot's models share the work](../perception-on-the-car/), and the cloud's part in [Why does our robot ask the cloud only some of the time?](../ask-the-cloud-sometimes/). At the full size of the Rover's camera frames, the small model missed its time and memory goals, so the next test sends it a smaller copy of each frame.
+The small model took the first word on identity, and Opus 4.5 the last. The design is in [How the robot's models share the work](../perception-on-the-car/), and the cloud's part in [Why does our robot ask the cloud only some of the time?](../ask-the-cloud-sometimes/). At the full size of the Rover's camera frames, the small model missed its time and memory goals, so a smaller copy of each frame is the open question.
 
-The real Rover's first searches in a real home never ran its arrival rule, so the small model was never asked. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why.
+The real Rover's first searches in a real home never reached the final yes-or-no check, so the small model was never asked. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why.
 
 <details class="notes">
 <summary>Sources, as recorded</summary>
