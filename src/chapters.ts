@@ -12,7 +12,7 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 2, title: 'A brain small enough to carry',
     intro: 'The robot has to see for itself. I had to find a computer it could carry, and AI models good enough and fast enough on that computer.',
-    entries: ['edge-perception-bench', 'hailo-10h-pricing-notes', 'pi5-vs-jetson', 'qwen-vs-gemma-on-the-jetson', 'perception-on-the-car', 'ask-the-cloud-sometimes', 'small-model-yes-no', 'newer-small-models', 'which-vision-model', 'the-word-grey', 'same-price-two-bills'],
+    entries: ['edge-perception-bench', 'hailo-10h-pricing-notes', 'pi5-vs-jetson', 'qwen-vs-gemma-on-the-jetson', 'perception-on-the-car', 'ask-the-cloud-sometimes', 'small-model-yes-no', 'newer-small-models', 'which-vision-model', 'the-word-grey', 'same-price-two-bills', 'one-8-gb-board'],
   },
   {
     n: 3, title: 'Wiring it together',
