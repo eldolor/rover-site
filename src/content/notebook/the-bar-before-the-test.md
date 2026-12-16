@@ -20,7 +20,7 @@ On the Jetson, a service in front of the robot's vision model had a ceiling of 1
 
 A larger teacher model made 40 mistakes on 2,261 frames from recorded walks, where the robot's own model made 79. It still scored 94.92% precision against a bar of 95%, and on a laundry basket it wrongly said yes 8 times where the robot's model said it 0 times. It stays failed.
 
-In December a frame-size test on the Jetson failed all three bars, so a smaller copy of each frame was built, as promised. The answer time barely moved, 1.55 seconds at the median against 1.58, so the setting stays off.
+In December a frame-size test on the Jetson failed all three bars, so a smaller copy of each frame was built, as promised. The arrival answer barely sped up, 1.55 seconds at the median against 1.58 at full size, so the setting stays off.
 
 ## Nothing ships until every bar is met
 
