@@ -9,23 +9,23 @@ short: true
 
 Until October 2026, the robot's search had been tested in four houses, each drawn by hand. Every fix for a failure in one of them taught the search a little more about those four houses and a little less about houses in general. It is like a student who has seen the exam questions in advance.
 
-A robot that searches homes it has never seen needs a test set too large to memorize.
+So I borrowed a thousand floor plans, a test set too large to memorize, from ProcTHOR, computer-generated houses from the Allen Institute for AI. In the simulator the robot finds its target in 99 of 100 houses it has never seen, and a small learned model chooses where it looks next.
 
-So I borrowed a thousand floor plans from ProcTHOR, a collection of computer-generated houses from the Allen Institute for AI. The robot now finds its target in 99 of 100 houses it has never seen, and a small learned model chooses where it looks next. Every result comes from the simulator, a house made of software that the robot's brain drives as it will drive the real robot.
+Every result comes from the simulator, a house made of software. The real robot had not yet run a search when this was written.
 
 ## The first test failed, and the misses showed what to fix
 
-We first checked our copies against the originals, so a copying mistake could not pass for a robot mistake. In 100 new houses the robot found the target, a red backpack, in 84. The goal was 90, so the test was recorded as failed.
+We first checked our copies against the originals, so a copying mistake could not pass for a robot's. In 100 new houses the robot found the target, a red backpack, in 84. The goal was 90, so the test was recorded as failed.
 
-All 16 misses were the search strategy's own. In eight, the robot glimpsed the backpack while its camera was turned aside and never turned back. In four, it stopped about 60 cm away, outside the 40 cm it needs to call the target found.
+All 16 misses, in four kinds, were the search strategy's own. In eight, the robot glimpsed the backpack while its camera was turned aside and never turned back. In four, it stopped about 60 cm away, outside the 40 cm it needs to call the target found.
 
 After the fixes it found 99 on the same 100 houses. On two more sets of 100 never used for tuning, it found 100 and 99.
 
 ## A learned model picks the next place, and drives a little further
 
-A hand-written rule used to pick the next place the robot goes, until we taught a model to choose. The goal, written first, was at least 20% fewer trips (places the robot is sent) or 20% less driving on unseen houses, with as many finds.
+A hand-written rule used to pick the next place the robot goes, until we taught a model to choose. The goal, written first, was at least 20% fewer trips (places the robot is sent) or 20% less driving on unseen houses, with about as many finds.
 
-On October 31 the model ran on 588 unseen simulated houses without room names, as a real search usually has none. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack. The same day it became the default.
+On October 31 the model ran on 588 unseen simulated houses without room names. It needed a median of 6 trips against the rule's 7 for everyday objects, and 7 against 9 for the backpack. The same day it became the default.
 
 For everyday objects it drives about 10% further than the rule on average, because a few searches run long. The simulator also leaves out wheel slip and braking, and its camera images look like cartoons.
 
@@ -33,7 +33,10 @@ The full story is in the article [A thousand practice houses: how the robot lear
 
 ## What it led to
 
-The thousand houses made a strategy that fit four houses find the target in nearly every unseen simulated house. The remaining gain is in knowing which room an object is likely to be in. That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../notebook/room-prior-models/)
+The thousand houses took a strategy tuned on four houses to finding the target in nearly every unseen simulated house. The remaining gap to a cheat that knows where the target is lies in extra driving. The models lack information about where the target is likely to be.
+
+That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../notebook/room-prior-models/)
+
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
 
