@@ -27,7 +27,7 @@ On every other fact the notes recorded, the Pi route was harder. The Pi 5 has on
 
 Nobody checked whether the newer chip could run our search model. The older chip had failed on the model's design. A yes was the one thing that would have made the Hailo-10H worth the trouble.
 
-The notes also leave out the reasons for choosing the Jetson, and I will not invent them. I have not checked the prices since.
+The notes do not record the reasons for choosing the Jetson. I have not checked the prices since.
 
 The full story is in the article [The road not taken: a Raspberry Pi with a Hailo chip](../../articles/hailo-10h-pricing-notes/). It adds what TOPS and INT4 mean, the three ways in side by side, why a Hailo card fit the Jetson poorly too, and the older chip's own stock problem.
 

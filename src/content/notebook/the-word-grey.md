@@ -31,7 +31,7 @@ All six walks came from one hotel room in one session. A machine proposed most o
 
 The two backpack walks, the ones with the ambiguous color word, carry almost the entire spread between the models. I would not change the robot's model on that. In a December 2026 pilot, both models tested fell for the same teal storage bin on a walk for a blue bottle.
 
-The full story is in the article [Was our vision model blind, or just strict about the word 'grey'?](../../articles/the-word-grey/). It adds how the replay works, how the labels were checked, and the December pilot, with notes for practitioners.
+The full story is in the article [Was our vision model blind, or just strict about the word 'grey'?](../../articles/the-word-grey/). It adds how the replay and the labels worked, and the December pilot, with notes for practitioners.
 
 ## What it led to
 

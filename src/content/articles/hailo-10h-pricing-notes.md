@@ -13,7 +13,7 @@ In September 2026 the robot's brain was still undecided. The first benchmarks ha
 
 However, Hailo had a newer one, the Hailo-10H, with its own memory on board. If it was cheap to buy, a Raspberry Pi with that chip could still beat the bigger, pricier NVIDIA Jetson as the robot's brain.
 
-So on September 17 and 18, 2026 we did the dull part. Where can you buy one? In what form? At what price? Does it fit?
+So on September 17 and 18, 2026 we did the dull part. We looked for where to buy one, in what form, at what price, and whether it fits.
 
 Think of shopping for a phone you have read good things about. The model you want is on a waiting list everywhere. The one on the shelf has its memory soldered in, and it costs about the same as the phone you already meant to buy.
 
@@ -31,7 +31,7 @@ At the more common eight bits (INT8) the rating is 20 TOPS. The chip also carrie
 
 These notes leave one question open. Could the newer chip run our search model? The older chip had failed on the model's design, and its size was fine.
 
-Nobody checked whether the newer chip shared that limit. These are pricing notes, and I read nothing more into them.
+Nobody checked whether the newer chip shared that limit.
 
 ## The cheapest way in was the add-on board
 
@@ -50,7 +50,7 @@ The table lists the three ways in, each with the memory the chip gets and its pr
 | Way in | Memory | Price | Stock |
 |---|---:|---:|---|
 | AI HAT+ 2 | 8 GB | $200 | one shop |
-| 42 mm M.2 kit | 4 GB | $212.50 | due Oct 2 |
+| 42 mm M.2 kit | 4 GB | $212.50 | due October 2 |
 | 80 mm M.2 | 8 GB | $229 | "TBD" |
 
 ## Close to the Jetson on price, and harder to fit
@@ -76,13 +76,11 @@ The notes also looked back at the older chip, the Hailo-8L. The plan had called 
 
 The stand-alone kit holding it was sold out. One assembled kit with the card inside was in stock. The other versions on the shelves had the chip soldered onto a board.
 
-So both generations told the same story. The parts that mattered most, the removable cards, were the hardest to buy.
-
 ## The road closed the next day
 
-The notes stop here, and so did the road. On September 19, the day after the last price was read, I closed the Raspberry Pi and Hailo path and settled on the Jetson Orin Nano Super. These notes leave out the reasons for that choice, and I will not invent them here.
+The notes stop here, and so did the road. On September 19, the day after the last price was read, I closed the Raspberry Pi and Hailo path and settled on the Jetson Orin Nano Super. The notes do not record the reasons for that choice.
 
-What they do show is narrower and still useful. Price was close. The cheapest Hailo-10H route and the Jetson were within a few tens of dollars of each other, counting only the computer.
+The notes do show one thing. Price was close. The cheapest Hailo-10H route and the Jetson were within a few tens of dollars of each other, counting only the computer.
 
 The Hailo-10H would have been worth the trouble only if it could run the search model the older chip could not. Nobody ever put that question to the chip.
 

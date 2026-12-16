@@ -79,7 +79,7 @@ On the walk with the storage bins, OWLv2 found all 10 real sightings and drew no
 
 The plan then was a Raspberry Pi 5 with a Hailo-8L, a small accelerator chip that runs vision models very fast once they have been compiled into its own format. The chip's maker said models like OWLv2, built on a design called a transformer, would not fit.
 
-We tested that. Only the image half of OWLv2 (the image tower) had to run on the chip. The text half runs once per target on the main processor.
+We tested that instead of taking it on trust. Only the image half of OWLv2 (the image tower) had to run on the chip. The text half runs once per target on the main processor.
 
 We checked that the split gave the same answers as the whole model. Then we rented a computer to run Hailo's compiler. It took 3.1 hours and, in September 2026, cost $3.20.
 
