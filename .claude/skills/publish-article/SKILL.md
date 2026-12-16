@@ -14,7 +14,7 @@ Questions for the owner go one at a time, each in its own pop-up, with your reco
 ## 0. Start clean
 
 - `git fetch origin` in rover-site and physical-ai-rover-marketing. Branch from the latest `origin/dev` in rover-site. Other sessions change the Articles section often; read `git log origin/dev -- src/content/articles` before you start.
-- Read the existing articles in `src/content/articles/` as models, especially their `tldr` blocks. `a-thousand-houses` in the notebook is the model for structure.
+- Read the existing articles in `src/content/articles/` as models, especially their `tldr` blocks. `a-thousand-houses` in the articles is the model for structure; `newer-small-models` in the notebook is the model for a short entry.
 
 ## 1. Find the story and its records
 

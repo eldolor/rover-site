@@ -124,4 +124,4 @@ For readers who build these systems.
 
 </aside>
 
-This story first appeared in the notebook entry, [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../notebook/wrong-bag/).
+The records behind these numbers are in the notebook entry, [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../notebook/wrong-bag/).
