@@ -27,7 +27,7 @@ Part of the gap was our own prompt. It gave example names such as "office chair"
 
 The search itself has a narrower job, finding the one object you asked for. On the Jetson, over 685 frames from six recorded walks, the robot's detector with CLIP found 80.8% of the frames with the target, with no false alarms, at 69 ms a frame. Gemma 4 E2B found 98.4%, but raised 72 false alarms and took about 5 seconds a frame.
 
-The detector stays. Every frame here came from phone walks; none came from the robot itself.
+The detector stays.
 
 The full story is in the article [Can a small model on the robot name everything it sees?](../../articles/qwen-vs-gemma-on-the-jetson/). It adds the cheap tools tried first, how the prompt was fixed, the stopping rule and a memory that stores what things look like instead of their names, with notes for practitioners.
 
