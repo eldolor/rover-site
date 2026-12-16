@@ -4,74 +4,38 @@ description: "Three small vision models tried to name every object the robot pas
 date: 2026-10-10
 tags: [vision-models, jetson, inventory, evaluation]
 sourceArtifact: "27895554-568b-497d-b08c-0f509c2c6dc5"
+short: true
 ---
 
-While the robot searches a house for one thing, it drives past dozens of others. A shoe by the door, a basket in the corner, a backpack under a table. As of October 2026, it forgets all of them. If it could remember what it passed, and where, the next search could start where your keys were last seen, and you could ask it afterward what it saw.
+In October 2026 the robot could search a house for one thing, and it forgot everything else it drove past. A shoe by the door, a basket in the corner. If it remembered what it passed, and where, the next search could start where your keys were last seen.
 
-That memory needs a model on the robot that can look at a picture and name every object in it. It has to do that quickly, without crowding out the rest of the robot's software on a small computer. We tested three small vision models for the job. We measured the one most likely to fit on the robot's own computer, an NVIDIA Jetson, while the robot's whole software ran beside it in simulation.
+Think of someone sent upstairs to fetch a coat. On the way they pass an umbrella and a gym bag. Ask them a minute later where the umbrella was and they can tell you.
 
-As of October 2026, one model fits. However, all of them name too poorly yet. The best of the three got about 64% of its names right, against a bar of 75% we set beforehand. Along the way we learned that, for the robot's main job of finding one named thing, the simple detector it already carries is the better tool.
+That memory needs a model on the robot's computer, an NVIDIA Jetson, that names every object in a picture. We tested three small vision models for it. One fits on the Jetson beside the running robot, and none names well enough yet.
 
-## Remembering everything means naming everything
+A cloud model graded the names on frames from recorded phone walks, with the camera 10 cm off the floor. Memory and speed were measured on the Jetson.
 
-The memory we wanted, which we call the object inventory, already works in the simulator, because the simulator knows what every object is. A real camera has to work it out. On the car, as of October 2026, the detector looks only for the target you asked for, so the inventory holds nothing else.
+## One model fits, and none names well enough
 
-The job is narrow. For each object in a frame, the model must say what it is ("sneaker") and draw a box around it in the picture. Distance is someone else's job. The robot's lidar (a spinning laser that measures distance) does that. The box's left-to-right position gives a direction, and the lidar reads how far away something is in that direction. So the box only has to point the right way. The name has to be right, because a wrong name puts the wrong thing in the memory.
+The best of the three, Qwen3.5-4B stored at 3 bits, got 64.1% of its names right, against a bar of 75% we set beforehand. Gemma 4 E2B, under Google's own runtime, fits in 2.67 GB beside the running robot, inside a budget of 3.25 GB. However, it names the worst, at 41.0% with our first prompt and 60.0% with a cleaner one.
 
-There is also a hard limit. The Jetson has 8 GB of memory, shared by everything. With the robot's whole software stack running, about 4.25 GB is free, and we allowed a naming model 3.25 GB of it.
+Gemma 4 E4B named better, at 63.5% with the cleaner prompt. With it loaded, the Jetson fell to 474 MB free.
 
-The test pictures came from recorded walks, with a phone on a small wheeled rig about 10 cm off the floor, pushed through rooms. A strong cloud model acted as the judge. It looked at each box with its name drawn on the photo and marked it right or wrong, on 300 frames from 28 walks.
+Part of the gap was our own prompt. It gave example names such as "office chair", and the models copied them. Taking every object word out helped, and still no model came near the bar.
 
-## Cheap tools named the wrong things
+## For finding one thing, the detector stays
 
-We tried the cheapest options first, using tools the robot already had.
+The search itself has a narrower job, finding the one object you asked for. On the Jetson, over 685 frames from six recorded walks, the robot's detector with CLIP found 80.8% of the frames with the target, with no false alarms, at 69 ms a frame. Gemma 4 E2B found 98.4%, but raised 72 false alarms and took about 5 seconds a frame.
 
-The detector the robot carries, YOLOE, can name thousands of kinds of thing on its own. From a camera 10 cm off the floor it called drawers "underdrawers" and a sneaker a "toy car". It got 29.7% of its names right. We then restricted it to the 11 names it reliably gets right (shoe, drawer, carpet, cabinet and a few more). That pushed it to 90.5%, but it kept only about one correct object in five. That option still waits for a person to check it.
+The detector stays.
 
-CLIP, the model the robot uses to confirm its target, did as badly. When it agreed with the detector's name, the name was right only 55% of the time. Left to choose names itself, it was right 12% of the time.
-
-So we moved to small vision language models. These are language models that also take pictures, and they can list every object in a scene and say where each one is. An earlier one, Qwen2.5-VL-3B, scored 58.9% but needed 7.5 GB, far over budget. Three newer, smaller ones came next.
-
-## Three small models, and only one fits
-
-The three were Qwen3.5-4B, from Alibaba, and two sizes of Google's Gemma 4, called E2B and E4B. To make Qwen fit, we stored its numbers at 3 bits each instead of 16, which saves memory and can cost accuracy. Gemma has a trick of its own. Much of its size is lookup tables. Google's own runtime (the program that runs the model) leaves those tables on the disk and reads only the rows it needs. The public record said this runtime crashed on the Jetson's graphics chip when given images. On our board it ran.
-
-We then measured memory with the whole robot stack running on the Jetson, the simulator driving it around a house, and the naming model started on the same board. In the table, the naming scores were graded on the recorded walks. Memory and speed were measured on the Jetson, the robot's computer.
-
-| | Qwen3.5-4B (3-bit) | Gemma 4 E2B | Gemma 4 E4B |
-|---|---|---|---|
-| Names right, original prompt | 64.1% | 41.0% | not graded |
-| Names right, prompt with no object words (40-frame pilot) | not run | 60.0% | 63.5% |
-| Memory beside the running robot, on the Jetson (budget 3.25 GB) | not measured; 2.91 GB of files | 2.67 GB, fits | 4.07 GB, doesn't |
-| Seconds a frame on the Jetson, median | not measured | 9.3 | 15.5 |
-
-Gemma E2B fits with room to spare. Naming did not disturb the simulated robot running beside it on the Jetson, with no late wheel-control ticks and all 48 navigation goals reached. However, it names the worst. Gemma E4B names better and finds the most objects. However, it left the board with only 474 MB free. Qwen fits on paper only, and it fell short of the bar too.
-
-## The prompt was putting words in their mouths
-
-My first impression came from eight frames, looked at by eye, and on those Gemma seemed best. The full grading said otherwise. On 625 boxes, Gemma E2B was right 41% of the time, well below Qwen's 64%. Eight frames are too few to show how often a model makes a given mistake.
-
-Part of the gap was our own question. The prompt gave example names, such as "office chair" and "sneaker", and the models copied them. Gemma E2B called things "office chair" 73 times and was right 4 times. Even Qwen boxed a chair leg as an "office chair".
-
-So we took every object word out of the prompt. Labels copied from the prompt fell from 47% to 2%, and on the same 29 frames Gemma E2B rose from 42.7% to 54.4% right. On a 40-frame pilot with the cleaner prompt, E2B reached 60.0% and E4B 63.5%.
-
-I had written a stopping rule before grading. We would go on to the full 300 frames only if the pilot showed the true score could plausibly reach 75%. Both models' best plausible scores fell short (68.7% and 70.8%), so we stopped there. The mistakes that remained were many, small and scattered, with no single copied word behind them.
-
-## For finding one thing, the robot's detector still wins
-
-Naming everything is the inventory's job. The search has a narrower one, finding the one object you asked for. On the robot, YOLOE proposes regions and CLIP checks each against your words. We tested whether Gemma could do that better.
-
-We ran both on the Jetson over six recorded walks, 685 frames, each marked by a person as "target visible" or not. Gemma E2B found 98.4% of the target frames, against 80.8% for YOLOE and CLIP. However, it raised 72 false alarms, against none, and took about 5 seconds a frame against 69 milliseconds. Forty-five of its false alarms were one teal storage bin that it kept calling the "blue bottle". I had set a rule beforehand, and Gemma missed it. YOLOE and CLIP stay.
-
-## Remember what things look like, and skip the names
-
-The inventory exists to answer one question. Where did I last see X? Names are optional for that. So we tried storing each object the detector boxes as CLIP's numerical fingerprint of its picture, and comparing your words against those fingerprints later.
-
-Finding the right object worked well. The best match showed the target for all 6 targets on the six walks, and for all 5 on 15 walks the method had never seen. Frame by frame it fell short. On the unseen walks the memory caught 64% of target frames, against 78% for a live search that already knew what to look for. My rule needed both, so we built nothing. Accepting the lookup alone would mean choosing the test after seeing the result.
+The full story is in the article [Can a small model on the robot name everything it sees?](../../articles/qwen-vs-gemma-on-the-jetson/). It adds the cheap tools tried first, how the prompt was fixed, the stopping rule and a memory that stores what things look like instead of their names, with notes for practitioners.
 
 ## What it led to
 
-Every small model on the robot still names objects too poorly. So, as of October 2026, the robot's on-board detector looks only for the target, and its inventory of real camera frames can name nothing else. We recorded that as a failure. The work settled two things the robot still relies on. The cheap detector stays in charge of spotting the target. Any model we add is measured beside the whole running robot. That raised the next question, answered in the next entry, "How the robot's models share the work". With a fast cheap check, a slower local model and a paid cloud model, who gets asked what, and when?
+Every small model still names objects too poorly, so the robot's on-board detector looks only for the target. We recorded that as a failure. Any model we add is now measured beside the whole running robot.
+
+The next entry, [How the robot's models share the work](../../notebook/perception-on-the-car/), asks who gets asked what, and when, among a fast cheap check, a slower local model and a paid cloud model.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
