@@ -40,9 +40,9 @@ We picked MuJoCo, the engine that had passed the contest, and ran three quick pr
 
 The first was the motor. A simulated motor has a gain (kv), which is how hard it pushes to hold the speed it was asked for. The contest used a placeholder gain of 1, a soft motor.
 
-With it, MuJoCo turned only 10 to 23 degrees of a commanded 90 in the simulator, which looked like a serious flaw. (On hardwood in December, the real Rover itself turned about 41 to 43.)
+With it, MuJoCo turned only 10 to 23 degrees of a commanded 90 in the simulator, which looked like a serious flaw. (On hardwood in December, the real Rover itself turned about 41 to 43 degrees of a commanded 90.)
 
-A real geared motor under a speed controller is much stiffer. Raising the gain changes the picture.
+A real geared motor under a speed controller is much stiffer. Raising the gain changes the picture. The real Rover's 41 to 43 sits far below the stiff motor's 89 to 96 in the simulator, so the gain that matches the real motor is still unknown.
 
 The table gives the degrees turned of a commanded 90, in the simulator, for three gains and three floors. Friction is the grip between tire and floor; higher numbers grip harder.
 
@@ -68,7 +68,7 @@ A braking test can fairly demand only that a stop is never shorter than physics 
 
 ## The board test rewarded the opposite of what happened
 
-MuJoCo had passed the board test because, when pushed, the board slid 41 to 50 cm ahead of the Rover and its deck rose. The test treated that as success and a board that held still as failure. The idea was that a board should always give way.
+MuJoCo had passed the board test because, when pushed, the board slid 41 to 50 cm ahead of the Rover and the board's top surface (its deck) rose. The test treated that as success and a board that held still as failure. The idea was that a board should always give way.
 
 The real Rover met a board that acted exactly like a wall. So the second probe made the board grip the floor harder, or weigh more, the way it might on carpet.
 
@@ -79,13 +79,13 @@ In the simulator, two of five settings passed the test as written and three fail
 * Carpet-like grip or a heavier board (3 settings: grip 1.5 alone, a 3.0 kg board alone, or both): it moved 3–20 mm and rose 0.3–1.2 mm. Fail.
 * The real Rover on thick shag (board unweighed): the board held, and the Rover's nose rode up about 2.7°. It would fail.
 
-With carpet-like grip MuJoCo reproduced the real stall, and the test would have marked it a failure.
+With carpet-like grip MuJoCo held the board as the real one did, and the test as written would have marked that a failure.
 
 One more thing differed. The simulated board had a square edge, so the simulated Rover could not ride up onto it the way the real one did.
 
 The proposed fix is a test with two sides. On a slippery floor the board may rock or slide. On carpet the Rover must stall, with at least 80 percent wheel slip (the wheels turning, the body barely moving) and its nose pitched up at least a degree.
 
-On December 4 I made the point sharper. The goal is a robot that detects the board and avoids it. A convincing simulation of pushing it is beside the point.
+On December 4 I made the point sharper. What matters is that the robot detects the board and avoids it.
 
 ## The lip held the simulated Rover where the real one crossed
 
@@ -105,7 +105,7 @@ Three tests stand as they are.
 
 * Speed. An engine must run at least five times faster than real time (a real-time factor of 5), when the real need is two with every sensor running in a full house. MuJoCo ran at 32 times.
 * Exact repeatability (bit-identical runs), needed to replay any failure.
-* A lidar scan in under 2 ms. MuJoCo took 0.14 ms.
+* A scan from the lidar (a spinning laser that measures distance) in under 2 ms. MuJoCo took 0.14 ms.
 
 Three tighten.
 
@@ -113,9 +113,9 @@ Three tighten.
 * Braking, as above.
 * Slip on shag keeps its direction, with more slip on softer carpet, and gains a progress check. The Rover must still move forward through deep pile.
 
-One caution applies to all of this. The probes were run after the contest's numbers had been seen, so they count as descriptions. They are no test.
+One caution applies to all of this. The probes were run after the contest's numbers had been seen, so they count as descriptions, written after the fact.
 
-They show which verdicts hang on a placeholder. They cannot overturn the choice of engine. MuJoCo still stands, and Drake and Chrono, 9 and 17 times too slow, stay out on speed.
+They show which verdicts hang on a placeholder. They cannot overturn the choice of engine. MuJoCo still stands, and two other engines in the contest, Drake and Chrono, 9 and 17 times too slow, stay out on speed.
 
 ## What it led to
 

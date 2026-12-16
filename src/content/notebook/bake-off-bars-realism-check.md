@@ -21,13 +21,13 @@ With the contest's soft placeholder motor, MuJoCo turned only 10 to 23 degrees o
 
 The board test passed MuJoCo because the board slid 41 to 50 cm ahead of the Rover. On thick shag the real Rover met a board that held like a wall. Its wheels turned 0.46 m while its body moved 1 cm.
 
-With carpet-like grip MuJoCo showed that stall too, and the test as written would have failed it.
+With carpet-like grip MuJoCo held the board too, and the test as written would have failed it.
 
 ## The lip stays a miss, and MuJoCo stays the pick
 
 The lip went the other way. The real Rover crossed a doormat lip 7 times out of 7 at 0.3 m/s. MuJoCo held the Rover at a 12 mm lip at every speed up to 0.3 m/s, at every motor setting, and that miss stands.
 
-The probes ran after the contest's numbers were seen, so they count as descriptions. They show which verdicts hang on a placeholder. MuJoCo still stands, and Drake and Chrono, 9 and 17 times too slow, stay out on speed.
+The probes ran after the contest's numbers were seen, so they count as descriptions. They show which verdicts hang on a placeholder. MuJoCo still stands, and two other engines, Drake and Chrono, 9 and 17 times too slow, stay out on speed.
 
 The full story is in the article [Did our physics tests reward what the real Rover does?](../../articles/bake-off-bars-realism-check/). It adds the motor table, each board setting, and the tests that stand and tighten, with notes for practitioners.
 
