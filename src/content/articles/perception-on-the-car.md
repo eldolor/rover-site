@@ -3,10 +3,10 @@ title: "How the robot's models share the work"
 description: "A cheap check on every photo, a small model on the robot when that is unsure, and a paid cloud model as the last resort: who answers what, and what is still switched off."
 date: 2026-12-02
 tldr:
-  - "By December 2026 the robot split its seeing into tiers: a free check on every photo, a small model on the robot when that check is unsure, and a paid cloud model as the last resort, with the lidar alone judging distance."
+  - "By December 2026 the robot split its seeing into tiers. A free check runs on every photo, a small model on the robot answers when that check is unsure, a paid cloud model is the last resort, and the lidar alone judges distance."
   - "On the Jetson, the robot's computer, the free check takes 61 milliseconds per photo at the median, against a cloud answer of about 3 seconds."
   - "On 299 frames from recorded phone walks, the small model was right 97.2% of the times it said yes, and the cloud's answers, recorded for a different question, 67.9%. On the Jetson, after its memory goal was lowered, nine in ten of the small model's answers took 1.32 seconds or less."
-  - "The small model cannot search on its own, and much of the rest is measured only in the simulator: surveys mapped 100 of 100 imported houses, but only 46 of 90 rooms were named well enough, a missed goal."
+  - "The small model cannot search on its own, and much of the rest is measured only in the simulator. There, surveys mapped 100 of 100 imported houses, but only 46 of 90 rooms were named well enough, a missed goal."
 ---
 
 By December 2026 the robot's brain used four models and a laser to look for things.
@@ -46,7 +46,7 @@ On the Jetson's graphics chip (GPU) this pair takes 61 milliseconds per photo at
 
 The third tier is a large vision language model in the cloud, a model that reads a picture and answers questions about it in words. When this was written it was Claude Opus 4.5, reached through Amazon Bedrock.
 
-It can also suggest where to look next. However, in a September 2026 test on recorded frames, one answer took about 3 seconds at the median and cost about a cent.
+It can name what it sees and suggest where to look next. However, in a September 2026 test on recorded frames, one answer took about 3 seconds at the median and cost about a cent.
 
 A 20-minute search is over a thousand photos, so cost adds up fast. In 3 seconds the robot can travel about a meter, so a cloud answer is always late.
 
@@ -130,7 +130,7 @@ On the real car, some of this still has no source, because the simulator simply 
 
 ## What it led to
 
-With the local tier on the board, one tier was left to choose carefully, the one that costs money and still has the last word when the others cannot decide. [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/) compares the candidates.
+With the local tier on the board, one tier was left to choose carefully, the paid one that has the last word. [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/) compares the candidates.
 
 Update, December 2026. The real Rover has since run its first searches in a real home. The arrival rule described here never ran once on it. [The Rover saw the shoes. Why did it never say "found"?](../../notebook/the-rover-never-said-found/) tells why, and the planned fix.
 

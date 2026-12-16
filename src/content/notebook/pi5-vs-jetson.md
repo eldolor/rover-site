@@ -1,6 +1,6 @@
 ---
 title: "Why the robot carries a Jetson, not a Raspberry Pi"
-description: "With the Jetson still in its box, we checked the choice again. A Raspberry Pi would have saved money and power but cost the robot its detector. That road, closed on September 19, 2026, stays closed."
+description: "With the Jetson still in its box, we checked the choice again. A Raspberry Pi would have saved money and power but put the robot's detector at risk. That road, closed on September 19, 2026, stays closed."
 date: 2026-09-30
 tags: [hardware, jetson, raspberry-pi, hailo]
 sourceArtifact: "3e73c6a1-a25d-46c8-ac7e-8f04b66133c5"
@@ -9,11 +9,11 @@ short: true
 
 At the end of September 2026 the robot's computer, an NVIDIA Jetson Orin Nano Super, was still in its box. It could be returned for about another month. Before opening it, I checked once more whether a Raspberry Pi 5 with a small Hailo-8L AI chip would do the job for less.
 
-Think of a bread machine against a small kitchen. The bread machine bakes one loaf fast on little power, but every new recipe has to be adapted to it first. The kitchen takes any recipe as it comes.
+Think of a bread machine against a small kitchen. The bread machine bakes one loaf fast on little power, but every new recipe has to be adapted to it first. The kitchen takes most recipes as they come.
 
-I stayed with the Jetson. The Pi saves money and power, and it would have cost the robot its detector. The figures are retailer prices, earlier tests on recorded photos, and estimates, none measured on a robot.
+I stayed with the Jetson. The Pi saves money and power, and it would have put the robot's detector at risk. The decision note I used that day, called "the note" below, rests on retailer prices, earlier tests on recorded photos, and estimates, none measured on a robot.
 
-## The Pi was cheaper, and it would have cost us the detector
+## The Pi was cheaper, and it put the detector at risk
 
 At prices as read on September 17, 2026, the Pi route was $86 cheaper on a like-for-like build, and perhaps about $250 cheaper on the Waveshare UGV Rover. It drew about half the power.
 
@@ -25,7 +25,7 @@ If YOLOE failed the same way, the Pi would fall back to a detector with 45% reca
 
 I had closed the Pi and Hailo road on September 19, 2026, and I would pay for no further Hailo test. This note left that decision standing. The Jetson was kept on October 5, 2026.
 
-The note also set the Jetson to its 15 W mode by default, to win back most of the Pi's power advantage. In October 2026 that mode was measured on the Jetson at a median of 61 ms a frame, and it cost recognition nothing. Its power draw was still unmeasured as of December 2026.
+The note also recommended running the Jetson at 15 W by default, which, if the estimates held, would erase most of the Pi's power advantage. In October 2026 that mode was measured on the Jetson at a median of 61 ms a frame, and it cost recognition nothing. The Jetson's power draw at 15 W was still unmeasured as of December 2026.
 
 The full story is in the article [Why the robot carries a Jetson, not a Raspberry Pi](../../articles/pi5-vs-jetson/). It adds the full list of gains and losses, the side-by-side table, the one test that could have changed the answer, and the power estimates.
 

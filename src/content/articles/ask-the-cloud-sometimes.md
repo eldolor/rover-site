@@ -9,7 +9,7 @@ tldr:
   - "In 21 simulated houses, a small model on the Jetson plus a map-led search cut cloud calls from 765 to 6 and raised arrivals at the target from 2 to 16, but that search is switched off by default and no search on the real Rover has yet ended in a find."
 ---
 
-By September 2026 the robot's search had a clear shape. It works in a loop. It takes one still photo, looks at it, decides, makes one short move and takes the next photo.
+By September 2026 the robot's search had a clear shape. It worked in a loop. It took one still photo, looked at it, decided, made one short move and took the next photo.
 
 The cleverest thing it can consult is a large vision language model in the cloud, a model that reads a picture and answers in words. At the time that was Claude Opus 4.5. It knows rooms, doorways and objects, so it can say where to look next as well as what it sees.
 
@@ -31,7 +31,7 @@ CLIP, a model that scores how well a picture matches a description, then checks 
 
 Measured on the Jetson, the pair needs a median of 61 milliseconds a photo, or 83 milliseconds while all the robot's other software runs too. The budget is 250. A full turn of the loop, short move included, is a quarter to half a second.
 
-The check is free. It needs no network and runs up no bill.
+The check is free. It runs offline and adds nothing to the bill.
 
 ## Asking the cloud on every photo would be slow, costly and sometimes wrong
 
@@ -41,7 +41,7 @@ The first is cost. One cloud answer costs about a cent, about $0.012 on Opus 4.5
 
 A question per photo would then cost $12 or more a search, at those September 2026 rates. That is an estimate from the time limit. I measured no such search.
 
-The second is delay. One answer took 2.9 seconds at the median in a test of 452 recorded pictures, and the slowest of 98 calls took 6.8 seconds.
+The second is delay. One answer took 2.9 seconds at the median in a test of 452 recorded pictures, and the slowest of 98 calls in a separate check of the cloud took 6.8 seconds.
 
 By the time an answer lands, the robot has taken three or four more photos. The answer is about a picture that is already out of date.
 
@@ -62,7 +62,7 @@ When an answer arrives, the robot keeps only the direction it suggests, as a sta
 
 If it sees the target, it turns toward it. If not, it follows the cloud's last hint. If there is no hint, it turns 45 degrees on the spot and looks again.
 
-The safety layer in the robot server comes after all three and can refuse any move. The cloud's advice decides where the robot looks next, never how the wheels turn.
+The safety layer in the robot server comes after all three and can refuse any move. The cloud's advice decides where the robot looks next. The safety layer decides how the wheels move.
 
 ## Driving on during the answer saw more
 
@@ -107,7 +107,7 @@ All of these numbers come from the simulator, the Jetson or recorded walks. No s
 
 The rule held. Cheap checks run on every photo, a free local model comes next, and a paid cloud model is asked only when something has changed.
 
-Distance comes only from the lidar, a spinning laser that measures distance. The cloud model itself stayed the same, and Opus 4.5 stayed in use. The whole design, tier by tier, is in [How the robot's models share the work](../../notebook/perception-on-the-car/).
+The cloud model itself stayed the same, and Opus 4.5 stayed in use. The whole design, tier by tier, is in [How the robot's models share the work](../../notebook/perception-on-the-car/).
 
 It left a narrower question. If a small model on the robot can take the questions first, can it answer the most important one ("is this really the target?") better than the cloud? That is [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/)
 
@@ -117,7 +117,7 @@ It left a narrower question. If a small model on the robot can take the question
 
 For readers who build these systems.
 
-- The free check: YOLOE-11s-seg proposes crops from the target's words, and CLIP RN50 scores each crop against those words and the decoys. A crop counts as a sighting at a match probability of 0.8 or more. On the Jetson at 15 W: a median of 61 ms and a p90 of 110 ms a frame.
+- The free check: YOLOE-11s-seg proposes crops from the target's words, and CLIP RN50 scores each crop against those words and the decoys. A crop counts as a sighting at a match probability of 0.8 or more. On the Jetson at 15 W: a median of 61 ms a frame, and nine in ten frames took 110 ms or less (the p90).
 - The triggers, from the robot's configuration: `tier_consecutive_frames: 2`, `tier_cold_search_after: 6`, `tier_stale_after: 8` and `tier_async_cloud: true`. The cold-search and staleness counts start when the last answer landed. With a local VLM configured, the cold-search count drops to 1 (`tier_local_cold_search_after`), because its questions are free.
 - Arrival: `arrival_confirm_timeout_s: 8.0`, set above the slowest cloud call recorded (6.78 s of 98). The search limit is `mission_time_limit_s: 1200`.
 - The wait-or-drive-on replay: 8 labeled walks, 610 frames, 15 spans with the target in view. The cloud was stubbed, with no paid calls, and each call held outstanding for four frames, since the trigger rules do not read the cloud's answer.

@@ -7,7 +7,7 @@ short: true
 draft: false
 ---
 
-By September 2026 the robot searched in a loop. It takes one still photo, looks at it, decides, makes one short move and takes the next. The cleverest thing it can consult is a vision language model in the cloud, Claude Opus 4.5, which reads a picture and answers in words.
+By September 2026 the robot searched in a loop. It took one still photo, looked at it, decided, made one short move and took the next. The cleverest thing it could consult was a vision language model in the cloud, Claude Opus 4.5, which reads a picture and answers in words.
 
 A hospital ward shows the other way to use an expert. A nurse checks every patient on every round, and pages the specialist only when a reading changes.
 
@@ -17,7 +17,7 @@ The timings come from the Jetson, the robot's on-board computer. The cloud's spe
 
 ## The free check runs on every photo, and the cloud on a trigger
 
-Two small models, YOLOE and CLIP, look for the target on the Jetson in a median of 61 milliseconds a photo, against a budget of 250. One cloud answer costs about $0.012 at the rates billed in September 2026, and took a median of 2.9 seconds on 452 recorded pictures.
+Two small models, YOLOE and CLIP, look for the target on the Jetson in a median of 61 milliseconds a photo, against a budget of 250 milliseconds. One cloud answer costs about $0.012 at the rates billed in September 2026, and took a median of 2.9 seconds on 452 recorded pictures.
 
 The cloud also guesses when unsure. On one recorded walk it saw a blue bottle on 44 photos, and 34 of them were a teal storage bin. YOLOE and CLIP turned down all 34.
 

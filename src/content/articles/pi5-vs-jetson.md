@@ -1,11 +1,11 @@
 ---
 title: "Why the robot carries a Jetson, not a Raspberry Pi"
-description: "With the Jetson still in its box, I checked the choice again. A Raspberry Pi 5 with a Hailo chip would have saved money and power, and cost the robot its detector."
+description: "With the Jetson still in its box, I checked the choice again. A Raspberry Pi 5 with a Hailo chip would have saved money and power, and put the robot's detector at risk."
 date: 2026-09-30
 tldr:
   - "At the end of September 2026 the robot's new computer, an NVIDIA Jetson Orin Nano Super, was still in its box, so I checked once more whether a Raspberry Pi 5 with a Hailo-8L AI chip would do the job for less."
-  - "The Pi route was cheaper by $86 to about $250, at prices as read on September 17, 2026, and it drew about half the power."
-  - "However, the robot's detector had never been converted for the Hailo chip, and the last model like it fell from 34% to 5% in that step, which would have left a fallback that caught 45% of real sightings where the robot's kind of detector caught 72% to 91% on recorded photos."
+  - "At prices as read on September 17, 2026, the Pi route was $86 cheaper on a like-for-like build, and perhaps about $250 cheaper on the Waveshare UGV Rover. It drew about half the power."
+  - "However, the robot's detector, YOLOE, had never been converted for the Hailo chip, and the last similar model fell from 34% to 5% in that step. If YOLOE failed the same way, the fallback would catch 45% of real sightings on recorded photos, against 72% to 91% for the open-vocabulary models."
   - "None of these figures was measured on a robot, and the one later measured on the Jetson, 61 ms a frame at the median in its 15 W mode, showed the lower power mode cost recognition nothing."
 ---
 
@@ -17,13 +17,13 @@ The computer decides which vision models the robot can run, how much power it dr
 
 Think of a bread machine against a small kitchen. The bread machine bakes one kind of loaf fast and on little power, but every new recipe has to be adapted to it first, and some never work.
 
-The kitchen takes any recipe as it comes. The Hailo chip is the bread machine, and the Jetson is the kitchen.
+The kitchen takes most recipes as they come. The Hailo chip is the bread machine, and the Jetson is the kitchen.
 
-I stayed with the Jetson. The Raspberry Pi route saves money and power. However, it would cost the robot the detector it already used to recognize things.
+I stayed with the Jetson. The Raspberry Pi route saves money and power. However, it would put at risk the detector the robot already used to recognize things.
 
-The Pi and Hailo road had already been closed on September 19, 2026. This was a last check of that choice, and the choice held. The figures here are retailer prices, earlier tests on recorded photos, and estimates. I measured none of them on a robot.
+The Pi and Hailo road had already been closed on September 19, 2026. This was a last check of that choice, and the choice held. The decision note I used that day, called "the note" below, rests on retailer prices, earlier tests on recorded photos, and estimates. I measured none of them on a robot.
 
-## The Pi was cheaper, by less than it first seems
+## The Pi was cheaper, by $86 or more
 
 The first thing the note checked was money. On a like-for-like build, counting tax and shipping, the Jetson cost $86 more at prices as read on September 17, 2026.
 
@@ -31,20 +31,20 @@ The Pi needs some things the Jetson already includes. It needs a cooler, a separ
 
 On the Waveshare UGV Rover, the chassis we had just ordered, the gap is probably wider. The Rover's power supply is good for about 5 A. A Jetson running at its full 25 W might need its own battery, around $100 to $110 (as read on September 17, 2026).
 
-A Pi draws about 10 to 15 W and might run from the Rover's supply alone. That would put the difference at roughly $200 to $250 in the Pi's favor.
+A Pi draws about 10 to 15 W and might run from the Rover's supply alone. That would probably put the difference at roughly $200 to $250 in the Pi's favor.
 
 ## The Pi would have saved money and power
 
 The case for the Pi was real, and the note set it down fairly.
 
-* Money. At least $86, perhaps about $250 on the Rover, at prices as read on September 17, 2026.
+* Money, as the first section showed.
 * Power. About half the draw, which eases the load on the Rover's power supply. It also removes a worry. A three-cell battery pack runs down to 9.9 V, only 0.9 V above the Jetson's 9 V floor, so the Jetson needs software that shuts it down before the battery sags too far.
 * Fewer setup risks. The AI libraries install cleanly, there is no first firmware update to get through, and the community to ask is larger. On the Jetson's own operating system, the libraries were an open question.
 * Speed on fixed models. A Hailo-8L runs a standard detector at about 92 frames a second, far above the 15 to 30 the robot needs.
 
-## The Pi would have cost us the detector
+## The Pi put the detector at risk
 
-The losses were heavier, and the first one decided it.
+The risks were heavier, and the first one decided it.
 
 By now the robot recognized things with YOLOE, an open-vocabulary detector. You give it the target's name in words, and it draws a box around it. It ran in PyTorch, a standard AI toolkit.
 
@@ -56,7 +56,7 @@ If YOLOE failed the same way, the Pi would fall back to an older two-step detect
 
 The other losses:
 
-* Big models, for good. OWLv2, Grounding DINO, DINOv2 and SAM cannot run on a Hailo at all. That comes from the chip's design, and a later compiler setting would leave it unchanged. The Pi's own processor manages only 5 to 13 frames a second.
+* Big models, for good. Four larger vision models (OWLv2, Grounding DINO, DINOv2 and SAM) cannot run on a Hailo at all. That comes from the chip's design, and a later compiler setting would leave it unchanged. The Pi's own processor manages only 5 to 13 frames a second.
 * Quick experiments. On the Jetson, trying a new model means installing it and running it. On the Pi, every new model means a compile on a rented computer, $1 to $5 each (an estimate, September 2026), and it may still fail.
 * A proper drive. The Hailo takes the Pi's only fast expansion slot, so the Pi would boot from an SD card. SD cards can corrupt when the battery dips.
 * Spare processing. The Pi's four cores must cover image preparation plus the mapping and route-planning software, whose load was the biggest unknown. The Jetson has six cores plus a graphics processor.
@@ -66,7 +66,7 @@ The table puts the two side by side, as the note saw them on September 30, 2026.
 
 | | Pi 5 + Hailo | Jetson |
 |---|---|---|
-| Recognition | about 45-50% (fallback), or unknown if YOLOE survives | 82-89%, the robot's own YOLOE |
+| Recognition | about 45-50% (fallback), or unknown if YOLOE survives | 82-91%, the robot's own YOLOE |
 | New model | compile each; may fail | install and run |
 | Power | about 10-15 W, probably fits the Rover's supply | up to 25 W, may need a second battery |
 | Storage | SD card only | solid-state drive |
@@ -102,7 +102,7 @@ Update, December 2026. The 15 W mode was measured on the Jetson, the robot's com
 
 25 W was no faster, at 64 ms, because that mode caps the main processor lower, at 1.344 GHz against 1.498 GHz. The board has run at 15 W since.
 
-Its power draw was still unmeasured as of December 2026, so the current figures above are still estimates.
+The Jetson's power draw at 15 W was still unmeasured as of December 2026, so the power figures above are still estimates.
 
 ## What it led to
 
@@ -117,7 +117,7 @@ With the computer settled, the next question was which AI models could run on it
 For readers who build these systems.
 
 - The detector: `yoloe-11s-seg` in PyTorch, open vocabulary. The Hailo fallback was YOLO11s crops scored by CLIP.
-- The untried step: PyTorch to ONNX, then Hailo's Dataflow Compiler to a HEF on an x86-64 host, with INT8 quantization from a calibration set of a few hundred frames. YOLO-World, with the same text-matching head, compiled and fell from 34% to 5% at INT8.
+- The untried step: PyTorch to ONNX (a common model file format), then Hailo's Dataflow Compiler to a HEF (Hailo's compiled model file) on an x86-64 host, with INT8 quantization from a calibration set (a few hundred sample frames used to fix the 8-bit scale). YOLO-World, with the same text-matching head, compiled and fell from 34% to 5% at INT8.
 - Pi 5 limits: four A76 cores; the Hailo takes the only PCIe lane, so no NVMe drive. A Hailo-8L runs YOLO11 at about 92 FPS.
 - Jetson power modes: 7 W, 15 W, 25 W and MAXN SUPER, switched with `sudo nvpmodel -m <id>`. The October 2026 measurement at 15 W: a median of 61 ms and a p90 of 110 ms a frame, against a 250 ms budget.
 - Code on GitHub: the [Hailo compile loop](https://github.com/eldolor/physical-ai-rover/blob/main/tools/hailo/README.md), kept for re-running only since the path closed.
