@@ -9,19 +9,19 @@ draft: false
 
 In September 2026 the robot's cloud model was Claude Opus 4.5, a large vision language model (a model that reads a picture and answers in words). The robot asks it when it is unsure what it sees, and pays for each question. When three newer models became available, we sent all four the same 452 recorded pictures and logged each run's cost.
 
-One result made no sense at first. Claude Opus 5 and Opus 4.5 were billed at the same rate. Yet for the same pictures and the same question, Opus 5's bill was 22% higher.
+One result made no sense at first. Claude Opus 5 and Opus 4.5 were billed at the same rate. Yet for the same pictures, Opus 5's bill was 22% higher.
 
 Picture two taxis with the same fare per mile. One charges more for the same trip, because its meter counts the distance differently and it takes a longer way around. The newer model counted more tokens for the same prompt and wrote longer answers.
 
-Every number here comes from recorded phone walks re-asked in the cloud, at the rates this account was billed in September 2026. In a walk, a person pushes a phone on a low wheeled rig through a room. The Rover played no part.
+Every number here comes from recorded phone walks, the same pictures sent again to the cloud models, at the rates this account was billed in September 2026. In a walk, a person pushes a phone on a low wheeled rig through a room. The Rover played no part.
 
 ## Opus 5 read the same words as more tokens, and wrote more
 
-A token is the unit these models count in, a piece of a word or a patch of a picture. Both Opus models were billed $5.50 per million input tokens and $27.50 per million output tokens. Writing costs five times reading.
+A token is the unit these models count in, a piece of a word or a patch of a picture. Both Opus models were billed $5.50 per million input tokens (what the model reads) and $27.50 per million output tokens (what it writes). Writing costs five times reading.
 
 We sent the instructions with and without the picture, and subtracted. Both counted the picture the same, 1,199 tokens against 1,200. However, Opus 5 counted the same instructions as 646 tokens where Opus 4.5 counted 491.
 
-Opus 5 also wrote 150 output tokens per picture, against Opus 4.5's 88. Over the 452 pictures Opus 5 cost $6.46 and Opus 4.5 $5.31, with no change in price.
+Opus 5 also wrote 150 output tokens per picture, against Opus 4.5's 88. Over the 452 pictures Opus 5 cost $6.46 and Opus 4.5 $5.31.
 
 ## The test covers one room and one account's prices
 
@@ -33,7 +33,7 @@ The full story is in the article [Same price per token. Why was one model's bill
 
 ## What it led to
 
-Opus 4.5 stayed in use, the cheapest of the four here. We changed how we compare costs. We now run each model on our own pictures and instructions to see what a question costs, instead of reading it off the price list.
+In September Opus 4.5 stayed in use. It was the cheapest of the four here, and last on finding targets. We now compare costs by running each model on our own pictures and instructions, instead of reading the price list.
 
 The full comparison is in [Which cloud model should the robot ask when it is unsure?](../which-vision-model/). The same test showed that the words naming a target can move a model's score more than the model itself, the subject of [Was our vision model blind, or just strict about the word 'grey'?](../the-word-grey/)
 
