@@ -7,15 +7,19 @@ sourceArtifact: "7943dcf4-e684-414f-86d9-15a08f2b7767"
 short: true
 ---
 
-In December 2026 we had chosen the Waveshare UGV Rover as the robot's body. TurtleBot3, made by ROBOTIS, is the most widely used ROS 2 teaching robot, and ROS 2 is the software framework most research robots use for mapping and navigation. That made it the strongest challenger.
+In December 2026 we had chosen the Waveshare UGV Rover as the robot's body. TurtleBot3, made by ROBOTIS, is described on the maker's and seller's pages as the most widely used ROS 2 teaching robot.
+
+ROS 2 is the software framework most research robots use for mapping and navigation. That made it the strongest challenger.
 
 It is a bit like choosing between the car every driving school uses and a van fitted out for the job you actually have. The school car is well understood. However, it might lack room for what you carry.
 
-So I put the two side by side, using makers' and sellers' pages read on December 4. TurtleBot3 has the best software support and the finest wheel sensing of any option I looked at. However, it carries fewer of the sensors a search needs and is several times slower, and every figure here is from those pages, untested on a robot.
+So I put the two side by side, using makers' and sellers' pages read on December 4. TurtleBot3 has the best software support and the finest wheel sensing of any option I looked at. However, it carries fewer of the sensors a search needs and is several times slower.
+
+Every figure here is from those pages, untested on a robot, except the battery runtime, which is our own estimate.
 
 ## TurtleBot3 wins on software and wheels, and loses on eyes and speed
 
-ROBOTIS publishes official ROS 2 packages, where the Waveshare kit has Waveshare's own. Each TurtleBot3 wheel is driven by a servo that divides one turn into 4,096 steps. The Waveshare kit counts 660 pulses per wheel turn, on two of its four motors.
+ROBOTIS publishes official ROS 2 packages, where the Waveshare kit has Waveshare's own. Each TurtleBot3 wheel is driven by a servo that divides one turn into 4,096 steps. Waveshare's pages list 660 pulses per wheel turn for its kit, counted on two of the four motors.
 
 Neither TurtleBot3 model has a depth camera or a pan-tilt, the mount that lets a camera look around without turning the robot. Its LDS-02 lidar reaches 8 meters at about 5 sweeps a second, weaker than the lidar the project already had. I found no sensor on it that the Waveshare kit lacks.
 

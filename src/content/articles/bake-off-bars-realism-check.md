@@ -40,7 +40,9 @@ We picked MuJoCo, the engine that had passed the contest, and ran three quick pr
 
 The first was the motor. A simulated motor has a gain (kv), which is how hard it pushes to hold the speed it was asked for. The contest used a placeholder gain of 1, a soft motor.
 
-With it, MuJoCo turned only 10 to 23 degrees of a commanded 90 in the simulator, which looked like a serious flaw. (On hardwood in December, the real Rover itself turned about 41 to 43.) A real geared motor under a speed controller is much stiffer. Raising the gain changes the picture.
+With it, MuJoCo turned only 10 to 23 degrees of a commanded 90 in the simulator, which looked like a serious flaw. (On hardwood in December, the real Rover itself turned about 41 to 43.)
+
+A real geared motor under a speed controller is much stiffer. Raising the gain changes the picture.
 
 The table gives the degrees turned of a commanded 90, in the simulator, for three gains and three floors. Friction is the grip between tire and floor; higher numbers grip harder.
 

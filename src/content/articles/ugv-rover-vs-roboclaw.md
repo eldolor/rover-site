@@ -1,6 +1,6 @@
 ---
 title: "Could we build an equal body ourselves?"
-description: "A home-built rover on a RoboClaw motor controller matches the Waveshare UGV Rover on drive and wheel sensing on paper, but its key part could not be bought and the wiring and software would be ours."
+description: "A home-built rover on a RoboClaw matches the Waveshare UGV Rover on paper, but its key part was sold out or on backorder at four of five US stores, and the wiring and software would be ours."
 date: 2026-12-04
 tldr:
   - "In December 2026 I worked out a self-built robot body around a RoboClaw 2x7A motor controller from makers' pages and stores, to test our choice of the Waveshare UGV Rover, and built nothing."
@@ -11,7 +11,7 @@ tldr:
 
 In December 2026 the Waveshare UGV Rover was our choice of body for the robot. Two comparisons had already tested it against other complete kits.
 
-The last way to test that choice was to drop the idea of a kit. Instead of buying the Waveshare UGV Rover, could we buy a bare chassis, a motor controller and the sensors separately, and put together a body that does the same job? The body carries the robot's computer and sensors through every room it searches.
+The last way to test that choice was to drop the idea of a kit. Instead of buying the Waveshare UGV Rover, could we buy a bare chassis, a motor controller and the sensors separately, and put together a body that does the same job? The body carries the robot's computer (a Jetson) and sensors through every room it searches.
 
 Think of a flat-pack wardrobe against a wardrobe built from planks. The flat-pack one arrives with the panels, hinges and screws chosen for you, and a sheet that says how they fit. Building your own lets you choose every piece, but every hinge is then yours to fit.
 
@@ -52,7 +52,7 @@ Both steer by skid steer. Four driven wheels, the two sides at different speeds,
 
 Both have four encoder motors, and in both only two are read, one per side. The Waveshare kit's encoders count 660 pulses per wheel turn, by its maker's specification. Yahboom leaves the resolution of its motors' encoders unpublished, so that comparison stops at "same layout".
 
-The table sets the two side by side, from the makers' pages.
+The table sets the two side by side, from the makers' pages. ROS 2 is the common software framework for robot mapping and navigation, and a UPS is a power module that keeps the robot running while it charges.
 
 | | Waveshare kit | Self-built |
 |---|---|---|
@@ -60,16 +60,16 @@ The table sets the two side by side, from the makers' pages.
 | Encoders read | 2 of 4 | 2 of 4 |
 | Pulses per turn | 660 | Not published |
 | Controller | ESP32 board | RoboClaw 2x7A |
-| ROS 2 driver | Maker's own | Community only |
+| Driver for ROS 2 | Maker's own | Community only |
 | Motion sensor | Built in | Added |
-| Jetson power | Through a UPS | Straight from battery |
+| Jetson power | Via a power module | Straight from battery |
 | Deck size | Plate supplied | Not published |
 
 The build has two real advantages. The RoboClaw is a long-standing controller, with its documented protocol and onboard PID.
 
-The Jetson would also run straight from the battery. The kit puts a UPS in between (its power module that keeps the robot running while it charges), with its own current limit.
+The Jetson would also run straight from the battery. The kit puts its UPS in between, with its own current limit.
 
-## The key part was out of stock
+## The key part was out of stock at four of five stores
 
 Then I checked whether the parts could be bought.
 
@@ -88,11 +88,11 @@ The deck size matters most. It decides whether the Jetson and the lidar fit on t
 Buying the parts is the first half. Making them into one robot is the second, and here the kit does a lot of quiet work.
 
 * Power. In a home-built robot we supply the fuse, the switch and the split of power between motors and computer. Charging while running needs a module of its own.
-* Software. The RoboClaw has community drivers only, and no official ROS 2 driver. ROS 2 is the common software framework for robot mapping and navigation, and the kit comes with Waveshare's own packages for it. The two boards also speak different message formats, so the software that talks to the motors would change too.
+* Software. The RoboClaw has community drivers only, and no official ROS 2 driver. The kit comes with Waveshare's own ROS 2 packages. The two boards also speak different message formats, so the software that talks to the motors would change too.
 * Small parts. The motion sensor needs a USB-serial adapter, the servos need a bus adapter and a bracket, and the deck needs a top plate and standoffs for the computer and the lidar.
 * Ride. The kit's six-wheel layout rides small bumps better, though that matters little indoors.
 
-Each piece is easy on its own. Together it is fitting and testing that the kit's maker has already done, and every fault found along the way would be ours to trace.
+Each piece is easy on its own. The kit's maker has already done the fitting and testing.
 
 ## What it led to
 
@@ -113,7 +113,7 @@ For readers who build these systems.
 - The RoboClaw 2x7A: a USB virtual serial port, a documented packet protocol, onboard PID speed control and a 6 to 34 V input. ROS 2 support is community drivers only, for example basicmicro_ros2.
 - The chassis: Yahboom's aluminum 4WD frame with four 520 encoder motors, its speed set by the motor option (205, 333 or 550 rpm). Motor voltage, encoder resolution and deck size are unpublished.
 - Added parts: a WitMotion WT901C IMU on a USB-serial adapter, ST3215 serial bus servos driven over USB through Waveshare's Bus Servo Adapter (A), and a 3S pack with an XT60 lead feeding the Jetson's barrel jack.
-- Code on GitHub: [the driver that speaks the kit's motor board protocol](https://github.com/eldolor/physical-ai-rover/blob/main/robot/hardware_robot.py), the code that would change with a RoboClaw.
+- Code: the kit's motor board speaks JSON over serial, so the software that talks to the motors would change with a RoboClaw.
 
 </aside>
 

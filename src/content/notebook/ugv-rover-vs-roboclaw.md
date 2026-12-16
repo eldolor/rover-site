@@ -1,6 +1,6 @@
 ---
 title: "Could we build an equal body ourselves?"
-description: "A home-built rover on a RoboClaw motor controller matches the Waveshare UGV Rover on drive and wheel sensing on paper, but its key part could not be bought and the wiring and software would be ours."
+description: "A home-built rover on a RoboClaw matches the Waveshare UGV Rover on paper, but its key part was sold out or on backorder at four of five US stores, and the wiring and software would be ours."
 date: 2026-12-04
 tags: [hardware, chassis, motor-controller, diy]
 sourceArtifact: "ee4ed9a7-644a-4c8f-9c8d-7076a0e2ff03"
@@ -23,19 +23,19 @@ Both bodies steer by skid steer, turning in place like a tank. Both have four en
 
 The build has two real advantages. The RoboClaw is a long-standing controller with a documented protocol and its own speed control. The Jetson would also run straight from the battery.
 
-## The key part could not be bought
+## The key part was out of stock at four of five stores
 
 The RoboClaw 2x7A was out of stock, with backorder, at Pololu, and sold out at goBILDA, ServoCity and RobotShop. SuperDroid Robots listed it with no stock figure. Without the controller there is no build.
 
-Yahboom's page also leaves out the motor voltage and the deck size, and the deck decides whether the Jetson and the lidar fit on top. The fuse, the switch and the power split would be ours. The RoboClaw has community drivers only, with no official ROS 2 driver.
+Yahboom's page also leaves out the motor voltage and the deck size, and the deck decides whether the Jetson and the lidar (a spinning laser that measures distance) fit on top. The fuse, the switch and the power split would be ours. The RoboClaw has community drivers only, with no official driver for ROS 2, the common robot software framework.
 
-The full story is in the article [Could we build an equal body ourselves?](../../articles/ugv-rover-vs-roboclaw/). It adds the six kinds of part the build needs, a side-by-side table and notes for practitioners.
+The full story is in the article [Could we build an equal body ourselves?](../../articles/ugv-rover-vs-roboclaw/). It adds the six kinds of part, a side-by-side table and notes for practitioners.
 
 ## What it led to
 
-All three comparisons point the same way. Other complete kits break one of our rules, and a home-built robot rests on a controller I could not buy. The Waveshare UGV Rover stays the body that carries the Jetson.
+All three comparisons point the same way. Other complete kits break one of our rules, and a home-built robot rests on a controller that four of five US stores I checked had sold out or on backorder. The Waveshare UGV Rover stays the body that carries the Jetson.
 
-The question now moves from which body to what a real home will ask of it, as [What can stop a small robot on a house floor?](../../notebook/fifty-household-hurdles/) shows.
+The question now moves to what a real home will ask of it, as [What can stop a small robot on a house floor?](../../notebook/fifty-household-hurdles/) shows.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

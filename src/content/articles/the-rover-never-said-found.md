@@ -6,7 +6,7 @@ tldr:
   - "From November 26, 2026 the real Rover mapped a real home on its own, and from December 6 I sent it to search for named objects."
   - "On December 9 its on-board AI saw a pair of running shoes on 62 of 70 camera frames and the robot drove toward them, yet the arrival check that declares \"found\" ran 0 times, and it ran 0 times again in eight searches on December 10."
   - "The laser that must confirm the distance sweeps a slice 12 cm above the floor, which the shoes barely reach, and in the simulator a target at that height got the arrival check on 1 of 21 close, centered searches, against 18 of 22 for a taller one."
-  - "A fix is planned and not yet built, and as of December 12, 2026 the Rover had not found an object; every number here comes from the real Rover's logs except that one simulator test."
+  - "A fix is planned and not yet built, and as of December 12, 2026 the Rover had not found an object; apart from that simulator test and the camera's design figures, every number here comes from the real Rover's logs."
 ---
 
 In October the robot's brain, its search and its safety layer all worked in a simulator, and the real robot was still on its way. It arrived in November. By the end of that month, the Waveshare UGV Rover was mapping a real home on its own.

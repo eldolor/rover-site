@@ -3,7 +3,7 @@ title: "Why does the Rover need two simulators?"
 description: "The grid simulator trains the robot's decisions; MuJoCo checks what happens where the wheels meet the floor. It becomes the gym for contact skills once it is calibrated against the real Rover."
 date: 2026-12-07
 tldr:
-  - "On December 7, 2026 I decided that the Rover's two simulators keep separate jobs, with the grid simulator training decisions and MuJoCo checking what happens where the wheels meet the floor."
+  - "On December 7, 2026 I wrote down that the Rover's two simulators keep separate jobs, with the grid simulator training decisions and MuJoCo checking what happens where the wheels meet the floor."
   - "The grid runs a whole mission in about a second, so a learned choice of where to go next could be tested on 588 unseen simulated houses, where it needed a median of 6 places against the rule's 7 for everyday objects."
   - "MuJoCo becomes the gym for contact skills, such as crossing a mat edge at the right speed, only after it is calibrated against the real Rover, whose faster moves crossed a doormat 7 times out of 7."
   - "Until then its physics numbers are guesses and its early comparisons with the real Rover disagree, so no skill has been trained in it and nothing from it runs on the Rover."
@@ -53,7 +53,7 @@ The grid can only fake that with a rule ("a slow push here is held"). It has no 
 
 ## Planned: MuJoCo becomes the gym for contact skills
 
-Once MuJoCo has been calibrated against the real Rover, I plan to make it the place where narrow contact skills are learned. Four are on the list.
+Once MuJoCo has been calibrated against the real Rover (its constants fitted to the Rover's own runs), I plan to make it the place where narrow contact skills are learned. Four are on the list.
 
 - crossing rug and mat edges at the right speed;
 - backing out when the belly is caught on something (a high-center);
@@ -76,7 +76,7 @@ The balance board was the first disagreement. When the model's board starts rock
 
 The rug edge was the second. In an early test the model's rigid 6 mm rug edge left its wheels stranded, where the real Rover had crossed a doormat lip 7 times out of 7.
 
-In a later set of scenes, with hard edges and calibrated soft rug edges, all 540 edge crossings in the model succeeded. That proves nothing yet either, because the model's weight and balance point are still guesses until the Rover is measured. A skill trained now could learn the model's mistakes.
+In a later set of scenes, with hard edges and soft rug edges, all 540 edge crossings in the model succeeded. That proves nothing yet either, because the model's weight and balance point are still guesses until the Rover is measured. A skill trained now could learn the model's mistakes.
 
 Until calibration is done, no skill has been trained in MuJoCo. The gap between MuJoCo and the real Rover (the sim-to-real gap) is unmeasured, and nothing from MuJoCo runs on the Rover.
 
@@ -101,9 +101,9 @@ The next entry goes back to the simulator and to how we judge any change to safe
 For readers who build these systems.
 
 - Grid simulator: a mission in about a second, 1,000 imported houses, and the frozen references and pinned sweeps. The learned decisions train and are judged here: when to call the cloud, which frontier next (a room-feature ranker), and where to search first. None of their rewards depend on contact physics.
-- MuJoCo: a real-time factor of 11.7, as recorded; the grid scores decisions about 10x to 100x faster. Today it judges the contact work and sends braking and scrub constants back to the grid.
+- MuJoCo: a real-time factor of 11.7 (simulated seconds per second of the clock); the grid scores decisions about 10x to 100x faster. Today it judges the contact work, and it will carry its braking and scrub constants into the grid once they are fitted.
 - Calibration: the constants stay placeholders until they are fitted to the Rover's runs and judged on held-out runs. Each contact skill then gets its own bars, written before training.
-- Driving: the board's wheel loop, nav2 and the safety layer keep path following and the veto. A contact skill proposes a speed or a maneuver, and the safety layer still vets every move.
+- Driving: the motor board's own wheel loop, nav2 (the ROS navigation stack) and the safety layer keep path following and the veto. A contact skill proposes a speed or a maneuver, and the safety layer still vets every move.
 - Code on GitHub: the [policy architecture](https://github.com/eldolor/physical-ai-rover/blob/main/docs/policy/ARCHITECTURE.md) and the [MuJoCo body's physical values](https://github.com/eldolor/physical-ai-rover/blob/main/sim/mujoco_body/params.yaml), each placeholder tagged.
 
 </aside>

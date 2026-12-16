@@ -18,13 +18,13 @@ I wrote the answer down on December 7, 2026. The grid is the screen, where decis
 
 The robot learns in the grid which part of the house to explore next, when to ask the cloud, and where to search first. None of those choices depend on grip or bumps. The grid runs them across 1,000 imported floor plans in hours, where MuJoCo would take days.
 
-MuJoCo models weight, friction and shape. It checks braking, rug and mat edges and a rocking balance board, and it will send its braking and slip numbers back to the grid once they are measured.
+MuJoCo models weight, friction and shape. It checks braking, rug and mat edges and a balance board that rocks under the chassis, and it will send its braking and slip numbers back to the grid once they are measured.
 
 Speed over an edge shows why physics matters. At a doormat in November, the real Rover's slow creeps were held at the mat 5 times out of 6. Its faster forward moves crossed it 7 times out of 7.
 
 ## MuJoCo waits until it matches the real Rover
 
-Its physics numbers are placeholders until the Rover is measured, and the early comparisons disagree. The model's lidar saw the balance board in 15 of 15 pushes when the board started rocked back. The real Rover's lidar saw nothing ahead when it was driven into the board on December 1 and 2.
+Its physics numbers are placeholders until the Rover is measured, and the early comparisons disagree. The model's lidar (the spinning laser that measures distance) saw the balance board in 15 of 15 pushes when the board started rocked back. The real Rover's lidar saw nothing ahead when it was driven into the board on December 1 and 2.
 
 A skill trained now could learn the model's mistakes. So no skill has been trained in MuJoCo, and nothing from it runs on the Rover.
 

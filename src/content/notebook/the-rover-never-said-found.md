@@ -6,35 +6,35 @@ tags: [robotics, rover, arrival, lidar]
 short: true
 ---
 
-In October the robot's brain, its search and its safety layer all worked in a simulator. The real Waveshare UGV Rover arrived in November, and by the end of that month it was mapping a real home on its own.
+In October the robot's software worked in a simulator. The real Waveshare UGV Rover arrived in November, and by late November it was mapping a real home on its own.
 
-The goal is simple to say. You name a thing, and the robot finds it and stops in front of it. On December 9 it saw a pair of running shoes on 62 of 70 camera frames and drove toward them, yet the rule that declares "found" never ran.
+You name a thing, and the robot should find it and stop in front of it. On December 9 it saw a pair of running shoes on 62 of 70 camera frames and drove toward them. The rule that declares "found" never ran.
 
-Think of checking how far away something is with a flashlight held at ankle height. A wall lights up every time. A shoe on the floor sits under the beam, or catches it only along its top edge, on one frame and not the next.
+Think of judging distance with a flashlight held at ankle height. A wall lights up every time. A shoe sits under the beam, or catches it along its top edge on one frame and not the next.
 
-The robot's lidar, a spinning laser that measures distance, sweeps a flat slice 12 cm above the floor, and a shoe barely reaches it. Every number here comes from the real Rover's logs, except one simulator test, labeled as such.
+The robot's lidar, a spinning laser that measures distance, sweeps a slice 12 cm above the floor, and a shoe barely reaches it. The numbers come from the real Rover's logs, except one simulator test.
 
 ## The shoes were seen clearly, then lost under the laser
 
 The robot declares "found" only when three witnesses agree. The camera sees the target nearly straight ahead, the lidar reads it within 0.40 m on two frames running, and a model confirms it is the right object.
 
-On December 9 the on-board AI scored the shoes as high as 0.997 out of 1, against a bar of 0.8. The robot set out toward them 11 times. The arrival check ran 0 times.
+On December 9 the on-board AI scored the shoes as high as 0.997 out of 1, against a bar of 0.8. The arrival check ran 0 times.
 
-On December 10 I ran eight searches for the same shoes, and the arrival check ran 0 times in all eight. The top of the shoes met the laser's slice, so its readings flickered and the check read them as an edge. Closing in, the robot drove a full 30 cm step instead of waiting for a second frame, and two such steps put its front onto the shoes.
+On December 10 it ran 0 times in eight searches. The shoes' top met the laser's slice, so the readings flickered and the check read an edge. Closing in, the robot drove full 30 cm steps instead of waiting for a second frame, and two put its front onto the shoes.
 
-Most searches never got that close. Of 25 searches from December 6 to 11, only 5 reached the final approach. The robot's own motion guards stopped the rest first.
+Most searches never got that close. Only 5 of 25 from December 6 to 11 reached the final approach; the robot's motion guards stopped the rest.
 
 ## The simulator showed the same failure, and the fix is still a plan
 
 In the simulator, a target at laser height got the arrival check on 1 of 21 searches where it came close and centered. A taller target on the same starts got it on 18 of 22. The bar, written before the run, was at most 20%.
 
-The planned fix tilts the camera down 15 degrees and counts a centered target at the bottom of the picture as close. It trusts a laser return that agrees with the camera, and inside 0.6 m it steps 5 to 10 cm at a time. It is not built yet, and as of December 12, 2026 the Rover had not found an object.
+The planned fix tilts the camera down 15 degrees and trusts a laser return that agrees with the camera. Inside 0.6 m the robot steps 5 to 10 cm at a time. It is not built yet, and as of December 12, 2026 the Rover had not found an object.
 
-The full story is in the article [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/). It adds the first drives and why reversing stalls, what stopped each search, the bars the fix must meet, and notes for practitioners.
+The full story is in the article [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/). It adds the first drives, what stopped each search, the bars the fix must meet, and notes for practitioners.
 
 ## What it led to
 
-The fix will be built and measured in the simulator first. Then the Rover gets one test, a search for the same running shoes with the camera tilted down, and the arrival check must run at least once. The October overview of the whole project is [Can a small robot find the thing you ask for?](../../notebook/teaching-a-car-to-look/).
+The fix will be measured in the simulator first. Then the Rover searches for the same shoes with the camera tilted down, and the arrival check must run at least once. The October overview of the whole project is [Can a small robot find the thing you ask for?](../../notebook/teaching-a-car-to-look/).
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

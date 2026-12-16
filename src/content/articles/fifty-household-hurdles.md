@@ -142,7 +142,7 @@ For readers who build these systems.
 - The simulated Rover: Waveshare's own URDF and STL meshes, with collision shapes measured from the CAD. From the CAD: six 80 mm wheels, a 174.5 mm track, the lidar 120 mm up. In the model all six wheel bottoms sit within 0.1 mm of one plane, and in MuJoCo and Drake it high-centers on its free middle wheels at a rigid 6 mm edge.
 - Scenes, in the simulator: ten hurdle scenes plus a flat floor, a glare room and a cluttered house. Unless a scene says otherwise, each runs at 0.03, 0.1, 0.2 and 0.3 m/s, square on and at 30 degrees, five seeds a point, in three phases (approach with every sensor on, forced contact, 0.3 m of reverse). Recorded: hold speed, pitch, roll, slip, wedging, the real-time factor with the lidar at 10 Hz.
 - Pass marks: frozen on December 4, 2026, before any scene ran. The first contest's thresholds were judgment calls. A judged mark here comes from a real-Rover record and must be met at some point of a plausible parameter range; everything else is recorded only. Real-Rover evidence: short bring-up drives from November 27 to December 2, 2026, such as the doormat-lip survey and the 4.81-degree pitch at a carpet edge.
-- Records on GitHub: the [simulated Rover from its CAD](https://github.com/eldolor/physical-ai-rover/tree/main/evaluations/rover-cad-sim).
+- Records on GitHub: the [simulated Rover from its CAD](https://github.com/eldolor/physical-ai-rover/blob/main/evaluations/rover-cad-sim/README.md).
 
 </aside>
 
