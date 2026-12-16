@@ -6,7 +6,7 @@ tldr:
   - "In September 2026, before we had a robot, we scored eleven vision setups on 610 photos from eight recorded phone walks at floor height, with the target visible in 159."
   - "OWLv2 caught 82% of real sightings at three false alarms, against 58% for the detector we had, in about a ninth of the time on a rented GPU."
   - "OWLv2 failed to compile for the Hailo-8L, the cheap accelerator chip the plan was built around, so the project moved from a Raspberry Pi to an NVIDIA Jetson."
-  - "Accuracy was scored on recorded photos and timings came from a laptop or a rented GPU, so every Jetson figure in this test was a projection."
+  - "Accuracy was scored on recorded photos and timings came from a laptop or a rented GPU. Every Jetson figure in this test was a projection."
 ---
 
 In September 2026, before we had bought a robot, we asked the obvious first question. A robot that searches a house for one object has to recognize that object in its own camera, frame after frame. Which small computer, and which AI model, can do that well enough?
@@ -89,7 +89,7 @@ Behind it was the real wall. There were 73 layer-normalization steps and 38 soft
 
 That is a limit of the chip's design, separate from size, so no smaller image or setting would help.
 
-The search recall below comes from the recorded photos. The Jetson column is what we expected; none of it had run on a Jetson.
+The search recall below comes from the recorded photos. On the Pi, only the detector we had could run, and it found 4% on the hardest walk; OWLv2 found 74% to 100% on each walk. The Jetson column is what we expected, since none of it had run on a Jetson.
 
 | | Pi 5 + Hailo-8L | Jetson (expected) |
 |---|---|---|
@@ -118,7 +118,7 @@ The 124 ms assumed an 8-bit version of OWLv2 (INT8). Measured on September 12, 2
 
 So the 124 ms was withdrawn, and the half-precision projection, 205 ms a frame, replaced it. All these Jetson figures were projections. None ran on a board.
 
-For comparison, the on-board check the project went on to use, a faster detector called YOLOE plus CLIP, later measured 61 ms a frame at the median on the Jetson at 15 watts, in October 2026. Nine frames in ten took 110 ms or less (the p90).
+For comparison, the on-board check the project went on to use, a faster detector called YOLOE plus CLIP, measured 61 ms a frame at the median in a later test on the Jetson at 15 watts, in October 2026. Nine frames in ten took 110 ms or less (the p90).
 
 ## What it led to
 
