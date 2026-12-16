@@ -56,10 +56,11 @@ never change `date`, `tags` or `sourceArtifact`.
 
 An entry with an Articles page of the same slug is short; the full story
 lives on the Articles page, and the entry keeps the records. Every entry
-gets an Articles page in time, so every entry becomes short. Write one with
-the `publish-article` skill.
+that gets an Articles page becomes short. Write one with the
+`publish-article` skill.
 
-1. **Front matter:** add `short: true`. The Articles page then becomes
+1. **Front matter:** add `short: true`, and change no field but `title`
+   and `description`. The Articles page then becomes
    search's main copy (rel=canonical); a long entry stays the main copy.
 2. **Opening, as above:** the situation in time, the everyday comparison,
    the answer in one sentence and where the numbers come from.

@@ -1,6 +1,6 @@
 ---
 title: "Could a newer small model replace the one on the robot?"
-description: "In December 2026 I tested nine other small vision models against the one the robot runs, on frames from recorded walks, with every table figure from the Jetson. None was clearly better."
+description: "In December 2026 I tested nine other small vision models against the one the robot runs, on frames from recorded walks, with every answer measured on the Jetson. None was clearly better."
 date: 2026-12-16
 tags: [perception, vlm, jetson, identity]
 short: true
@@ -13,25 +13,27 @@ The model is Qwen2.5-VL-3B, stored in 4 bits so it fits beside everything else t
 
 Think of a job that already has a good person in it. A candidate must be clearly better, on work they have never seen, before you replace them. Matching them on one good day keeps the person you have.
 
-None of the nine was clearly better. Every number here was measured on the Jetson, on frames from recorded phone walks.
+None of the nine was clearly better. Every number here was measured on the Jetson, on frames from recorded phone walks. In a walk, a person pushes a phone on a low wheeled rig through the rooms.
 
 ## The closest candidate tied
 
-I wrote the rules before any candidate ran. Each model was tuned on 299 frames and judged on 1,962 others, from 17 walks. To win, a candidate needed clearly fewer wrong yeses than the model in use, or to find clearly more of the targets.
+I wrote the rules before any candidate ran. Each model's settings were tuned on 299 frames, and each was judged on 1,962 others, from 17 walks. To win, a candidate needed clearly fewer wrong yeses than the model in use, or to find clearly more of the targets.
 
 Five fell out before the verdict. Two answered too poorly on the 299 frames, two needed more memory than the Jetson can spare, and I chose not to test one.
 
-Of the four left, LFM3-VL-2B came closest. It made 16 wrong yeses to the current model's 14, and found 90.8% of the targets to its 88.3%. That gap sits inside the noise. A tie keeps the model in use.
+Of the four left, LFM3-VL-2B came closest. It made 16 wrong yeses to the current model's 14, and found 90.8% of the targets to its 88.3%. That gap sits inside the noise.
 
-LFM3-VL-2B was also the fastest, at a median of 1.07 seconds a frame against 1.23.
+A tie keeps the model in use. LFM3-VL-2B was also the fastest, at a median of 1.07 seconds a frame against 1.23.
 
 ## Two limits remain
 
 Every frame comes from phone walks in one house. Frames from the Rover's own camera are still to come, and they are the last check before any change.
 
-The candidates ran on llama.cpp, a general-purpose runtime. The model in use runs on NVIDIA's TensorRT Edge-LLM, built for boards like the Jetson. Under llama.cpp the current model took a median of 2.63 seconds a frame on the 299 frames, against 1.03 on its own runtime. So a slow candidate might do better on TensorRT Edge-LLM. I have not measured that.
+The candidates ran on llama.cpp, a general-purpose runtime. The model in use runs on NVIDIA's TensorRT Edge-LLM, built for boards like the Jetson. Under llama.cpp the current model took a median of 2.63 seconds a frame on the 299 frames, against 1.03 on its own runtime.
 
-The full story is in the article [Could a newer small model replace the one on the robot?](../../articles/newer-small-models/). It adds the rules and the tables, and the label check that changed 25 labels.
+So a candidate that looks slow or large here might do better on TensorRT Edge-LLM. I have not measured that.
+
+The full story is in the article [Could a newer small model replace the one on the robot?](../../articles/newer-small-models/). It adds the rules and the tables, and the check where I looked at the 464 frames the models disagreed on, which changed 25 labels.
 
 ## What it led to
 
