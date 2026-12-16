@@ -7,17 +7,17 @@ sourceArtifact: "85325ced-b6cf-4351-a34f-4a7de7b1a7ab"
 short: true
 ---
 
-In December 2026 the robot's brain was a Jetson Orin Nano Super, a palm-sized computer from NVIDIA that runs the AI models on board. Its body is the Waveshare UGV Rover, a kit designed to carry that computer. The body holds the wheels, the battery and the sensors every search leans on.
+In December 2026 the robot's brain was a Jetson Orin Nano Super, a palm-sized computer from NVIDIA that runs the AI models on board. Its body is the Waveshare UGV Rover, a kit designed to carry that computer. The body holds the wheels, battery and sensors a search leans on.
 
 A body is like the foundation of a house. Choosing it takes an afternoon, but once the walls are up, changing it means starting again.
 
-So in December 2026 we asked again, from scratch, which complete kit we would put the Jetson on. We checked eight others against five hard rules. The Waveshare kit still wins, and I would pick it again.
+So in December 2026 we asked again which complete kit we would put the Jetson on. We checked eight others against five hard rules. The Waveshare kit still wins, and I would pick it again.
 
 The figures come from makers' and stores' pages read on December 5, 2026, plus one maker's answer of September 30. They are paper figures, untested on a robot.
 
 ## The wheel counts sank most kits
 
-I wrote the rules down before any shopping. The first did most of the work. The wheel encoder counts, the ticks that tell the robot how far each wheel has turned, must reach the computer raw.
+I wrote the rules before any shopping. The first did most of the work. The wheel encoder counts, the ticks that tell the robot how far each wheel has turned, must reach the computer raw.
 
 The other four ask for tank-style steering, a Jetson powered from the robot's own 3S battery, and a motor board on USB or a plain serial line with a written message format. They also ask for room on top for the Jetson and a clear view for the lidar.
 
@@ -29,9 +29,9 @@ Both have a catch. The LIMO Pro is sold only with its own Orin Nano, and its bat
 
 The Waveshare kit meets every rule by its specifications, with 660 encoder pulses per wheel turn. It is also the only one of the three with a pan-tilt for its camera. Meeting the rules on the real robot is a separate test.
 
-Since November 26, 2026 the Rover has run supervised autonomous surveys of a real home. No search on it has yet ended in a find. Its bring-up checks will say whether it meets each rule in practice.
+Since November 26, 2026 the Rover has run supervised autonomous surveys of a real home. No search on it has yet ended in a find.
 
-The full story is in the article [Which body should carry the robot's brain?](../../articles/jetson-rover-kits-compared/). It adds each rule explained, the table of all nine kits, what the store pages left open, and notes for practitioners.
+The full story is in the article [Which body should carry the robot's brain?](../../articles/jetson-rover-kits-compared/). It adds each rule explained, the table of all nine kits, what the store pages left open, and the sensors of the top three.
 
 ## What it led to
 
