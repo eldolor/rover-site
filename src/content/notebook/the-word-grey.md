@@ -3,68 +3,41 @@ title: "Was our vision model blind, or just strict about the word 'grey'?"
 description: "Recorded phone walks, re-asked in the cloud: one model's worst score came from rejecting a charcoal bag as 'not grey', and every false alarm was one luggage tag."
 date: 2026-12-09
 tags: [vision-models, evaluation, perception, prompts]
+short: true
 draft: false
 ---
 
-In September 2026, when the robot was unsure whether it was looking at the thing it had been sent to find, it asked a large vision language model in the cloud, a model that reads a picture and answers in words. Since late August that model had been Claude Opus 4.5. Three newer models had just become available, and we tested all four on the same pictures to see whether one of them should take over. Opus 4.5 came last on accuracy, and on one walk it found only 57% of the targets in view.
+In September 2026, when the robot was unsure whether it was looking at its target, it asked a large vision language model in the cloud, a model that reads a picture and answers in words. That model was Claude Opus 4.5.
 
-That looked like a reason to switch. However, ask a friend to fetch "the gray sweater" from a pile of clothes, and a careful friend may come back empty-handed because the only sweater there is charcoal. The friend saw it perfectly well. They took your word more literally than you meant it.
+We tested it against three newer models on the same pictures, and it came last on accuracy. On one walk it found only 57% of the targets in view.
 
-We found the same thing when we read the models' reasons instead of their scores. The worst results came from how we had named the target. The models could see it. Every number here comes from recorded phone walks, re-asked in the cloud. The Rover played no part, and the models only answered questions.
+However, ask a friend to fetch "the gray sweater" from a pile of clothes, and a careful friend may come back empty-handed because the only sweater there is charcoal. The friend saw it perfectly well. They took your word more literally than you meant it.
 
-## A replay asks every model the same question
+The models' reasons showed the same thing. The worst results came from how we had named the target.
 
-A walk is a recording. A person pushes a phone on a low wheeled rig through a room, looking for a named object, and every picture is saved. Six walks gave us 452 pictures. A replay sends the same recorded pictures to every model, with the same instructions and the same target words, and asks one question: is the target in this picture?
+Every number here comes from six recorded phone walks, 452 pictures re-asked in the cloud. The Rover played no part.
 
-Four walks had the target in view on 212 pictures. They measure recall, how often a model finds a target that is there. Two walks had no target at all, 157 pictures that we checked by eye. Any "yes" there is a false positive, a model claiming something that is missing. All 1,808 calls came back without errors.
+## One word cost a model its score, and a red tag fooled three
 
-On those numbers Opus 4.5 looked worst. It found 88% of the targets in view, against 92% to 100% for the others, and made 2 false positives.
+The 57% came from a walk whose target words were "grey backpack". Opus 4.5 said "yes" on 13 of 23 pictures with the bag in view. Its misses all read like "it appears to be black, not grey".
 
-## The lowest score was a model refusing a bag on its color
+It had found the bag and turned it down on color. The bag is charcoal, fair to call either, and the other three models accepted it. On two walks for a white phone charger, Opus 4.5 found it on every picture it was in view.
 
-The 57% came from one walk, with a grey backpack as the target. Opus 4.5 said "yes" on 13 of the 23 pictures with the bag in view. The other models found it on 20, 22 and 23 of them.
-
-Its reasons for the misses were all alike. One read: "I see a black backpack on the floor in the center-right area, but I'm searching for a grey backpack which is not visible." Another: "it appears to be black, not grey". It had found the bag every time and then turned it down on color. The bag is charcoal, which is fair to call either. The other three models accepted it.
-
-So that 57% measured how strict one model was about one word. The second grey-backpack walk showed the same pattern more mildly, 55 of 71 for Opus 4.5 against 65 to 71 for the others. On the two walks looking for a white phone charger, a target whose color leaves no room for doubt, Opus 4.5 found the charger on every picture it was in view.
-
-| Walk | Opus 4.5 | Best of the others |
-|---|---:|---:|
-| Grey backpack, short walk | 13 of 23 | 23 of 23 |
-| Grey backpack, long walk | 55 of 71 | 71 of 71 |
-| White charger, two walks | 118 of 118 | 118 of 118 |
-
-## Every false alarm was the same luggage tag
-
-The false positives told a similar story from the other side. All of them came on one walk whose target was a red backpack that was not in the room. Each model's count is below.
-
-- GPT-6 Astra: 5
-- Opus 4.5: 2
-- Fable 5.1: 1
-- Opus 5: 0
-
-Every one was the same object: black luggage on a dresser with a small red tag, just visible at the top edge of the picture. Three models called it "the red backpack". Zooming in confirmed a luggage tag. The labels were right. The models had over-claimed from a red fragment at the edge of the view.
-
-In an earlier test, Opus 4.5 had been credited as the only model that refused to call a red blanket a red backpack. Here it fell for the tag twice. Only Opus 5 never did.
-
-A color word that was slightly off made one model miss a bag it could see. A color word that matched a small patch of something else made three models see a bag that was absent.
+The false positives came from the other side. On a walk whose red backpack was absent, GPT-6 Astra said "yes" 5 times, Opus 4.5 twice, Fable 5.1 once and Opus 5 never. Every one was the same small red luggage tag at the top edge of the picture.
 
 ## Two walks carried almost the whole difference
 
-The scores have limits. We wrote them down with the results.
+All six walks came from one hotel room in one session. A machine proposed most of the labels. The models only answered, so nothing says whether one would reach a target.
 
-- One room, one session. All six walks were recorded in a single hotel room in one session. How the models do in other homes is still open.
-- Labels from a machine. Another detector proposed most of the labels for which pictures show the target, and it loses the target at very close range. Where a model said "visible" and the label disagreed, we reported it separately and never counted it as an error.
-- Seeing only. The walks were all recorded under Opus 4.5, so every model saw the same path. Whether a model would reach a target is still open.
-- Two walks did most of the work. The two grey-backpack walks account for almost the entire spread between the models, and they are the walks with the ambiguous color word.
+The two backpack walks, the ones with the ambiguous color word, carry almost the entire spread between the models. I would not change the robot's model on that. In a December 2026 pilot, both models tested fell for the same teal storage bin on a walk for a blue bottle.
 
-That last point decided what I did. I would not change the robot's model on a ranking driven by two walks and one word. The fix it points to is a better description of the target, with an unambiguous color or no color at all.
-
-The same trap turned up again three months later. In a 50-picture pilot of a December 2026 comparison, on pictures labeled entirely by people, every false positive from both models tested was the same teal storage bin, on a walk whose target was a blue bottle.
+The full story is in the article [Was our vision model blind, or just strict about the word 'grey'?](../../articles/the-word-grey/). It adds how the replay works, how the labels were checked, and the December pilot, with notes for practitioners.
 
 ## What it led to
 
-The robot's cloud model stayed the same. Opus 4.5 stayed in use. The cheapest fix the test pointed to was better wording. Name targets by things a model cannot read two ways, and leave out a color that could be argued. The full comparison, with every model's speed and cost, is in [Which cloud model should the robot ask when it is unsure?](../which-vision-model/). The same test held a second puzzle, about money: two models with the same price per token sent very different bills. That is the subject of [Same price per token. Why was one model's bill 22% higher?](../same-price-two-bills/)
+Opus 4.5 stayed in use. The cheapest fix was better wording, naming targets by things a model cannot read two ways and leaving out a color that could be argued.
+
+The full comparison is in [Which cloud model should the robot ask when it is unsure?](../which-vision-model/). The same test held a second puzzle, about money, in [Same price per token. Why was one model's bill 22% higher?](../same-price-two-bills/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

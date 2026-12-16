@@ -4,60 +4,36 @@ description: "Before committing to the Jetson, we priced a Raspberry Pi with Hai
 date: 2026-09-18
 tags: [hardware, hailo, raspberry-pi, prices]
 sourceArtifact: "f5e99cb4-321d-4b0e-9f7b-3c171087bfcb"
+short: true
 ---
 
-After the first benchmarks, one road was still open. The older Hailo chip could not run the search model we wanted. However, Hailo had a newer one, the Hailo-10H, with its own memory on board. If it was cheap to buy, a Raspberry Pi with that chip could still beat the bigger, pricier NVIDIA Jetson as the robot's brain.
+In September 2026 the robot's brain was still undecided. The older Hailo chip could not run the search model we wanted. However, Hailo had a newer one, the Hailo-10H, with its own memory on board.
 
-So on September 17 and 18, 2026 we did the dull part. Where can you buy one? In what form? At what price? Does it fit?
+If it was cheap to buy, a Raspberry Pi with that chip could still beat the bigger, pricier NVIDIA Jetson. So on September 17 and 18, 2026 we priced it.
 
-The cheapest way in was a Raspberry Pi add-on board with the chip built in, close in price to the Jetson. The removable version was on backorder everywhere we looked. The next day, September 19, we closed the Raspberry Pi and Hailo road and chose the Jetson. These notes are what that road looked like when we turned off it.
+Think of shopping for a phone you have read good things about. The model you want is on a waiting list everywhere, and the one on the shelf costs about the same as the phone you already meant to buy.
 
-## Why a newer chip was worth a look
+That is roughly what we found. Every number here is a price or a rating read from shop and vendor pages on those two days, and none was measured on a board. On September 19 we closed the Raspberry Pi and Hailo road and chose the Jetson.
 
-A robot that finds things has to recognize them on board, many times a second, without waiting on the cloud. The Raspberry Pi is the cheap, popular small computer almost everyone starts with. On its own it is too slow for modern vision models, so the plan paired it with an accelerator, a chip built only to run AI models fast.
+## Close on price, and harder to buy and fit
 
-The Hailo-10H is rated at 40 TOPS at INT4. TOPS is trillions of operations per second, a rough measure of how much arithmetic a chip can do. INT4 means storing each number in four bits, which is smaller and faster but less precise. At the more common eight bits the rating is 20 TOPS. The chip also carries its own memory and draws about 2.5 W.
+The chip comes in two forms. Raspberry Pi's AI HAT+ 2 is a board that stacks on the Pi with the chip and 8 GB of memory soldered on, at $200 and in stock at one shop. The removable M.2 modules cost $212.50 to $229 and were on backorder at every shop checked.
 
-These notes leave one question open: could the newer chip run our search model? The older chip had failed on the model's design, and its size was fine. Nobody checked whether the newer chip shared that limit. These are pricing notes, and I read nothing more into them.
+Counting only the computer, a Raspberry Pi 5 with 8 GB, $175, plus the add-on board came to $375. The Jetson Orin Nano Super developer kit was $399. All prices are as read on September 17 and 18, 2026.
 
-## The cheapest way in was the add-on board
+On every other fact the notes recorded, the Pi route was harder. The Pi 5 has one data channel to the card where the module is built for four, and the official adapter takes only short cards. The Jetson's own GPU is rated at 67 TOPS.
 
-The chip comes in two forms. One is the Raspberry Pi AI HAT+ 2, a board that stacks on top of a Raspberry Pi (a "HAT"), with the chip and 8 GB of memory soldered on. The other is an M.2 module, a small plug-in card like a laptop's solid-state drive, which can be swapped out.
+## What these notes leave open
 
-The first surprise was a retailer that seemed to sell the module. Every Hailo-10H item on its site turned out to be the add-on board, sold alone or in kits.
+Nobody checked whether the newer chip could run our search model. The older chip had failed on the model's design. A yes was the one thing that would have made the Hailo-10H worth the trouble.
 
-The add-on board cost $200, Raspberry Pi's official price, and was in stock at one shop with shipping in two to three days. The plug-in modules cost $212.50 to $229 and were on backorder at every shop checked. The first units at one distributor were due on October 2.
+The notes also leave out the reasons for choosing the Jetson, and I will not invent them. I have not checked the prices since.
 
-| Way in | Chip memory | Price for that part | Could we get it? |
-|---|---:|---:|---|
-| AI HAT+ 2 add-on board | 8 GB | $200 | in stock at one shop |
-| 42 mm M.2 starter kit | 4 GB | $212.50 | backorder, first units due October 2 |
-| 80 mm M.2 module | 8 GB | $229 | "Schedule TBD" |
-
-## Close to the Jetson on price, and harder to fit
-
-The notes then put each route next to the Jetson, counting only the computer and its accelerator. A Raspberry Pi 5 with 8 GB of memory, $175, plus the add-on board, $200, came to $375. The same Pi with the official M.2 adapter and the 42 mm module came to $399.50. The Jetson Orin Nano Super developer kit was $399 and in stock, as read on September 17 and 18, 2026.
-
-So on price alone the Pi route was a little cheaper, or level. On every other fact the notes recorded, it was harder.
-
-* The fit was awkward. The official M.2 adapter for the Pi takes only short cards, so the longer modules need a different carrier.
-* The link was narrower. The Pi 5 has one PCIe lane, a single data channel to the card. The module is built for four, so on either Pi route it would run on one.
-* Memory was split. The add-on board's 8 GB belongs to the chip. The Jetson's 8 GB is shared between its main processor and its graphics processor (GPU), which runs AI models without a separate chip.
-* The Jetson had enough on its own. Its GPU is rated at 67 TOPS. A Hailo card in the Jetson was a poor fit too. One slot is too short, and the other lacks a mounting post at the right length. Nobody checked Hailo's driver support on the Jetson's software.
-
-The older chip was also hard to get in the form the plan had called for. The removable Hailo-8L module was out of stock everywhere in the September 17 search, and the stand-alone kit holding it was sold out. Only versions with the chip soldered onto a board were on the shelves.
-
-## Where the road ended
-
-The notes stop here, and so did the road. On September 19, the day after the last price was read, I closed the Raspberry Pi and Hailo path and settled on the Jetson Orin Nano Super. These notes leave out the reasons for that choice, and I will not invent them here.
-
-What they do show is narrower and still useful. Price was close. The cheapest Hailo-10H route and the Jetson were within a few tens of dollars of each other, counting only the computer. The parts that mattered most, the removable cards, were the hardest to buy. One question would have made the Hailo-10H worth the trouble: could it run the search model the older chip could not? Nobody ever put it to the chip.
-
-The prices are as read on those two days. I have not checked them since.
+The full story is in the article [The road not taken: a Raspberry Pi with a Hailo chip](../../articles/hailo-10h-pricing-notes/). It adds what TOPS and INT4 mean, the three ways in side by side, why a Hailo card fit the Jetson poorly too, and the older chip's own stock problem.
 
 ## What it led to
 
-The Jetson became the robot's computer, and the Hailo route went on record. Later in September, before the Jetson's box was opened, we checked the choice once more against the older, cheaper Hailo chip and the model the robot actually ran by then. That check is the next entry, "Why the robot carries a Jetson, not a Raspberry Pi".
+The Jetson became the robot's computer, and the Hailo route went on record. Later in September we checked the choice once more against the older, cheaper Hailo chip and the model the robot ran by then, in [Why the robot carries a Jetson, not a Raspberry Pi](../../notebook/pi5-vs-jetson/).
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>
