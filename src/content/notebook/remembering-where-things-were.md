@@ -9,7 +9,9 @@ draft: false
 
 In November 2026 we gave the robot a memory. Each new search goes first to where earlier searches saw its target.
 
-You keep your keys in the bowl by the door. One day they are in a coat pocket. You check the bowl first. However, checking it first every day for a week after wastes trips.
+You keep your keys in the bowl by the door. One day they are in a coat pocket. You check the bowl first.
+
+However, checking it first every day for a week after wastes trips.
 
 Going first to the old spot works. Stopping once the thing has moved has failed three fixes so far, all in the simulator (a computer model of a house), none on the real Rover.
 

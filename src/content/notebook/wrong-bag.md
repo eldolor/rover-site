@@ -7,31 +7,35 @@ short: true
 draft: false
 ---
 
-In October 2026 the robot's search had a new member. Until then, whenever the robot was unsure it saw its target, it asked a large AI model in the cloud, and paid for every question. Now a small model on the robot's own computer could answer for free.
+In October 2026 the robot's search had a new member. Until then, when unsure it saw its target, the robot asked a large AI model in the cloud and paid for every question. Now a small model on the robot itself could answer for free.
 
-A passenger says, "That's the wrong turn." The driver hears it, agrees, and turns in anyway, because nobody passed the message on. Our robot's software did exactly that, in replay.
+A passenger says, "That's the wrong turn." The driver hears it and turns in anyway, because nobody passed the message on. Our robot's software did that.
 
-The on-board model called a look-alike bag the wrong one every time. However, the steering kept pointing at the bag until we wrote a rule that remembers the answer. Every number here comes from replays of four recorded phone walks. The answers were measured on the Jetson (the robot's on-board computer). The real Rover played no part.
+On every frame where the robot found a look-alike bag, the on-board model called it the wrong one. However, the steering chased it until we wrote a rule to remember the answer.
+
+Every number here comes from replays of four recorded phone walks. The answers were measured on the Jetson (the robot's on-board computer), and the steering counts on a laptop fed those answers. The real Rover played no part.
 
 ## The model said no, and the steering kept going
 
-In a phone walk, a person pushes a phone on a low wheeled rig. Two walks approached the real red bag, and two a taupe bag that the robot's fast first check kept taking for a red backpack.
+A phone walk is a phone pushed on a low wheeled rig. Two walks approached the real red bag, two a taupe bag that the robot's first check (a small detector plus a matcher) kept taking for a red backpack.
 
-A replay sends the recorded frames, in order, through the decision software. With the local model on, paid cloud calls fell to zero on all four walks, from 11, 12, 9 and 10. The local model said no to the taupe bag on 18 of 18 frames and yes to the real red bag on 16 of 19.
+A replay sends the recorded frames through the decision software, here with the on-board model on. Paid cloud calls fell to zero on every walk, from 11, 12, 9 and 10. The on-board model said no to the taupe bag on 18 of 18 frames and yes to the real red bag on 16 of 19.
 
-The steering came from the fast first check. After the first "no" about the taupe bag, it still steered at the bag on all 54 later frames where it saw it. No rule said "stop chasing a thing you have been told is wrong".
+The steering came from the first check. After the first "no" about the taupe bag, it steered at the bag on 54 of 54 later frames where it saw it. The software had no rule that said "stop chasing a thing you have been told is wrong".
 
-## Remembering the "no" brought it to zero, in replay
+## Remembering the "no" stopped the steering at it, in a laptop replay
 
-The new rule remembers a "no" about an object and stops steering at it. The goal was zero frames. The first version still steered at it on 14, because close up the detector lost the bag, which wiped the memory. The fix keeps such an object off the steering until some layer says "yes". That brought the count to zero.
+The new rule remembers a "no" and stops steering at that object. The goal was zero frames. The first version still steered at the bag on 14, because the first check lost the bag close up, wiping the memory.
 
-A replay tests answers. The camera's path was filmed under the old decisions and cannot change, so the robot turning away and searching elsewhere waits for a live run on the real Rover. Two other goals stay missed.
+The fix keeps such an object off the steering until a later check, the on-board model or the cloud, says "yes". That brought it to zero frames.
 
-The full story is in the article [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../articles/wrong-bag/). It adds how the three layers decide, and a table for each version and missed goal.
+A replay tests answers. The camera's path was filmed under the old decisions, so turning away waits for a live run on the real Rover. Two other goals stay missed, and the article lists them.
+
+The full story is in the article [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../articles/wrong-bag/). It adds the three layers and the tables.
 
 ## What it led to
 
-The memory rule was merged in late October 2026 and is on by default. It also raised the question of which rules could be learned instead of written by hand, surveyed in [When should the robot pay to ask a cloud model?](../learning-when-to-ask/). Shown a look-alike in a real room, does it turn away and keep searching?
+The memory rule was merged on October 26, 2026, and is on by default. The replay also asked which rules could be learned, surveyed in [When should the robot pay to ask a cloud model?](../learning-when-to-ask/). The open question is whether the real Rover turns away from a look-alike in a real room and keeps searching.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

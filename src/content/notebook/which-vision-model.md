@@ -21,9 +21,11 @@ Every number comes from frames (single camera pictures) of recorded phone walks,
 
 Every model judged the same 452 frames. The target was in view on 212. Another 157, checked by eye, had none, so any "yes" there was a real false positive.
 
-Fable 5.1 found the target in all 212, at 2.3 times Opus 4.5's cost as of September 2026. Opus 5 never claimed a missing target. GPT-6 Astra found 99% of targets, but made 5 false positives. Opus 4.5 came last on accuracy, finding 88%.
+Fable 5.1 found the target in all 212, at 2.3 times Opus 4.5's cost as of September 2026. Opus 5 never claimed a missing target.
 
-On one walk Opus 4.5 scored 57%. It found the bag every time, then rejected it because the words said grey and the bag looked black.
+GPT-6 Astra found 99% of targets, but made 5 false positives. Opus 4.5 came last on accuracy, finding 88%.
+
+On one walk Opus 4.5 scored 57%. It found the bag every time, then rejected it because the words said "grey" and the bag looked black.
 
 Every clean false positive, across all four models, was the same black luggage with a small red tag at the edge of the frame. Three models took it for "the red backpack".
 

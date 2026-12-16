@@ -33,7 +33,9 @@ The full story is in the article [Can a small robot find the thing you ask for?]
 
 The first lesson, that a photo names a thing and a laser measures it, reshaped the robot around a laser and a map. The next entry, "The first version ran on a phone, with a person as the wheels", goes back to before there was any robot to drive.
 
-Update, December 2026. The real Rover arrived in November and has since run autonomous surveys and its first searches in a real home. None has reached "found" yet. [The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why, and the fix.
+Update, December 2026. The real Rover arrived in November and has since run autonomous surveys and its first searches in a real home. None has reached "found" yet.
+
+[The Rover saw the shoes. Why did it never say "found"?](../the-rover-never-said-found/) tells why, and the fix.
 
 Correction, December 2026. The notes below say the driving controller refused the gap between the chairs. It was the safety layer.
 

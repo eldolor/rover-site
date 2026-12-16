@@ -8,7 +8,9 @@ short: true
 
 In late August 2026 the robot's search ran inside a web page on a phone. The page asked a cloud AI model for each move. Moving it onto the robot's own computer meant deciding how it would sit beside the software that drives the motors.
 
-Think of a lawnmower whose blade turns only while you hold the handle. Let go, and it stops. It keeps cutting when you grip the handle and walk into the flowerbed. That needs a second person watching.
+Think of a lawnmower whose blade turns only while you hold the handle. Let go, and it stops.
+
+It keeps cutting when you grip the handle and walk into the flowerbed. That needs a second person watching.
 
 On the robot, the watchdog is the handle and the brain's own guards are the second person.
 
