@@ -45,7 +45,9 @@ The second pass runs only on a risky change, one that touches any of these:
 
 ## On six commits, neither reviewer found every bug
 
-The test used six commits from the last two days of August 2026. Both reviewers ran on each one. Every finding was then judged blind against the code: real bug or not. There were 18 real bugs in all.
+The test used six commits from the last two days of August 2026. Both reviewers ran on each one.
+
+Every finding was then judged blind against the code: real bug or not. There were 18 real bugs in all.
 
 The table counts real bugs found out of 18, all findings raised, and the share of findings that turned out to be real.
 
@@ -57,7 +59,9 @@ The table counts real bugs found out of 18, all findings raised, and the share o
 
 The code review found more bugs. The bug pass raised fewer false alarms. The one bug only the bug pass caught had already shipped.
 
-We tried a third pass at the same time, aimed at code quality. It found no bug the code review had missed. Of the findings it raised that the code review had not, only about half held up. We dropped it.
+We tried a third pass at the same time, aimed at code quality. It found no bug the code review had missed.
+
+Of the findings it raised that the code review had not, only about half held up. We dropped it.
 
 ## The bug the first review missed had already shipped
 

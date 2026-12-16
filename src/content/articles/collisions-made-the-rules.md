@@ -47,11 +47,13 @@ On November 1 two sessions worked the same step. One held a claim only its own m
 
 The same day, one session giving back its claims also dropped four other sessions' claims. The tool knew a claim's owner only by the Claude program running it, and several sessions shared one.
 
-That day I asked for every claim to go to the shared remote copy at once. A claim is now a branch there, pushed so that it can only be created, never overwritten. If two sessions race, the server takes exactly one. The other is refused, and it stops and reports.
+That day I asked for every claim to go to the shared remote copy at once. A claim is now a branch there, pushed so that it can only be created, never overwritten.
+
+If two sessions race, the server takes exactly one. The other is refused, and it stops and reports.
 
 ## In the cloud, every session looked like one machine
 
-Two weeks later it broke in a new way. On November 14 every cloud session's container turned out to report the same machine name.
+Two weeks later the claims broke in a new way. On November 14 every cloud session's container turned out to report the same machine name.
 
 Each cloud session read another's claim as one made on its own machine by a program that had ended. The board listed four claimed steps as free.
 
