@@ -38,7 +38,7 @@ Its path depends on friction, the grip between tire and floor, and in a home tha
 <figure><video src="../../media/mujoco-chair-legs.mp4" poster="../../media/mujoco-chair-legs.jpg" controls muted playsinline preload="none"></video><figcaption>Four chair legs, where a robot can get wedged.</figcaption></figure>
 </div>
 
-*The Rover's model, built from the maker's design drawings, on scripted test drives in MuJoCo, apart from the real Rover and from searches.*
+*The Rover's model, built from the maker's design drawings, on scripted test drives in MuJoCo. These are physics simulations of scripted drives, separate from the real Rover and from searches.*
 
 ## Every engine failed the first round
 
@@ -89,7 +89,7 @@ Almost every failure, on every engine, came from two checks in the shared scorin
 
 A failure caused by the judge instead of the engine is a judge artifact. A separate probe on MuJoCo's braking scene proved one. Failing every engine alike, those checks could not tell their physics apart.
 
-Our written rule says a harness fault is fixed and re-run, never counted against an engine. So the sweep stopped there, and MuJoCo's contest result stands.
+Our written rule says a fault in the judge is fixed and re-run, never counted against an engine. So the sweep stopped there, and MuJoCo's contest result stands.
 
 On what it could measure, MuJoCo was again the fastest, the most stable and the best at simulated sensors. Drake is the runner-up.
 
@@ -117,7 +117,7 @@ Tune the simulator on half of those runs and judge it on the other half, which t
 
 The first loop's simulated prototype turned much less than commanded on a plain floor.
 
-The fitted wheel-slip factor was about 4, against an agreed limit of 3. Only 12 of 50 trial runs ended within 2 cm and 2 degrees of where they should. These are prototype numbers and remain unrecorded.
+The fitted wheel-slip factor (how much the wheels scrub on a turn) was about 4, against an agreed limit of 3. Only 12 of 50 trial runs ended within 2 cm and 2 degrees of where they should. These are prototype numbers and remain unrecorded.
 
 Either the simulator's slip model is off, or the real Rover also turns less than the code assumes. Only measurements on the Rover can say which.
 
@@ -150,7 +150,7 @@ The next entry, [Why does the Rover need two simulators?](../../notebook/two-sim
 For readers who build these systems.
 
 - Engines: MuJoCo 4.1, Drake 1.58, Genesis 1.5 and Chrono 10, screened from ten through five gates (runs on a CPU, drives from Python in one process, installs with one command, an open license, a release in the past year).
-- The contest Rover: a box of 3.2 kg on six 40 mm wheels, four of them driven, in four scenes. Round 1 time steps were 2 ms (MuJoCo), 1 ms (Drake), 10 ms (Genesis) and 0.1 ms (Chrono). Round 2 ran MuJoCo with the elliptic cone, `impratio` 10 and a 1 ms step, and Genesis with a 1 ms step.
+- The contest Rover: a box of 3.2 kg on six wheels of 40 mm radius, four of them driven, in four scenes. Round 1 time steps were 2 ms (MuJoCo), 1 ms (Drake), 10 ms (Genesis) and 0.1 ms (Chrono). Round 2 ran MuJoCo with the elliptic cone, `impratio` 10 and a 1 ms step, and Genesis with a 1 ms step.
 - Speed bar: 10 s of simulation at 0.3 m/s in each of four scenes, rendering off, at least 5× real time in the slowest. The lidar bar: a 450-ray scan in 2 ms or less. Stability: 40 of 40 drives with no blow-up and hard contact of 2 mm or less.
 - The CAD Rover: built from Waveshare's own URDF and STL meshes (`waveshareteam/ugv_ws` at `2680d2d`, Apache-2.0), 3.92 kg in the CAD. Masses, friction and softness are placeholders until measured on the Rover.
 - Records on GitHub: the [engine contest results](https://github.com/eldolor/physical-ai-rover/blob/main/evaluations/mujoco-3329/engines/RESULTS.md) and the [CAD Rover model](https://github.com/eldolor/physical-ai-rover/blob/main/evaluations/rover-cad-sim/README.md).
