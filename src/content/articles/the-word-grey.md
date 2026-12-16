@@ -80,7 +80,7 @@ A color word that was slightly off made one model miss a bag it could see. A col
 
 A score is only as good as the answers it is checked against. Here most of those answers came from a machine.
 
-Another detector (OWLv2, an open-vocabulary detector that finds objects named in words) proposed most of the labels for which pictures show the target. A person reviewed only a handful.
+A separate detector (OWLv2, an open-vocabulary detector that finds objects named in words) proposed most of the labels for which pictures show the target. A person reviewed only a handful.
 
 That detector has one known flaw. At very close range it loses the target.
 
@@ -102,9 +102,9 @@ That last point decided what I did. I would not change the robot's model on a ra
 
 The cheapest next step the report named was one more walk, in a different room, with a target described beyond doubt. That would separate "Opus 4.5 is strict" from "Opus 4.5 is worse", which this set of walks cannot.
 
-## The same trap returned three months later
+## The same trap returned in December
 
-In December 2026 we compared two other models on whether the target was really there. Its 50-picture pilot used pictures labeled entirely by people, and 25 of them had no target in view.
+In December 2026 we compared two other models on whether the target was really there. The 50-picture pilot used pictures labeled entirely by people, and 25 of them had no target in view.
 
 Every false positive from both models was the same teal storage bin, on a walk whose target was a blue bottle. One model called it the target on 5 of the 25 empty pictures, the other on 4. Neither claimed the target on any other empty picture.
 
