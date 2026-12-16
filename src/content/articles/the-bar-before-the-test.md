@@ -3,7 +3,7 @@ title: "Why we write the pass mark down before the test"
 description: "Every test on the robot gets its pass mark in writing before it runs. A pass by 6 ms stays a pass, a miss by a hair stays a miss, and the failures taught us the most."
 date: 2026-12-08
 tldr:
-  - "On September 25, 2026, I replaced the rule that work was done once someone watched it on a phone, because a watched run in the simulator had a spinning robot scoring as perfectly steady."
+  - "On September 25, 2026, I replaced the rule that work was done once someone watched it on a phone. That day a watched run in the simulator had a spinning robot scoring as perfectly steady."
   - "Since then every test on the robot has its pass mark written down before it runs, and a missed mark stays missed, even by a hair."
   - "On the Jetson, the robot's small computer, an answer-time bar of 1.175 seconds was met by 6 ms, while a larger teacher model scored 94.92% precision on recorded walk frames against a bar of 95% and stays failed."
   - "The results come from the simulator, the Jetson and a rented cloud computer, and none of them is a search on the real Rover."
@@ -59,7 +59,7 @@ Each result below sits beside the bar written before it ran.
 |---|---|---|---|
 | Finds, 100 houses (sim) | 90 | 84 | failed |
 | Answer time (Jetson) | 1.175 s | 1.169 s | met |
-| Teacher precision (GPU) | 95% | 94.92% | failed |
+| Teacher precision (cloud) | 95% | 94.92% | failed |
 
 We did not round 94.92 up. Once it is close enough, 94.8 is close enough the next time, and the bar drifts toward whatever came out.
 
@@ -121,13 +121,11 @@ The real robot has driven surveys in a real home. However, none of its searches 
 
 Its own tests, with their own bars, are still to come.
 
-With AI coding sessions building the project, the rule matters more. Any worker, human or AI, can find a reading of the numbers in which the work looks finished. A bar written earlier takes that reading away.
-
 ## What it led to
 
 Every piece of work now opens with its bars, and with what each result will lead to, decided before the first run. How the AI sessions are held to these bars, and to each other, is in [The rules that keep parallel Claude Code sessions apart](../../notebook/built-by-parallel-claude-code-sessions/).
 
-The sessions also ran into each other, and each collision left a rule behind, in [What happens when several AI coding sessions share one robot?](../../notebook/collisions-made-the-rules/). The next question is how we hold both people and AI sessions to the same written bars when the real robot's own frames arrive.
+The sessions also ran into each other, and each collision left a rule behind, in [What happens when several AI coding sessions share one robot?](../../notebook/collisions-made-the-rules/). The next question is how I hold myself and the AI sessions to the same written bars when the real robot's own frames arrive.
 
 <aside class="under-hood" aria-label="Under the hood">
 

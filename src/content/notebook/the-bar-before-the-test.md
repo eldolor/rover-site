@@ -18,9 +18,9 @@ The robot's first sweep through 100 imported floor plans in the simulator made 8
 
 On the Jetson, a service in front of the robot's vision model had a ceiling of 1.175 seconds at p90, the time nine answers in ten come in under. It measured 1.169, met by 6 ms.
 
-A larger teacher model made 40 mistakes on 2,261 frames from recorded walks, where the robot's own model made 79. It still scored 94.92% precision against a bar of 95%, and on a laundry basket it wrongly said yes 8 times where the robot's model said it 0 times. It stays failed.
+A larger teacher model made 40 mistakes on 2,261 recorded-walk frames, against 79 for the robot's own model. It still scored 94.92% on how often its yes was right, against a bar of 95%, and on a laundry basket it wrongly said yes 8 times where the robot's model said it 0 times. It stays failed.
 
-In December a frame-size test on the Jetson failed all three bars, so a smaller copy of each frame was built, as promised. The arrival answer barely sped up, 1.55 seconds at the median against 1.58 at full size, so the setting stays off.
+In December a frame-size test on the Jetson failed all three bars at full size, so a smaller copy of each frame was built. The arrival answer barely sped up, 1.55 seconds at the median against 1.58 at full size, so the setting stays off.
 
 ## Nothing ships until every bar is met
 
@@ -30,7 +30,7 @@ The cost is that good work, such as the teacher's halved mistakes, stays filed u
 
 The real robot has driven surveys in a real home. However, none of its searches has yet ended in a confirmed find, and none of these results is from it.
 
-The full story is in the article [Why we write the pass mark down before the test](../../articles/the-bar-before-the-test/). It adds the five rules, the tables of bars against results, and the probe that leaked the answer.
+The full story is in the article [Why we write the pass mark down before the test](../../articles/the-bar-before-the-test/). It adds the five rules and the probe that leaked the answer.
 
 ## What it led to
 
