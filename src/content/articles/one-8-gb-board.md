@@ -95,3 +95,5 @@ Since November 26 it has surveyed a real home on its own, mapping up to 138 m² 
 - A watch list of valuables, like keys or a wallet, noted on every mission.
 - Docking and recharging on its own, then missions on a schedule.
 - An hour of back-to-back missions on the Rover itself, with the board's temperature and processor speed logged.
+
+The records behind these numbers are in the notebook entry, [I am building a robot that searches the house for whatever you name. Its brain is one 8 GB board.](../../notebook/one-8-gb-board/).
