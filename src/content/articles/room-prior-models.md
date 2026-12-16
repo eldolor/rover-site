@@ -1,11 +1,11 @@
 ---
 title: "Which AI model should guess the room an object is in?"
-description: "Three cloud models guessed which rooms hold 40 objects, then steered searches in 588 simulated houses. Opus 5.5 stays the default; Sonnet 5 ties it at half the cost."
+description: "Three cloud models guessed the rooms of 40 objects and steered searches in 588 simulated houses. Opus 5.5 stays the default; Sonnet 5 ties it at about half the cost per call (November 2026 prices)."
 date: 2026-11-23
 tldr:
   - "In November 2026 we asked three cloud models, Claude Opus 5.5, Sonnet 5 and Fable 5.1, which rooms usually hold 40 objects, then let each model's answers steer searches in 588 simulated houses."
   - "All three passed every bar on paper, so only the simulated searches told them apart, and each beat searching with no hint by about 0.07 to 0.10 of reward."
-  - "Opus 5.5 stays the default, Sonnet 5 ties it at about half the cost per call, and Fable 5.1 steers measurably worse at about 2.5 times the cost of Opus."
+  - "Opus 5.5 stays the default, Sonnet 5 ties it at about half the cost per call, and Fable 5.1 steers measurably worse at about 2.5 times the cost of Opus (model prices as of November 2026)."
   - "Every search result is from the simulator, and as of December 2026 the room prior is switched off by default, because the tests of feeding it into whole searches missed their bars."
 ---
 
@@ -37,7 +37,7 @@ The second test asked whether a model's guess makes the robot search better. Eac
 
 Each search earned a score, called its reward, that is higher when the robot finds the target and lower the more it drives on the way. To replace Opus as the default, a model had to beat it on that reward, house by house (a paired comparison), by a margin a statistical check could confirm.
 
-The whole 95% range of the difference (the 95% interval) had to sit above zero. All the models ran on the same version of the code, so only the model changed between them.
+The whole 95% range of the difference (the 95% interval) had to sit above zero. All the models ran on the same version of the code, so only the model changed between them. A fourth run gave the robot no room prior at all, and the tables call it no hint.
 
 ## Every model passed the first test, so it picked no winner
 
@@ -74,7 +74,7 @@ Against Opus directly, the two others came out differently. Fable 5.1 scored 0.0
 
 That surprised us, since its answers had passed every paper test. Target by target, it lost on the plunger, the basketball, the garbage can, the laundry hamper and the house plant, and gained on the box and the garbage bag.
 
-Its room lists were less sharply ordered. For the garbage can, it gave the kitchen 0.93 and the bathroom 0.85. With two rooms almost tied, the robot had less reason to prefer one.
+Its room lists were less sharply ordered. For the garbage can, it gave the kitchen 0.93 and the bathroom 0.85. With two rooms almost tied, the robot probably had less reason to prefer one.
 
 Sonnet 5 scored 0.019 lower than Opus, but its range runs from 0.054 lower to 0.016 higher, crossing zero. That is a tie. The check cannot tell the two apart.
 
@@ -82,7 +82,9 @@ So answer quality on a list of targets left the models level. Only the searches 
 
 ## A cheaper model ties, and Opus stays the default
 
-Sonnet 5 ties Opus at about half the cost per call, $0.00096 against $0.0018 (prices as of November 2026). However, the saving is under a tenth of a cent a call, and the call is made about once per new target.
+Sonnet 5 ties Opus at about half the cost per call, $0.00096 against $0.0018 (prices as of November 2026).
+
+However, the saving is under a tenth of a cent a call, and the call is made about once per new target.
 
 Switching the default would need its own bars, written before a new run, and my decision. Until then, Opus 5.5 stays.
 
@@ -98,7 +100,7 @@ One caveat is on the record. The 40 targets and their expected rooms were writte
 
 The model question is settled for now. Opus 5.5 keeps the job if the room prior is switched on, and a cheaper model is known to tie it if cost ever matters more.
 
-The comparison also showed something that applies across the robot. A paid cloud model is worth calling only where its answer changes what the robot does.
+A paid cloud model is worth calling only where its answer changes what the robot does.
 
 The robot already makes that trade-off throughout a search, when it decides whether to trust its own eyes or pay to ask. How it could learn to make that call, instead of following hand-written rules, is the next entry, [When should the robot pay to ask a cloud model?](../../notebook/learning-when-to-ask/)
 

@@ -1,6 +1,6 @@
 ---
 title: "Which AI model should guess the room an object is in?"
-description: "Three cloud models guessed which rooms hold 40 objects, then steered searches in 588 simulated houses. Opus 5.5 stays the default; Sonnet 5 ties it at half the cost."
+description: "Three cloud models guessed the rooms of 40 objects and steered searches in 588 simulated houses. Opus 5.5 stays the default; Sonnet 5 ties it at about half the cost per call (November 2026 prices)."
 date: 2026-11-23
 tags: [vision-models, evaluation, simulator, cost]
 sourceArtifact: "5a2408ce-910d-47d8-a994-d07128ba1ecd"
@@ -19,7 +19,7 @@ On paper the three models were level. All gave 40 valid answers out of 40 and na
 
 In the simulated searches, every model beat searching with no hint by about 0.07 to 0.10 of reward, which means less driving before the find. Fable 5.1 scored 0.030 below Opus, and its whole 95% range sat below zero, so it steers measurably worse. Sonnet 5 scored 0.019 below Opus, but its range crossed zero, so it ties.
 
-That surprised us, since Fable 5.1 had passed every paper test. Its room lists were less sharply ordered, and with two rooms almost tied the robot had less reason to prefer one.
+That surprised us, since Fable 5.1 had passed every paper test. Its room lists were less sharply ordered, and with two rooms almost tied the robot probably had less reason to prefer one.
 
 ## Opus stays, and the prior itself is switched off
 
