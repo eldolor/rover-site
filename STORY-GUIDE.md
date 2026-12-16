@@ -55,6 +55,10 @@ never change `date`, `tags` or `sourceArtifact`.
 
 ## Short entries (the owner, 2026-12-16)
 
+Every notebook entry must have an Articles page of the same slug. A new
+entry and its article go to `dev` together; `scripts/site_quality.py`
+reports an entry without one as a hard failure.
+
 An entry with an Articles page of the same slug is short; the full story
 lives on the Articles page, and the entry keeps the records. Every entry
 that gets an Articles page becomes short. Write one with the

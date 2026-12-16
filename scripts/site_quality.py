@@ -289,7 +289,22 @@ def check_dir(root: str, only: set[str] | None = None, base: str = "") -> Report
                     check_page(rel, fh.read(), rep, root, links_hard, base)
             else:
                 check_media(rel, os.path.getsize(full), rep)
+    if only is None:
+        check_entries_have_articles(root, rep)
     return rep
+
+
+def check_entries_have_articles(root: str, rep: Report) -> None:
+    """Every notebook entry has an Articles page of the same slug (the
+    owner, 2026-12-16; STORY-GUIDE.md "Every entry has an article")."""
+    nb, ar = os.path.join(root, "notebook"), os.path.join(root, "articles")
+    if not os.path.isdir(nb):
+        return
+    for slug in sorted(os.listdir(nb)):
+        if not os.path.isfile(os.path.join(nb, slug, "index.html")):
+            continue
+        if not os.path.isfile(os.path.join(ar, slug, "index.html")):
+            rep.h(f"notebook/{slug}/", f"no Articles page: every notebook entry needs articles/{slug}/")
 
 
 def _is_website(ti: dict) -> bool:

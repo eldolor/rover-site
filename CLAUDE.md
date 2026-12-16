@@ -26,7 +26,10 @@ claims or sessions from it.
    `<details class="notes">` block. Never edit the record; never put a
    number in the story that the record does not hold. Entries keep the date
    they record. Do not "update" an old entry's claims; write a new entry.
-   Reading order and chapters live in `src/chapters.ts`.
+   Reading order and chapters live in `src/chapters.ts`. Every notebook
+   entry has an Articles page of the same slug, and the entry is short (the
+   owner, 2026-12-16); `scripts/site_quality.py` fails the build check
+   without it.
 7. **Check pages at phone width (390 px)** before asking for review.
 8. **No specific time of day on any page** (the owner, 2026-12-09, standing
    rule for the site and every campaign). No clock times, no timestamps with

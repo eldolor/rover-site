@@ -108,7 +108,7 @@ The story stays newcomer-first. Two light additions keep a practitioner comforta
 
 ## 2b. Shorten the notebook entry (the owner, 2026-12-16)
 
-Every notebook entry with an Articles page is short, and the full story lives on the Articles page. Follow `STORY-GUIDE.md`, "Short entries":
+Every notebook entry must have an Articles page of the same slug (the owner, 2026-12-16), and every entry with one is short; the full story lives on the Articles page. A new notebook entry ships with its article, never alone; `scripts/site_quality.py` fails an entry without one. Follow `STORY-GUIDE.md`, "Short entries":
 
 - Add `short: true` to its front matter. Change no other field but `title` and `description`.
 - Keep the opening, then one or two sections with the result and its limits, a link to the article, and "What it led to". 300 to 500 words, no tables.
