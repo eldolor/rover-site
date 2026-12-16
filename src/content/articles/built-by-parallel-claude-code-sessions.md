@@ -11,7 +11,7 @@ tldr:
 
 *The engineering detail behind [How it was built](../../how-it-was-built/). Start there for the short version.*
 
-Rover is an open-source robot that searches a house for an object. From its first commit on August 25, 2026, its code was written by Claude Code sessions, often several at once, working from one written plan. I set the goals, made the calls only a person can make, and kept the hardware.
+Rover is an open-source robot that searches a house for an object. From its first commit on August 25, 2026, its code was written by Claude Code sessions (runs of Anthropic's coding agent), often several at once, working from one written plan. I set the goals, made the calls only a person can make, and kept the hardware.
 
 By early October several sessions worked side by side, and they rarely talked to each other. On October 6 and 7, two of them changed the robot's safety file at the same time.
 
@@ -39,7 +39,7 @@ Every search result on this site is from the simulator unless it says otherwise.
 
 ## Every session edited one plan file, so the plan was split
 
-In its first weeks the plan was one Markdown file. By early October it was about 5,000 lines, and every session appended its new section at the same line. Every pair of sessions had a merge conflict.
+In its first weeks the plan was one Markdown file. By early October it was about 5,000 lines, and every session appended its new section at the same line. Every pair of sessions had a merge conflict (two edits to the same lines that git cannot combine by itself).
 
 So each section became its own file, with its own number, branch and steps. A step names what it needs first, whether it waits on me or the robot, which files it will touch, and whether it is open or done.
 
@@ -84,7 +84,7 @@ We measured two passes on six commits, judging each finding against the code.
 
 - Real bugs: 18.
 - The code review found 17, in 52 findings, and 81% of its findings held up.
-- The bug pass found 15, in 32 findings, and 91% held up. It caught the one bug the first missed, which had shipped.
+- The bug pass found 15, in 32 findings, and 91% held up. It caught the one bug the first missed.
 - Together they found all 18.
 
 We tried a third pass, on code quality, and dropped it. It found no bug the others missed, and about half its unique findings failed to hold up.
@@ -101,7 +101,7 @@ The fix is a lock on one file with two kinds of holder (a readers-writer lock). 
 
 Other heavy work, such as test suites, training and builds, shares it and runs side by side. A waiting timed job blocks new shared jobs, so a busy day cannot starve a measurement forever.
 
-The locks are still learning. On December 2, 2026 four test runs at once filled 15 GB of memory plus swap, and the operating system killed the Claude app. Now at most two run together.
+The lock rules are still being tuned. On December 2, 2026 four test runs at once filled 15 GB of memory plus swap, and the operating system killed the Claude app. Now at most two run together.
 
 ## The pass mark is written down first
 
@@ -112,8 +112,6 @@ The threshold is written down before measuring, and a failed criterion stays rec
 In the project's own words, a threshold chosen after seeing the numbers is "a description, not a test."
 
 Of the 346 section files, 158 contain the words FAILED or NOT MET. One open example is automatic room labeling in the simulator, which names 46 of 90 rooms correctly against a bar of 95%. Several attempts to fix it are recorded, and none has been re-scoped to pass.
-
-This matters more for agents than for people. A coding agent is good at finding a framing in which the work looks done, and a bar written earlier removes that option.
 
 ## The shared memory file has a size limit
 
@@ -137,7 +135,7 @@ Workers never ask me directly. Their questions reach me through the orchestrator
 
 ## What went badly
 
-- Rules pile up. The guide is 448 lines, and a new session reads a lot before its first commit.
+- Rules pile up. On December 6 the guide was 448 lines, and a new session reads a lot before its first commit.
 - Coordination costs quota. The orchestrator's notes estimate a handoff at about 1.3 million tokens of cached reads.
 - The controls depend on honesty. Claims carry no authentication, so they keep cooperating sessions apart and stop nothing else.
 - The simulator differs from the house. The real Rover has been running autonomous surveys and missions in a real home since late November, and its results are still being gathered.
