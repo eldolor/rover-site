@@ -19,6 +19,8 @@ Think of checking how far away something is with a flashlight held at ankle heig
 
 The robot confirms distance with a lidar, a spinning laser that measures distance. It sweeps a flat slice 12 cm above the floor (the lidar's plane), and a shoe barely reaches it. Everything below comes from the real Rover's logs, except one test, which ran in the simulator and is labeled as such.
 
+https://youtu.be/mSAHT6cZBQQ
+
 ## The first drives went well, and backing up was the problem
 
 On November 26 I checked the laser first, with the Rover on a stand facing a wall. My tape measure said 182.9 cm. The lidar said 182.5 cm.
