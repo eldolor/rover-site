@@ -28,7 +28,7 @@ The numbers come from the app and from tests with a phone. None comes from a rob
 The twin's three main modes can look like three copies of the same thing. In fact each answers "does this work?" for a different part of the system.
 
 - The Sim tab tests the control logic, such as the search's memory, the safety layer and the failsafes. It runs against a free, predictable make-believe house drawn on a grid (a deterministic grid world). It is also the only place where it is safe to break things on purpose.
-- Guide me leaves the robot out entirely. It turns the phone into a sensor and the person into the motor. It answers the one question the simulator cannot. Can the vision model read a real room?
+- Guide me leaves the robot out entirely. It turns the phone into a sensor and the person into the motor. It answers the one thing the simulator cannot, whether the vision model can read a real room.
 - Robot view uses the same real photos, but asks "what would the robot do here?" instead of "where should the person go?" It was the cheapest go-or-no-go test for the navigation idea before spending money on a robot.
 
 The simulator tests the software that will run the robot. The two phone modes test the vision model that software depends on, on real pixels the simulator can never produce.
@@ -67,7 +67,9 @@ The phone modes so far proved something about the vision model. They left out th
 
 The phone streams its photos to the robot server. The brain reads them exactly as it will read the robot's camera, decides a move, and the screen shows it.
 
-The robot's "drive" commands move nothing. The next photo is simply wherever you are standing after you read the instruction and walk. For the first time, a live camera was feeding the real search loop, and each move changed the next photo (a closed loop, where a replayed walk is open loop).
+The robot's "drive" commands move nothing. The next photo is simply wherever you are standing after you read the instruction and walk.
+
+For the first time, a live camera was feeding the real search loop. Each move changed the next photo, which a replayed walk cannot do (a replay is open loop).
 
 That made the failsafes real. Stand still, or point the phone at the ceiling, and after 15 seconds without a fresh photo the search ends as failed. That is a genuine stall, with no staged fault.
 
