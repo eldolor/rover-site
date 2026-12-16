@@ -15,6 +15,7 @@ export const VIDEOS = {
   'YV2kXwWJZT4': { title: 'Rover: find the blue running shoes (autonomous, real-time)', poster: 'media/blue-shoes-poster.jpg' },
   '_YJRff6rnjg': { title: 'Rover: what can stop a small robot on a house floor? (explainer)', poster: 'media/explainer-8-poster.jpg' },
   'm_nxqD23Hn8': { title: 'Rover: how the robot learned where to look, in a thousand practice houses (explainer)', poster: 'media/explainer-7-poster.jpg' },
+  'mSAHT6cZBQQ': { title: 'Rover: the robot saw the shoes. Why did it never say "found"? (explainer)', poster: 'media/explainer-11-poster.jpg' },
   'w8MGTV4HBZc': { title: "Rover: did a small model on the robot say 'yes, that's it' more carefully than the cloud?", poster: 'media/explainer-6-poster.jpg' },
 };
 
