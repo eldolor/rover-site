@@ -11,7 +11,7 @@ In October 2026 the robot's search kept asking itself whether the thing in view 
 
 Think of a family doctor who can refer a patient to a specialist. Refer everyone and the bill grows. Refer no one and the rare hard case gets missed.
 
-Hand-written rules made that call. We surveyed twelve ways the robot could learn them instead, and the answer is to start with the cheapest, which needs no training. None of the twelve is built yet, and every number here comes from recorded walks, filmed by a phone pushed on a rig.
+Hand-written rules made that call. We surveyed twelve ways the robot could learn them instead, and the answer is to start with the cheapest, which needs no training. As of November 23, 2026, none of the twelve is built, and every number here comes from recorded walks, filmed by a phone pushed on a rig.
 
 ## The replay cut the bill to zero, and found a gap
 
@@ -27,7 +27,7 @@ Real data is scarce, with 299 labeled photos for "is this it?" and 100 for steer
 
 First, make each model's stated confidence honest, so "90% sure" is right 90% of the time. Then pay the cloud only when its answer would change what the robot does. A one-number correction can do the first part from under 100 labeled photos.
 
-Next comes a behavior tree whose numbers are tuned in a simulator that fakes the detectors' reports. For steering, a larger open model makes a good teacher to copy, right on 56 of 60 photos. Full reinforcement learning waits for many real missions or a simulator that can see.
+Next comes a behavior tree whose numbers are tuned in a simulator that fakes the detectors' reports. For steering, an open model bigger than the local one makes a good teacher to copy, right on 56 of 60 photos. Full reinforcement learning waits for many real missions or a simulator that can see.
 
 The full story is in the article [When should the robot pay to ask a cloud model?](../../articles/learning-when-to-ask/). It adds the ladder the robot climbs before it pays and all twelve approaches in order.
 
