@@ -18,7 +18,8 @@ robots must be able to follow any page, and want to read the next one.
 
 ## Shape of every notebook entry
 
-**The model entry is `a-thousand-houses.md`** (the owner, 2026-12-08): structure every
+**The model story is `a-thousand-houses`** (the owner, 2026-12-08; since 2026-12-16 its full
+story is the Articles page `src/content/articles/a-thousand-houses.md`): structure every
 article like it. It opens with where the project stood plus an everyday comparison, and keeps
 its honest caveats in the body, not in a footnote. A newcomer must be able to follow it start to end.
 
