@@ -5,7 +5,7 @@ date: 2026-10-20
 tldr:
   - "In October 2026 I asked small vision models on the Jetson and large ones in the cloud the same steering question, on 60 recorded phone frames with the target in view and 42 simulator frames without it."
   - "With the target in view, a gate of two small models on the Jetson turned the right way on 53 of 60, against a bar of 48 set beforehand."
-  - "The gate did not fit in the Jetson's memory beside the model that checks identity at arrival, and it fell to 48 of 60 on frames shrunk toward the robot camera's size, so I left it out."
+  - "The gate did not fit in the Jetson's memory beside the model that checks identity at arrival, and it fell to 48 of 60 on frames shrunk toward the robot camera's size, failing its bar, so we set the gate aside until frames from the Rover's own camera decide it."
   - "With the target out of view, every model scored below always guessing the most common direction, so the map decides where to search, and no model drove the real Rover in this test."
 ---
 
@@ -41,7 +41,9 @@ Four more small models were tried later. All four also said forward on every fra
 
 A different question worked much better. Asked "is the target here, and where?", Qwen drew a box around it, and the box pointed the right way on 90% of the frames where it answered.
 
-The best single local tier was outside the language models. It was YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target. It steered right on 45 of 60, and on 92% of the frames where it answered.
+The best single local tier was outside the language models. It was YOLOE plus CLIP, a fast object finder whose crops are then matched against the words for the target.
+
+On a laptop CPU, with the same models the board uses, it steered right on 45 of 60, and on 92% of the frames where it answered. On the Jetson it scored 44.
 
 Both fell short of the bar alone, because both sometimes stayed silent. On the frames where the target sat clearly inside one third, every box that answered was right. Their misses were silence.
 
@@ -49,19 +51,19 @@ Both fell short of the bar alone, because both sometimes stayed silent. On the f
 
 The cloud models had the same test. Opus 4.5, the model the project used in the cloud, read the target's direction right on 46 of 60, and its chosen move on 42.
 
-Opus 5.5 was right every time it named a direction. On 11 frames, though, it said the target was out of view. GPT-6 Astra did best, with 56 of 60, and Opus 5.5's 49 also cleared the bar.
+Opus 5.5 was right every time it named a direction. On 11 frames, though, it said the target was out of view. GPT-6 Astra did best of the cloud models, with 56 of 60, and Opus 5.5's 49 also cleared the bar.
 
 In this design the cloud has a different job from steering. Its job is the final check before the robot reports it found something ("is this really the target?").
 
 On that question Astra said yes too readily. On 299 labeled real frames it was right on 56.1% of its yeses (its precision), against Opus 4.5's 67.9%, with a bar of 77.9%. Fifty-seven of its 58 false yeses were the same mistake, a teal bin taken for a blue bottle, so Opus 4.5 kept the job.
 
-The numbers below count the frames, out of 60 with the target in view, where each model or combination pointed the right way.
+Florence-2, another small model, steered best on the Jetson, and the gate combines it with YOLOE plus CLIP (both explained below). The numbers below count the frames, out of 60 with the target in view, where each model or combination pointed the right way.
 
 | With the target in view | Right of 60 |
 |---|---:|
 | Qwen, asked "left, right or forward?" | 28 |
 | Qwen's box | 42 |
-| YOLOE + CLIP | 45 |
+| YOLOE + CLIP (laptop CPU) | 45 |
 | Opus 4.5, target direction | 46 |
 | Opus 5.5, target direction | 49 |
 | Florence-2 alone | 56 |
@@ -76,15 +78,15 @@ One more small model, Florence-2-base, steered better than any other on the Jets
 
 So we built a gate. YOLOE plus CLIP runs on every frame, and if it sees the target, its own box steers. If it saw the target in one of the last three frames but has lost it now, Florence-2 is asked.
 
-On the Jetson, the gate was right on 53 of 60 and answered on only 2 of the 40 empty frames. On the frames where Florence-2 was asked, nine answers in ten came within 0.81 s (the p90). All three met their bars.
+On the Jetson, the gate was right on 53 of 60 and gave a steer on only 2 of the 40 real frames without the target (a false alarm). On the frames where Florence-2 was asked, nine answers in ten came within 0.81 s (the p90). All three met the bars set beforehand, for right answers, for false alarms and for speed.
 
-Then came the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request (an OOM kill).
+Then came the memory test. Qwen's shrunk build is the model that checks identity at arrival, on the Jetson. With Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2 on its first request (it ran out of memory).
 
 The Jetson can hold one or the other. Qwen checks identity but steers less well. Florence-2 behind the gate steers better but sends every identity check to the paid cloud.
 
 A second problem showed up when the photos were shrunk toward the size the robot's own camera produces.
 
-At 640 pixels wide the gate dropped to 48 of 60, five below its score on the full-size photos, where its bar allowed three. YOLOE plus CLIP spotted the target less often, so the gate opened less often. I left the gate out, and that choice waits for frames from the Rover's own camera.
+At 640 pixels wide the gate dropped to 48 of 60, five below its score on the full-size photos, where its bar allowed three. YOLOE plus CLIP spotted the target less often, so the gate opened less often. We set the gate aside until frames from the Rover's own camera decide it.
 
 The test also caught a bug. The robot's client for Qwen had assumed the wrong image size, so on large phone frames every box landed at 0.65 of its true position. It was fixed and pinned by a test, and the scores above use the corrected boxes.
 
@@ -108,7 +110,7 @@ With the target in view, the best combination on the Jetson steered well. Where 
 
 So the search drives to frontiers, the edges where the explored part of the map meets the unexplored. That was already the design. In the simulator it had lifted arrivals from 2 to 16 while cutting cloud calls from 765 to 6.
 
-A learned ranker that orders the frontiers (trained by reinforcement learning) saved 11% of goals, short of its 20% bar. So the simple rule stayed the default.
+A learned ranker that orders the frontiers (trained by reinforcement learning, which learns from trial and reward) saved 11% of goals, short of its 20% bar. So the simple rule stayed the default.
 
 Update, December 2026. A later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names. The version without names became the default on October 31, as [A thousand practice houses](../../notebook/a-thousand-houses/) tells.
 

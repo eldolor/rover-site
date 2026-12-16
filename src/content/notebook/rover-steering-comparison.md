@@ -21,9 +21,9 @@ Asked "left, right or forward?", the small model on the robot, Qwen2.5-VL-3B, sa
 
 On the Jetson, a gate of two models did better. YOLOE plus CLIP, a fast object finder, runs on every frame. Florence-2-base is asked only when the target was seen in the last three frames and then lost.
 
-The gate was right on 53 of 60, against a bar of 48, and answered on only 2 of 40 real frames without the target.
+The gate was right on 53 of 60, against a bar of 48, and gave a steer on only 2 of 40 real frames without the target.
 
-However, with Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2. On frames shrunk to 640 pixels wide the gate also lost ground, 48 of 60 against 53, and failed that test. I left it out until frames from the Rover's own camera decide it.
+However, with Qwen and Florence-2 both loaded, adding YOLOE plus CLIP left 25 MB free, and the system killed Florence-2. On frames shrunk to 640 pixels wide the gate also lost ground, 48 of 60 against 53, and failed that test. We set it aside until frames from the Rover's own camera decide it.
 
 ## Out of sight, every model guesses
 
