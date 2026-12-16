@@ -1,6 +1,6 @@
 ---
 title: "Why the robot carries a Jetson, not a Raspberry Pi"
-description: "With the Jetson still in its box, we checked the choice again. A Raspberry Pi would have saved money and power but put the robot's detector at risk. That road, closed on September 19, 2026, stays closed."
+description: "With the Jetson still in its box, we checked the choice again. A Raspberry Pi would have saved money and power but put the robot's detector at risk. That road, closed on September 19, stays closed."
 date: 2026-09-30
 tags: [hardware, jetson, raspberry-pi, hailo]
 sourceArtifact: "3e73c6a1-a25d-46c8-ac7e-8f04b66133c5"
