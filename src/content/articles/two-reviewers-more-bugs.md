@@ -11,13 +11,13 @@ tldr:
 
 In October 2026 several Claude Code sessions were writing Rover's code at once. Each one is an AI coding agent working on its own piece of a shared plan. On October 9 I made review a written rule. The same day, a session pushed three commits with no review at all.
 
-I did not yet know how much review was enough to catch the bugs. I also did not know how to tell.
+I did not know how much review was enough, or how to measure it.
 
 Think of two people looking for lost keys. Each checks the places they always check. One goes through the coat pockets, the other lifts the sofa cushions.
 
 Either one alone finds the keys most of the time. Together they leave far fewer places unchecked.
 
-We measured it on Rover's own history. Six earlier commits held 18 real bugs between them.
+We measured it on Rover's own history. Six earlier commits (saved changes to the code) held 18 real bugs between them.
 
 One AI review found 17. A second, different one found 15. Neither found all 18; together they did.
 
@@ -47,7 +47,7 @@ The second pass runs only on a risky change, one that touches any of these:
 
 The test used six commits from the last two days of August 2026. Both reviewers ran on each one.
 
-Every finding was then judged blind against the code: real bug or not. There were 18 real bugs in all.
+Every finding was then judged blind against the code, as a real bug or not. There were 18 real bugs in all.
 
 The table counts real bugs found out of 18, all findings raised, and the share of findings that turned out to be real.
 
@@ -75,7 +75,7 @@ Nothing complained. We put the bug back on purpose to test the fix, and the fram
 
 These were the recorded walks: a phone pushed through a house at floor height, whose frames we later replay to vision models to score them. The fix landed on September 2, with a test we watched fail on the bug before we trusted it.
 
-The bug pass's own notes put it plainly. A wrong recording is worse than a missing one, because "it is scored as if it were real". That is why anything that writes recorded data sits on the risky list.
+The bug pass's own notes put it plainly. A wrong recording is worse than a missing one, because "it is scored as if it were real".
 
 ## A finding is a claim to check, and the gate only warns
 
@@ -85,15 +85,15 @@ After the three unreviewed commits, the review rule went into the push gate, the
 
 Today it prints a warning for any code commit with no recorded review, or a risky one with no bug pass, and lets the push go on. The gate's own code went through both reviews before it landed. Among other things, they caught a renamed file slipping past the risky list, and a record that came out empty under one of git's color settings.
 
-A review record is tied to the change itself (a diff id). So it survives a rebase, which replays a commit onto newer work and gives it a new ID.
+A review record is tied to a fingerprint of the change itself (a diff id), so it survives a rebase. A rebase replays a commit onto newer work and gives it a new commit ID.
 
-Since October 14 that fingerprint keeps whitespace. Git's built-in one ignores indentation, and in Python indentation changes what the code does. Since October 18 the reviewers run on a smaller, cheaper model, to spend less quota.
+Since October 14 that fingerprint keeps whitespace. Git's built-in one ignores indentation, and in Python indentation changes what the code does. Since October 18 the reviewers run on Sonnet, to spend less quota.
 
 ## Six commits is a small sample
 
-The result is clear on these six commits. However, the record behind it is thin in places.
+On these six commits the result is plain. However, the record behind it is thin in places.
 
-- Six commits is a small sample, all from one week of work on one part of the code. The record holds that one measurement and no repeat.
+- Six commits is a small sample, all from two days of work on one part of the code. The record holds that one measurement and no repeat.
 - The record does not say who judged the findings blind, or how the 18 bugs were established beyond that.
 - A warning still lets the push through. A session can push code with no recorded review, and I have no count of how often that happened after October 9.
 

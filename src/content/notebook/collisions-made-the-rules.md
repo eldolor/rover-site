@@ -11,25 +11,25 @@ By October 2026 Rover's code was being written by Claude Code sessions, several 
 
 Think of a shared house. Nobody means to get in anyone's way. However, the chore chart and the lock on the bathroom door go up later, each after a particular bad morning.
 
-Rover's rules came the same way. Almost every rule the sessions follow today answers one collision, with a date, and a tool or a test enforces most of them. Everything here comes from the project's own records.
+Rover's rules came the same way. Almost every rule the sessions follow today answers one collision, with a date. The dates and numbers come from the project's own records.
 
 ## Each collision left a rule behind
 
-The plan was one long document, about 5,000 lines at the end, and every pair of sessions working at once had a merge conflict over it. It was split into one file per piece of work. Two copies of ROS on one network channel heard each other's messages, and 8 of 13 tests failed, so each piece of work now gets its own ports, channel and container.
+The plan was one long document, about 5,000 lines at the end, and every pair of sessions working at once had a merge conflict over it. It was split into one file per piece of work. Two copies of ROS (robot mapping and planning software) on one network channel heard each other's messages, and 8 of 13 tests failed, so each piece of work now gets its own ports, channel and container.
 
-On November 1 two sessions worked the same step, because a claim was a file only its own machine could see. A claim is now a branch on the shared server that can only be created, so if two sessions race, the server takes exactly one. That create-only rule alone held on November 14, when every cloud container reported the same machine name.
+On November 1 two sessions worked the same step, because a claim, a session's mark that it owns a step, was a file only its own machine could see. A claim is now a branch on the shared server that can only be created, so if two sessions race, the server takes exactly one. That create-only rule alone held on November 14, when every cloud container reported the same machine name.
 
 On October 31 one session's test suite ran during another's timed simulator run on my 12-core desktop. The load, a count of jobs waiting for the processor, read 3.7 to 5.8, over its bar of about 4 for about three minutes. Timed runs now get the desktop alone, and other heavy work shares it.
 
-The Jetson got its own lock, which ends a hold after 90 seconds without a heartbeat.
+The Jetson, the small computer on the robot, got its own lock, which ends a hold after 90 seconds of silence from its session.
 
 ## The rules still get things wrong
 
-On December 2 four test runs held 13.5 GB together, on a desktop with 15 GB of memory and 4 GB of swap, and the operating system killed the Claude desktop app. Now at most two test runs go at once, behind a free-memory check.
+On December 2 four test runs held 13.5 GB together, on a desktop with 15 GB of memory and 4 GB of swap, and the operating system killed the Claude desktop app. Now at most two test runs go at once.
 
-The rule book is now 13 numbered rules over 448 lines. However, a new session has to read a lot of it before its first commit.
+On December 6 the rule book was 13 rules over 448 lines. However, a new session has to read a lot of it before its first commit.
 
-The full story is in the article [What happens when several AI coding sessions share one robot?](../../articles/collisions-made-the-rules/). It adds each collision in order and how each lock works, with notes for practitioners.
+The full story is in the article [What happens when several AI coding sessions share one robot?](../../articles/collisions-made-the-rules/). It tells each collision in order.
 
 ## What it led to
 

@@ -9,7 +9,7 @@ short: true
 
 In October 2026 several Claude Code sessions were writing Rover's code at once. Each one is an AI coding agent working on its own piece of a shared plan. On October 9 I made review a written rule, and the same day a session pushed three commits with no review at all.
 
-I did not yet know how much review was enough to catch the bugs. I also did not know how to tell.
+I did not know how much review was enough, or how to measure it.
 
 Think of two people looking for lost keys. One goes through the coat pockets, the other lifts the sofa cushions. Together they leave far fewer places unchecked.
 
@@ -27,7 +27,7 @@ That bug let overlapping vision calls give two recorded frames the same number, 
 
 ## The sample is small, and the gate only warns
 
-Six commits from one week is a small sample, measured once. The push gate, the checks that run before work reaches the shared branch, warns about a missing review and still lets the push go on.
+Six commits from two days is a small sample, measured once. The push gate, the checks that run before work reaches the shared branch, warns about a missing review and still lets the push go on.
 
 The full story is in the article [Why does a risky change get two bug reviews?](../../articles/two-reviewers-more-bugs/). It adds how each reviewer is instructed, the detective work on the lost frames, and what the gate's own review caught, with notes for practitioners.
 

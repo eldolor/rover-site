@@ -39,7 +39,7 @@ The later collisions were over things git cannot see, like who was working on wh
 
 On October 12 I asked a session what it could pick up next. It had to guess who was busy from the times of recent commits.
 
-When the claim tool built in answer first ran, it found two sessions that had been editing in the last few minutes. Neither showed on the shared branch, and one was changing a file the tool's own work also changed. From then on a step had to be claimed before anyone worked on it.
+When the claim tool, built in answer to that, first ran, it found two sessions that had been editing in the last few minutes. Neither showed on the shared branch, and one was changing a file the tool's own work also changed. From then on a step had to be claimed before anyone worked on it.
 
 The first claims were files inside the repository's own .git folder, so only sessions on that one machine could see them. Sessions anywhere else, including cloud sessions, were blind to them.
 
@@ -59,11 +59,11 @@ Each cloud session read another's claim as one made on its own machine by a prog
 
 The only thing that held was the server's create-only rule. Claims from the cloud now carry each session's own ID.
 
-A claim is advisory. It keeps honest sessions apart. It proves nothing about who made it.
+A claim is advisory. It keeps honest sessions apart, and it does not prove who made it.
 
 ## Some work needs the machine to itself
 
-Many of Rover's pass marks are timing numbers, such as how many ticks of the 20-times-a-second wheel loop run late. Those numbers mean something only on a machine doing nothing else.
+Many of Rover's pass marks are timing numbers, such as how many ticks of the wheel-control loop, which runs 20 times a second, come late. Those numbers mean something only on a machine doing nothing else.
 
 On October 31 one session's test suite, on six parallel workers, ran during another session's live simulator run on my 12-core desktop. During that run the load, a count of the jobs waiting for the processor, read 3.7 to 5.8.
 
@@ -73,25 +73,25 @@ I asked that jobs whose results depend on timing get the machine alone, and that
 
 A timed run holds it alone. Test suites, training and builds hold it together. A timed run waiting in line goes before any new shared job, so a stream of test runs cannot keep it waiting forever.
 
-## The Jetson's lock kept a lock made by hand
+## The Jetson board's lock kept a lock made by hand
 
 The Jetson, the small computer that rides on the robot, got its own lock earlier. On October 22 I told the sessions that others might be using the board and to find a way to have it to themselves when they needed to.
 
 The session that built the lock found another session already holding one it had made up by hand, a lock file and a one-line note of who held it and why. The new tool kept that same file and note, so a lock taken by hand and one taken by the tool still keep each other out.
 
-A hold ends by itself when its session dies, after 90 seconds without a heartbeat, or after four hours by default.
+A hold ends by itself when its session dies, after 90 seconds without a heartbeat (a regular signal from the session that it is alive), or after four hours by default.
 
 ## The rules still get things wrong
 
-On December 2 the operating system ran out of memory and killed the Claude desktop app (the OOM killer). Four test runs had started that day and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap, and both were full.
+On December 2 the operating system ran out of memory and killed the Claude desktop app (the system's out-of-memory killer). Four test runs had started that day and together held 13.5 GB. The desktop has 15 GB of memory and 4 GB of swap (disk used as spare memory), and both were full.
 
 The shared lock let any number of shared jobs run at once. I could not reach the desktop from my phone until the next day.
 
 Then I chose at most two test runs at a time, plus a free-memory check. Test runs are now the first thing killed when memory runs out.
 
-The fences can also be too wide. Before November 29 the busiest shared files sat inside so many open steps that sessions claimed steps they had no part in, just to be allowed to push. Now a file inside a step nobody holds only gets a warning.
+Claims can also cover too much. Before November 29 the busiest shared files sat inside so many open steps that sessions claimed steps they had no part in, just to be allowed to push. Now a file inside a step nobody holds only gets a warning.
 
-The rule book is now 13 numbered rules over 448 lines. Most clauses answer something that really happened. However, a new session has to read a lot of it before its first commit.
+On December 6 the rule book was 13 numbered rules over 448 lines. Most clauses answer something that really happened. However, a new session has to read a lot of it before its first commit.
 
 ## What it led to
 
