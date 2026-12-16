@@ -9,7 +9,7 @@ short: true
 
 By October 2026 we were teaching the robot where to look next in a house it has never seen. Each time it finishes looking at one spot, its map shows several places it could go next, such as a doorway into an unmapped room or a patch of floor the camera missed.
 
-Think of a list of errands. The far shop costs more driving, and the shop most likely to have what you need is worth more. You weigh both and go to the best one first.
+Think of a list of errands. The far shop costs more driving, and the shop likeliest to have what you need is worth more. You go to the best first.
 
 The robot does the same with a tiny neural network of 1,441 numbers, about 6 KB, that turns ten facts about a place into one score. Its size was fine all along. Better facts and more practice houses made it better.
 
@@ -19,21 +19,21 @@ Every search result here comes from the simulator. The real Rover had not yet ru
 
 The first scorer was one weighted sum of the ten facts. A network can say "far is fine if the area there is big and unmapped", and one sum cannot.
 
-Trained in 270 simulated houses, the network saved just 11% of trips on 613 fresh houses, exactly as much as the ten weights. Like a student who memorized past exam papers, it had learned the quirks of the houses it had seen (overfitting).
+Trained in 270 simulated houses, the network saved just 11% of trips (places the robot is sent to) on 613 fresh houses, exactly as much as the ten weights. Like a student who memorized past exam papers, it had learned the quirks of the houses it had seen (overfitting).
 
 The next round added seven facts about rooms and trained on 5,464 houses. On fresh houses it cut trips by 43%. The facts and the training method changed together, so the houses cannot take all the credit.
 
-The round after that added 25 more facts, 42 in all. The score rose by 0.010 against a goal of 0.020, so the goal was missed. One new fact, how much unmapped space is visible from the place, mattered more than any earlier one.
+The round after that added 25 more facts, 42 in all. The result score rose by 0.010 against a goal of 0.020, a missed goal. One new fact, how much unmapped space is visible from the place, mattered more than any earlier one.
 
 ## Two clues point the time at the facts
 
-Each choice has a budget of 0.1 s on the robot. The network's arithmetic takes well under a millisecond of it.
+Each choice has a budget of 0.1 s. On the Jetson, the network's arithmetic takes well under a millisecond of it.
 
-Yet the room-facts model took about 0.31 s per choice on the Jetson. The hand-written rule, with no network at all, took 1.4 s.
+Yet at the time the room-facts model took about 0.31 s per choice there. The hand-written rule, with no network at all, took 1.4 s.
 
 The time most likely goes into working out the facts. The lesson we recorded was to measure where it goes before shrinking anything.
 
-The full story is in the article [How does the robot score the places it could look next?](../../articles/ten-facts-in-one-score-out/). It adds the learned weights at work on two places and how a network says "it depends", with notes for practitioners.
+The full story is in the article [How does the robot score the places it could look next?](../../articles/ten-facts-in-one-score-out/). It adds the learned weights at work and how a network says "it depends", with notes for practitioners.
 
 ## What it led to
 

@@ -6,7 +6,7 @@ tldr:
   - "In December 2026 we chose MuJoCo as the physics engine for the Rover's simulator, with Drake as runner-up, after ten engines were screened and four went into a contest."
   - "Set up as their own documentation recommends, all four engines broke pass marks, and with an exact friction setting MuJoCo passed all nine at 32 times real time against a bar of five."
   - "A wider household comparison could rank no engine, because two checks in the shared scoring code failed every engine alike, so MuJoCo's contest result stands."
-  - "Every contest result is from the simulator, and the first real Rover measurements, on hardwood on December 6 and 7, showed it turning about 41 to 43 degrees for every 90 commanded, which tunes the simulator and does not yet judge it."
+  - "Every contest result is from the simulator, and the first real Rover measurements, on hardwood on December 6 and 7, showed it turning about 41 to 43 degrees for every 90 commanded, which tunes the simulator; judging it waits for runs it never saw."
 ---
 
 In December 2026, the simulator the Rover's code had grown up in moved the robot exactly as it was told. Ask for 0.3 m/s and it went exactly 0.3 m/s, on any floor. It was weightless, gripless and flat.
@@ -109,7 +109,7 @@ The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, 
 
 Then build the hard scenes beyond the old simulator's reach. They are rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, and braking on a slippery floor.
 
-Run the real code through them hundreds of times. Each run is fixed by a seed (a number that fixes every random choice), so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test.
+Run the real code through them hundreds of times. Each run starts from a seed (a number that fixes every random choice), so any failure can be replayed exactly. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test.
 
 Fixes already waiting include braking earlier, going slower near obstacles, rug crossings, a tilt guard, and trusting the lidar when reversing.
 
@@ -145,7 +145,7 @@ MuJoCo is now the Rover's practice body. Since late November the real Rover has 
 
 Next is the second loop on the real Rover, with the same edges, floors and speeds, measured against predictions written first. Then come the real Rover's searches in a real home, measured, to see how much of its simulated practice carries over.
 
-MuJoCo did not replace the old grid simulator, though. The next entry, [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/), gives each its own job.
+The old grid simulator stays beside it. The next entry, [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/), gives each its own job.
 
 <aside class="under-hood" aria-label="Under the hood">
 
@@ -161,4 +161,4 @@ For readers who build these systems.
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [Which physics engine should the Rover practice in?](../../notebook/mujoco-for-the-rover/)
+The records behind these numbers are in the notebook entry, [Which physics engine should the Rover practice in?](../../notebook/mujoco-for-the-rover/).

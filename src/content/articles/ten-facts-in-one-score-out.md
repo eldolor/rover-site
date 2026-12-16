@@ -13,7 +13,7 @@ By October 2026 we were teaching the robot where to look next in a house it has 
 
 One might be a doorway into an unmapped room, another a patch of floor the camera has not looked at yet. It has to pick one.
 
-Every choice costs time, and a poor one sends the robot back across the house for nothing. So the robot gives each candidate place a score and drives to the best.
+Every choice costs time, and a poor one sends the robot across the house for nothing. So the robot gives each candidate place a score and drives to the best.
 
 Think of a list of errands. The far shop costs more driving, and the shop most likely to have what you need is worth more. You weigh both and go to the best one first.
 
@@ -42,7 +42,7 @@ The table shows that model scoring two made-up places, a doorway 4 m away and a 
 | Unseen nearby | +0.2 | 0.2 → +0.04 | 0.6 → +0.12 |
 | Score | | −0.45 | −15.33 |
 
-The doorway wins easily. The large negative weight on "camera patch" is the model's way of saying "save close-up looking for later".
+The doorway wins. The large negative weight on "camera patch" is the model's way of saying "save close-up looking for later".
 
 One unit of a neural network (units are also called neurons) does the same thing. It multiplies each input by a weight and adds them up.
 
@@ -66,7 +66,7 @@ The bends are why extra layers help. Without them, any number of layers of sums 
 
 ## The robot's network is tiny
 
-The network from the second round of training takes the same ten facts, passes them through two hidden layers of 32 units each, and produces one score. Every fact is wired to every unit in the first layer, and every unit to every unit in the next (a dense layer).
+The network from the second round of training (each cycle of change and test is a round) takes the same ten facts, passes them through two hidden layers of 32 units each, and produces one score. Every fact is wired to every unit in the first layer, and every unit to every unit in the next (a dense layer).
 
 Count one weight per wire and one bias per unit, and the total is 1,441 learned numbers (its parameters). The table counts them layer by layer.
 
@@ -81,15 +81,15 @@ The facts only affect the first layer. Going from 10 facts to 42 adds 1,024 numb
 
 Width is the expensive dial. Doubling the width to 64 roughly quadruples the middle layer, from 1,056 to 4,160.
 
-The other point is reuse. The robot scores one candidate at a time with the same weights, then picks the best, so 5 places or 40 makes no difference. Using one scorer for every item is called weight sharing, and it is one of the central ideas of network design.
+The robot scores one candidate at a time with the same weights, then picks the best, so 5 places or 40 makes no difference. Using one scorer for every item is called weight sharing, a central idea of network design.
 
 Round 2 also started from where round 1 stopped. The network's score was added to the ten weights' score, and the network started at zero (a skip connection). On its first day it chose exactly as the ten weights did, so training could only add what one sum could not say.
 
 ## A bigger network helped only once the facts and houses changed
 
-The network and the ten weights were both trained in 270 simulated houses. On 200 test houses the network cut trips by 27% against the hand-written rule the robot used, against 18% for the ten weights. It looked clearly better.
+The network and the ten weights were both trained in 270 simulated houses. On 200 test houses the network cut trips (places the robot is sent to) by 27% against the hand-written rule the robot used, against 18% for the ten weights. It looked better.
 
-Then both were run on 613 fresh simulated houses that no version had seen. There the network saved 11% of trips, exactly the same as the ten weights, and found the same houses. Its extra numbers had bought nothing that carried over to new houses.
+Then both ran on 613 fresh simulated houses no version had seen. There the network saved 11% of trips, exactly the same as the ten weights, and found the same houses. Its extra numbers bought nothing that carried over.
 
 Part of the drop came from using the same test houses to judge two models. Either way, it matches what is called overfitting. Like a student who memorized past exam papers, a model with many numbers and few examples learns the quirks of what it has seen.
 
@@ -99,13 +99,13 @@ The facts and the training method changed at the same time, so the extra houses 
 
 ## More facts helped only when they carried new information
 
-Round 4 then added 25 more facts, 42 in all. The score rose by 0.010 against a goal of 0.020, and each choice took twice as long. The goal was missed.
+Round 4 then added 25 more facts, 42 in all. The result score (higher is better) rose by 0.010 in the simulator against a goal of 0.020, and each choice took twice as long on the Jetson. The goal was missed.
 
 A shuffle test showed why (permutation importance). It scrambles one fact at a time to see how much the model leans on it.
 
 One new fact, how much unmapped space is visible from the place, mattered more than any of the earlier 17. Most of the others did almost nothing.
 
-One kind of fact was left out on purpose. Half-seen glimpses of the target come from the simulator's detector, which is perfect. A model fed them would learn to trust a signal the real camera cannot give.
+One kind of fact was left out on purpose. Half-seen glimpses of the target (the target partly in view) come from the simulator's detector, which is perfect. A model fed them would learn to trust a signal the real camera cannot give.
 
 ## Two clues point the time at the facts
 
@@ -125,11 +125,11 @@ The lesson we recorded was to measure where the time goes before shrinking anyth
 
 By the date of this entry, the network's shape was ruled out as the lever. Better facts had beaten more numbers.
 
-More facts and other network sizes had both left the best model at a score of 0.56 in the simulator, against 0.78 for a model that knows where the target is. Almost all of that gap is extra driving.
+More facts and other network sizes had both left the best model at a result score of 0.56 in the simulator, against 0.78 for a model that knows where the target is. Almost all of that gap is extra driving.
 
 Speed on the board depended on the work done before the network runs. One idea was still untried. Every model so far scored each place alone, so none could say "this doorway is good, and that one is better".
 
-The next step was to let the candidates look at each other before being scored, with a kind of layer called attention. It was tried in round 7 and landed level with the room-facts model. How that turned out in full, and where the thousands of practice houses came from, is the next entry, [A thousand practice houses: how the robot learned where to look](../../notebook/a-thousand-houses/).
+The next step was to let the candidates look at each other before being scored, with a kind of layer called attention. It was tried in round 7 and landed level with the room-facts model. How that turned out, and where the practice houses came from, is the next entry, [A thousand practice houses: how the robot learned where to look](../../notebook/a-thousand-houses/).
 
 <aside class="under-hood" aria-label="Under the hood">
 
@@ -141,7 +141,7 @@ For readers who build these systems.
 - Round 2: 10 features into two dense hidden layers of 32 ReLU units and one output, 1,441 parameters, 5.6 KB as 32-bit floats. Its score is added to round 1's score, and the network starts at zero.
 - Training and choice: during training a softmax turns the candidates' scores into chances, so the robot sometimes tries a lower-scored goal and learns from it. After training it takes the top score.
 - Feature checks: round 4 (42 features) was read with permutation importance. Scoring 20 goals with 42 features in round 2's shape is about 50,000 multiply-adds.
-- Splits: houses to train on, houses to choose between versions, and fresh houses for a final test run once. Round 1 scored 0.382 on the choosing houses and 0.291 on the test houses.
+- Splits: houses to train on, houses to choose between versions, and fresh houses for a final test run once. Round 1 scored 0.382 on the choosing houses and 0.291 on the test houses (simulator).
 - Code on GitHub: the [goal scorer](https://github.com/eldolor/physical-ai-rover/blob/main/brain/goal_policy.py) and [round 1's ten learned weights](https://github.com/eldolor/physical-ai-rover/blob/main/brain/explore_goal_weights.json).
 
 </aside>
