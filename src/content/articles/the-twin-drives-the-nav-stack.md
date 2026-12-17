@@ -115,7 +115,7 @@ One practical bonus came with it. The usual way to see inside a ROS 2 robot is a
 
 This plan became the route the project followed. The simulator adapter, the driver ranking, the mapper and nav2 all came to run against the simulated house. Our own safety code still holds the last check, outside the container.
 
-By November there was enough of it to need explaining from the ground up, for someone who has never heard of ROS 2. That explainer is the next entry, [What is ROS 2, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/)
+By November there was enough of it to need explaining from the ground up, for someone who has never heard of ROS 2. That explainer is the next entry, [What is ROS 2, and why does this robot keep it in a box?](../../articles/ros2-for-rover/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

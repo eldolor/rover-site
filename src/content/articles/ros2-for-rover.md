@@ -137,7 +137,7 @@ The simulator cannot judge physics and optics. That covers the laser on glass, m
 
 With ROS 2 in its box, the robot could map a house and drive a route to any spot the brain chose. That left the brain's own question.
 
-When the camera sees something, which way should the robot turn? When it sees nothing, where should it look? The next entry, [Can a vision model tell the robot which way to turn?](../../notebook/rover-steering-comparison/), put that question to the vision models.
+When the camera sees something, which way should the robot turn? When it sees nothing, where should it look? The next entry, [Can a vision model tell the robot which way to turn?](../../articles/rover-steering-comparison/), put that question to the vision models.
 
 <aside class="under-hood" aria-label="Under the hood">
 

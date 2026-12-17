@@ -131,7 +131,7 @@ We put them in order, cheapest and most certain first.
 
 Almost every next step here waits on the same thing, photos and missions from the robot's own camera in a real house. Nothing trained on phone photos goes on the robot before it is measured again there.
 
-The gap the replay found is the next question. The next entry goes back to it, in [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../notebook/wrong-bag/)
+The gap the replay found is the next question. The next entry goes back to it, in [Our robot's on-board model said 'wrong bag' every time. Why did the steering ignore it?](../../articles/wrong-bag/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

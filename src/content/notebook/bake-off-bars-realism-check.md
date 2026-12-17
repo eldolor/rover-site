@@ -35,7 +35,7 @@ The full story is in the article [Did our physics tests reward what the real Rov
 
 The first job became clear. Measure the motor on the real Rover before fitting anything else, since turning, braking and the board all hinge on it.
 
-Every pass mark went into a fairer re-run of all four engines on the Rover's real shape and the household hurdles, proposed on December 4. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake the runner-up. The next entry, [Which physics engine should the Rover practice in?](../../notebook/mujoco-for-the-rover/), tells how the contest ended.
+Every pass mark went into a fairer re-run of all four engines on the Rover's real shape and the household hurdles, proposed on December 4. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake the runner-up. The next entry, [Which physics engine should the Rover practice in?](../../articles/mujoco-for-the-rover/), tells how the contest ended.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

@@ -97,9 +97,9 @@ On December 6 the rule book was 13 numbered rules over 448 lines. Most clauses a
 
 The sessions mostly stopped running into each other. When they do, I write down the date and add a rule.
 
-The full set of rules, with the orchestrator that now starts and paces the sessions, is in [The rules that keep parallel Claude Code sessions apart](../../notebook/built-by-parallel-claude-code-sessions/). How the sessions are held to pass marks written before a test runs is in [Why we write the pass mark down before the test](../../notebook/the-bar-before-the-test/).
+The full set of rules, with the orchestrator that now starts and paces the sessions, is in [The rules that keep parallel Claude Code sessions apart](../../articles/built-by-parallel-claude-code-sessions/). How the sessions are held to pass marks written before a test runs is in [Why we write the pass mark down before the test](../../articles/the-bar-before-the-test/).
 
-What each session gets wrong inside its own work is the next question, in [Why does a risky change get two bug reviews?](../../notebook/two-reviewers-more-bugs/).
+What each session gets wrong inside its own work is the next question, in [Why does a risky change get two bug reviews?](../../articles/two-reviewers-more-bugs/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

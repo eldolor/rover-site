@@ -26,7 +26,12 @@ claims or sessions from it.
    `<details class="notes">` block. Never edit the record; never put a
    number in the story that the record does not hold. Entries keep the date
    they record. Do not "update" an old entry's claims; write a new entry.
-   Reading order and chapters live in `src/chapters.ts`. Every notebook
+   Reading order and chapters live in `src/chapters.ts`. Cards and pages show
+   the month the work happened, not the publish date; that month and each
+   article's group on the Articles page live in `src/workIndex.ts`, and the
+   build fails for an article missing from it (the owner, 2026-12-17). A link
+   to a story goes to `/articles/<slug>/`; the notebook entry is its records
+   page and names the article as the main copy. Every notebook
    entry has an Articles page of the same slug, and the entry is short (the
    owner, 2026-12-16); `scripts/site_quality.py` fails the build check
    without it.

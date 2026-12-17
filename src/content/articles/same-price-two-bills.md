@@ -95,7 +95,7 @@ In September the robot's cloud model stayed the same. Opus 4.5 remained the chea
 
 What changed was how we compare costs. We now run each model on our own pictures and our own instructions to see what a question costs, instead of reading it off the price list.
 
-The full comparison, with every model's accuracy and speed, is in [Which cloud model should the robot ask when it is unsure?](../which-vision-model/) The same test showed that the words used to name a target can move a model's score more than the model itself, the subject of [Was our vision model blind, or just strict about the word 'grey'?](../../notebook/the-word-grey/)
+The full comparison, with every model's accuracy and speed, is in [Which cloud model should the robot ask when it is unsure?](../which-vision-model/) The same test showed that the words used to name a target can move a model's score more than the model itself, the subject of [Was our vision model blind, or just strict about the word 'grey'?](../../articles/the-word-grey/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

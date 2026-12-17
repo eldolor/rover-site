@@ -124,7 +124,7 @@ For comparison, the on-board check the project went on to use, a faster detector
 
 The recommendation was a Jetson Orin Nano, sized for a small search model instead of a large language model. It left open how two models share one GPU.
 
-One road was still worth a last look before the money was spent, a newer Hailo chip with its own memory. The next entry, [The road not taken: a Raspberry Pi with a Hailo chip](../../notebook/hailo-10h-pricing-notes/), prices it. That road, and the whole Hailo path, was closed on September 19, 2026.
+One road was still worth a last look before the money was spent, a newer Hailo chip with its own memory. The next entry, [The road not taken: a Raspberry Pi with a Hailo chip](../../articles/hailo-10h-pricing-notes/), prices it. That road, and the whole Hailo path, was closed on September 19, 2026.
 
 <aside class="under-hood" aria-label="Under the hood">
 

@@ -35,7 +35,7 @@ The full story is in the article [Could we build an equal body ourselves?](../..
 
 All three comparisons point the same way. Other complete kits break one of our rules, and a home-built robot rests on a controller that four of five US stores I checked had sold out or on backorder. The Waveshare UGV Rover stays the body that carries the Jetson.
 
-The question now moves to what a real home will ask of it, as [What can stop a small robot on a house floor?](../../notebook/fifty-household-hurdles/) shows.
+The question now moves to what a real home will ask of it, as [What can stop a small robot on a house floor?](../../articles/fifty-household-hurdles/) shows.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

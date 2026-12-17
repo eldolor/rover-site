@@ -32,7 +32,7 @@ The full story is in the article [Why does the Rover need two simulators?](../..
 
 ## What it led to
 
-The next step is calibration, running the real Rover over the same edges, floors and speeds as the MuJoCo model after its predictions are written down. What each simulator is waiting on is on the [roadmap](../../roadmap/). The next entry asks how to judge a change to safety, in [How do you test a robot's safety check without trusting its own eyes?](../../notebook/judge-safety-on-ground-truth/)
+The next step is calibration, running the real Rover over the same edges, floors and speeds as the MuJoCo model after its predictions are written down. What each simulator is waiting on is on the [roadmap](../../roadmap/). The next entry asks how to judge a change to safety, in [How do you test a robot's safety check without trusting its own eyes?](../../articles/judge-safety-on-ground-truth/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

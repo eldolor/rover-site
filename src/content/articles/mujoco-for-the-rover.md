@@ -77,7 +77,7 @@ Genesis went out. Its board rose too little in half the pushes, and it ran at 3.
 
 Two caveats traveled with the win. The deepest contact sat at 1.98 mm against a 2 mm limit, a margin of 1 percent. And MuJoCo turned only 10 to 23 degrees of a commanded 90, the least of the four.
 
-The realism check in [Did our physics tests reward what the real Rover does?](../../notebook/bake-off-bars-realism-check/) later traced the turn to a guessed motor.
+The realism check in [Did our physics tests reward what the real Rover does?](../../articles/bake-off-bars-realism-check/) later traced the turn to a guessed motor.
 
 ## The household comparison ranked nobody
 
@@ -141,7 +141,7 @@ MuJoCo is now the Rover's practice body. Since late November the real Rover has 
 
 Next is the second loop on the real Rover, against predictions written first. Then come its searches in a real home, measured, to see how much simulated practice carries over.
 
-The next entry, [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/), explains why the old grid simulator keeps a job beside it.
+The next entry, [Why does the Rover need two simulators?](../../articles/two-simulators-two-jobs/), explains why the old grid simulator keeps a job beside it.
 
 <aside class="under-hood" aria-label="Under the hood">
 

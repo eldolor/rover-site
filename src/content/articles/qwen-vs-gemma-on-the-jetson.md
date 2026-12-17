@@ -117,7 +117,7 @@ Every small model on the robot still names objects too poorly. So, as of October
 
 The work settled two things the robot still relies on. The cheap detector stays in charge of spotting the target. Any model we add is measured beside the whole running robot.
 
-That raised the next question, answered in the next entry, [How the robot's models share the work](../../notebook/perception-on-the-car/). With a fast cheap check, a slower local model and a paid cloud model, who gets asked what, and when?
+That raised the next question, answered in the next entry, [How the robot's models share the work](../../articles/perception-on-the-car/). With a fast cheap check, a slower local model and a paid cloud model, who gets asked what, and when?
 
 <aside class="under-hood" aria-label="Under the hood">
 

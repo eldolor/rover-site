@@ -142,7 +142,7 @@ In two live searches in the simulator, through the full software stack, the robo
 
 The thousand houses took a strategy that fit four houses and made it find the target in nearly every unseen simulated house.
 
-The remaining gain is in knowing which room an object is likely to be in. That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../notebook/room-prior-models/)
+The remaining gain is in knowing which room an object is likely to be in. That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../articles/room-prior-models/)
 
 Real wheel slip and braking, and the camera on real pictures, still wait for the robot.
 

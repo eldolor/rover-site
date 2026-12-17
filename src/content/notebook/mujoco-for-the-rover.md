@@ -35,7 +35,7 @@ The full story is in the article [Which physics engine should the Rover practice
 
 ## What it led to
 
-MuJoCo is now the Rover's practice body. Next comes checking it against the real Rover, with predictions written first. The next entry, [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/), explains why the old grid simulator keeps a job beside it.
+MuJoCo is now the Rover's practice body. Next comes checking it against the real Rover, with predictions written first. The next entry, [Why does the Rover need two simulators?](../../articles/two-simulators-two-jobs/), explains why the old grid simulator keeps a job beside it.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

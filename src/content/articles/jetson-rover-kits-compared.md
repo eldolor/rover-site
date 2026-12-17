@@ -90,7 +90,7 @@ The choice stood. The Waveshare UGV Rover stays as the body. However, a comparis
 
 Two stronger alternatives remained. One is the robot most ROS 2 courses use. The other is a body we could build ourselves.
 
-The next entry, [Would TurtleBot3, the classroom favorite, have been the better body?](../../notebook/ugv-rover-vs-turtlebot3/), takes the first.
+The next entry, [Would TurtleBot3, the classroom favorite, have been the better body?](../../articles/ugv-rover-vs-turtlebot3/), takes the first.
 
 <aside class="under-hood" aria-label="Under the hood">
 

@@ -51,7 +51,7 @@ Then we wrote new versions of the question and replayed the same 22 frames throu
 | "Is the centre third of the floor clear?" | 59% | 9% | 82% |
 | No obstacle question at all | 59% | 59% | 77% |
 
-<p class="table-note">We tested other models later. In September 2026 we compared three newer cloud models, Claude Fable 5.1, Claude Opus 5 and GPT-6 Astra, on <a href="../../notebook/which-vision-model/">finding the target</a> in recorded walks. In October 2026 we tested Qwen3.5-4B and two sizes of Google's Gemma 4, small models for the robot's own computer, on <a href="../../notebook/qwen-vs-gemma-on-the-jetson/">naming every object in a picture</a>. By then the obstacle question had been settled, so none of them was asked whether the way ahead was clear.</p>
+<p class="table-note">We tested other models later. In September 2026 we compared three newer cloud models, Claude Fable 5.1, Claude Opus 5 and GPT-6 Astra, on <a href="../../articles/which-vision-model/">finding the target</a> in recorded walks. In October 2026 we tested Qwen3.5-4B and two sizes of Google's Gemma 4, small models for the robot's own computer, on <a href="../../articles/qwen-vs-gemma-on-the-jetson/">naming every object in a picture</a>. By then the obstacle question had been settled, so none of them was asked whether the way ahead was clear.</p>
 
 Look at Sonnet's column. One new wording took it from never driving forward to always driving forward. Both are unsafe. A robot that never moves is useless, and a robot that always moves will hit something.
 
@@ -92,6 +92,6 @@ A small vision-language model (an AI that answers questions about a picture), al
 
 The rule split the robot's thinking in two. Models judge what things are, and sensors judge where they are. The safety check every move must pass, and the small models on the robot that only recognize things, were both built on that split.
 
-It also raised the next question. If a vision model cannot be trusted with distance, what should the robot ask it? When is it worth paying a cloud model to ask? That is the subject of [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/)
+It also raised the next question. If a vision model cannot be trusted with distance, what should the robot ask it? When is it worth paying a cloud model to ask? That is the subject of [Which cloud model should the robot ask when it is unsure?](../../articles/which-vision-model/)
 
 The records behind these numbers are in the notebook entry, [Why the robot never asks an AI model whether the way is clear](../../notebook/never-trust-obstacle-ahead/).

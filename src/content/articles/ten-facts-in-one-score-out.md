@@ -129,7 +129,7 @@ More facts and other network sizes had both left the best model at a result scor
 
 Speed on the board depended on the work done before the network runs. One idea was still untried. Every model so far scored each place alone, so none could say "this doorway is good, and that one is better".
 
-The next step was to let the candidates look at each other before being scored, with a kind of layer called attention. It was tried in round 7 and landed level with the room-facts model. How that turned out, and where the practice houses came from, is the next entry, [A thousand practice houses: how the robot learned where to look](../../notebook/a-thousand-houses/).
+The next step was to let the candidates look at each other before being scored, with a kind of layer called attention. It was tried in round 7 and landed level with the room-facts model. How that turned out, and where the practice houses came from, is the next entry, [A thousand practice houses: how the robot learned where to look](../../articles/a-thousand-houses/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

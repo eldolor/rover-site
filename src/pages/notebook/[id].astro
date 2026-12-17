@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { url, fmtDate, REPO } from '../../lib';
 import { ORDER, chapterOf } from '../../chapters';
+import { WORK, fmtMonth } from '../../workIndex';
 
 export async function getStaticPaths() {
   const posts = await getCollection('notebook', ({ data }) => !data.draft);
@@ -24,15 +25,18 @@ const find = (id?: string) => (id ? all.find((p) => p.id === id) : undefined);
 const prev = i > 0 ? find(ORDER[i - 1]) : undefined;
 const next = i >= 0 ? find(ORDER[i + 1]) : undefined;
 // Its own social card when scripts/og_cards.cjs has made one, else the site's.
+// A short entry keeps the records; its full story is the Articles page of the
+// same slug, which is the one URL for that story (the owner, 2026-12-17).
+const canonicalPath = post.data.short ? `/articles/${post.id}/` : undefined;
 const card = existsSync(join(process.cwd(), 'public/og', `${post.id}.jpg`)) ? `og/${post.id}.jpg` : undefined;
 ---
-<Base title={post.data.title} description={post.data.description} type="article" image={card}>
+<Base title={post.data.title} description={post.data.description} type="article" image={card} canonicalPath={canonicalPath}>
   <article class="wrap">
     <div class="prose">
       <p class="crumb"><a href={url('/notebook/')}>The story so far</a>
         {chapter && <> · <a href={url(`/notebook/#chapter-${chapter.n}`)}>Chapter {chapter.n}: {chapter.title}</a></>}</p>
       <h1>{post.data.title}</h1>
-      <p class="meta dim"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time> · {minutes} min read</p>
+      <p class="meta dim">{WORK[post.id] ? <time datetime={WORK[post.id]}>{fmtMonth(WORK[post.id])}</time> : <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time>} · {minutes} min read</p>
       <aside class="tldr" aria-label="In short">In short: {post.data.description}</aside>
       {sections.length >= 3 && (
         <details class="toc">

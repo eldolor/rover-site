@@ -37,7 +37,7 @@ The full story is in the article [Could a newer small model replace the one on t
 
 ## What it led to
 
-The model in use stays on the robot. The test also bore on a question that was already open, what size of frame the robot should send to its small model, as the end of [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/) explains.
+The model in use stays on the robot. The test also bore on a question that was already open, what size of frame the robot should send to its small model, as the end of [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../articles/small-model-yes-no/) explains.
 
 <details class="notes">
 <summary>Sources, as recorded</summary>

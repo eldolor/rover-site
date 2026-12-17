@@ -115,7 +115,7 @@ Two things could change the answer, and one result was close:
 
 The model in use stays on the robot. Changing it would be its own step, after a candidate also passed the Jetson's memory and load checks and the Rover's frames.
 
-The test also bore on a question that was already open, what size of frame the robot should send to its small model, as the end of [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/) explains.
+The test also bore on a question that was already open, what size of frame the robot should send to its small model, as the end of [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../articles/small-model-yes-no/) explains.
 
 <aside class="under-hood" aria-label="Under the hood">
 

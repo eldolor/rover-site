@@ -31,7 +31,7 @@ The full story is in the article [Letting ROS 2 drive the simulator before buyin
 
 ## What it led to
 
-This plan became the route the project followed. The simulator adapter, the driver ranking, the mapper and nav2 all came to run against the simulated house, with our own safety code holding the last check outside the container. By November it needed explaining from the ground up, in the next entry, [What is ROS 2, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/)
+This plan became the route the project followed. The simulator adapter, the driver ranking, the mapper and nav2 all came to run against the simulated house, with our own safety code holding the last check outside the container. By November it needed explaining from the ground up, in the next entry, [What is ROS 2, and why does this robot keep it in a box?](../../articles/ros2-for-rover/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

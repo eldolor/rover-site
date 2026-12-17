@@ -107,9 +107,9 @@ All of these numbers come from the simulator, the Jetson or recorded walks. No s
 
 The rule held. Cheap checks run on every photo, a free local model comes next, and a paid cloud model is asked only when something has changed.
 
-The cloud model itself stayed the same, and Opus 4.5 stayed in use. The whole design, tier by tier, is in [How the robot's models share the work](../../notebook/perception-on-the-car/).
+The cloud model itself stayed the same, and Opus 4.5 stayed in use. The whole design, tier by tier, is in [How the robot's models share the work](../../articles/perception-on-the-car/).
 
-It left a narrower question. If a small model on the robot can take the questions first, can it answer the most important one ("is this really the target?") better than the cloud? That is [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../notebook/small-model-yes-no/)
+It left a narrower question. If a small model on the robot can take the questions first, can it answer the most important one ("is this really the target?") better than the cloud? That is [Did a small model on the robot say 'yes, that's it' more carefully than the cloud?](../../articles/small-model-yes-no/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

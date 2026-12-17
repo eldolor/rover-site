@@ -31,7 +31,7 @@ The full story is in the article [What is ROS 2, and why does this robot keep it
 
 ## What it led to
 
-With ROS 2 in its box, the robot could map a house and drive to any spot the brain chose. That left the brain's own question, which way to turn and where to look, and the next entry, [Can a vision model tell the robot which way to turn?](../../notebook/rover-steering-comparison/), put it to the vision models.
+With ROS 2 in its box, the robot could map a house and drive to any spot the brain chose. That left the brain's own question, which way to turn and where to look, and the next entry, [Can a vision model tell the robot which way to turn?](../../articles/rover-steering-comparison/), put it to the vision models.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

@@ -88,7 +88,7 @@ The prices are as read on those two days. I have not checked them since.
 
 ## What it led to
 
-The Jetson became the robot's computer, and the Hailo route went on record. Later in September, before the Jetson's box was opened, we checked the choice once more against the older, cheaper Hailo chip and the model the robot actually ran by then. That check is the next entry, [Why the robot carries a Jetson, not a Raspberry Pi](../../notebook/pi5-vs-jetson/).
+The Jetson became the robot's computer, and the Hailo route went on record. Later in September, before the Jetson's box was opened, we checked the choice once more against the older, cheaper Hailo chip and the model the robot actually ran by then. That check is the next entry, [Why the robot carries a Jetson, not a Raspberry Pi](../../articles/pi5-vs-jetson/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

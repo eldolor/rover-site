@@ -119,7 +119,7 @@ The fix will be built and measured in the simulator first. Then the Rover gets o
 
 The arrival check must run at least once and a model must be asked. "Found" is recorded if it happens, and not required.
 
-As of December 12, 2026, the Rover had not yet found an object. The October overview of the whole project is [Can a small robot find the thing you ask for?](../../notebook/teaching-a-car-to-look/).
+As of December 12, 2026, the Rover had not yet found an object. The October overview of the whole project is [Can a small robot find the thing you ask for?](../../articles/teaching-a-car-to-look/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

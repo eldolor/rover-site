@@ -31,7 +31,7 @@ The full story is in the article [Three cables and a fence: how the robot's part
 
 ## What it led to
 
-I took the middle path seriously the very next day, in [Letting ROS 2 drive the simulator before buying any hardware](../../notebook/the-twin-drives-the-nav-stack/). The next entry, [What stops the robot when its own software fails?](../../notebook/two-processes-three-failsafes/), looks at the guards on our side of the fence.
+I took the middle path seriously the very next day, in [Letting ROS 2 drive the simulator before buying any hardware](../../articles/the-twin-drives-the-nav-stack/). The next entry, [What stops the robot when its own software fails?](../../articles/two-processes-three-failsafes/), looks at the guards on our side of the fence.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

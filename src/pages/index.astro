@@ -9,25 +9,25 @@ import { CHAPTERS } from '../chapters';
 const INSIDE = [
   { id: 'rl', tech: 'Reinforcement learning', title: 'It learned where to look',
     text: 'A small neural network picks the next place to search. It learned on 1,000 simulated floor plans, first by copying a chooser that knows where the target is, then by reinforcement learning (PPO). On 588 houses it had never seen, it visits 14–22% fewer places than the hand-written rule and finds the target just as often. It has been the default since October 31, 2026.',
-    where: 'sim', link: '/notebook/a-thousand-houses/' },
+    where: 'sim', link: '/articles/a-thousand-houses/' },
   { id: 'open-vocab', tech: 'Open-vocabulary vision', title: 'Name anything, and it looks for it',
     text: 'You name the object in your own words. On every camera frame, YOLOE proposes what might match and CLIP checks each crop. On the Jetson at 15 W that takes a median of 61 ms a frame. I picked the models by benchmarking them on real photos taken from floor height.',
-    where: 'jetson', link: '/notebook/edge-perception-bench/' },
+    where: 'jetson', link: '/articles/edge-perception-bench/' },
   { id: 'vlm', tech: 'Vision-language models', title: 'It double-checks before it says “found”',
     text: 'Before the robot claims an object, a vision-language model confirms it. Qwen2.5-VL runs on the Jetson through TensorRT Edge-LLM. On the same 299 recorded frames it was right 97.2% of the times it said yes, and a cloud model 67.9%. It is built, and stays off by default until I measure it on the board. Meanwhile Claude in the cloud answers.',
-    where: 'jetson', link: '/notebook/perception-on-the-car/' },
+    where: 'jetson', link: '/articles/perception-on-the-car/' },
   { id: 'llm-prior', tech: 'LLM common sense', title: 'It knows where things usually are',
     text: 'A large language model says which rooms usually hold the target, and the search uses that as a prior. I compared three cloud models on 40 objects and 588 simulated houses. Claude Opus 5.5 is my pick. Sonnet 5 ties it at half the cost.',
-    where: 'sim', link: '/notebook/room-prior-models/' },
+    where: 'sim', link: '/articles/room-prior-models/' },
   { id: 'slam', tech: 'SLAM and nav2 (ROS 2)', title: 'It maps your home as it drives',
     text: 'The lidar feeds slam_toolbox, which draws the floor plan, and nav2 plans the route. ROS 2 lives in one container. Judgment and safety stay outside it. On the real Rover, one autonomous survey mapped 138 m².',
-    where: 'real', link: '/notebook/ros2-for-rover/' },
+    where: 'real', link: '/articles/ros2-for-rover/' },
   { id: 'sim', tech: 'Sim-to-real', title: 'A simulator that runs the real software',
     text: 'The simulator drives the same interface as the robot, so a mission that works there runs the path the real Rover uses. Search runs on 1,000 imported ProcTHOR floor plans. Rugs, thresholds and chair legs run in MuJoCo, which won a contest of physics engines.',
-    where: 'sim', link: '/notebook/mujoco-for-the-rover/' },
+    where: 'sim', link: '/articles/mujoco-for-the-rover/' },
   { id: 'safety', tech: 'A safety layer AI can’t override', title: 'It stops before it hits anything',
     text: 'Every move is checked against the lidar’s 360° scan and the chassis’ swept path before the motors turn, whether it comes from the AI, from nav2 or from a person. A watchdog stops the wheels when commands go quiet. A person’s Stop beats everything.',
-    where: 'jetson', link: '/notebook/teaching-a-car-to-look/' },
+    where: 'jetson', link: '/articles/teaching-a-car-to-look/' },
   { id: 'agents', tech: 'Built by AI agents', title: 'One person and a team of coding agents',
     text: 'Claude Code sessions working side by side wrote 160,000 lines of tested code in 103 days. Claims, locks and a review gate on every push keep them apart.',
     where: '', link: '/how-it-was-built/' },
@@ -171,7 +171,7 @@ const WHERE: Record<string, [string, string]> = { sim: ['sim', 'Simulator'], jet
         aria-label="The Rover's simulated model drives over a balance board in MuJoCo, a scripted test drive"></video>
       <figcaption class="dim small">The Rover's model meets a balance board in MuJoCo, a physics simulator. This is a scripted test
         drive in simulation. MuJoCo checks contact and safety next to the grid simulator that trains the robot’s decisions. Once I
-        calibrate it against the real Rover, I plan to make it the gym for contact skills. <a href={url('/notebook/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
+        calibrate it against the real Rover, I plan to make it the gym for contact skills. <a href={url('/articles/mujoco-for-the-rover/')}>Why a physics simulator →</a></figcaption>
     </figure>
     <div class="ctas">
       <a class="btn primary" href={REPO}>Follow on GitHub</a>

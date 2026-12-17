@@ -35,7 +35,7 @@ The full story is in the article [The first version ran on a phone, with a perso
 
 ## What it led to
 
-The phone walks showed that vision models recognize a target and fail to judge distance from a photo. That finding later gave the robot a laser. Some of the rules behind the twin, such as a person on the controls always beating the brain, came from elsewhere, as [Borrowing six ideas from another open-source robot](../../notebook/microduck-borrowings/) shows.
+The phone walks showed that vision models recognize a target and fail to judge distance from a photo. That finding later gave the robot a laser. Some of the rules behind the twin, such as a person on the controls always beating the brain, came from elsewhere, as [Borrowing six ideas from another open-source robot](../../articles/microduck-borrowings/) shows.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

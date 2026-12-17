@@ -11,7 +11,7 @@ tldr:
 
 By December 2026 the Rover had two simulators. One is the grid simulator the search has always been tested in, a fast, simple house where a whole mission takes about a second.
 
-The other is MuJoCo, the physics engine I chose in the previous entry, [Which physics engine should the Rover practice in?](../../notebook/mujoco-for-the-rover/) It can show a wheel catching on a rug edge or a board rocking under the chassis.
+The other is MuJoCo, the physics engine I chose in the previous entry, [Which physics engine should the Rover practice in?](../../articles/mujoco-for-the-rover/) It can show a wheel catching on a rug edge or a board rocking under the chassis.
 
 MuJoCo is more realistic, and in robotics it is mostly used for training. So I had to decide whether everything should move there, and whether the robot should start learning in it now.
 
@@ -92,7 +92,7 @@ The next step is calibration. The real Rover runs over the same edges, floors an
 
 A learned world model (a simulator learned from the robot's own drives) waits until enough logged drives on the real Rover exist and MuJoCo has been measured against it. What each simulator is waiting on, item by item, is on the [roadmap](../../roadmap/).
 
-The next entry goes back to the simulator and to how we judge any change to safety, in [How do you test a robot's safety check without trusting its own eyes?](../../notebook/judge-safety-on-ground-truth/)
+The next entry goes back to the simulator and to how we judge any change to safety, in [How do you test a robot's safety check without trusting its own eyes?](../../articles/judge-safety-on-ground-truth/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

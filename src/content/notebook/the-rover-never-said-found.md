@@ -34,7 +34,7 @@ The full story is in the article [The Rover saw the shoes. Why did it never say 
 
 ## What it led to
 
-The fix will be measured in the simulator first. Then the Rover searches for the same shoes with the camera tilted down, and the arrival check must run at least once. The October overview of the whole project is [Can a small robot find the thing you ask for?](../../notebook/teaching-a-car-to-look/).
+The fix will be measured in the simulator first. Then the Rover searches for the same shoes with the camera tilted down, and the arrival check must run at least once. The October overview of the whole project is [Can a small robot find the thing you ask for?](../../articles/teaching-a-car-to-look/).
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

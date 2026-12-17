@@ -35,7 +35,7 @@ The full story is in the article [A thousand practice houses: how the robot lear
 
 The thousand houses took a strategy tuned on four houses to finding the target in nearly every unseen simulated house. The remaining gap to a cheat that knows where the target is lies in extra driving. The models lack information about where the target is likely to be.
 
-That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../notebook/room-prior-models/)
+That handed a narrower question to the next entry, [Which AI model should guess the room an object is in?](../../articles/room-prior-models/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

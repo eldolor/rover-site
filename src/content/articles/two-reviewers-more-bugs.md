@@ -99,9 +99,9 @@ On these six commits the result is plain. However, the record behind it is thin 
 
 ## What it led to
 
-The push gate now warns when a review is missing, and the risky list follows where real bugs came from. How we keep the same sessions from colliding is in [What happens when several AI coding sessions share one robot?](../../notebook/collisions-made-the-rules/).
+The push gate now warns when a review is missing, and the risky list follows where real bugs came from. How we keep the same sessions from colliding is in [What happens when several AI coding sessions share one robot?](../../articles/collisions-made-the-rules/).
 
-The whole set of rules, with the orchestrator that now starts and paces the sessions, is in [The rules that keep parallel Claude Code sessions apart](../../notebook/built-by-parallel-claude-code-sessions/). The bars the reviewed code is then measured against are in [Why we write the pass mark down before the test](../../notebook/the-bar-before-the-test/).
+The whole set of rules, with the orchestrator that now starts and paces the sessions, is in [The rules that keep parallel Claude Code sessions apart](../../articles/built-by-parallel-claude-code-sessions/). The bars the reviewed code is then measured against are in [Why we write the pass mark down before the test](../../articles/the-bar-before-the-test/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

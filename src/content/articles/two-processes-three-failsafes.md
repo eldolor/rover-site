@@ -102,7 +102,7 @@ I accepted the trade. The simulator's motor board stops instantly and a real one
 
 ## What it led to
 
-Each blind spot got its own new check. We kept them separate instead of building one bigger guard. The watchdog still waits one second for silence, and the board's timer watches the link below it. The same thinking keeps ROS 2 apart: [What is ROS 2, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/)
+Each blind spot got its own new check. We kept them separate instead of building one bigger guard. The watchdog still waits one second for silence, and the board's timer watches the link below it. The same thinking keeps ROS 2 apart: [What is ROS 2, and why does this robot keep it in a box?](../../articles/ros2-for-rover/)
 
 The question these tests hand on is one only the real robot can answer. How far does it travel on a real floor in the moment before a guard fires?
 

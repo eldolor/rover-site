@@ -100,7 +100,7 @@ All three comparisons point the same way. Other complete kits break one of our r
 
 A home-built robot could match the kit on paper. However, it rests on a controller that four of five US stores I checked had sold out or on backorder, plus wiring and software we would build ourselves.
 
-The Waveshare UGV Rover stays the body that carries the Jetson. The question now moves from which body to what a real home will ask of it, and how to make the simulator honest enough to warn us first. The next entry starts there, with [What can stop a small robot on a house floor?](../../notebook/fifty-household-hurdles/).
+The Waveshare UGV Rover stays the body that carries the Jetson. The question now moves from which body to what a real home will ask of it, and how to make the simulator honest enough to warn us first. The next entry starts there, with [What can stop a small robot on a house floor?](../../articles/fifty-household-hurdles/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

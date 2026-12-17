@@ -103,13 +103,13 @@ The result has limits, and two of them are large.
 
 ## What it led to
 
-The small model took the first word on identity, and Opus 4.5 stayed as the last resort. The whole design is in [How the robot's models share the work](../../notebook/perception-on-the-car/), and the cloud's part in [Why does our robot ask the cloud only some of the time?](../../notebook/ask-the-cloud-sometimes/).
+The small model took the first word on identity, and Opus 4.5 stayed as the last resort. The whole design is in [How the robot's models share the work](../../articles/perception-on-the-car/), and the cloud's part in [Why does our robot ask the cloud only some of the time?](../../articles/ask-the-cloud-sometimes/).
 
 In December 2026 a new question came up. At the full size of the Rover's camera frames, the small model missed its time and memory goals on the Jetson.
 
 Sending it a smaller copy of each frame, tried on December 5, still missed the 1.5-second goal on one test and the memory goal on another, and the setting stays off. The question is open.
 
-Update, December 2026. The real Rover has since run its first searches in a real home. Its arrival rule never ran once, so the small model was never asked. [The Rover saw the shoes. Why did it never say "found"?](../../notebook/the-rover-never-said-found/) tells why, and the planned fix.
+Update, December 2026. The real Rover has since run its first searches in a real home. Its arrival rule never ran once, so the small model was never asked. [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/) tells why, and the planned fix.
 
 <aside class="under-hood" aria-label="Under the hood">
 

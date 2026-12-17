@@ -31,7 +31,7 @@ The full story is in the article [Which AI model should guess the room an object
 
 ## What it led to
 
-The model question is settled for now. A paid cloud model is worth calling only where its answer changes what the robot does. How the robot could learn when to pay to ask, instead of following hand-written rules, is the next entry, [When should the robot pay to ask a cloud model?](../../notebook/learning-when-to-ask/)
+The model question is settled for now. A paid cloud model is worth calling only where its answer changes what the robot does. How the robot could learn when to pay to ask, instead of following hand-written rules, is the next entry, [When should the robot pay to ask a cloud model?](../../articles/learning-when-to-ask/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

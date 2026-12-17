@@ -76,6 +76,14 @@ that gets an Articles page becomes short. Write one with the
 5. **`## What it led to`,** as above.
 6. **The full original,** untouched, as above.
 
+7. **`src/workIndex.ts`:** add the work month (`YYYY-MM`, read from the
+   opening) and put the slug in exactly one Articles group. The build fails
+   without both.
+
+A link from any story to another story points to its Articles page
+(`../../articles/<slug>/`); only an article's own "records" line points to
+its notebook entry (the owner, 2026-12-17).
+
 300-500 words for parts 2-5. Every number must be in the records block,
 like any entry.
 

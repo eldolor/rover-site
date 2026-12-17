@@ -101,7 +101,7 @@ Update, December 2026: the Rover's bring-up checks have begun, and since Novembe
 
 TurtleBot3 showed what we were giving up, which is the best ROS 2 support and finer wheel sensing. It gave me no reason to switch, because it loses on the sensors a search uses and on speed.
 
-That left the last alternative, with no kit at all. We could build a matching body from parts. The next entry, [Could we build an equal body ourselves?](../../notebook/ugv-rover-vs-roboclaw/), looks at what that would take.
+That left the last alternative, with no kit at all. We could build a matching body from parts. The next entry, [Could we build an equal body ourselves?](../../articles/ugv-rover-vs-roboclaw/), looks at what that would take.
 
 <aside class="under-hood" aria-label="Under the hood">
 

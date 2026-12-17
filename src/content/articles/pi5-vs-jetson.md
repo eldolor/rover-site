@@ -108,7 +108,7 @@ The Jetson's power draw at 15 W was still unmeasured as of December 2026, so the
 
 The Jetson stayed. It kept the model the robot already relied on, and it let us try new ones by installing them instead of compiling them. The Pi was a sound choice in itself.
 
-With the computer settled, the next question was which AI models could run on it alongside the rest of the robot, and how well they could name what the camera saw. That is the next entry, [Can a small model on the robot name everything it sees?](../../notebook/qwen-vs-gemma-on-the-jetson/)
+With the computer settled, the next question was which AI models could run on it alongside the rest of the robot, and how well they could name what the camera saw. That is the next entry, [Can a small model on the robot name everything it sees?](../../articles/qwen-vs-gemma-on-the-jetson/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

@@ -81,7 +81,7 @@ The middle tier is Qwen2.5-VL-3B, a small vision language model that runs on the
 
 With it switched on, the arrival check asks Qwen first, and asks the cloud only when Qwen cannot decide or is down. It has been on by default on the Jetson since October 26, 2026. On the laptop and in the simulator it stays off unless set. The notes behind this article were written before that change, so they still say off by default.
 
-On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames from recorded phone walks, it was right 97.2% of the times it said yes (its precision), against 67.9% for the cloud. The cloud's answers on those frames were recorded in September for a different question, so the contest was uneven, as [the entry on that test](../../notebook/small-model-yes-no/) explains.
+On the hardest question, "is this really the target?", Qwen turned out to be more trustworthy than the cloud. On the same 299 frames from recorded phone walks, it was right 97.2% of the times it said yes (its precision), against 67.9% for the cloud. The cloud's answers on those frames were recorded in September for a different question, so the contest was uneven, as [the entry on that test](../../articles/small-model-yes-no/) explains.
 
 In the table, timings and memory are from the Jetson with the whole robot stack running, and free memory is the lowest it reached. Time is the p90 to Qwen's yes or no, under two programs that run the model, llama.cpp and TensorRT. The cloud's time is a median. The goals were written before the test.
 
@@ -125,14 +125,14 @@ In the simulator, surveys mapped 100 of 100 imported houses. However, only 46 of
 On the real car, some of this still has no source, because the simulator simply knows each room's name and each object's identity.
 
 - Room names. On the car they come from a cloud question that was built in October 2026 but is switched off by default.
-- The object list. It stays empty, because every small model failed the naming test in [Can a small model on the robot name everything it sees?](../../notebook/qwen-vs-gemma-on-the-jetson/)
+- The object list. It stays empty, because every small model failed the naming test in [Can a small model on the robot name everything it sees?](../../articles/qwen-vs-gemma-on-the-jetson/)
 - Turn sizes. The angle the robot turns toward a sighting depends on the camera's field of view, which is still unmeasured on the Rover's camera.
 
 ## What it led to
 
-With the local tier on the board, one tier was left to choose carefully, the paid one that has the last word. [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/) compares the candidates.
+With the local tier on the board, one tier was left to choose carefully, the paid one that has the last word. [Which cloud model should the robot ask when it is unsure?](../../articles/which-vision-model/) compares the candidates.
 
-Update, December 2026. The real Rover has since run its first searches in a real home. The arrival rule described here never ran once on it. [The Rover saw the shoes. Why did it never say "found"?](../../notebook/the-rover-never-said-found/) tells why, and the planned fix.
+Update, December 2026. The real Rover has since run its first searches in a real home. The arrival rule described here never ran once on it. [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/) tells why, and the planned fix.
 
 <aside class="under-hood" aria-label="Under the hood">
 

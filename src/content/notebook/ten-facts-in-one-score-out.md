@@ -37,7 +37,7 @@ The full story is in the article [How does the robot score the places it could l
 
 ## What it led to
 
-The network's shape was ruled out as the lever. Every model so far scored each place alone, so the next step was to let the candidates look at each other first, with a kind of layer called attention. It landed level with the room-facts model, as the next entry, [A thousand practice houses: how the robot learned where to look](../../notebook/a-thousand-houses/), explains.
+The network's shape was ruled out as the lever. Every model so far scored each place alone, so the next step was to let the candidates look at each other first, with a kind of layer called attention. It landed level with the room-facts model, as the next entry, [A thousand practice houses: how the robot learned where to look](../../articles/a-thousand-houses/), explains.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

@@ -36,7 +36,7 @@ The full story is in the article [The rules that keep parallel Claude Code sessi
 
 ## What it led to
 
-The rule behind every number on this site is the pass mark written before the test. [Why we write the pass mark down before the test](../../notebook/the-bar-before-the-test/) shows what those written bars caught.
+The rule behind every number on this site is the pass mark written before the test. [Why we write the pass mark down before the test](../../articles/the-bar-before-the-test/) shows what those written bars caught.
 
 <details class="notes">
 <summary>Sources, as recorded</summary>

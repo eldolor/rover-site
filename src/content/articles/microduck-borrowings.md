@@ -117,7 +117,7 @@ Several of these ideas outlived the plan they were written for. By early October
 
 The deferred detector on the robot itself became its fast first layer of looking.
 
-That handed the next chapter, A brain small enough to carry, its question. Which computer, and which AI models, can see well enough and fast enough on the robot itself? The chapter opens with [The best model for finding things would not fit on the cheap chip](../../notebook/edge-perception-bench/).
+That handed the next chapter, A brain small enough to carry, its question. Which computer, and which AI models, can see well enough and fast enough on the robot itself? The chapter opens with [The best model for finding things would not fit on the cheap chip](../../articles/edge-perception-bench/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

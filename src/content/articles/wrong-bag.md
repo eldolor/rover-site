@@ -103,7 +103,7 @@ Some goals were missed and stay missed.
 
 The memory rule was merged on October 26, 2026 and is on by default. At the same time the layers were being redrawn as behavior trees (a robot's logic drawn as a tree of small, named steps). I kept the memory rule outside them, as a fixed rule beside safety, so a tuned tree can never reorder it.
 
-The same replay raised a wider question: which of these hand-written rules could be learned instead. That survey is [When should the robot pay to ask a cloud model?](../../notebook/learning-when-to-ask/).
+The same replay raised a wider question: which of these hand-written rules could be learned instead. That survey is [When should the robot pay to ask a cloud model?](../../articles/learning-when-to-ask/).
 
 One idea in it was to train the on-board model by copying a larger one (distillation). In November two larger open models were measured as possible teachers. Both failed some of their goals, so we used neither.
 

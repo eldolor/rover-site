@@ -129,7 +129,7 @@ Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 
 
 The list gave us ten scenes with pass marks written first. It also reopened a contest that had seemed settled.
 
-It left a sharper question. Some engines went out on tests that missed what the real Rover does, so we needed to know whether the contest's other pass marks were right. The next entry, [Did our physics tests reward what the real Rover does?](../../notebook/bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
+It left a sharper question. Some engines went out on tests that missed what the real Rover does, so we needed to know whether the contest's other pass marks were right. The next entry, [Did our physics tests reward what the real Rover does?](../../articles/bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
 
 <aside class="under-hood" aria-label="Under the hood">
 

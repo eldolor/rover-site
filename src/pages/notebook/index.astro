@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { url, fmtDate } from '../../lib';
 import { CHAPTERS, ORDER } from '../../chapters';
+import { WORK, fmtMonth } from '../../workIndex';
 import Figure from '../../components/diagrams/Figure.astro';
 import Search from '../../components/diagrams/Search.astro';
 import Tiers from '../../components/diagrams/Tiers.astro';
@@ -29,8 +30,8 @@ const first = byId.get(ORDER[0]);
           alt="Photo of the Rover, a black six-wheeled robot with a lidar and a pan-tilt camera" />
       </figure>
       <p class="lede">I wanted to know if a small, affordable robot could find something you lost, in a home it has never seen. These are my
-        notes from trying, in six chapters. Each entry is dated and says what was true then. The failures stay in. Most of the learning was there.</p>
-      {first && <p><a class="btn primary" href={url(`/notebook/${first.id}/`)}>Start at the beginning</a></p>}
+        notes from trying, in six chapters. Each entry shows the month the work happened and says what was true then. The failures stay in. Most of the learning was there.</p>
+      {first && <p><a class="btn primary" href={url(`/articles/${first.id}/`)}>Start at the beginning</a></p>}
     </div>
 
     <ol class="chapters">
@@ -43,8 +44,8 @@ const first = byId.get(ORDER[0]);
           {c.n === 6 && <p><a href={url('/how-it-was-built/')}>Read the short version first →</a></p>}
           <ul class="entries">
             {c.posts.map((p) => (
-              <li><a class="card entry" href={url(`/notebook/${p.id}/`)}>
-                <span class="entry-date dim">{fmtDate(p.data.date)}</span>
+              <li><a class="card entry" href={url(`/articles/${p.id}/`)}>
+                {WORK[p.id] ? <time class="entry-date dim" datetime={WORK[p.id]}>{fmtMonth(WORK[p.id])}</time> : <span class="entry-date dim">{fmtDate(p.data.date)}</span>}
                 <h3>{p.data.title}</h3>
                 <p class="dim">{p.data.description}</p>
               </a></li>
@@ -59,7 +60,7 @@ const first = byId.get(ORDER[0]);
         <h2>More from the notebook</h2>
         <ul class="entries">
           {loose.map((p) => (
-            <li><a class="card entry" href={url(`/notebook/${p.id}/`)}><span class="entry-date dim">{fmtDate(p.data.date)}</span><h3>{p.data.title}</h3><p class="dim">{p.data.description}</p></a></li>
+            <li><a class="card entry" href={url(`/articles/${p.id}/`)}>{WORK[p.id] ? <time class="entry-date dim" datetime={WORK[p.id]}>{fmtMonth(WORK[p.id])}</time> : <span class="entry-date dim">{fmtDate(p.data.date)}</span>}<h3>{p.data.title}</h3><p class="dim">{p.data.description}</p></a></li>
           ))}
         </ul>
       </section>

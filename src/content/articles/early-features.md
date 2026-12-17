@@ -112,7 +112,7 @@ Within weeks, four things in this picture had changed.
 
 The phone walks did their job. They showed that vision models recognize a target and fail to judge distance from a photo. That finding later gave the robot a laser.
 
-Some of the rules behind them, such as a person on the controls always beating the brain, came from elsewhere. The next entry shows where, in [Borrowing six ideas from another open-source robot](../../notebook/microduck-borrowings/).
+Some of the rules behind them, such as a person on the controls always beating the brain, came from elsewhere. The next entry shows where, in [Borrowing six ideas from another open-source robot](../../articles/microduck-borrowings/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

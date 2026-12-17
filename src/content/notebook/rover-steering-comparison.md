@@ -35,7 +35,7 @@ The full story is in the article [Can a vision model tell the robot which way to
 
 ## What it led to
 
-This test handed the search to the map. Where to look next in a house the robot has never seen is the next chapter, Learning to search. It starts with [How does the robot score the places it could look next?](../../notebook/ten-facts-in-one-score-out/)
+This test handed the search to the map. Where to look next in a house the robot has never seen is the next chapter, Learning to search. It starts with [How does the robot score the places it could look next?](../../articles/ten-facts-in-one-score-out/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

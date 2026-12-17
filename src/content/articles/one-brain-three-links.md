@@ -133,9 +133,9 @@ The 200 ms stop has been checked in the simulator, whose copy of the board runs 
 
 I took the middle path seriously the very next day. A revised plan moved the speed commands, the driver-ranking and a ROS 2 collision check inside the box. Our own safety code stayed outside it.
 
-The plan also found a way to build all of it before buying anything, by letting ROS 2 drive the simulator. That plan is told in [Letting ROS 2 drive the simulator before buying any hardware](../../notebook/the-twin-drives-the-nav-stack/).
+The plan also found a way to build all of it before buying anything, by letting ROS 2 drive the simulator. That plan is told in [Letting ROS 2 drive the simulator before buying any hardware](../../articles/the-twin-drives-the-nav-stack/).
 
-The fence also left a question on our side of it, about what stops the wheels when the robot's own software fails. The next entry takes that up, in [What stops the robot when its own software fails?](../../notebook/two-processes-three-failsafes/).
+The fence also left a question on our side of it, about what stops the wheels when the robot's own software fails. The next entry takes that up, in [What stops the robot when its own software fails?](../../articles/two-processes-three-failsafes/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

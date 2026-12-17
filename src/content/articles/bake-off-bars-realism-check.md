@@ -127,7 +127,7 @@ Every pass mark, kept, tightened or rewritten, went into a fairer re-run of all 
 
 The re-run's pass marks were frozen that day. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake now the runner-up. On December 7 fixes to how its scenes are judged were re-run on MuJoCo alone.
 
-The next entry, [Which physics engine should the Rover practice in?](../../notebook/mujoco-for-the-rover/), tells how the contest ended and how practice in the simulator will reach the real robot.
+The next entry, [Which physics engine should the Rover practice in?](../../articles/mujoco-for-the-rover/), tells how the contest ended and how practice in the simulator will reach the real robot.
 
 <aside class="under-hood" aria-label="Under the hood">
 

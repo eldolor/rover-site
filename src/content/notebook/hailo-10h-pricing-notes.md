@@ -33,7 +33,7 @@ The full story is in the article [The road not taken: a Raspberry Pi with a Hail
 
 ## What it led to
 
-The Jetson became the robot's computer, and the Hailo route went on record. Later in September we checked the choice once more against the older, cheaper Hailo chip and the model the robot ran by then, in [Why the robot carries a Jetson, not a Raspberry Pi](../../notebook/pi5-vs-jetson/).
+The Jetson became the robot's computer, and the Hailo route went on record. Later in September we checked the choice once more against the older, cheaper Hailo chip and the model the robot ran by then, in [Why the robot carries a Jetson, not a Raspberry Pi](../../articles/pi5-vs-jetson/).
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

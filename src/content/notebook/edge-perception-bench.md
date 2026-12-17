@@ -31,7 +31,7 @@ The full story is in the article [The best model for finding things would not fi
 
 ## What it led to
 
-The recommendation was a Jetson Orin Nano, sized for a small search model instead of a large language model. One road was still worth a last look first, a newer Hailo chip with its own memory, which [The road not taken: a Raspberry Pi with a Hailo chip](../../notebook/hailo-10h-pricing-notes/) prices. That road, and the whole Hailo path, was closed on September 19, 2026.
+The recommendation was a Jetson Orin Nano, sized for a small search model instead of a large language model. One road was still worth a last look first, a newer Hailo chip with its own memory, which [The road not taken: a Raspberry Pi with a Hailo chip](../../articles/hailo-10h-pricing-notes/) prices. That road, and the whole Hailo path, was closed on September 19, 2026.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

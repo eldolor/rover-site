@@ -35,7 +35,7 @@ The full story is in the article [What can stop a small robot on a house floor?]
 
 ## What it led to
 
-The list reopened a contest that had seemed settled. The next entry, [Did our physics tests reward what the real Rover does?](../../notebook/bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
+The list reopened a contest that had seemed settled. The next entry, [Did our physics tests reward what the real Rover does?](../../articles/bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

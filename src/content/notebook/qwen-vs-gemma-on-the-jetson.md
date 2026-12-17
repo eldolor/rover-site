@@ -35,7 +35,7 @@ The full story is in the article [Can a small model on the robot name everything
 
 Every small model still names objects too poorly, so the robot's on-board detector looks only for the target. We recorded that as a failure. Any model we add is now measured beside the whole running robot.
 
-The next entry, [How the robot's models share the work](../../notebook/perception-on-the-car/), asks who gets asked what, and when, among a fast cheap check, a slower local model and a paid cloud model.
+The next entry, [How the robot's models share the work](../../articles/perception-on-the-car/), asks who gets asked what, and when, among a fast cheap check, a slower local model and a paid cloud model.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

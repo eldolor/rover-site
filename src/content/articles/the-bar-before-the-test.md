@@ -123,9 +123,9 @@ Its own tests, with their own bars, are still to come.
 
 ## What it led to
 
-Every piece of work now opens with its bars, and with what each result will lead to, decided before the first run. How the AI sessions are held to these bars, and to each other, is in [The rules that keep parallel Claude Code sessions apart](../../notebook/built-by-parallel-claude-code-sessions/).
+Every piece of work now opens with its bars, and with what each result will lead to, decided before the first run. How the AI sessions are held to these bars, and to each other, is in [The rules that keep parallel Claude Code sessions apart](../../articles/built-by-parallel-claude-code-sessions/).
 
-The sessions also ran into each other, and each collision left a rule behind, in [What happens when several AI coding sessions share one robot?](../../notebook/collisions-made-the-rules/). The next question is how I hold myself and the AI sessions to the same written bars when the real robot's own frames arrive.
+The sessions also ran into each other, and each collision left a rule behind, in [What happens when several AI coding sessions share one robot?](../../articles/collisions-made-the-rules/). The next question is how I hold myself and the AI sessions to the same written bars when the real robot's own frames arrive.
 
 <aside class="under-hood" aria-label="Under the hood">
 

@@ -102,7 +102,7 @@ The model question is settled for now. Opus 5.5 keeps the job if the room prior 
 
 A paid cloud model is worth calling only where its answer changes what the robot does.
 
-The robot already makes that trade-off throughout a search, when it decides whether to trust its own eyes or pay to ask. How it could learn to make that call, instead of following hand-written rules, is the next entry, [When should the robot pay to ask a cloud model?](../../notebook/learning-when-to-ask/)
+The robot already makes that trade-off throughout a search, when it decides whether to trust its own eyes or pay to ask. How it could learn to make that call, instead of following hand-written rules, is the next entry, [When should the robot pay to ask a cloud model?](../../articles/learning-when-to-ask/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

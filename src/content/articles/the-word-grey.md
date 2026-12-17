@@ -114,9 +114,9 @@ A color close to the target's still fooled both of them.
 
 The robot's cloud model stayed the same, Opus 4.5. The cheapest fix the test pointed to was better wording. Name targets by things a model cannot read two ways, and leave out a color that could be argued.
 
-The full comparison, with every model's speed and cost, is in [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/).
+The full comparison, with every model's speed and cost, is in [Which cloud model should the robot ask when it is unsure?](../../articles/which-vision-model/).
 
-The same test held a second puzzle, about money. Two models with the same price per token sent very different bills. That is the subject of [Same price per token. Why was one model's bill 22% higher?](../../notebook/same-price-two-bills/)
+The same test held a second puzzle, about money. Two models with the same price per token sent very different bills. That is the subject of [Same price per token. Why was one model's bill 22% higher?](../../articles/same-price-two-bills/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

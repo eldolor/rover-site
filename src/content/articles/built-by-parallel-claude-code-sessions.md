@@ -142,7 +142,7 @@ Workers never ask me directly. Their questions reach me through the orchestrator
 
 ## What it led to
 
-The rule behind every number on this site is the pass mark written before the test. The next entry, [Why we write the pass mark down before the test](../../notebook/the-bar-before-the-test/), shows what those written bars caught.
+The rule behind every number on this site is the pass mark written before the test. The next entry, [Why we write the pass mark down before the test](../../articles/the-bar-before-the-test/), shows what those written bars caught.
 
 <aside class="under-hood" aria-label="Under the hood">
 

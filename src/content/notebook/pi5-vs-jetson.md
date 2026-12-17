@@ -31,7 +31,7 @@ The full story is in the article [Why the robot carries a Jetson, not a Raspberr
 
 ## What it led to
 
-The Jetson stayed. It kept the model the robot already relied on, and it let us try new ones by installing them. The next question was which AI models could run on it beside the rest of the robot, in [Can a small model on the robot name everything it sees?](../../notebook/qwen-vs-gemma-on-the-jetson/)
+The Jetson stayed. It kept the model the robot already relied on, and it let us try new ones by installing them. The next question was which AI models could run on it beside the rest of the robot, in [Can a small model on the robot name everything it sees?](../../articles/qwen-vs-gemma-on-the-jetson/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

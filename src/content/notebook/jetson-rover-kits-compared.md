@@ -37,7 +37,7 @@ The full story is in the article [Which body should carry the robot's brain?](..
 
 The choice stood, and the Waveshare UGV Rover stays as the body. However, a comparison of complete kits only tests the choice against other kits.
 
-Two stronger alternatives remained. One is the robot most ROS 2 courses use, and the other is a body we could build ourselves. The next entry, [Would TurtleBot3, the classroom favorite, have been the better body?](../../notebook/ugv-rover-vs-turtlebot3/), takes the first.
+Two stronger alternatives remained. One is the robot most ROS 2 courses use, and the other is a body we could build ourselves. The next entry, [Would TurtleBot3, the classroom favorite, have been the better body?](../../articles/ugv-rover-vs-turtlebot3/), takes the first.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

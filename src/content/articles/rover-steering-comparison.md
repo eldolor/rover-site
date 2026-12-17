@@ -112,13 +112,13 @@ So the search drives to frontiers, the edges where the explored part of the map 
 
 A learned ranker that orders the frontiers (trained by reinforcement learning, which learns from trial and reward) saved 11% of goals, short of its 20% bar. So the simple rule stayed the default.
 
-Update, December 2026. A later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names. The version without names became the default on October 31, as [A thousand practice houses](../../notebook/a-thousand-houses/) tells.
+Update, December 2026. A later learned chooser, given facts about rooms and far more practice houses, cut trips by 43% in the simulator when rooms were named, and by 14 to 22% at the median without names. The version without names became the default on October 31, as [A thousand practice houses](../../articles/a-thousand-houses/) tells.
 
 ## What it led to
 
 This test closed the question of whether a vision model could steer the search, and handed it to the map. The next idea in line was a room prior, common sense such as "a charger is likelier in an office or a kitchen", added as one more input to the frontier ranker.
 
-Where to look next in a house the robot has never seen is the subject of the next chapter, Learning to search. It starts with [How does the robot score the places it could look next?](../../notebook/ten-facts-in-one-score-out/)
+Where to look next in a house the robot has never seen is the subject of the next chapter, Learning to search. It starts with [How does the robot score the places it could look next?](../../articles/ten-facts-in-one-score-out/)
 
 <aside class="under-hood" aria-label="Under the hood">
 

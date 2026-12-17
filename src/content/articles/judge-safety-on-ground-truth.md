@@ -110,6 +110,6 @@ The ruler knows every wall the simulator drew. It knows nothing the simulator le
 
 Since then, a safety change counts as done when a ruler that shares no code with it says so, on thousands of runs, with the goal written first.
 
-The work also left an open question. Our simple simulator cannot say how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../../notebook/two-simulators-two-jobs/)
+The work also left an open question. Our simple simulator cannot say how the body behaves where the wheels meet a real floor, from braking to rug edges. That is the subject of [Why does the Rover need two simulators?](../../articles/two-simulators-two-jobs/)
 
 The records behind these numbers are in the notebook entry, [How do you test a robot's safety check without trusting its own eyes?](../../notebook/judge-safety-on-ground-truth/).
