@@ -25,6 +25,8 @@ Update, December 2026. The room prior itself is switched off by default, because
 
 It still uses a built-in list of rooms for ten common targets. This comparison only says which model would answer if it were switched on.
 
+https://youtu.be/S-sF-3FOYuY
+
 ## Two tests: answers on paper, then searches in simulated houses
 
 The first test looked only at the answers. Each model was given 40 targets and asked where each is usually kept. Three bars, written down before any model ran, set a floor.

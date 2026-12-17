@@ -23,6 +23,8 @@ The answer came in two halves. Turning toward a target the camera can see is sol
 
 Knowing where to search when the target is out of sight is unsolved, by every model on the robot and in the cloud. That answer has to come from the map.
 
+https://youtu.be/8pDU4pznq0Y
+
 ## The test: 60 frames with the target, 42 without
 
 The frames with the target in view were 60 real photos, drawn at random from walks recorded with a phone. I labeled each one before any model ran, by which third of the frame held the target. Left third means turn left, center third means go forward, right third means turn right.

@@ -21,6 +21,8 @@ So we use ROS 2. However, we keep it in one sealed box, reached through one smal
 
 The search and mapping results here come from the simulator. The real Rover had not yet run a search when this was written.
 
+https://youtu.be/GIWQQt88NGE
+
 ## ROS 2 is a group chat for robot programs
 
 First, what ROS 2 does. Picture the robot as a small company where each employee has one job. ROS 2 works like the company's chat app.

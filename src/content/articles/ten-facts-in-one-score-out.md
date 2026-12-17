@@ -21,6 +21,8 @@ The robot's scorer is a tiny neural network of 1,441 numbers, about 6 KB, that t
 
 Every search result here comes from the simulator. The real Rover had not yet run a search when this was written. Times marked as Jetson times were measured on the Jetson, the robot's on-board computer.
 
+https://youtu.be/9jnxCza2WFA
+
 ## The simplest scorer is one weighted sum
 
 The first scorer the robot learned works like the errand list. Each candidate place comes with ten facts, each scaled to roughly 0 to 1. They include how long the route there is, how far the robot must turn, whether it is an opening into unmapped space or a patch the camera missed, how wide the opening is, and how much unmapped space lies nearby.
