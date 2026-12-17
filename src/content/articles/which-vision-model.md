@@ -103,4 +103,4 @@ With the robot's eyes and brain chosen, the next chapter, "Wiring it together", 
 
 The records behind these numbers are in the notebook entry, [Which cloud model should the robot ask when it is unsure?](../../notebook/which-vision-model/).
 
-Update, December 2026. Amazon Bedrock marked Claude Opus 4.5 as a legacy model on November 23, 2026. In December the robot's live route moved to Claude Opus 5.5, the comparison model in the December pilot.
+Update, December 2026. Amazon Bedrock marked Claude Opus 4.5 as a legacy model on November 23, 2026. In December the code default for that route moved to Claude Opus 5.5, the comparison model in the December pilot. The deployed service follows when I redeploy it.
