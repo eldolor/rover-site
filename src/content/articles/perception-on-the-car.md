@@ -134,6 +134,8 @@ With the local tier on the board, one tier was left to choose carefully, the pai
 
 Update, December 2026. The real Rover has since run its first searches in a real home. The arrival rule described here never ran once on it. [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/) tells why, and the planned fix.
 
+Update, December 2026. The cloud model in this article was Claude Opus 4.5. On December 17 I deployed Claude Opus 5.5 (`us.anthropic.claude-opus-5-5`) to the live /navigate route, and Opus 4.5 is now the previous model. The cloud answer of about 3 seconds here is an Opus 4.5 measurement. A /navigate call to Opus 5.5 at low effort took 2.11 seconds at the median and 3.53 seconds at most, over 20 calls from a cloud container to Amazon Bedrock.
+
 <aside class="under-hood" aria-label="Under the hood">
 
 <p class="uh-title">Under the hood</p>
