@@ -126,3 +126,7 @@ For readers who build these systems.
 </aside>
 
 The records behind these numbers are in the notebook entry, [Why does our robot ask the cloud only some of the time?](../../notebook/ask-the-cloud-sometimes/).
+
+Update, December 2026. The cloud model in this article was Claude Opus 4.5. On December 17 the live /navigate route moved to Claude Opus 5.5, and Opus 4.5 is now the previous model.
+
+The cloud answer of 2.9 seconds and the cost of about $0.012 a call here are Opus 4.5 measurements.
