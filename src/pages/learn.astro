@@ -117,7 +117,7 @@ curl localhost:8000/world/truth</code></pre>
         start: [W('Serial_communication', 'Serial communication'), W('JSON', 'JSON'), W('Proportional%E2%80%93integral%E2%80%93derivative_controller', 'PID control')],
         deeper: [{ t: 'ros2_control documentation', u: 'https://control.ros.org/humble/index.html' }],
         code: ['robot/hardware_robot.py', 'robot/ros_drive.py', 'sim/fake_esp32.py', 'firmware/', 'docs/motor-board/ARCHITECTURE.md'],
-        stories: ['ugv-rover-vs-roboclaw', 'microduck-borrowings'],
+        stories: ['two-loops-turn-the-wheels', 'ugv-rover-vs-roboclaw', 'microduck-borrowings'],
         chapter: 5,
         check: 'Read the motor board architecture. Which layers stop the wheels when the brain hangs, and which when the computer itself goes quiet?',
       },

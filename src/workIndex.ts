@@ -43,6 +43,7 @@ export const WORK: Record<string, string> = {
   'the-rover-never-said-found': '2026-12',
   'the-twin-drives-the-nav-stack': '2026-09',
   'the-word-grey': '2026-09',
+  'two-loops-turn-the-wheels': '2026-12',
   'two-processes-three-failsafes': '2026-08',
   'two-reviewers-more-bugs': '2026-10',
   'two-simulators-two-jobs': '2026-12',
@@ -80,7 +81,7 @@ export const GROUPS: Group[] = [
   {
     id: 'safety', title: 'Mapping, driving and staying safe',
     intro: 'What may move the wheels, and what stops them.',
-    entries: ['never-trust-obstacle-ahead', 'two-processes-three-failsafes', 'microduck-borrowings', 'one-brain-three-links', 'the-twin-drives-the-nav-stack', 'judge-safety-on-ground-truth', 'ros2-for-rover'],
+    entries: ['never-trust-obstacle-ahead', 'two-processes-three-failsafes', 'microduck-borrowings', 'one-brain-three-links', 'the-twin-drives-the-nav-stack', 'judge-safety-on-ground-truth', 'ros2-for-rover', 'two-loops-turn-the-wheels'],
   },
   {
     id: 'hardware', title: 'The computer and the body',
