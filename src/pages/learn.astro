@@ -109,14 +109,16 @@ curl localhost:8000/world/truth</code></pre>
       },
       {
         id: 'motors', title: 'The motor board, serial links and timing', state: 'Built',
-        idea: `The wheels are driven by a small board, an ESP32 microcontroller, that talks JSON over a serial cable. The
-          computer sends wheel speeds and the board reports encoder counts. Commands take time to arrive, so a move can
-          overshoot; Rover slows as it nears the end of each move. Controllers ramp speed up and down and correct against
-          feedback. If the computer stops sending, the board's own heartbeat stops the wheels.`,
-        can: 'describe a serial command loop, and list every layer that can stop the wheels.',
+        idea: `The wheels are driven by a small board, an ESP32 microcontroller, that talks JSON over a serial cable. Two
+          loops are nested. Every 50 ms the computer sends each side a speed in meters per second, after the safety check,
+          and a PID controller on the board turns that speed into motor power. The board reports measured speeds and each
+          wheel's travel, and each move closes on those encoder readings. Commands take time to
+          arrive, so Rover slows as it nears the end of each move. If the computer stops sending for 200 ms, the board's
+          own heartbeat stops the wheels.`,
+        can: 'describe a serial command loop, explain what the board\'s PID does with a speed, and list every layer that can stop the wheels.',
         start: [W('Serial_communication', 'Serial communication'), W('JSON', 'JSON'), W('Proportional%E2%80%93integral%E2%80%93derivative_controller', 'PID control')],
         deeper: [{ t: 'ros2_control documentation', u: 'https://control.ros.org/humble/index.html' }],
-        code: ['robot/hardware_robot.py', 'robot/ros_drive.py', 'sim/fake_esp32.py', 'firmware/', 'docs/motor-board/ARCHITECTURE.md'],
+        code: ['robot/hardware_robot.py', 'robot/interface.py', 'robot/ros_drive.py', 'sim/fake_esp32.py', 'sim/mujoco_body/motor.py', 'firmware/', 'docs/motor-board/ARCHITECTURE.md'],
         stories: ['two-loops-turn-the-wheels', 'ugv-rover-vs-roboclaw', 'microduck-borrowings'],
         chapter: 5,
         check: 'Read the motor board architecture. Which layers stop the wheels when the brain hangs, and which when the computer itself goes quiet?',
