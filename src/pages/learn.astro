@@ -1,0 +1,418 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, REPO } from '../lib';
+
+const code = (p: string) => `${REPO}/blob/main/${p}`;
+const dir = (p: string) => `${REPO}/tree/main/${p}`;
+const story = (slug: string) => url(`/articles/${slug}/`);
+---
+<Base title="Learn the robotics and AI inside Rover" description="A self-paced course through every robotics and AI idea in Rover, built or planned, with links to our code, outside readings and steps to try.">
+  <article class="wrap prose learn">
+    <p class="eyebrow">A course in 24 modules</p>
+    <h1>Learn the robotics and AI inside Rover</h1>
+    <p class="lede">Rover is a small robot that searches a house for the thing you name. It uses ideas from both halves of
+      the field: wheels, sensors, maps and safety on one side, vision models and learning on the other. I put this plan
+      together to learn every one of them, the parts we built and the parts still planned.</p>
+    <p>Each module explains one idea in plain words. Then it links to where it lives in our code, to outside reading, and
+      to a step you can try on your own computer. Every "try it" step runs in the simulator, with no robot, GPU or API
+      key. Set up the simulator first with <a href={url('/get-started/')}>Try it</a>.</p>
+    <p>A module marked built runs in the code today. Planned means designed and written down, with the code still to
+      come. Pace yourself at one module a week, about four hours each. Modules 1, 2, 4 and 7 come first, because the
+      rest stand on them.</p>
+
+    <nav class="jump" aria-label="Tracks">
+      <ul>
+        <li><a href="#body">The body</a></li>
+        <li><a href="#sensing">Sensing</a></li>
+        <li><a href="#maps">Maps</a></li>
+        <li><a href="#navigation">Navigation</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#perception">Perception</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#simulation">Simulation</a></li>
+        <li><a href="#method">The method</a></li>
+        <li><a href="#order">An order</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="body">The body and how it moves</h2>
+
+    <section class="mod">
+      <h3>1. Wheels and odometry</h3>
+      <p class="state">Built</p>
+      <p>Rover rides on the Waveshare UGV Rover, a skid-steer chassis. We treat it as a differential drive: two wheel
+        speeds become one forward speed and one turn rate. Encoders count how far each wheel turned. Adding those counts
+        up gives odometry, the robot's own guess of how far it went and which way it faces. Odometry drifts a little
+        with every slip, and it never jumps.</p>
+      <p>In Rover: the simulated body in <a href={code('sim/mock_robot.py')}>sim/mock_robot.py</a>, and the real motor
+        board's encoder reports in <a href={code('robot/hardware_robot.py')}>robot/hardware_robot.py</a>.</p>
+      <p>Read: <a href="https://en.wikipedia.org/wiki/Differential_wheeled_robot">differential wheeled robots</a>,
+        <a href="https://en.wikipedia.org/wiki/Odometry">odometry</a>, and chapter 13 of Lynch and Park's
+        <a href="https://modernrobotics.northwestern.edu/">Modern Robotics</a>.</p>
+      <p>Try it: with the robot server running, drive forward for one second, then compare what the body says with the
+        simulator's ground truth.</p>
+      <pre><code>{`curl -X POST localhost:8000/action -H 'content-type: application/json' \\
+     -H 'x-driver: twin-dpad' -d '{"action": "FORWARD", "duration": 1}'
+curl localhost:8000/odometry
+curl localhost:8000/world/truth`}</code></pre>
+      <p>In the simulator, one second at the default speed reads 0.3 m on the odometry and moves the true position
+        0.3 m. Ask yourself why skid-steer slips more on a turn than on a straight.</p>
+    </section>
+
+    <section class="mod">
+      <h3>2. Frames: what the body knows and what the world knows</h3>
+      <p class="state">Built</p>
+      <p>A robot keeps several coordinate frames. The map frame is fixed to the house. The odom frame follows the wheels.
+        The base frame rides on the robot. We draw a hard line between them. Odometry is what the body says about
+        itself. Pose is what the map says about the body, and it may jump when the map corrects itself.</p>
+      <p>In Rover: the body contract <a href={code('robot/interface.py')}>robot/interface.py</a>, the world contract
+        <a href={code('world/interface.py')}>world/interface.py</a>, and the test that keeps them apart,
+        <a href={code('tests/test_world_contract.py')}>tests/test_world_contract.py</a>.</p>
+      <p>Read: the ROS 2 <a href="https://docs.ros.org/en/humble/Concepts/Intermediate/About-Tf2.html">tf2 concepts
+        page</a>.</p>
+      <p>Try it: run <code>pytest tests/test_world_contract.py -q</code>. Then read each test and name the frame its answer
+        belongs to.</p>
+    </section>
+
+    <section class="mod">
+      <h3>3. Motor control and timing</h3>
+      <p class="state">Built</p>
+      <p>A wheel never reaches the speed you ask for at once. Controllers ramp up and down and correct against encoder
+        feedback. Delay matters too. A command that arrives late can carry the robot past its mark, so Rover slows as it
+        nears the end of each move. The motor board stops the wheels on its own if the computer goes quiet.</p>
+      <p>In Rover: the move-by-encoder loop in <a href={code('robot/ros_drive.py')}>robot/ros_drive.py</a>, the motor
+        board in <a href={dir('docs/motor-board')}>docs/motor-board</a>, and our patch to the board's firmware in
+        <a href={dir('firmware')}>firmware</a>.</p>
+      <p>Read: <a href="https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller">PID
+        control</a>, and the <a href="https://control.ros.org/humble/index.html">ros2_control documentation</a>.</p>
+      <p>Try it: read <a href={code('docs/motor-board/ARCHITECTURE.md')}>the motor board's architecture</a> and find
+        every layer that can stop the wheels.</p>
+    </section>
+
+    <h2 id="sensing">Sensing</h2>
+
+    <section class="mod">
+      <h3>4. Lidar</h3>
+      <p class="state">Built</p>
+      <p>A lidar spins a laser and measures the distance to the nearest surface at each angle. Rover's lidar sweeps a full
+        circle about ten times a second. Each point is measured at its own instant, so a turning robot sees its scan
+        slightly bent. Safety reads the lidar directly, so it keeps working when the rest of the software stalls.</p>
+      <p>In Rover: the driver <a href={code('robot/lidar_ld19.py')}>robot/lidar_ld19.py</a>, and the simulated lidar that
+        speaks the same serial protocol, <a href={code('sim/fake_lidar.py')}>sim/fake_lidar.py</a>.</p>
+      <p>Read: the sensor models chapter of Thrun, Burgard and Fox, Probabilistic Robotics.</p>
+      <p>Try it: <code>curl localhost:8000/scan</code>. The simulator answers with 360 ranges, one a degree. Find the
+        nearest wall and its bearing.</p>
+    </section>
+
+    <section class="mod">
+      <h3>5. Depth cameras</h3>
+      <p class="state">Built</p>
+      <p>A stereo depth camera compares two images to measure how far each pixel is. Rover's OAK-D Lite sees things below
+        the lidar's plane, such as a shoe on the floor. Stereo struggles on glossy floors and in bright sun. A zone the
+        camera cannot read is marked unusable, and safety neither stops for it nor drives through it.</p>
+      <p>In Rover: the safety cone in <a href={code('robot/safety.py')}>robot/safety.py</a> and the
+        <a href={code('docs/safety/ARCHITECTURE.md')}>safety architecture</a>. The story
+        <a href={story('never-trust-obstacle-ahead')}>Why the robot never asks an AI model whether the way is clear</a>
+        explains why a sensor, never a model, decides what blocks the way.</p>
+      <p>Read: <a href="https://en.wikipedia.org/wiki/Stereo_camera">stereo cameras</a>, and the
+        <a href="https://docs.luxonis.com/hardware/products/OAK-D%20Lite">OAK-D Lite page</a>.</p>
+      <p>Try it: <code>curl localhost:8000/depth</code> and find the zones that feed the safety check.</p>
+    </section>
+
+    <section class="mod">
+      <h3>6. Tilt and the IMU</h3>
+      <p class="state">Planned</p>
+      <p>An IMU measures acceleration and rotation. From it a robot can tell when its nose dips over an edge. A raw tilt
+        reading also jumps on a rug, so the readings are filtered and held to a bar before they stop the wheels.</p>
+      <p>Read: <a href="https://en.wikipedia.org/wiki/Inertial_measurement_unit">inertial measurement units</a>, and the
+        <a href="https://en.wikipedia.org/wiki/Kalman_filter">Kalman filter</a>, the classic way to blend noisy
+        sensors.</p>
+      <p>The story <a href={story('fifty-household-hurdles')}>What can stop a small robot on a house floor?</a> lists the
+        hurdles a tilt guard is for.</p>
+    </section>
+
+    <h2 id="maps">Maps and knowing where you are</h2>
+
+    <section class="mod">
+      <h3>7. Occupancy grids</h3>
+      <p class="state">Built</p>
+      <p>An occupancy grid cuts the floor into small squares and marks each one free, occupied or unknown. Each lidar
+        beam marks the squares it crosses as free and the square it hits as occupied. Rover keeps unknown apart from
+        free on purpose. Unmapped floor must never look like empty floor.</p>
+      <p>In Rover: the map the robot server publishes at <code>/world/map</code>, described in the
+        <a href={code('docs/world/ARCHITECTURE.md')}>world architecture</a>.</p>
+      <p>Read: <a href="https://en.wikipedia.org/wiki/Occupancy_grid_mapping">occupancy grid mapping</a> and
+        <a href="https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm">Bresenham's line algorithm</a>.</p>
+      <p>Try it: take one <code>/scan</code> and write a short script that draws it into a grid. Compare it with
+        <code>curl localhost:8000/world/map</code>.</p>
+    </section>
+
+    <section class="mod">
+      <h3>8. SLAM</h3>
+      <p class="state">Built in the simulator; long sessions planned for the Rover</p>
+      <p>SLAM builds the map and finds the robot on it at the same time. It matches each new scan against the last ones
+        and links the places the robot stood into a graph. When the robot comes back to a place it knows, a loop
+        closure pulls the whole graph straight. That is the moment pose jumps and odometry does not.</p>
+      <p>In Rover: slam_toolbox inside the ROS 2 container, <a href={dir('service/slam')}>service/slam</a>. The story
+        <a href={story('ros2-for-rover')}>What is ROS 2, and why does this robot keep it in a box?</a> explains the
+        container.</p>
+      <p>Read: <a href="https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping">SLAM</a>, Grisetti and others,
+        <a href="http://www2.informatik.uni-freiburg.de/~stachnis/pdf/grisetti10titsmag.pdf">A Tutorial on Graph-Based
+        SLAM</a>, and the <a href="https://docs.ros.org/en/humble/p/slam_toolbox/">slam_toolbox documentation</a>.</p>
+      <p>Try it: if you have Docker, start the ROS stack as <a href={code('service/slam/README.md')}>its README</a>
+        describes, and watch the map grow.</p>
+    </section>
+
+    <h2 id="navigation">Planning and navigation</h2>
+
+    <section class="mod">
+      <h3>9. Routes with nav2</h3>
+      <p class="state">Built in the simulator</p>
+      <p>Navigation splits into two jobs. A global planner finds a route across the map (Rover uses NavFn). A path
+        follower steers along it, slowing near obstacles and in tight turns (Regulated Pure Pursuit). Both read a
+        costmap, the occupancy grid with a cushion of cost around every wall.</p>
+      <p>In Rover: the nav2 settings in <a href={dir('service/slam')}>service/slam</a>. The story
+        <a href={story('the-twin-drives-the-nav-stack')}>Letting ROS 2 drive the simulator before buying any
+        hardware</a> tells how it was proven.</p>
+      <p>Read: the <a href="https://docs.nav2.org/">Nav2 documentation</a>, and Macenski and others,
+        <a href="https://arxiv.org/abs/2305.20026">Regulated Pure Pursuit for Robot Path Tracking</a>.</p>
+    </section>
+
+    <section class="mod">
+      <h3>10. Frontier exploration</h3>
+      <p class="state">Built</p>
+      <p>A frontier is the edge between floor the robot has mapped and floor it has not. Driving to frontiers, one after
+        another, maps a whole house. The hard part is the choice of which frontier next, and whether the robot can drive
+        in and out of it again.</p>
+      <p>In Rover: <a href={code('brain/frontier.py')}>brain/frontier.py</a> and
+        <a href={code('brain/explore.py')}>brain/explore.py</a>.</p>
+      <p>Read: Yamauchi, <a href="https://doi.org/10.1109/CIRA.1997.613851">A Frontier-Based Approach for Autonomous
+        Exploration</a> (1997).</p>
+      <p>Try it: start the robot server with <code>SIM_MAP=complex_house</code>, which has a loop and dead ends, and run a
+        search from the app. Watch which doorways it picks.</p>
+    </section>
+
+    <section class="mod">
+      <h3>11. Predicting where people and pets will be</h3>
+      <p class="state">Planned</p>
+      <p>A person walking across the room is in a different place a second later. Tracking clusters of lidar points over
+        time, and assuming they keep their speed for a moment, lets safety stop for where they will be.</p>
+      <p>In Rover: the simulator's moving people and pets, <a href={code('sim/movers.py')}>sim/movers.py</a>.</p>
+      <p>Read: <a href="https://www.kalmanfilter.net/">Kalman Filter Explained Through Examples</a>.</p>
+      <p>Try it: read the approach scenario in <a href={code('sim/movers.py')}>sim/movers.py</a>. It walks one simulated
+        person at the robot and across its route at 0.5, 1.2 or 2.5 m/s. Work out how far each speed covers in the
+        time the robot needs to stop.</p>
+    </section>
+
+    <h2 id="safety">Safety</h2>
+
+    <section class="mod">
+      <h3>12. One veto, in series, with the last word</h3>
+      <p class="state">Built</p>
+      <p>Every move, whoever asks for it, passes through one safety check in the robot server. Each layer can only slow or
+        stop a move, never speed it up. Every command names its driver. A person's Stop outranks a person's drive, which
+        outranks the AI, and a Stop locks the AI out until a person starts a new mission. Separate watchdogs catch
+        software that hangs or crashes.</p>
+      <p>In Rover: <a href={code('robot/safety.py')}>robot/safety.py</a>, the robot server
+        <a href={code('robot/server.py')}>robot/server.py</a>, and the
+        <a href={code('docs/safety/ARCHITECTURE.md')}>safety architecture</a>. The story
+        <a href={story('two-processes-three-failsafes')}>What stops the robot when its own software fails?</a> covers the
+        watchdogs.</p>
+      <p>Read: the ROS <a href="https://wiki.ros.org/twist_mux">twist_mux</a> page, the same ranking idea inside ROS.</p>
+      <p>Try it: start a search in the app and press Stop. The robot halts, and the AI stays locked out until you start
+        again.</p>
+    </section>
+
+    <section class="mod">
+      <h3>13. Testing safety on ground truth</h3>
+      <p class="state">Built</p>
+      <p>A safety check that judges itself with its own sensor readings can hide its own mistakes. We measure it against
+        the simulator's true geometry instead, with code that shares nothing with the check.</p>
+      <p>In Rover: <a href={code('tests/footprint_sweep.py')}>tests/footprint_sweep.py</a>. The story
+        <a href={story('judge-safety-on-ground-truth')}>How do you test a robot's safety check without trusting its own
+        eyes?</a> tells why.</p>
+      <p>Try it: <code>pytest tests/test_footprint_safety.py -q</code>. It takes a minute or two.</p>
+    </section>
+
+    <h2 id="perception">Perception and AI models</h2>
+
+    <section class="mod">
+      <h3>14. Detectors that take words</h3>
+      <p class="state">Built</p>
+      <p>An open-vocabulary detector finds objects named in words, not from a fixed list. Rover runs YOLOE to cut out
+        candidates, then CLIP to score each crop against the words you typed. CLIP puts images and text in one space,
+        so a crop of a backpack lands near the words "red backpack." This first check runs on every frame.</p>
+      <p>On the Jetson at 15 watts it took 61 ms a frame at the median, and nine frames in ten took 110 ms or less,
+        measured in October 2026.</p>
+      <p>In Rover: <a href={code('brain/perceive.py')}>brain/perceive.py</a>. The stories
+        <a href={story('edge-perception-bench')}>The best model for finding things would not fit on the cheap chip</a>
+        and <a href={story('perception-on-the-car')}>How the robot's models share the work</a> tell how it was
+        chosen.</p>
+      <p>Read: <a href="https://arxiv.org/abs/2503.07465">YOLOE: Real-Time Seeing Anything</a> and Radford and others,
+        <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language
+        Supervision</a> (CLIP).</p>
+    </section>
+
+    <section class="mod">
+      <h3>15. Vision-language models and the cheapest answer first</h3>
+      <p class="state">Built</p>
+      <p>A vision-language model answers questions about an image in words. Rover asks one question, "is this the
+        target?", and climbs a ladder to answer it. First the free detector, then a small model on the robot
+        (Qwen2.5-VL), and only when that cannot say, a cloud model. Before any of them is asked, the robot must have the
+        target centered and the lidar must read it within 0.40 m.</p>
+      <p>In Rover: <a href={code('brain/tiered.py')}>brain/tiered.py</a>,
+        <a href={code('brain/local_vlm.py')}>brain/local_vlm.py</a> and
+        <a href={code('brain/arrival.py')}>brain/arrival.py</a>. The stories
+        <a href={story('ask-the-cloud-sometimes')}>Why does our robot ask the cloud only some of the time?</a> and
+        <a href={story('learning-when-to-ask')}>When should the robot pay to ask a cloud model?</a> go deeper.</p>
+      <p>Read: the <a href="https://arxiv.org/abs/2502.13923">Qwen2.5-VL Technical Report</a>.</p>
+    </section>
+
+    <section class="mod">
+      <h3>16. Fitting models on a small board</h3>
+      <p class="state">Built</p>
+      <p>Rover's computer is an NVIDIA Jetson Orin Nano Super with 8 GB shared by the processor and the graphics chip.
+        To fit, models are quantized (their weights stored in 4 bits) and compiled into engines for the chip. When
+        memory runs short, the on-board language model is the first thing stopped, and its questions go to the
+        cloud.</p>
+      <p>In Rover: <a href={dir('tools/trt')}>tools/trt</a>. The stories
+        <a href={story('one-8-gb-board')}>Its brain is one 8 GB board</a> and
+        <a href={story('qwen-vs-gemma-on-the-jetson')}>Can a small model on the robot name everything it sees?</a> cover
+        the choices.</p>
+      <p>Read: <a href="https://arxiv.org/abs/2306.00978">AWQ: Activation-aware Weight Quantization</a>, and the
+        <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/">TensorRT documentation</a>.</p>
+    </section>
+
+    <h2 id="decisions">Decisions</h2>
+
+    <section class="mod">
+      <h3>17. Behavior trees</h3>
+      <p class="state">Built</p>
+      <p>A behavior tree is a decision written as a tree of small steps. A sequence runs its children in order until one
+        fails. A fallback tries its children in order until one succeeds. Rover uses trees for what to do each frame and
+        which model to ask. The rules that must never bend, such as safety and a person's Stop, stay outside the
+        trees.</p>
+      <p>In Rover: <a href={code('brain/tree.py')}>brain/tree.py</a>.</p>
+      <p>Read: Colledanchise and Ögren, <a href="https://arxiv.org/abs/1709.00084">Behavior Trees in Robotics and AI: An
+        Introduction</a>, and the <a href="https://py-trees.readthedocs.io/">py_trees documentation</a>.</p>
+    </section>
+
+    <section class="mod">
+      <h3>18. Missions, outcomes and failsafes</h3>
+      <p class="state">Built</p>
+      <p>A mission is a loop with an end. Rover's ends as found, exhausted (nowhere left to look), out of budget (time or
+        battery) or canceled (a person stepped in). The loop also guards itself. It bounds a model call that never
+        returns and counts failures in a row.</p>
+      <p>In Rover: <a href={code('control/mission_runner.py')}>control/mission_runner.py</a>,
+        <a href={code('control/brain_server.py')}>control/brain_server.py</a>, and the
+        <a href={code('docs/guides/AGENT-HARNESS.md')}>guide to the mission loop</a>.</p>
+      <p>Try it: start a search and poll <code>curl localhost:8001/mission/status</code> until <code>outcome</code>
+        changes from running.</p>
+    </section>
+
+    <h2 id="learning">Learning</h2>
+
+    <section class="mod">
+      <h3>19. Copying an expert</h3>
+      <p class="state">Built</p>
+      <p>Behavior cloning trains a model to copy an expert's choices. Rover's expert is an oracle that knows where the
+        target is. A model that only copies drifts once it makes its own mistakes, because the expert never showed it
+        how to recover. DAgger fixes that by asking the expert what to do in the places the model actually reaches.</p>
+      <p>In Rover: the learned chooser of where to look next. The stories
+        <a href={story('a-thousand-houses')}>A thousand practice houses</a> and
+        <a href={story('ten-facts-in-one-score-out')}>How does the robot score the places it could look next?</a> tell
+        how it was trained.</p>
+      <p>Read: Ross, Gordon and Bagnell, <a href="https://arxiv.org/abs/1011.0686">A Reduction of Imitation Learning and
+        Structured Prediction to No-Regret Online Learning</a> (DAgger).</p>
+    </section>
+
+    <section class="mod">
+      <h3>20. Reinforcement learning with PPO</h3>
+      <p class="state">Built in the simulator</p>
+      <p>Reinforcement learning improves a policy by trial and reward. PPO takes small, clipped steps so one lucky episode
+        cannot throw the policy off. Rover's chooser was refined this way over 1,000 imported floor plans in the
+        simulator, rewarded +1 for a find, -0.02 for each goal and -0.01 for each meter. It ranks only the places the
+        rules already allow.</p>
+      <p>Read: Schulman and others, <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization
+        Algorithms</a>, <a href="https://arxiv.org/abs/1506.02438">Generalized Advantage Estimation</a>, the
+        <a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">Spinning Up page on PPO</a>, and
+        <a href="https://arxiv.org/abs/2206.06994">ProcTHOR</a>, the source of the floor plans.</p>
+      <p>Try it: start the robot server with <code>SIM_MAP=procthor:val:7</code>, or any number up to 999, and run a
+        search in a house nobody drew by hand.</p>
+    </section>
+
+    <section class="mod">
+      <h3>21. Learning from a person's driving</h3>
+      <p class="state">Recorder built in the simulator; learning planned</p>
+      <p>A person driving the robot by hand is a demonstration. Recorded with what the robot sensed at each moment, it
+        becomes training data, first for cloning, then for DAgger-style corrections.</p>
+      <p>In Rover: the recorder <a href={code('robot/demo_recorder.py')}>robot/demo_recorder.py</a>.</p>
+    </section>
+
+    <section class="mod">
+      <h3>22. Teaching a small model from a large one</h3>
+      <p class="state">Planned</p>
+      <p>A large cloud model can label frames that a small on-board model then learns from. Low-rank adaptation (LoRA)
+        trains a few small added matrices instead of the whole model, which keeps the training cheap.</p>
+      <p>Read: <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. The
+        story <a href={story('rover-steering-comparison')}>Can a vision model tell the robot which way to turn?</a>
+        shows the question it would answer.</p>
+    </section>
+
+    <h2 id="simulation">Simulation</h2>
+
+    <section class="mod">
+      <h3>23. A simulator honest enough to trust</h3>
+      <p class="state">Built</p>
+      <p>Rover is built in the simulator first, then checked on the robot. The simulator drives the same interface the
+        real body does, adds sensor noise and delay, and runs the motor board's firmware logic and the lidar's protocol
+        so the real drivers run against it. It also knows the truth, which no real house can tell you.</p>
+      <p>In Rover: <a href={dir('sim')}>sim</a>, its houses in <a href={dir('sim/maps')}>sim/maps</a>, and the
+        <a href={code('docs/simulator/ARCHITECTURE.md')}>simulator architecture</a>. The story
+        <a href={story('two-simulators-two-jobs')}>Why does the Rover need two simulators?</a> sets out the plan.</p>
+    </section>
+
+    <section class="mod">
+      <h3>24. Physics and contact</h3>
+      <p class="state">Planned; engine chosen, calibration waits on the Rover</p>
+      <p>A grid simulator cannot tell you how a wheel climbs a doormat. A physics engine models contact, friction and
+        mass. It is only as good as its calibration against the real chassis.</p>
+      <p>Read: the <a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo overview</a>. The stories
+        <a href={story('mujoco-for-the-rover')}>Which physics engine should the Rover practice in?</a> and
+        <a href={story('bake-off-bars-realism-check')}>Did our physics tests reward what the real Rover does?</a> tell
+        the choice.</p>
+    </section>
+
+    <h2 id="method">The method under all of it</h2>
+    <p>Every module above was built the same way. Write the pass mark down before the test. Measure through the real
+      path. Pair a stability number with a progress number, so a robot that spins in place cannot look steady. Record a
+      miss as a miss. The story <a href={story('the-bar-before-the-test')}>Why we write the pass mark down before the
+      test</a> tells why, and the <a href={url('/roadmap/')}>roadmap</a> lists what passed, what failed and what comes
+      next.</p>
+
+    <h2 id="order">An order to take them in</h2>
+    <ul>
+      <li>Weeks 1 to 4: modules 1, 2, 4 and 7.</li>
+      <li>Weeks 5 to 8: modules 8, 9, 10 and 12.</li>
+      <li>Weeks 9 to 12: modules 14, 15, 17 and 18.</li>
+      <li>Weeks 13 to 16: modules 19, 20, 23 and 13.</li>
+      <li>Then the rest, as the planned work lands: 3, 5, 6, 11, 16, 21, 22 and 24.</li>
+    </ul>
+    <p>The <a href={code('docs/ARCHITECTURE.md')}>architecture overview</a> shows how every piece fits on one page.</p>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: 48px; }
+  .lede { font-size: 1.15rem; }
+  .learn .jump ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .learn .jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none; font-size: .9rem; }
+  .learn .jump a:hover { border-color: var(--accent-primary); }
+  .learn h2 { scroll-margin-top: 72px; margin-top: 56px; }
+  .learn .mod { margin-top: 28px; }
+  .learn .mod h3 { margin-bottom: .2em; }
+  .learn .state { margin: 0 0 .6em; font-size: .9rem; color: var(--text-dim); }
+  .learn pre { overflow-x: auto; }
+</style>
