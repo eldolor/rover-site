@@ -17,7 +17,7 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 3, title: 'Wiring it together',
     intro: 'A phone, a brain, a robot body and a robotics framework have to talk to each other. None of them may be able to make the robot unsafe.',
-    entries: ['one-brain-three-links', 'two-processes-three-failsafes', 'never-trust-obstacle-ahead', 'the-twin-drives-the-nav-stack', 'ros2-for-rover', 'rover-steering-comparison'],
+    entries: ['one-brain-three-links', 'two-processes-three-failsafes', 'never-trust-obstacle-ahead', 'the-twin-drives-the-nav-stack', 'ros2-for-rover', 'two-loops-turn-the-wheels', 'rover-steering-comparison'],
   },
   {
     n: 4, title: 'Learning to search',

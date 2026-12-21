@@ -146,4 +146,4 @@ For readers who build these systems.
 
 </aside>
 
-This article has no notebook entry. The sources behind its numbers are the files linked in the box above and the project's plans.
+The records behind these numbers are in the notebook entry, [Two loops turn every wheel](../../notebook/two-loops-turn-the-wheels/).
