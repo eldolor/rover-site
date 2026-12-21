@@ -12,7 +12,16 @@
 //     click_code         a link to a file or folder in one of them (/blob/, /tree/, ...)
 //     click_video        a link to a video (YouTube, or a video file)
 //     click_roadmap      a link to this site's roadmap page
-//   each with link_url (the target), link_text and, for GitHub, repo.
+//     click_reading      a link to another site, from the Learn page
+//     click_outbound     a link to another site, from any other page
+//     click_story        a link to an article or notebook chapter, from the Learn page
+//     click_learn_nav    a link within the Learn page (the jump list, a path, the chapter map)
+//   each with link_url (the target), link_text, link_domain for another site,
+//   repo for GitHub, and on the Learn page learn_module, learn_part and
+//   learn_path (from data-learn-* attributes in src/pages/learn.astro).
+// * copy_command: text copied from a code block, its first 100 characters.
+// * learn_module_view: a Learn module's heading fully in view, once per module
+//   per visit, with module_number and modules_seen.
 import { GA_MEASUREMENT_ID, analyticsEnabled } from '../lib';
 const gaId = GA_MEASUREMENT_ID;
 const enabled = analyticsEnabled(gaId);
@@ -46,23 +55,45 @@ const enabled = analyticsEnabled(gaId);
       document.head.appendChild(s);
 
       var REPOS = /^\/eldolor\/(physical-ai-rover|rover-site)(?:\/|$)(.*)$/i;
+      function inLearn(el) { return !!(el.closest && el.closest('[data-learn]')); }
       function classify(a) {
         var u;
         try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return null; }
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
         var host = u.hostname.replace(/^www\./, '');
         if (host === 'github.com') {
           var m = u.pathname.match(REPOS);
-          if (!m) return null;
-          var code = /^(blob|tree|commit|blame|raw)\//.test(m[2]);
-          return { name: code ? 'click_code' : 'click_github_repo', repo: m[1].toLowerCase(), url: u.href };
+          if (m) {
+            var code = /^(blob|tree|commit|blame|raw)\//.test(m[2]);
+            return { name: code ? 'click_code' : 'click_github_repo', repo: m[1].toLowerCase(), url: u.href };
+          }
         }
         if (host === 'youtu.be' || /(^|\.)youtube(-nocookie)?\.com$/.test(host) || /\.(mp4|webm|mov)$/i.test(u.pathname)) {
           return { name: 'click_video', url: u.href };
         }
-        if (u.origin === location.origin && /\/roadmap\/?$/.test(u.pathname)) {
+        if (u.origin !== location.origin) {
+          return { name: inLearn(a) ? 'click_reading' : 'click_outbound', url: u.href, domain: host };
+        }
+        if (/\/roadmap\/?$/.test(u.pathname)) {
           return { name: 'click_roadmap', url: u.href };
         }
+        if (inLearn(a)) {
+          if (/\/(articles|notebook)\//.test(u.pathname)) return { name: 'click_story', url: u.href };
+          if (u.pathname === location.pathname && u.hash) return { name: 'click_learn_nav', url: u.href };
+        }
         return null;
+      }
+      // Where on the Learn page an element sits: its module, the part of the
+      // module (start, deeper, code, stories, chapter, tryit, idea) or of the
+      // page (before, jump, path, story-map), and the reading path.
+      function learnContext(el, params) {
+        if (!inLearn(el)) return;
+        var mod = el.closest('[data-learn-module]');
+        var part = el.closest('[data-learn-part]');
+        var path = el.closest('[data-learn-path]');
+        if (mod) params.learn_module = mod.getAttribute('data-learn-module');
+        if (part) params.learn_part = part.getAttribute('data-learn-part');
+        if (path) params.learn_path = path.getAttribute('data-learn-path');
       }
       function onClick(e) {
         if (e.type === 'auxclick' && e.button !== 1) return;
@@ -76,10 +107,54 @@ const enabled = analyticsEnabled(gaId);
           transport_type: 'beacon'
         };
         if (c.repo) params.repo = c.repo;
+        if (c.domain) params.link_domain = c.domain;
+        learnContext(a, params);
         gtag('event', c.name, params);
       }
       document.addEventListener('click', onClick, true);
       document.addEventListener('auxclick', onClick, true);
+
+      // copy_command: a reader copied text out of a code block, such as a
+      // setup or try-it command. Sends the first 100 characters.
+      document.addEventListener('copy', function () {
+        var sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed || !sel.anchorNode) return;
+        var node = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+        var block = node && node.closest ? node.closest('pre, code') : null;
+        if (!block) return;
+        var params = { command: String(sel).replace(/\s+/g, ' ').trim().slice(0, 100) };
+        learnContext(block, params);
+        gtag('event', 'copy_command', params);
+      });
+
+      // learn_module_view: a Learn module's heading came into view, once per
+      // module per visit. Shows how far readers get, and which modules they open.
+      function watchModules() {
+        if (!('IntersectionObserver' in window)) return;
+        var mods = document.querySelectorAll('[data-learn] [data-learn-module]');
+        if (!mods.length) return;
+        var seen = {};
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var mod = en.target.closest('[data-learn-module]');
+            var id = mod && mod.getAttribute('data-learn-module');
+            io.unobserve(en.target);
+            if (!id || seen[id]) return;
+            seen[id] = true;
+            var h = en.target.textContent || '';
+            var n = parseInt(h, 10);
+            gtag('event', 'learn_module_view', {
+              learn_module: id,
+              module_number: isNaN(n) ? undefined : n,
+              modules_seen: Object.keys(seen).length
+            });
+          });
+        }, { threshold: 1 });
+        mods.forEach(function (m) { var h = m.querySelector('h3'); if (h) io.observe(h); });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchModules);
+      else watchModules();
     })();
   </script>
 )}

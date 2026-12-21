@@ -591,7 +591,7 @@ const PATHS = [
 for (const p of PATHS) for (const id of p.ids) if (!byId[id]) throw new Error(`learn.astro: no module "${id}"`);
 ---
 <Base title="Learn the robotics and AI inside Rover" description="A self-paced course through every robotics and AI idea in Rover, built or planned, with readings, our code, our stories and steps to try.">
-  <article class="wrap prose learn">
+  <article class="wrap prose learn" data-learn>
     <p class="eyebrow">A course in {n} modules</p>
     <h1>Learn the robotics and AI inside Rover</h1>
     <p class="lede">Rover is a small robot that searches a house for the thing you name. It uses ideas from both halves
@@ -611,7 +611,7 @@ for (const p of PATHS) for (const id of p.ids) if (!byId[id]) throw new Error(`l
     <p>Built means it runs in the code today. Planned means designed and written down, with the code still to come. Every
       number on this page comes from the simulator unless it says the Jetson, the robot's own computer.</p>
 
-    <nav class="jump" aria-label="On this page">
+    <nav class="jump" aria-label="On this page" data-learn-part="jump">
       <ul>
         <li><a href="#before">Before you start</a></li>
         <li><a href="#paths">Pick a path</a></li>
@@ -620,6 +620,7 @@ for (const p of PATHS) for (const id of p.ids) if (!byId[id]) throw new Error(`l
       </ul>
     </nav>
 
+    <div data-learn-part="before">
     <h2 id="before">Before you start</h2>
     <p>You need a computer with Python 3 and git. You do not need a robot, a GPU or an API key. The steps assume you can
       use a terminal and read a little Python.</p>
@@ -659,11 +660,12 @@ uvicorn control.brain_server:app --port 8001`}</code></pre>
       <dt>Policy</dt><dd>The rule, written or learned, that picks the next action.</dd>
       <dt>Gate</dt><dd>A score an answer must clear before it counts.</dd>
     </dl>
+    </div>
 
     <h2 id="paths">Pick a path</h2>
     <p>Take the tracks in order, or follow the path that fits you. Each path is about a dozen modules.</p>
     {PATHS.map((p) => (
-      <section class="path">
+      <section class="path" data-learn-part="path" data-learn-path={p.name}>
         <h3>{p.name}</h3>
         <p>{p.note}</p>
         <ol>
@@ -677,30 +679,30 @@ uvicorn control.brain_server:app --port 8001`}</code></pre>
         <h2 id={t.id}>{t.title}</h2>
         <p class="track-intro">{t.intro}</p>
         {t.mods.map((m) => (
-          <section class="mod" id={m.id}>
+          <section class="mod" id={m.id} data-learn-module={m.id}>
             <h3>{m.n}. {m.title}</h3>
             <p class="state">{m.state}</p>
-            <p set:html={m.idea} />
+            <p set:html={m.idea} data-learn-part="idea" />
             <p><span class="lbl">After this you can</span> {m.can}</p>
-            <p><span class="lbl">Start here</span>{' '}
+            <p data-learn-part="start"><span class="lbl">Start here</span>{' '}
               {m.start.map((l, i) => <Fragment>{i > 0 && '; '}<a href={l.u}>{l.t}</a></Fragment>)}.</p>
             {m.deeper && (
-              <p><span class="lbl">Go deeper</span>{' '}
+              <p data-learn-part="deeper"><span class="lbl">Go deeper</span>{' '}
                 {m.deeper.map((l, i) => <Fragment>{i > 0 && '; '}<a href={l.u}>{l.t}</a></Fragment>)}.</p>
             )}
             {m.code && (
-              <p><span class="lbl">In our code</span>{' '}
+              <p data-learn-part="code"><span class="lbl">In our code</span>{' '}
                 {m.code.map((p, i) => <Fragment>{i > 0 && ', '}<a href={ghUrl(p)}><code>{p}</code></a></Fragment>)}.</p>
             )}
             {m.stories && (
-              <div class="stories"><span class="lbl">Our stories</span>
+              <div class="stories" data-learn-part="stories"><span class="lbl">Our stories</span>
                 <ul>{m.stories.map((s) => <li><a href={url(`/articles/${s}/`)}>{titleOf[s]}</a></li>)}</ul>
               </div>
             )}
             {m.chapter && (
-              <p><span class="lbl">In the story</span> <a href={url(`/notebook/#chapter-${m.chapter}`)}>Chapter {m.chapter}, {chapterOf(m.chapter).title}</a></p>
+              <p data-learn-part="chapter"><span class="lbl">In the story</span> <a href={url(`/notebook/#chapter-${m.chapter}`)}>Chapter {m.chapter}, {chapterOf(m.chapter).title}</a></p>
             )}
-            {m.tryit && <div class="tryit"><span class="lbl">Try it</span> <Fragment set:html={m.tryit} /></div>}
+            {m.tryit && <div class="tryit" data-learn-part="tryit"><span class="lbl">Try it</span> <Fragment set:html={m.tryit} /></div>}
             {m.check && <p><span class="lbl">Check yourself</span> {m.check}</p>}
           </section>
         ))}
@@ -708,6 +710,7 @@ uvicorn control.brain_server:app --port 8001`}</code></pre>
     ))}
 
     <h2 id="story">The course and the story</h2>
+    <div data-learn-part="story-map">
     <p>The modules follow the system. <a href={url('/notebook/')}>The story</a> follows the order we built it in. Each
       chapter below lists the modules it covers.</p>
     <ul>
@@ -716,6 +719,7 @@ uvicorn control.brain_server:app --port 8001`}</code></pre>
         return <li><a href={url(`/notebook/#chapter-${c.n}`)}>Chapter {c.n}, {c.title}</a>{mods.length > 0 && <Fragment>: {mods.map((m, i) => <Fragment>{i > 0 && ', '}<a href={`#${m.id}`}>{m.n}</a></Fragment>)}</Fragment>}.</li>;
       })}
     </ul>
+    </div>
   </article>
 </Base>
 
