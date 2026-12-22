@@ -36,6 +36,7 @@ export const WORK: Record<string, string> = {
   'ros2-for-rover': '2026-11',
   'rover-steering-comparison': '2026-10',
   'same-price-two-bills': '2026-09',
+  'seven-questions-for-the-sensors': '2026-12',
   'small-model-yes-no': '2026-10',
   'teaching-a-car-to-look': '2026-10',
   'ten-facts-in-one-score-out': '2026-10',
@@ -81,7 +82,7 @@ export const GROUPS: Group[] = [
   {
     id: 'safety', title: 'Mapping, driving and staying safe',
     intro: 'What may move the wheels, and what stops them.',
-    entries: ['never-trust-obstacle-ahead', 'two-processes-three-failsafes', 'microduck-borrowings', 'one-brain-three-links', 'the-twin-drives-the-nav-stack', 'judge-safety-on-ground-truth', 'ros2-for-rover', 'two-loops-turn-the-wheels'],
+    entries: ['never-trust-obstacle-ahead', 'two-processes-three-failsafes', 'microduck-borrowings', 'one-brain-three-links', 'the-twin-drives-the-nav-stack', 'judge-safety-on-ground-truth', 'ros2-for-rover', 'two-loops-turn-the-wheels', 'seven-questions-for-the-sensors'],
   },
   {
     id: 'hardware', title: 'The computer and the body',
