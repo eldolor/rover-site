@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { url, fmtDate } from '../../lib';
 import { CHAPTERS, ORDER } from '../../chapters';
 import { WORK, fmtMonth } from '../../workIndex';
+import { CONCEPTS, PAGE_CONCEPTS, checkConcepts } from '../../concepts';
 import Figure from '../../components/diagrams/Figure.astro';
 import Search from '../../components/diagrams/Search.astro';
 import Tiers from '../../components/diagrams/Tiers.astro';
@@ -15,6 +16,8 @@ const DIAGRAMS = [Search, Tiers, Pieces, Frontier, SimToReal, Agents];
 
 const posts = await getCollection('notebook', ({ data }) => !data.draft);
 const byId = new Map(posts.map((p) => [p.id, p]));
+checkConcepts(posts.map((p) => ({ id: p.id, title: p.data.title })));
+const names = (id: string) => PAGE_CONCEPTS[id].map((k) => CONCEPTS[k].name).join(' · ');
 const chapters = CHAPTERS.map((c) => ({ ...c, posts: c.entries.map((id) => byId.get(id)).filter((p) => p !== undefined) }));
 const loose = posts.filter((p) => !ORDER.includes(p.id));
 const first = byId.get(ORDER[0]);
@@ -48,6 +51,7 @@ const first = byId.get(ORDER[0]);
                 {WORK[p.id] ? <time class="entry-date dim" datetime={WORK[p.id]}>{fmtMonth(WORK[p.id])}</time> : <span class="entry-date dim">{fmtDate(p.data.date)}</span>}
                 <h3>{p.data.title}</h3>
                 <p class="dim">{p.data.description}</p>
+                <p class="concepts dim">Concepts: {names(p.id)}</p>
               </a></li>
             ))}
           </ul>
@@ -60,7 +64,7 @@ const first = byId.get(ORDER[0]);
         <h2>More from the notebook</h2>
         <ul class="entries">
           {loose.map((p) => (
-            <li><a class="card entry" href={url(`/articles/${p.id}/`)}>{WORK[p.id] ? <time class="entry-date dim" datetime={WORK[p.id]}>{fmtMonth(WORK[p.id])}</time> : <span class="entry-date dim">{fmtDate(p.data.date)}</span>}<h3>{p.data.title}</h3><p class="dim">{p.data.description}</p></a></li>
+            <li><a class="card entry" href={url(`/articles/${p.id}/`)}>{WORK[p.id] ? <time class="entry-date dim" datetime={WORK[p.id]}>{fmtMonth(WORK[p.id])}</time> : <span class="entry-date dim">{fmtDate(p.data.date)}</span>}<h3>{p.data.title}</h3><p class="dim">{p.data.description}</p><p class="concepts dim">Concepts: {names(p.id)}</p></a></li>
           ))}
         </ul>
       </section>
@@ -86,4 +90,5 @@ const first = byId.get(ORDER[0]);
   .entry-date { display: block; margin-bottom: 4px; font-size: 0.82rem; }
   .entry h3 { margin: 0 0 4px; font-size: 1.05rem; }
   .entry p { margin: 0; font-size: 0.92rem; }
+  .entry p.concepts { margin-top: 8px; font-size: 0.82rem; }
 </style>

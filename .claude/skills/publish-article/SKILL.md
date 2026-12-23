@@ -29,13 +29,15 @@ File: `src/content/articles/<slug>.md`. Front matter:
 
 ```yaml
 ---
-title: "..."            # a question or a plain statement; same title as the notebook entry unless the owner says otherwise
+title: "<Concept>: ..." # the main concept, then a question or a plain statement; same title as the notebook entry
 description: "..."      # at most 200 characters; used for cards and search
 date: YYYY-MM-DD        # the date the record holds, not today
 tldr:
   - "..."               # two to five lines, four is the norm; the build fails without it
 ---
 ```
+
+The main concept also starts the file name, its two addresses go in `src/published.txt`, and the slug needs a line in `src/concepts.ts` (`STORY-GUIDE.md`, "Concepts"); the build fails without it.
 
 Add `alsoOn: { name: "LinkedIn", url: "<link>" }` only after the LinkedIn copy is live.
 

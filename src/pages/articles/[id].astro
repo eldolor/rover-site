@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { url, fmtDate, REPO } from '../../lib';
+import Concepts from '../../components/Concepts.astro';
 import { WORK, fmtMonth } from '../../workIndex';
 
 export async function getStaticPaths() {
@@ -26,6 +27,7 @@ const canonicalPath = twin && !twin.data.short ? `/notebook/${twin.id}/` : undef
       <h1>{post.data.title}</h1>
       <p class="meta dim">{WORK[post.id] ? <time datetime={WORK[post.id]}>{fmtMonth(WORK[post.id])}</time> : <time datetime={post.data.date.toISOString().slice(0, 10)}>{day}</time>} · {minutes} min read</p>
       <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><ul>{post.data.tldr.map((line) => <li>{line}</li>)}</ul></aside>
+      <Concepts page={post.id} />
       {sections.length >= 3 && (
         <details class="toc">
           <summary>On this page: {sections.length} sections</summary>

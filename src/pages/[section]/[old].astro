@@ -1,0 +1,58 @@
+---
+// A story's old address. GitHub Pages cannot send a 301, so this page sends the
+// reader on, keeping the query (link tracking) and the #anchor. It carries the
+// new page's title and card, for a link preview made from the old address.
+import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { url } from '../../lib';
+import { RENAMED } from '../../redirects';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const section of ['articles', 'notebook'] as const) {
+    const posts = await getCollection(section, ({ data }) => !data.draft);
+    for (const [old, now] of Object.entries(RENAMED)) {
+      const post = posts.find((p) => p.id === now);
+      // Every posted link must keep landing somewhere, so a missing target fails the build.
+      if (!post) throw new Error(`src/redirects.ts: no ${section} page "${now}" (from "${old}")`);
+      out.push({ params: { section, old }, props: { title: post.data.title, description: post.data.description } });
+    }
+  }
+  return out;
+}
+
+const { section, old } = Astro.params;
+const { title, description } = Astro.props;
+const path = url(`/${section}/${RENAMED[old!]}/`);
+const full = new URL(path, Astro.site);
+const card = existsSync(join(process.cwd(), 'public/og', `${RENAMED[old!]}.jpg`)) ? `og/${RENAMED[old!]}.jpg` : 'og-rover.jpg';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Rover</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={full} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rover" />
+    <meta property="og:title" content={`${title} | Rover`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={full} />
+    <meta property="og:image" content={new URL(url(card), Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Hand the referrer (LinkedIn, a search) to the new page, or Analytics would
+         see only this one (src/components/Analytics.astro). -->
+    <script is:inline define:vars={{ path }}>
+      try { sessionStorage.setItem('moved-referrer', document.referrer); } catch (e) {}
+      location.replace(path + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${path}`} /></noscript>
+  </head>
+  <body data-moved>
+    <h1>This page moved</h1>
+    <p><a href={path}>{title}</a></p>
+  </body>
+</html>

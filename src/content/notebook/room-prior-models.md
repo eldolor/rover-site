@@ -1,5 +1,5 @@
 ---
-title: "Which AI model should guess the room an object is in?"
+title: "Room priors: Which AI model should guess the room an object is in?"
 description: "Three cloud models guessed the rooms of 40 objects and steered searches in 588 simulated houses. Opus 5.5 stays the default; Sonnet 5 ties it at about half the cost per call (November 2026 prices)."
 date: 2026-11-23
 tags: [vision-models, evaluation, simulator, cost]
@@ -27,11 +27,11 @@ Sonnet 5 would save under a tenth of a cent a call, at November 2026 prices, and
 
 The 40 targets and their expected rooms were written by a Claude session and scored against Claude models. As of December 2026 the room prior is switched off by default, because the tests of feeding it into whole searches missed their bars.
 
-The full story is in the article [Which AI model should guess the room an object is in?](../../articles/room-prior-models/). It adds the bars, both tables, the targets where Fable 5.1 lost and the cost of the whole comparison.
+The full story is in the article [Room priors: Which AI model should guess the room an object is in?](../../articles/room-prior-models/). It adds the bars, both tables, the targets where Fable 5.1 lost and the cost of the whole comparison.
 
 ## What it led to
 
-The model question is settled for now. A paid cloud model is worth calling only where its answer changes what the robot does. How the robot could learn when to pay to ask, instead of following hand-written rules, is the next entry, [When should the robot pay to ask a cloud model?](../../articles/learning-when-to-ask/)
+The model question is settled for now. A paid cloud model is worth calling only where its answer changes what the robot does. How the robot could learn when to pay to ask, instead of following hand-written rules, is the next entry, [Cloud model cost: When should the robot pay to ask a cloud model?](../../articles/cloud-model-cost-learning-when-to-ask/)
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

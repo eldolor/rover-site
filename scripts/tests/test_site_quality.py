@@ -158,3 +158,15 @@ def test_only_a_push_that_names_main_is_a_deploy():
     assert not sq.is_main_push("git push -u origin claude/website-checklist")
     assert not sq.is_main_push("git status && echo main")
     assert sq.push_report("git push origin feature") is None
+
+
+def test_a_moved_page_is_checked_only_for_where_it_sends_the_reader(tmp_path):
+    root = site(tmp_path)
+    old = Path(root) / "articles" / "old"
+    old.mkdir(parents=True)
+    page = ('<html lang="en"><head><meta name="viewport" content="width=device-width"></head>'
+            '<body data-moved><h1>This page moved</h1><a href="{}">there</a></body></html>')
+    (old / "index.html").write_text(page.format("../../index.html"))
+    assert not [h for h in sq.check_dir(str(root)).hard if "articles/old" in h[0] + h[1]]
+    (old / "index.html").write_text(page.format("../gone/"))
+    assert any("gone" in str(h) for h in sq.check_dir(str(root)).hard)

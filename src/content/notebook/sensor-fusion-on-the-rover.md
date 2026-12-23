@@ -1,5 +1,5 @@
 ---
-title: "How the Rover does sensor fusion, one question at a time"
+title: "Sensor fusion: How the Rover does it, one question at a time"
 description: "How the Rover combines its wheels, lidar, cameras and motion sensor. It has no single fusion filter. Each question gets its own small mix, and several of them still have gaps."
 date: 2026-12-22
 tags: [architecture, safety, simulator, hardware]
@@ -26,7 +26,7 @@ The gyro does not help with heading yet. Low objects sit under the laser's slice
 
 The fix for that, distance from where the object touches the floor, missed its goal in the simulator and stays off. Drift over long sessions on the real Rover is unmeasured.
 
-The full story is in the article [How the Rover does sensor fusion, one question at a time](../../articles/sensor-fusion-on-the-rover/). It adds the table of all seven mixes, the four wrong suspects behind the bent map, and how two sensors that disagree show the robot is stuck.
+The full story is in the article [Sensor fusion: How the Rover does it, one question at a time](../../articles/sensor-fusion-on-the-rover/). It adds the table of all seven mixes, the four wrong suspects behind the bent map, and how two sensors that disagree show the robot is stuck.
 
 ## What it led to
 

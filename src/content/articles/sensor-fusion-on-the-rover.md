@@ -1,5 +1,5 @@
 ---
-title: "How the Rover does sensor fusion, one question at a time"
+title: "Sensor fusion: How the Rover does it, one question at a time"
 description: "How the Rover combines its wheels, lidar, cameras and motion sensor. It has no single fusion filter. Each question gets its own small mix, and several of them still have gaps."
 date: 2026-12-22
 tldr:
@@ -100,7 +100,7 @@ The real Rover showed the weak spot. On December 9 it searched for running shoes
 
 Shoes sit under the laser's slice. The lidar was measuring whatever stood behind them, and that changed from frame to frame.
 
-Arrival failed the same way. It needs the target centered and the lidar under 0.40 m, two frames in a row, and shoes sit below the lidar. The full story is in [The Rover saw the shoes. Why did it never say "found"?](../../articles/the-rover-never-said-found/)
+Arrival failed the same way. It needs the target centered and the lidar under 0.40 m, two frames in a row, and shoes sit below the lidar. The full story is in [Lidar: The Rover saw the shoes. Why did it never say "found"?](../../articles/lidar-the-rover-never-said-found/)
 
 The camera can also work out distance from where an object touches the floor. In the simulator that cut the typical (median) goal error from 1.352 m to 0.785 m. Our goal was 0.50 m, so it stays switched off.
 
@@ -161,4 +161,4 @@ For readers who build these systems.
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [How the Rover does sensor fusion, one question at a time](../../notebook/sensor-fusion-on-the-rover/).
+The records behind these numbers are in the notebook entry, [Sensor fusion: How the Rover does it, one question at a time](../../notebook/sensor-fusion-on-the-rover/).

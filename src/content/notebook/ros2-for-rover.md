@@ -1,5 +1,5 @@
 ---
-title: "What is ROS 2, and why does this robot keep it in a box?"
+title: "ROS 2: What is it, and why does this robot keep it in a box?"
 description: "ROS 2 explained from nothing: the plumbing between robot programs, maps, drift and route planning. And why this robot fences it into one container and keeps judgment and safety outside."
 date: 2026-11-05
 tags: [ros2, explainer, architecture, simulator]
@@ -27,11 +27,11 @@ In a furnished test house in the simulator, the map bent 2.5 to 6 degrees in the
 
 Glass, mirrors, tires scrubbing on real floors and camera-based mapping are beyond the simulator. They wait for the real car.
 
-The full story is in the article [What is ROS 2, and why does this robot keep it in a box?](../../articles/ros2-for-rover/). It adds how maps and route planning work, why the brain stays out, and the timers that stop the wheels when anything goes quiet, with notes for practitioners.
+The full story is in the article [ROS 2: What is it, and why does this robot keep it in a box?](../../articles/ros2-for-rover/). It adds how maps and route planning work, why the brain stays out, and the timers that stop the wheels when anything goes quiet, with notes for practitioners.
 
 ## What it led to
 
-With ROS 2 in its box, the robot could map a house and drive to any spot the brain chose. That left the brain's own question, which way to turn and where to look, and the next entry, [Can a vision model tell the robot which way to turn?](../../articles/rover-steering-comparison/), put it to the vision models.
+With ROS 2 in its box, the robot could map a house and drive to any spot the brain chose. That left the brain's own question, which way to turn and where to look, and the next entry, [Path planning: Can a vision model tell the robot which way to turn?](../../articles/path-planning-rover-steering-comparison/), put it to the vision models.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

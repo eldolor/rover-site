@@ -1,5 +1,5 @@
 ---
-title: "What is ROS 2, and why does this robot keep it in a box?"
+title: "ROS 2: What is it, and why does this robot keep it in a box?"
 description: "ROS 2 explained from nothing: maps, drift and route planning. And why this robot keeps ROS 2 in one container, with its judgment and safety outside."
 date: 2026-11-05
 tldr:
@@ -131,7 +131,7 @@ In a furnished test house in the simulator, the map bent 2.5 to 6 degrees in the
 
 The cause was one setting. The mapper blurred every scan point by 10 cm before matching. Cutting it to 3 cm made two tours of the house agree within 4.2 cm.
 
-Four hand-drawn houses were also too few. How 1,000 imported floor plans exposed what they missed is told in [A thousand practice houses](../a-thousand-houses/).
+Four hand-drawn houses were also too few. How 1,000 imported floor plans exposed what they missed is told in [A thousand practice houses](../reinforcement-learning-a-thousand-houses/).
 
 The simulator cannot judge physics and optics. That covers the laser on glass, mirrors and dark surfaces, tires scrubbing sideways on real floors, and camera-based mapping, since the simulated walls have no texture. Those wait for the real car.
 
@@ -139,7 +139,7 @@ The simulator cannot judge physics and optics. That covers the laser on glass, m
 
 With ROS 2 in its box, the robot could map a house and drive a route to any spot the brain chose. That left the brain's own question.
 
-When the camera sees something, which way should the robot turn? When it sees nothing, where should it look? The next entry, [Can a vision model tell the robot which way to turn?](../../articles/rover-steering-comparison/), put that question to the vision models.
+When the camera sees something, which way should the robot turn? When it sees nothing, where should it look? The next entry, [Path planning: Can a vision model tell the robot which way to turn?](../../articles/path-planning-rover-steering-comparison/), put that question to the vision models.
 
 <aside class="under-hood" aria-label="Under the hood">
 
@@ -155,4 +155,4 @@ For readers who build these systems.
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [What is ROS 2, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/).
+The records behind these numbers are in the notebook entry, [ROS 2: What is it, and why does this robot keep it in a box?](../../notebook/ros2-for-rover/).

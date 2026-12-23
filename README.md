@@ -28,5 +28,6 @@ npm run build      # type-checks, then writes dist/
 Add `src/content/notebook/<slug>.md` with front matter `title`,
 `description` (under 160 characters, used for link previews), `date`
 (the date it records), `tags`, and optionally `sourceArtifact` and
-`draft: true` to keep it off the site. See `CLAUDE.md` for the rules every
+`draft: true` to keep it off the site. Name its concepts as `STORY-GUIDE.md`
+"Concepts" says (the build fails otherwise). See `CLAUDE.md` for the rules every
 page follows.

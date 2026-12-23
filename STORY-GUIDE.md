@@ -53,6 +53,24 @@ never change `date`, `tags` or `sourceArtifact`.
 
 900-1,800 words for parts 1-5.
 
+## Concepts (the owner, 2026-12-22)
+
+Every story names its robotics and AI concepts. The main one leads the title
+and the address:
+
+* **Title:** `<Concept>: <the plain claim or question>`, for the entry and its
+  article alike.
+* **File name (the address):** `<concept-slug>-<short-slug>.md`, for both.
+* **`src/concepts.ts`:** add the slug to `PAGE_CONCEPTS`, main concept first,
+  then the others the page really explains or uses. A concept is a module on
+  the Learn page; a new one needs a module there and a line in `CONCEPTS`.
+* The build fails without all three. The "Key concepts" box, the index cards
+  and the Learn page's "Our stories" come from that one list.
+* **Every story address goes in `src/published.txt`,** and no line ever leaves
+  it. Links are posted on several channels.
+* **Renaming a published page:** add the old slug to `src/redirects.ts`. Never
+  remove a line, and point older lines at the newest address.
+
 ## Short entries (the owner, 2026-12-16)
 
 Every notebook entry must have an Articles page of the same slug. A new

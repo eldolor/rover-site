@@ -44,11 +44,19 @@ const enabled = analyticsEnabled(gaId);
         analytics_storage: 'granted'
       });
       gtag('js', new Date());
-      gtag('config', gaId, {
+      var config = {
         anonymize_ip: true,
         allow_google_signals: false,
         allow_ad_personalization_signals: false
-      });
+      };
+      // Sent on from a story's old address (src/pages/[section]/[old].astro):
+      // count the visit as coming from where the reader came, once.
+      try {
+        var from = sessionStorage.getItem('moved-referrer');
+        sessionStorage.removeItem('moved-referrer');
+        if (from) config.page_referrer = from;
+      } catch (e) {}
+      gtag('config', gaId, config);
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);

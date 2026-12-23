@@ -37,7 +37,7 @@ import Pieces from '../components/diagrams/Pieces.astro';
     <p>That network learned on 1,000 imported floor plans in the simulator. First it copied a chooser that is allowed to know where the
       target is (imitation learning). Then it learned by trial and error over many searches (reinforcement learning, with PPO). On 588 houses
       it had never seen, it chose 14–22% fewer places to visit than the hand-written rule it replaced, and found the target just as often.
-      <a href={url('/articles/a-thousand-houses/')}>How it learned →</a></p>
+      <a href={url('/articles/reinforcement-learning-a-thousand-houses/')}>How it learned →</a></p>
     <Figure caption="The map grows as Rover drives. Its edges are the places it could look next."><Frontier /></Figure>
 
     <h2>4. It double-checks before it says “found”</h2>
@@ -70,7 +70,7 @@ import Pieces from '../components/diagrams/Pieces.astro';
       in about a second, in 1,000 floor plans. MuJoCo, a physics simulator, checks what happens where the wheels meet the floor, such as
       braking, rug edges and a rocking balance board.</p>
     <p>Once I have calibrated MuJoCo against the real Rover, I plan to make it the place where contact skills are learned. Even then, the
-      safety layer checks every move. <a href={url('/articles/two-simulators-two-jobs/')}>Two simulators, two jobs →</a></p>
+      safety layer checks every move. <a href={url('/articles/sim-to-real-two-simulators-two-jobs/')}>Two simulators, two jobs →</a></p>
     <p>The hardware is an NVIDIA Jetson Orin Nano Super, the robot's computer, on a Waveshare UGV Rover chassis. It carries a D500 lidar,
       an OAK-D Lite depth camera and a pan-tilt camera.</p>
     <figure class="art">

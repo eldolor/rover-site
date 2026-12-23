@@ -190,6 +190,11 @@ def check_page(rel: str, html: str, rep: Report, root: str | None = None,
         rep.h(rel, "no lang on <html>")
     if not p.viewport:
         rep.h(rel, "no viewport meta tag")
+    # An old address that only sends the reader on (src/pages/[section]/[old].astro)
+    # has no page layout to check. Its link must still land.
+    if re.search(r"<body data-moved\b", html):
+        check_links(rel, p, rep, root, links_hard, base)
+        return
     if not p.main:
         rep.h(rel, "no <main> landmark")
     n1 = p.heads.count(1)
@@ -223,6 +228,11 @@ def check_page(rel: str, html: str, rep: Report, root: str | None = None,
             rep.s(rel, "story entry with no <time> date")
         if not p.tldr:
             rep.s(rel, "story entry with no 'In short' summary")
+    check_links(rel, p, rep, root, links_hard, base)
+
+
+def check_links(rel: str, p: Page, rep: Report, root: str | None,
+                links_hard: bool, base: str) -> None:
     if root is None:
         return
     d = os.path.dirname(rel)

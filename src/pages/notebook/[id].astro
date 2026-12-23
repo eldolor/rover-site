@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { url, fmtDate, REPO } from '../../lib';
+import Concepts from '../../components/Concepts.astro';
 import { ORDER, chapterOf } from '../../chapters';
 import { WORK, fmtMonth } from '../../workIndex';
 
@@ -38,6 +39,7 @@ const card = existsSync(join(process.cwd(), 'public/og', `${post.id}.jpg`)) ? `o
       <h1>{post.data.title}</h1>
       <p class="meta dim">{WORK[post.id] ? <time datetime={WORK[post.id]}>{fmtMonth(WORK[post.id])}</time> : <time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time>} · {minutes} min read</p>
       <aside class="tldr" aria-label="In short">In short: {post.data.description}</aside>
+      <Concepts page={post.id} />
       {sections.length >= 3 && (
         <details class="toc">
           <summary>On this page: {sections.length} sections</summary>
