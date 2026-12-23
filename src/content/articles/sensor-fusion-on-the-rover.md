@@ -161,4 +161,4 @@ For readers who build these systems.
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [How the Rover does sensor fusion, one question at a time](../../notebook/seven-questions-for-the-sensors/).
+The records behind these numbers are in the notebook entry, [How the Rover does sensor fusion, one question at a time](../../notebook/sensor-fusion-on-the-rover/).
