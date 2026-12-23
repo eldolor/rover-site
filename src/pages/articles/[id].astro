@@ -26,8 +26,8 @@ const canonicalPath = twin && !twin.data.short ? `/notebook/${twin.id}/` : undef
       <p class="crumb"><a href={url('/articles/')}>Articles</a></p>
       <h1>{post.data.title}</h1>
       <p class="meta dim">{WORK[post.id] ? <time datetime={WORK[post.id]}>{fmtMonth(WORK[post.id])}</time> : <time datetime={post.data.date.toISOString().slice(0, 10)}>{day}</time>} · {minutes} min read</p>
-      <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><ul>{post.data.tldr.map((line) => <li>{line}</li>)}</ul></aside>
       <Concepts page={post.id} />
+      <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><ul>{post.data.tldr.map((line) => <li>{line}</li>)}</ul></aside>
       {sections.length >= 3 && (
         <details class="toc">
           <summary>On this page: {sections.length} sections</summary>

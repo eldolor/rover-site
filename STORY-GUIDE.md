@@ -64,7 +64,7 @@ and the address:
 * **`src/concepts.ts`:** add the slug to `PAGE_CONCEPTS`, main concept first,
   then the others the page really explains or uses. A concept is a module on
   the Learn page; a new one needs a module there and a line in `CONCEPTS`.
-* The build fails without all three. The "Key concepts" box, the index cards
+* The build fails without all three. The "Key concepts" line, the index cards
   and the Learn page's "Our stories" come from that one list.
 * **Every story address goes in `src/published.txt`,** and no line ever leaves
   it. Links are posted on several channels.

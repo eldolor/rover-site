@@ -8,15 +8,9 @@ const { page } = Astro.props as { page: string };
 const ids = PAGE_CONCEPTS[page] ?? [];
 ---
 {ids.length > 0 && (
-  <aside class="concepts" aria-label="Key concepts">
-    <p class="label">KEY CONCEPTS</p>
-    <ul>{ids.map((k) => <li><a href={url(`/learn/#${k}`)}>{CONCEPTS[k].name}</a>. {CONCEPTS[k].says}</li>)}</ul>
-  </aside>
+  <p class="concepts">Key concepts: {ids.map((k, i) => <>{i > 0 && ' · '}<a href={url(`/learn/#${k}`)} title={CONCEPTS[k].says}>{CONCEPTS[k].name}</a></>)}</p>
 )}
 
 <style>
-  .concepts { display: block; margin: 8px 0 16px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); line-height: 1.5; font-size: 0.95rem; }
-  .label { margin: 0 0 6px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; }
-  ul { margin: 0; padding-left: 1.2em; }
-  li { margin: 4px 0; }
+  .concepts { margin: 8px 0 12px; line-height: 1.6; font-size: 0.95rem; }
 </style>
