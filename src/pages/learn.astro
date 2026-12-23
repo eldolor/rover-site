@@ -153,7 +153,7 @@ curl localhost:8000/world/truth</code></pre>
         tryit: `Run <code>curl localhost:8000/depth</code> and find the zones the safety check reads.`,
       },
       {
-        id: 'imu', title: 'Tilt, the IMU and blending sensors', state: 'Planned',
+        id: 'imu', title: 'Tilt and the IMU', state: 'Planned',
         idea: `An IMU (inertial measurement unit) measures acceleration and rotation. From it a robot can tell when its
           nose dips over an edge. A raw tilt reading also jumps on a rug, so readings are filtered before they stop the
           wheels. The Kalman filter is the classic way to blend noisy readings into one best guess.`,
@@ -304,7 +304,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 2,
       },
       {
-        id: 'detect', title: 'Detectors that take words', state: 'Built',
+        id: 'detect', title: 'Finding things named in words', state: 'Built',
         idea: `An object detector draws boxes around things in an image. An open-vocabulary detector takes the names in
           words, so it can look for things it never saw in training. Rover runs YOLOE to cut out candidate crops, then
           CLIP to score each crop against the words you typed. CLIP puts images and text in one embedding space, so a
@@ -357,7 +357,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 4,
       },
       {
-        id: 'when-to-ask', title: 'When to pay for the cloud', state: 'Planned',
+        id: 'when-to-ask', title: 'When a paid call is worth it', state: 'Planned',
         idea: `A cloud call costs money and time. Asking it only when the small model is unsure needs the small model's
           confidence to be honest, which is called calibration. A contextual bandit, a method that learns which choice
           pays off in each situation, is the first learned approach we plan to try.`,
@@ -419,7 +419,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 4,
       },
       {
-        id: 'memory', title: 'Where it saw things', state: 'Built in part',
+        id: 'memory', title: 'Where the robot saw things', state: 'Built in part',
         idea: `A robot that remembers where it saw things can go straight back. Things move, though, and a memory that is
           trusted too long sends the robot to an empty spot. Rover keeps labels and positions from earlier searches,
           never images.`,
