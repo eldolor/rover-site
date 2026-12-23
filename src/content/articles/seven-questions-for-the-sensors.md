@@ -1,5 +1,5 @@
 ---
-title: "Seven questions, and a different mix of sensors for each"
+title: "How the Rover does sensor fusion, one question at a time"
 description: "How the Rover combines its wheels, lidar, cameras and motion sensor. It has no single fusion filter. Each question gets its own small mix, and several of them still have gaps."
 date: 2026-12-22
 tldr:
@@ -161,4 +161,4 @@ For readers who build these systems.
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [Seven questions, and a different mix of sensors for each](../../notebook/seven-questions-for-the-sensors/).
+The records behind these numbers are in the notebook entry, [How the Rover does sensor fusion, one question at a time](../../notebook/seven-questions-for-the-sensors/).
