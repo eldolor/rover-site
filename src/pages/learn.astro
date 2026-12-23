@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url, REPO } from '../lib';
 import { CHAPTERS, ORDER } from '../chapters';
-import { PAGE_CONCEPTS } from '../concepts';
+import { CONCEPTS, PAGE_CONCEPTS } from '../concepts';
 
 type Link = { t: string; u: string };
 type Mod = {
@@ -42,7 +42,7 @@ const TRACKS: Track[] = [
           overview and match each step you saw to a program.`,
       },
       {
-        id: 'ros', title: 'ROS 2, kept in a box', state: 'Built in the simulator',
+        id: 'ros', title: 'Kept in a box', state: 'Built in the simulator',
         idea: `ROS 2 (Robot Operating System) is the standard robotics toolkit. Programs called nodes publish messages on
           named channels called topics, and other nodes subscribe. A URDF file describes the robot's shape so every node
           agrees where each part sits. Rover uses ROS 2 for mapping, route planning and wheel control, sealed in one
@@ -68,7 +68,7 @@ const TRACKS: Track[] = [
     intro: 'Skip ahead if you have built a wheeled robot before.',
     mods: [
       {
-        id: 'odometry', title: 'Wheels and odometry', state: 'Built',
+        id: 'odometry', title: 'Wheels and their counts', state: 'Built',
         idea: `Rover rides on the Waveshare UGV Rover, a skid-steer chassis: no steering wheels, it turns by driving its
           left and right wheels at different speeds. We treat it as a differential drive, where two wheel speeds become one
           forward speed and one turn rate. Encoders count how far each wheel turned. Adding those counts up gives odometry,
@@ -90,7 +90,7 @@ curl localhost:8000/world/truth</code></pre>
         check: 'Why does a skid-steer chassis slip more on a turn than on a straight?',
       },
       {
-        id: 'frames', title: 'Frames: what the body knows and what the world knows', state: 'Built',
+        id: 'frames', title: 'What the body knows and what the world knows', state: 'Built',
         idea: `A robot keeps several coordinate frames, each a point of view with its own origin. The map frame is fixed
           to the house. The odom frame starts where the wheels started. The base frame rides on the robot. Rover draws a
           hard line between two answers. Odometry is what the body says about itself. Pose is where the map says the body
@@ -104,7 +104,7 @@ curl localhost:8000/world/truth</code></pre>
           belongs to. Compare <code>curl localhost:8000/odometry</code> with <code>curl localhost:8000/world/pose</code>.`,
       },
       {
-        id: 'motors', title: 'The motor board, serial links and timing', state: 'Built',
+        id: 'motors', title: 'The board, serial links and timing', state: 'Built',
         idea: `The wheels are driven by a small board, an ESP32 microcontroller, that talks JSON over a serial cable. Two
           loops are nested. Every 50 ms the computer sends each side a speed in meters per second, after the safety check,
           and a PID controller on the board turns that speed into motor power. The board reports measured speeds and each
@@ -125,7 +125,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'Every sensor lies a little. These modules cover what each one sees, and what it misses.',
     mods: [
       {
-        id: 'lidar', title: 'Lidar', state: 'Built',
+        id: 'lidar', title: 'Distances all around', state: 'Built',
         idea: `A lidar spins a laser and measures the distance to the nearest surface at each angle. One sweep is a scan: a
           list of ranges, one per angle. Rover's lidar sweeps a full circle about ten times a second, in a flat slice above
           the floor. Each point is measured at its own instant, so a turning robot sees its scan slightly bent. Safety
@@ -140,7 +140,7 @@ curl localhost:8000/world/truth</code></pre>
         check: 'A shoe on the floor sits below the lidar slice. Which sensor has to catch it instead?',
       },
       {
-        id: 'depth', title: 'Depth cameras', state: 'Built',
+        id: 'depth', title: 'How far each part of the picture is', state: 'Built',
         idea: `A stereo depth camera compares two images taken side by side to measure how far each pixel is. Rover's
           OAK-D Lite sees things below the lidar's plane. Stereo struggles on glossy floors and in bright sun. A zone the
           camera cannot read is marked unusable, and safety neither stops for it nor drives through it. A sensor, never an
@@ -170,7 +170,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'These modules lean on basic probability. Seeing Theory, in the prerequisites, is enough.',
     mods: [
       {
-        id: 'grid', title: 'Occupancy grids', state: 'Built',
+        id: 'grid', title: 'Free, occupied and unknown', state: 'Built',
         idea: `An occupancy grid cuts the floor into small squares and marks each one free, occupied or unknown. Each lidar
           beam marks the squares it crosses as free and the square it hits as occupied. Rover keeps unknown apart from free
           on purpose. Unmapped floor must never look like empty floor.`,
@@ -183,7 +183,7 @@ curl localhost:8000/world/truth</code></pre>
           <code>curl localhost:8000/world/map</code>.`,
       },
       {
-        id: 'slam', title: 'SLAM: building the map while finding yourself on it', state: 'Built in the simulator',
+        id: 'slam', title: 'Building the map while finding yourself on it', state: 'Built in the simulator',
         idea: `SLAM (simultaneous localization and mapping) builds the map and finds the robot on it at the same time. It
           matches each new scan against earlier ones and links the places the robot stood into a graph. When the robot
           comes back to a place it knows, a loop closure pulls the whole graph straight. That is the moment pose jumps and
@@ -207,7 +207,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'How the robot gets from here to there, and how it chooses where "there" is.',
     mods: [
       {
-        id: 'nav2', title: 'Routes: search on a grid, then follow the path', state: 'Built in the simulator',
+        id: 'nav2', title: 'Search on a grid, then follow the path', state: 'Built in the simulator',
         idea: `Navigation splits into two jobs. A planner searches the grid for a route, the way A* or Dijkstra's algorithm
           searches a graph; Rover uses NavFn. A path follower steers along that route, slowing near obstacles and in tight
           turns; Rover uses Regulated Pure Pursuit. Both read a costmap, the occupancy grid with a cushion of cost around
@@ -224,7 +224,7 @@ curl localhost:8000/world/truth</code></pre>
         check: 'Open nav2.yaml. Find the planner, the path follower and the inflation radius. What would a larger radius do in a 90 cm doorway?',
       },
       {
-        id: 'frontier', title: 'Frontier exploration', state: 'Built',
+        id: 'frontier', title: 'Where to look next', state: 'Built',
         idea: `A frontier is the edge between floor the robot has mapped and floor it has not. Driving to frontiers, one
           after another, maps a whole house. The hard part is choosing which frontier comes next, and checking the robot
           can drive in and out of it again.`,
@@ -237,7 +237,7 @@ curl localhost:8000/world/truth</code></pre>
           house has a loop and dead ends. Run a search from the app and watch which doorways it picks.`,
       },
       {
-        id: 'movers', title: 'Predicting where people and pets will be', state: 'Planned',
+        id: 'movers', title: 'Where people and pets will be', state: 'Planned',
         idea: `A person walking across the room is in a different place a second later. Tracking clusters of lidar points
           over time, and assuming they keep their speed for a moment, lets safety stop for where they will be.`,
         can: 'predict a short track from a few positions, and say how far a mover goes while the robot stops.',
@@ -254,7 +254,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'The rules here never bend, whatever a model or a learned weight says.',
     mods: [
       {
-        id: 'veto', title: 'One veto, in series, with the last word', state: 'Built',
+        id: 'veto', title: 'One check, in series, with the last word', state: 'Built',
         idea: `Every move, whoever asks for it, passes one safety check in the robot server. Each layer can only slow or
           stop a move, never speed it up. Every command names its driver: a person, the brain or the route planner. A
           person's Stop outranks a person's drive, which outranks the AI, and a Stop locks the AI out until a person starts
@@ -267,7 +267,7 @@ curl localhost:8000/world/truth</code></pre>
           again.`,
       },
       {
-        id: 'failsafes', title: 'Watchdogs and failsafes', state: 'Built',
+        id: 'failsafes', title: 'When software hangs or goes quiet', state: 'Built',
         idea: `Software fails in different ways, so Rover keeps three separate guards. The robot server's watchdog stops
           the wheels after a second without a command. The mission loop bounds a model call that never returns. The brain
           server catches a step that hangs. Each sees a failure the others cannot.`,
@@ -278,7 +278,7 @@ curl localhost:8000/world/truth</code></pre>
         check: 'The brain is alive but stuck in a loop that keeps sending commands. Which guard catches it?',
       },
       {
-        id: 'ground-truth', title: 'Testing safety on ground truth', state: 'Built',
+        id: 'ground-truth', title: 'Judging safety against the true geometry', state: 'Built',
         idea: `A safety check judged by its own sensor readings can hide its own mistakes. We measure it against the
           simulator's true geometry instead, with test code that shares nothing with the check.`,
         can: 'explain why a test must not reuse the code it judges.',
@@ -294,7 +294,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'Skip the first module if you know how a neural network and an embedding work.',
     mods: [
       {
-        id: 'nn', title: 'Neural networks and embeddings', state: 'Background',
+        id: 'nn', title: 'What a neural network hands you', state: 'Background',
         idea: `A neural network is a function with millions of adjustable numbers, tuned on examples until its outputs
           match. An embedding is a list of numbers a network makes for an input, placed so that similar inputs land close
           together. Closeness is often measured with cosine similarity. Every model on Rover rests on these two ideas.`,
@@ -322,7 +322,7 @@ curl localhost:8000/world/truth</code></pre>
           frames in ten took 110 ms or less. How many frames a second is that, at the median?`,
       },
       {
-        id: 'vlm', title: 'Vision-language models, and what they get wrong', state: 'Built',
+        id: 'vlm', title: 'What they get wrong', state: 'Built',
         idea: `A vision-language model (VLM) takes an image and a question in words, and answers in words. VLMs can be
           wrong with confidence, and the exact wording of a question changes the answer. On recorded walks, a cloud model
           rejected a charcoal bag because the target words said "grey."`,
@@ -347,7 +347,7 @@ curl localhost:8000/world/truth</code></pre>
           found.`,
       },
       {
-        id: 'over-time', title: 'Combining answers over time', state: 'Built in part',
+        id: 'over-time', title: 'Combining answers from many frames', state: 'Built in part',
         idea: `One frame is one opinion. A model that says "no" to a look-alike should be remembered, or the robot steers
           back to it on the next frame. Rover keeps a rejected candidate masked until the robot has moved or turned enough
           to see it anew.`,
@@ -385,7 +385,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'How the brain strings perception and maps into a search that ends.',
     mods: [
       {
-        id: 'bt', title: 'Behavior trees', state: 'Built',
+        id: 'bt', title: 'Decisions in small steps', state: 'Built',
         idea: `A behavior tree writes a decision as a tree of small steps. A sequence runs its children in order until one
           fails. A fallback tries its children in order until one succeeds. Rover uses trees for what to do each frame and
           which model to ask. The rules that must never bend, such as safety and a person's Stop, stay outside the trees.`,
@@ -396,7 +396,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 2,
       },
       {
-        id: 'missions', title: 'Missions and how they end', state: 'Built',
+        id: 'missions', title: 'How a search ends', state: 'Built',
         idea: `A mission is a loop with an end. Rover's ends as found, exhausted (nowhere left to look), out of budget
           (time or battery) or canceled (a person stepped in). Each end has a report. A state machine names the states a
           mission can be in and the events that move it between them.`,
@@ -419,7 +419,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 4,
       },
       {
-        id: 'memory', title: 'Remembering where things were', state: 'Built in part',
+        id: 'memory', title: 'Where it saw things', state: 'Built in part',
         idea: `A robot that remembers where it saw things can go straight back. Things move, though, and a memory that is
           trusted too long sends the robot to an empty spot. Rover keeps labels and positions from earlier searches,
           never images.`,
@@ -435,7 +435,7 @@ curl localhost:8000/world/truth</code></pre>
     intro: 'Learned parts on Rover rank choices the rules already allow. A bad weight makes a search slower, never a move unsafe.',
     mods: [
       {
-        id: 'scorer', title: 'Scoring places with features', state: 'Built',
+        id: 'scorer', title: 'Scoring places with facts about them', state: 'Built',
         idea: `Before learning anything, describe each candidate place with facts: how far it is, whether it opens into an
           unseen room, whether the robot has been there. A scorer turns those facts into one number, and the robot goes to
           the best. The scorer can be a weighted sum or a tiny neural network.`,
@@ -456,7 +456,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 4,
       },
       {
-        id: 'rl', title: 'Reinforcement learning with PPO', state: 'Built in the simulator',
+        id: 'rl', title: 'PPO over practice houses', state: 'Built in the simulator',
         idea: `Reinforcement learning improves a policy, the rule that picks an action, by trial and reward. PPO takes
           small, clipped steps so one lucky episode (one full try) cannot throw the policy off. Rover's chooser was refined
           this way over 1,000 imported floor plans in the simulator, rewarded +1 for a find, -0.02 for each goal and -0.01
@@ -474,7 +474,7 @@ curl localhost:8000/world/truth</code></pre>
           any number up to 999, and run a search in a house nobody drew by hand.`,
       },
       {
-        id: 'demos', title: 'Learning from a person driving', state: 'Recorder built in the simulator; learning planned',
+        id: 'demos', title: 'A person driving', state: 'Recorder built in the simulator; learning planned',
         idea: `A person driving the robot by hand is a demonstration. Recorded with what the robot sensed at each moment,
           it becomes training data, first for cloning, then for corrections in the DAgger style.`,
         can: 'say what a demonstration must record to be useful for training.',
@@ -483,7 +483,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 1,
       },
       {
-        id: 'distill', title: 'Teaching a small model from a large one', state: 'Planned',
+        id: 'distill', title: 'A small model taught by a large one', state: 'Planned',
         idea: `Distillation trains a small model on a large model's answers. Fine-tuning adjusts an existing model on new
           examples, and LoRA does it cheaply by training a few small added matrices instead of the whole model.`,
         can: 'explain distillation and why LoRA makes fine-tuning cheap.',
@@ -512,7 +512,7 @@ curl localhost:8000/world/truth</code></pre>
           <code>complex_house</code>, set with <code>SIM_MAP</code> before you start the robot server.`,
       },
       {
-        id: 'physics', title: 'Physics and contact', state: 'Planned; engine chosen, calibration waits on the Rover',
+        id: 'physics', title: 'Contact, friction and mass', state: 'Planned; engine chosen, calibration waits on the Rover',
         idea: `A grid simulator cannot tell you how a wheel climbs a doormat. A physics engine models contact, friction and
           mass. It is only as good as its calibration against the real chassis.`,
         can: 'explain what a physics engine adds and why it needs calibration.',
@@ -535,7 +535,7 @@ curl localhost:8000/world/truth</code></pre>
         chapter: 6,
       },
       {
-        id: 'agents', title: 'AI coding agents', state: 'How we work',
+        id: 'agents', title: 'Several at once', state: 'How we work',
         idea: `A coding agent is an AI model that reads a codebase, edits it, runs the tests and reports back. Several Claude Code
           sessions wrote Rover at the same time. They share one repository, one desktop and one robot computer, so each
           claims a step before working on it, works in its own copy of the code and takes a lock before using shared
@@ -550,9 +550,14 @@ curl localhost:8000/world/truth</code></pre>
   },
 ];
 
-// Number the modules in page order.
+// Number the modules in page order. A module's heading leads with its concept's
+// name (src/concepts.ts), as the story titles do.
 let n = 0;
-const numbered = TRACKS.map((t) => ({ ...t, mods: t.mods.map((m) => ({ ...m, n: ++n })) }));
+const heading = (m: Mod) => {
+  if (!CONCEPTS[m.id]) throw new Error(`learn.astro: module "${m.id}" has no concept in src/concepts.ts`);
+  return `${CONCEPTS[m.id].name}: ${m.title}`;
+};
+const numbered = TRACKS.map((t) => ({ ...t, mods: t.mods.map((m) => ({ ...m, n: ++n, heading: heading(m) })) }));
 const byId = Object.fromEntries(numbered.flatMap((t) => t.mods).map((m) => [m.id, m]));
 
 const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -652,7 +657,7 @@ uvicorn control.brain_server:app --port 8001`}</code></pre>
         <h3>{p.name}</h3>
         <p>{p.note}</p>
         <ol>
-          {p.ids.map((id) => <li><a href={`#${id}`}>{byId[id].n}. {byId[id].title}</a></li>)}
+          {p.ids.map((id) => <li><a href={`#${id}`}>{byId[id].n}. {byId[id].heading}</a></li>)}
         </ol>
       </section>
     ))}
@@ -663,7 +668,7 @@ uvicorn control.brain_server:app --port 8001`}</code></pre>
         <p class="track-intro">{t.intro}</p>
         {t.mods.map((m) => (
           <section class="mod" id={m.id} data-learn-module={m.id}>
-            <h3>{m.n}. {m.title}</h3>
+            <h3>{m.n}. {m.heading}</h3>
             <p class="state">{m.state}</p>
             <p set:html={m.idea} data-learn-part="idea" />
             <p><span class="lbl">After this you can</span> {m.can}</p>

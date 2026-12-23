@@ -63,7 +63,9 @@ and the address:
 * **File name (the address):** `<concept-slug>-<short-slug>.md`, for both.
 * **`src/concepts.ts`:** add the slug to `PAGE_CONCEPTS`, main concept first,
   then the others the page really explains or uses. A concept is a module on
-  the Learn page; a new one needs a module there and a line in `CONCEPTS`.
+  the Learn page; a new one needs a module there and a line in `CONCEPTS`. The
+  module's heading takes the concept name from `CONCEPTS`, so its own title does
+  not repeat it.
 * The build fails without all three. The "Key concepts" box, the index cards
   and the Learn page's "Our stories" come from that one list.
 * **Every story address goes in `src/published.txt`,** and no line ever leaves
