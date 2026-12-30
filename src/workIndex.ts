@@ -47,7 +47,7 @@ export const WORK: Record<string, string> = {
   'motor-control-two-loops-turn-the-wheels': '2026-12',
   'watchdogs-two-processes-three-failsafes': '2026-08',
   'ai-coding-agents-two-reviewers-more-bugs': '2026-10',
-  'ai-coding-agents-one-bug-through-the-software-factory': '2026-12',
+  'ai-coding-agents-how-our-software-factory-runs': '2026-12',
   'sim-to-real-two-simulators-two-jobs': '2026-12',
   'motor-control-ugv-rover-vs-roboclaw': '2026-12',
   'odometry-ugv-rover-vs-turtlebot3': '2026-12',
@@ -98,7 +98,7 @@ export const GROUPS: Group[] = [
   {
     id: 'built', title: 'How it was built',
     intro: 'How one person and a team of AI coding sessions built it.',
-    entries: ['learning-from-demonstration-early-features', 'acceptance-criteria-the-bar-before-the-test', 'ai-coding-agents-two-reviewers-more-bugs', 'ai-coding-agents-built-by-parallel-claude-code-sessions', 'ai-coding-agents-collisions-made-the-rules', 'ai-coding-agents-one-bug-through-the-software-factory'],
+    entries: ['learning-from-demonstration-early-features', 'acceptance-criteria-the-bar-before-the-test', 'ai-coding-agents-two-reviewers-more-bugs', 'ai-coding-agents-built-by-parallel-claude-code-sessions', 'ai-coding-agents-collisions-made-the-rules', 'ai-coding-agents-how-our-software-factory-runs'],
   },
 ];
 

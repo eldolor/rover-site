@@ -100,7 +100,7 @@ export const PAGE_CONCEPTS: Record<string, string[]> = {
   'ai-coding-agents-built-by-parallel-claude-code-sessions': ['agents', 'measure'],
   'ai-coding-agents-collisions-made-the-rules': ['agents'],
   'ai-coding-agents-two-reviewers-more-bugs': ['agents'],
-  'ai-coding-agents-one-bug-through-the-software-factory': ['agents', 'measure'],
+  'ai-coding-agents-how-our-software-factory-runs': ['agents', 'measure'],
 };
 
 export const mainConcept = (id: string): Concept | undefined => CONCEPTS[PAGE_CONCEPTS[id]?.[0] ?? ''];
