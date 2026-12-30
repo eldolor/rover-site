@@ -32,7 +32,7 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 6, title: 'How it was built',
     intro: 'I built Rover with a team of AI coding agents working side by side. The short version has its own page. This is the detail.',
-    entries: ['ai-coding-agents-built-by-parallel-claude-code-sessions', 'acceptance-criteria-the-bar-before-the-test', 'ai-coding-agents-collisions-made-the-rules', 'ai-coding-agents-two-reviewers-more-bugs'],
+    entries: ['ai-coding-agents-built-by-parallel-claude-code-sessions', 'acceptance-criteria-the-bar-before-the-test', 'ai-coding-agents-collisions-made-the-rules', 'ai-coding-agents-two-reviewers-more-bugs', 'ai-coding-agents-one-bug-through-the-software-factory'],
   },
 ];
 

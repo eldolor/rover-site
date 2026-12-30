@@ -5,6 +5,7 @@ articles/a-thousand-houses
 articles/acceptance-criteria-the-bar-before-the-test
 articles/ai-coding-agents-built-by-parallel-claude-code-sessions
 articles/ai-coding-agents-collisions-made-the-rules
+articles/ai-coding-agents-one-bug-through-the-software-factory
 articles/ai-coding-agents-two-reviewers-more-bugs
 articles/ask-the-cloud-sometimes
 articles/bake-off-bars-realism-check
@@ -87,6 +88,7 @@ notebook/a-thousand-houses
 notebook/acceptance-criteria-the-bar-before-the-test
 notebook/ai-coding-agents-built-by-parallel-claude-code-sessions
 notebook/ai-coding-agents-collisions-made-the-rules
+notebook/ai-coding-agents-one-bug-through-the-software-factory
 notebook/ai-coding-agents-two-reviewers-more-bugs
 notebook/ask-the-cloud-sometimes
 notebook/bake-off-bars-realism-check
