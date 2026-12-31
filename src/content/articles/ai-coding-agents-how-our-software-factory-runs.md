@@ -1,33 +1,27 @@
 ---
-title: "AI coding agents: How our software factory runs, from request to accepted change"
-description: "A software factory passes agents' work through defined steps, checks and review. Here is how Rover's plan, orchestrators and overseeing session do that, and where they fall short."
+title: "AI coding agents: How our software factory turns a request into finished code"
+description: "Rover's code is written by AI coding sessions. A written plan, an orchestrator for each area and one overseeing session move each feature from my request to finished code."
 date: 2026-12-30
 tldr:
-  - "A software factory, as Vercel defines it, is a repeatable system in which agents do defined work and pass it through checks and review, while people decide what matters."
-  - "Ours runs on a written plan of 449 sections and 933 steps, split into ten areas, each with a queue and room for an orchestrator session that briefs workers and checks what they build."
+  - "We build Rover's code in a software factory, where a request becomes steps in a written plan, AI coding sessions build the steps, and other sessions check the work."
+  - "The plan holds 449 sections and 933 steps. The open work is split into ten areas, each with a queue and room for an orchestrator session that briefs workers and checks what they build."
   - "Since December 24 one overseeing session has run the orchestrators, and I keep the decisions on spending, on anything public and on moving the real robot."
-  - "By our own judgment we are strong on two of the six things that a factory should keep track of, partial on two and weak on two, which are logging requests and following up on accepted work."
+  - "Mission recording shows how it works. I asked on December 10, the design was agreed on December 12, and 11 of its 14 steps were done by December 24."
 ---
 
-In December 2026 I read an article from Vercel, [What is an AI software factory?](https://vercel.com/i/what-is-an-ai-software-factory) It defines one as "a repeatable development system in which agents perform defined work and pass their results through checks and review."
+Rover is a robot that searches a house for an object. Claude Code sessions (runs of Anthropic's coding agent) write its code, and I decide what they should build.
 
-Its next lines say that a factory "connects incoming requests to evidence that a team can use to accept a change," and that "people decide what work matters and how much authority the system receives."
-
-We had been working toward something close to that since October. Rover is a robot that searches a house for an object, and Claude Code sessions (runs of Anthropic's coding agent) write its code.
+By December 2026 that had become a software factory. A request goes in at one end and finished code comes out at the other.
 
 Think of a restaurant kitchen on a busy night. Orders hang on a rail, each cook takes one, and somebody at the counter checks every plate before it goes out.
 
-We have the rail and somebody at the counter. We are weak at the door, where an order comes in, and at the table, where we should ask how the meal was.
+Our rail is a written plan. The cooks are worker sessions, and the counter is an orchestrator, a session that hands out the work and checks it.
 
-The counts here come from the project's repository on December 30, 2026. The test results come from the simulator.
+I follow one feature through it here. The counts come from the project's repository on December 30, 2026. The test results come from the simulator, or from the robot's computer driving a simulated body.
 
-## A factory is the process around the agents
-
-Running several agents at once shows how much work is in progress. The article says that it "doesn't tell you how the work gets accepted or what happens when an agent cannot finish."
+## The factory has four layers
 
 In October several sessions wrote Rover's code side by side, and I started each one by hand. Since then I have handed the running of the work over, one layer at a time.
-
-These are the four layers today.
 
 | Who | What they do |
 |---|---|
@@ -38,96 +32,75 @@ These are the four layers today.
 
 On October 7 the plan, until then one long document, became one file for each piece of work. The first orchestrator followed on November 16, and the overseeing session on December 24.
 
-## A request becomes steps in a written plan
+## A request becomes steps in the plan
 
-On December 21 I used Rover's phone page and found it too complicated. A session reviewed every tab the same day, and that review became a section of the plan.
+On December 10 I asked if every detail of a mission was logged, down to each move and each decision. It was not. The pictures the robot decided on, most of its choices and the settings it ran with were missing from the record.
 
-A section is one file. This one opened with the reason, 13 pass marks and nine steps, all written before any of the page changed.
+I wanted every mission recorded, scored and replayed, so we could compare one way of searching with another. That request became a section of the plan.
+
+A section is one file. This one gave the reason, what already existed, nine pass marks (what a test must show, written before it runs) and eight steps, all before any code. The first step was the design itself. It put eight questions to me, and we agreed on the answers on December 12.
 
 Each step is one row. It names the steps it needs first, whether it waits on me or on the robot, which files it may touch and its state. A small tool reads the rows and lists what can start.
 
-This is what the article calls work definition. Its question is, "What would make this task complete?" A worker can answer that from the file, without asking me.
-
-The plan grows as the work finds faults. By December 30 the phone page had 30 steps, with 22 done and 8 open. Four of the first nine were still open, while many of the faults found along the way were already fixed.
-
-The whole plan had 933 steps in 449 sections. 687 were done, 35 were dropped, and 37 were free to start.
+The whole plan had 933 steps in 449 sections on December 30. 687 were done, 35 were dropped, and 37 were free to start.
 
 ## Orchestrators move the steps
 
-The plan is split into ten areas, such as the phone page, the depth camera and missions. Each has a file with its queue, in order. The file also says who runs the area, how many workers it may have and whether it is paused.
+The open work is split into ten areas, such as missions, the depth camera and the phone page. Each has a file with its queue, in order. The file also says who runs the area, how many workers it may have and whether it is paused.
 
-An orchestrator is a session that runs one area. It writes no feature code.
+An orchestrator runs one area and writes no feature code. It takes the next free step and starts a fresh worker session for it. The brief names the step, the branch (the worker's own copy of the code), a time estimate and what done means.
 
-It takes the next step that is free and starts a fresh worker session for it. The brief names the step, the branch, a time estimate and what done means. The worker claims the step on the shared server before anything else, so no other session can take it.
+The worker claims the step on the shared server before anything else, so no other session can take it. Its questions go to the orchestrator, never to me.
 
-Workers never ask me. A question goes to the orchestrator with the worker's own recommendation.
+Mission recording went to the missions area. Its first building step started on December 21 and was done on December 22, after 25 simulator missions in which every one of 16,217 decisions was saved with its picture. Twenty were searches and five were surveys, where the robot maps a house with no object to find.
 
-When the worker reports, the orchestrator reads the branch itself. It checks the change, the review records and the numbers. If something is missing it sends the work back, at most twice, and then stops the step.
-
-Each orchestrator lets one worker at a time add its work to the shared code (the one copy that every session starts from). The checks before that took 25 to 45 minutes in early December, and work that lands in that time can send a worker back to try again. One needed five tries on December 3.
+When a worker reports, the orchestrator reads the branch itself. It checks the change, the review records and the numbers. If something is missing it sends the work back, at most twice, and then stops the step.
 
 ## One session runs the orchestrators
 
 On December 3 I let the orchestrators decide nearly everything but spending. On December 24 I put one overseeing session above them for approvals, which we call session management.
 
-It writes numbered messages to the areas, in one file that every orchestrator reads when it wakes. The count stood at 173 on December 30. One of them, on December 29, let a step be built on condition that it got one more pass mark.
+It writes numbered messages to the areas, in one file that every orchestrator reads when it wakes. The count stood at 173 on December 30.
 
 It also decides how much runs at once, because all the sessions share one weekly usage quota. On December 29 I read 53% of the week used. Session management let two areas work, with one worker each, and told the others to rest.
 
 At 64% it let those two finish. Then it set every area to zero workers until the quota resets on January 2.
 
-The larger choices still come to me. On December 25 I asked for the depth camera to feed the path planner. The plan was in the repository the next day, with ten steps and their pass marks, and I approved it on December 28.
+The larger choices still come to me. When I asked for the depth camera to feed the path planner, the plan came back with ten steps and their pass marks. I approved it on December 28, and nothing is built until session management starts it.
 
-None of it is built yet. It waits for the reset and for session management's word.
+## The plan grows when a check fails
 
-## Checks pass the work on, and a change can be accepted three times
+A worker writes its pass marks before it measures. Every code change should get a review, and a risky one gets a second kind. A script runs the quick tests before work joins the shared code (the one copy that every session starts from), and a full run follows each night.
 
-A worker writes its pass marks before it measures. Every code change should get a review, and a risky one gets a second kind. A script runs the quick tests before work joins the shared code, and a full run follows each night.
+One mark for mission recording was about replay. Feed a recorded mission back through the same search program, and at least 95% of its decisions had to come out the same.
 
-A mark that fails stays failed. One phone page step had to say when the robot was stuck, and it sometimes still said so just after the robot had moved again. The step landed with that mark recorded as failed.
+On December 23 only 73.5% did, 9,325 of 12,685. One of the two search programs matched almost every time. The other never matched, because the recording lacked some of what that program had seen.
 
-The failure became a new step with its own mark. On December 28 it met it, with no false report in 10 simulator searches, twice.
+The mark went down as failed, and a new step was opened to save the missing inputs. That step was done the same day.
 
-The article says a factory "needs an explicit endpoint for each workflow." We have three.
+New missions were then recorded, and on December 24 all 15,424 decisions in their 20 searches matched. A stand-in played the robot's small vision model in those runs, so they say nothing yet about a real camera.
 
-- The shared code. Its orchestrator or session management says yes to a worker, but a session I work with directly may add finished work on its own judgment.
-- The public copy of the phone page, where I say yes each time.
-- The robot, where I say yes to a trial and again after it. I approved that rule on December 30, and no release has gone through it yet.
+The mark is still recorded as failed. An orchestrator's session had restarted during one of the surveys and taken the test run down with it. The plan, written before the run, asked for whole recordings and allowed no second try.
 
-## A stopped run leaves enough to pick up
+Sessions do end like that. When a worker dies, its orchestrator frees the claim and starts a new one from the last work that was saved to the server. An orchestrator hands over to its successor with a short note, and the repository held 242 handoff notes on December 30.
 
-Sessions end. They run out of quota, or their machine goes away. The article asks for a stable identifier for each task and a record of what is already done.
+Six steps were added to the section after it opened. One fixed a timing fault that a test had caught. Three measured what recording costs on the robot's computer, and the loop that drives the wheels was never late in any of them.
 
-Ours is the step number. The claim, the branch, the pass marks and the results all carry it. When a worker dies, its orchestrator frees the claim and starts a new worker from the last work that was saved to the server.
+## Where the feature stands
 
-Orchestrators hand over too. Past about 200,000 tokens (the word pieces a model counts) an orchestrator starts nothing new, writes a short note and hands over to a successor. The repository held 242 handoff notes on December 30.
+By December 30 mission recording had 11 of its 14 steps done. The page for browsing the recordings is not finished yet, and neither is replaying a mission under a different search program. The last step waits for the real robot.
 
-The article also warns against attaching an old pass to a newer patch. We store a test pass under an id made from the change itself, so an edited change has to pass again.
+Each finished step joined the shared code on a yes from its orchestrator or from session management. Work that goes on a public page needs my own yes each time.
 
-## Scored against the definition
+## What it costs
 
-The article lists six things a factory should keep track of. The last column is our own judgment.
+Coordination spends the same weekly quota that the features need. Every orchestrator, handoff and review takes a share of it.
 
-| Responsibility | In Rover | Fit |
-|---|---|---|
-| Intake | A section gives its reason, but no list of requests | Weak |
-| Work definition | Steps with pass marks, written first | Strong |
-| Execution | Claims and blocking scripts, no hard wall | Partial |
-| Verification | Results tied to one saved version, failures kept | Strong |
-| Acceptance | The accepted version is named, the yes only sometimes | Partial |
-| Follow-up | New steps for faults, never counted | Weak |
-
-A request that I make in chat and nobody writes down is lost. A fault in accepted work gets a new step, but nothing counts how often that happens.
-
-Acceptance is partial because only session management's decisions are numbered and kept in one place. An orchestrator's yes is a message between sessions.
-
-The controls also depend on honest sessions. A worker records its own review, and the checks run on the machine that sends the code. A copy of the project without our scripts can skip them.
-
-The process has a cost. Every orchestrator, handoff and review spends the same quota that the features need.
+The controls also depend on honest sessions. A worker records its own review, and a claim keeps cooperating sessions apart and stops nothing else.
 
 ## What it led to
 
-The comparison showed two gaps, a log of requests with what became of each, and a count of accepted changes that needed a repair. We have built neither.
+On December 30 I approved a rule for the last stretch, from the shared code to the robot. Finished work will reach it as a numbered release, with my yes for a trial and another after it. No release has gone through it yet.
 
 The collisions behind the claims and locks are in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/) Why a failed mark stays failed is in [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
 
@@ -140,10 +113,11 @@ For readers who build these systems.
 - A step is a row in a Markdown table with six cells: step, title, needs, waits, touches and state. The tool refuses a claim if the needs are not done, if the step waits on a person or the robot, or if its files overlap another live claim.
 - An area is a Markdown file with a header (session, handoff, slots, running, paused) and a queue. A command builds the table of all areas from those headers, and a test fails if the table is stale. Another test refuses an open step with no owner.
 - A claim is a branch on the remote that can only be created, never overwritten. A worker's claim also carries its orchestrator's id, so the orchestrator can free it.
-- An orchestrator wakes on a report or a message, and on one timer a day for the next batch. A fresh one holds about 100,000 tokens before its first command, so it reads five short things and hands wide reading to a smaller model.
+- A test pass is stored under an id made from the change itself. A clean rebase keeps it, and an edited change has to pass again.
+- An orchestrator wakes on a report or a message, and on one timer a day for the next batch. Past about 200,000 tokens (the word pieces a model counts) it starts nothing new and hands over.
 - An orchestrator can start its own successor, but a chain of sessions can be only eight deep. Past that I start the next one by hand.
 - Code on GitHub: the [plan tool](https://github.com/eldolor/physical-ai-rover/blob/dev/tools/plan_section.py), the [orchestrator skill](https://github.com/eldolor/physical-ai-rover/blob/dev/.claude/skills/orchestrate/SKILL.md), the [guard](https://github.com/eldolor/physical-ai-rover/blob/dev/tools/bash_guard.py) that refuses commands that skip the checks, and the [script for the nightly full test run](https://github.com/eldolor/physical-ai-rover/blob/dev/tools/nightly_suite.sh).
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [AI coding agents: How our software factory runs, from request to accepted change](../../notebook/ai-coding-agents-how-our-software-factory-runs/).
+The records behind these numbers are in the notebook entry, [AI coding agents: How our software factory turns a request into finished code](../../notebook/ai-coding-agents-how-our-software-factory-runs/).
