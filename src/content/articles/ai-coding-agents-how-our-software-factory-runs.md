@@ -21,7 +21,7 @@ I follow one feature through it here. The counts come from the project's reposit
 
 ## The factory has four layers
 
-In October several sessions wrote Rover's code side by side, and I started each one by hand. Since then I have handed the running of the work over, one layer at a time.
+In October several sessions wrote Rover's code side by side. Since then I have handed the running of the work over, one layer at a time.
 
 | Who | What they do |
 |---|---|
