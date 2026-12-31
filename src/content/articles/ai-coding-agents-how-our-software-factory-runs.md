@@ -17,6 +17,8 @@ Think of a restaurant kitchen. Orders hang on a rail, each cook takes one, and s
 
 Our rail is a written plan. The cooks are worker sessions, and the counter is an orchestrator, a session that hands out the work and checks it.
 
+<figure class="drawing"><img src="../../media/factory/line.svg" width="720" height="932" loading="lazy" decoding="async" alt="A kitchen drawn as a factory line. My request becomes tickets on a rail, three workers each claim one ticket, an orchestrator checks the finished plate and can send it back, and the work goes to the shared code and then to the robot. An overseeing session sets the pace and the order."><figcaption>The whole line, from my request to the robot. The release at the end is dashed because none has gone through yet.</figcaption></figure>
+
 I explain each part here with one feature as the example, mission recording. The counts come from the project's repository. The test results come from the simulator, or from the robot's computer driving a simulated body.
 
 ## The plan holds all the work
@@ -26,6 +28,8 @@ A coding session knows only what it is given. So the work lives in a written pla
 The plan is made of sections, one file each. A section says why the work matters, what already exists and which pass marks it must meet. A pass mark is what a test must show, written before the test runs.
 
 Each section breaks into steps, and each step is one row in a table. The row names the steps it needs first, whether it waits on me or on the robot, which files it may touch and its state. A small tool reads the rows and lists what can start.
+
+<figure class="drawing"><img src="../../media/factory/plan.svg" width="720" height="676" loading="lazy" decoding="async" alt="A section holds why the work matters, what exists, the pass marks and the steps. One step is enlarged to show what it needs, what it waits on, which files it may touch and its state. Below, steps are sorted into can start, must wait and done."><figcaption>A section is a file and a step is one row in it. The tool reads the rows and sorts them.</figcaption></figure>
 
 Mission recording began as a question. I asked if every detail of a mission was logged, down to each move and each decision. It was not. The pictures the robot decided on, most of its choices and the settings it ran with were missing from the record.
 
@@ -41,6 +45,8 @@ The claim is a branch (a named copy of the code) that can be created only once. 
 
 The claim, the branch, the pass marks and the results all carry the step's number. Anyone who picks up the step can find the rest from it.
 
+<figure class="drawing"><img src="../../media/factory/claim.svg" width="720" height="456" loading="lazy" decoding="async" alt="Worker A reaches the step first and owns it. Worker B asks second, is refused and stops. The claim, the branch, the pass marks and the results all carry the same step number."><figcaption>The first claim wins. The second worker stops before it changes any code.</figcaption></figure>
+
 ## Each layer decides one kind of question
 
 | Who | What they decide |
@@ -49,6 +55,8 @@ The claim, the branch, the pass marks and the results all carry the step's numbe
 | The overseeing session | Pass marks, the order of work and how much runs at once |
 | An orchestrator, one per area | Which step is next, and if the finished work is good enough |
 | A worker, one per step | How to build and test its step |
+
+<figure class="drawing"><img src="../../media/factory/layers.svg" width="720" height="920" loading="lazy" decoding="async" alt="Four layers. I sit at the top, then the overseeing session with a quota gauge, then an orchestrator for each area with its queue, then the workers. Briefs go down to the workers, and questions and reports come back up. One area is resting with no workers."><figcaption>Work goes down through the layers, and questions and reports come back up. An area can rest.</figcaption></figure>
 
 The open work is split into ten areas, such as missions, the depth camera and the phone page. Each area has a file with its queue, in order. The file also says who runs the area, how many workers it may have and whether it is paused.
 
@@ -64,6 +72,8 @@ All the sessions share one usage quota, so session management also sets the pace
 
 Every code change should get a review, and a risky one gets a second kind. A script runs the quick tests before work joins the shared code, the one copy that every session starts from. The full set of tests runs on its own schedule.
 
+<figure class="drawing"><img src="../../media/factory/checks.svg" width="720" height="624" loading="lazy" decoding="async" alt="Six stations in order: pass marks written first, build, review with a second one if risky, the orchestrator reading the branch, quick tests run by a script, and the shared code. The full set of tests runs on its own schedule."><figcaption>What a step passes on its way to the shared code.</figcaption></figure>
+
 Pass marks are the harder check. One mark for mission recording was about replay. Feed a recorded mission back through the same search program, and at least 95% of its decisions had to come out the same.
 
 Only 73.5% did, 9,325 of 12,685. One of the two search programs matched almost every time. The other never matched, because the recording lacked some of what that program had seen.
@@ -73,6 +83,8 @@ We kept the mark at 95% and recorded the failure. A new step went into the secti
 With those saved, new missions matched on all 15,424 decisions in their 20 searches. A stand-in played the robot's small vision model in those runs, so they say nothing yet about a real camera.
 
 The mark is still recorded as failed. The same test run held five surveys, where the robot maps a house with no object to find, and one of them was cut short. The plan asked for whole recordings and allowed no second try.
+
+<figure class="drawing"><img src="../../media/factory/replay.svg" width="720" height="608" loading="lazy" decoding="async" alt="Two bars against a pass mark of 95%. The first replay matched 73.5% and missed. A new step in the plan saved the missing inputs. The next replay matched all 15,424 decisions, but the mark stays failed because one survey was cut short."><figcaption>Simulator results over 20 searches each time, with a stand-in for the small vision model. A failed mark sends new work back to the plan.</figcaption></figure>
 
 Six steps joined the section after it opened. 11 of its 14 are done, and the last one waits for the real robot.
 
@@ -84,6 +96,8 @@ If a worker dies, its orchestrator frees the claim. A fresh worker then starts f
 
 Orchestrators fill up too, because a session can hold only so much text. Before that happens, an orchestrator writes a short handoff note and a successor takes over the area. The repository holds 242 of these notes.
 
+<figure class="drawing"><img src="../../media/factory/handover.svg" width="720" height="600" loading="lazy" decoding="async" alt="Worker A saves work to the server three times and then stops mid-step. The orchestrator frees the claim, and a fresh worker starts from the last save and finishes. Below, an orchestrator that is nearly full writes a handoff note to its successor."><figcaption>Two kinds of handover. A worker is replaced from its last save, and an orchestrator from its note.</figcaption></figure>
+
 ## What it costs
 
 Coordination spends the same quota that the features need. Every orchestrator, handoff and review takes a share of it.
@@ -93,6 +107,8 @@ The controls also depend on honest sessions. A worker records its own review, an
 ## What it led to
 
 The last stretch of the factory runs from the shared code to the robot. I have approved a rule for it. Finished work will reach the robot as a numbered release, with my yes for a trial and another after it. No release has gone through it yet.
+
+<figure class="drawing"><img src="../../media/factory/release.svg" width="720" height="252" loading="lazy" decoding="async" alt="Shared code becomes a numbered release. It needs my yes to go to a trial and my yes again to go to the robot."><figcaption>The rule for the last stretch.</figcaption></figure>
 
 The collisions behind the claims and locks are in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/) Why a failed mark stays failed is in [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
 

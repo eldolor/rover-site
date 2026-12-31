@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 312" width="720" height="624">
+<title>Six stations between a step and the shared code</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF5;--gr:#3ECF8E;--or:#FF6B35;--ye:#F2C94C;--vi:#A78BFA}
+@media (prefers-color-scheme:light){svg{--sf:#FFFFFF;--rs:#EEF1F4;--bd:#B4BDC8;--tx:#14181F;--dm:#55606D;--bl:#1F6FD8;--gr:#12875A;--or:#D9480F;--ye:#B98900;--vi:#6D4BD8}}
+.t{fill:var(--tx);font-size:15px;font-weight:650}.b{fill:var(--tx);font-size:13px;font-weight:600}.s{fill:var(--dm);font-size:12.5px}
+.w{fill:none;stroke:var(--dm);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.d{stroke-dasharray:4 4}
+.c{fill:var(--rs);stroke:var(--bd);stroke-width:1.4}.p{fill:var(--sf);stroke:var(--bd);stroke-width:1.4}
+.k{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs><marker id="a-dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dm)"/></marker><marker id="a-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bl)"/></marker><marker id="a-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gr)"/></marker><marker id="a-or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--or)"/></marker><marker id="a-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--vi)"/></marker><marker id="a-ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ye)"/></marker><marker id="a-tx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tx)"/></marker></defs>
+<path d="M94 44H146" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<path d="M212 44H264" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<path d="M298 112V144" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<path d="M266 178H214" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<path d="M148 178H96" class="w" style="stroke:var(--gr)" marker-end="url(#a-gr)"/>
+<circle cx="62" cy="44" r="28" fill="var(--rs)" stroke="var(--tx)" stroke-width="2"/>
+<text x="62" y="90" class="b" text-anchor="middle">1. Pass marks</text>
+<text x="62" y="106" class="s" text-anchor="middle">written first</text>
+<circle cx="180" cy="44" r="28" fill="var(--rs)" stroke="var(--bl)" stroke-width="2"/>
+<text x="180" y="90" class="b" text-anchor="middle">2. Build</text>
+<text x="180" y="106" class="s" text-anchor="middle">by one worker</text>
+<circle cx="298" cy="44" r="28" fill="var(--rs)" stroke="var(--bl)" stroke-width="2"/>
+<text x="298" y="90" class="b" text-anchor="middle">3. Review</text>
+<text x="298" y="106" class="s" text-anchor="middle">a second if risky</text>
+<circle cx="298" cy="178" r="28" fill="var(--rs)" stroke="var(--vi)" stroke-width="2"/>
+<text x="298" y="224" class="b" text-anchor="middle">4. Orchestrator</text>
+<text x="298" y="240" class="s" text-anchor="middle">reads the branch</text>
+<circle cx="180" cy="178" r="28" fill="var(--rs)" stroke="var(--tx)" stroke-width="2"/>
+<text x="180" y="224" class="b" text-anchor="middle">5. Quick tests</text>
+<text x="180" y="240" class="s" text-anchor="middle">run by a script</text>
+<circle cx="62" cy="178" r="28" fill="var(--rs)" stroke="var(--gr)" stroke-width="2"/>
+<text x="62" y="224" class="b" text-anchor="middle">6. Shared code</text>
+<text x="62" y="240" class="s" text-anchor="middle">one copy for all</text>
+<circle cx="62" cy="44" r="14" class="k" style="stroke:var(--tx)"/><circle cx="62" cy="44" r="7.5" class="k" style="stroke:var(--tx)"/><circle cx="62" cy="44" r="2.4" fill="var(--or)"/>
+<path transform="translate(180 44) scale(1.1)" d="M-6 -7l-7 7 7 7M6 -7l7 7 -7 7M2.5 -9l-5 18" class="k" style="stroke:var(--bl)"/>
+<circle cx="295" cy="40" r="9" class="k" style="stroke:var(--bl)"/><path d="M301.6 46.6l8 8" class="k" style="stroke:var(--bl);stroke-width:3.4"/>
+<path d="M291 40l3 3 5 -6" class="k" style="stroke:var(--gr)"/>
+<g transform="translate(298 180) scale(0.74)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--vi)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--vi)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--vi)"/><circle cx="7" cy="-2" r="2.6" fill="var(--vi)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--vi);stroke-width:1.8"/><path d="M-21 0v-6a21 18 0 0 1 42 0v6" class="k" style="stroke:var(--vi)"/><rect x="-25" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/><rect x="18" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/></g>
+<path d="M167 168l3 3 5 -6" class="k" style="stroke:var(--gr);stroke-width:2"/><path d="M180 168h13" class="k" style="stroke:var(--tx);stroke-width:2"/>
+<path d="M47 171l15 7.5 15 -7.5 -15 -7.5z" class="k" style="stroke:var(--gr);stroke-width:2"/>
+<path d="M167 178l3 3 5 -6" class="k" style="stroke:var(--gr);stroke-width:2"/><path d="M180 178h13" class="k" style="stroke:var(--tx);stroke-width:2"/>
+<path d="M47 178l15 7.5 15 -7.5" class="k" style="stroke:var(--gr);stroke-width:2"/>
+<path d="M167 188l3 3 5 -6" class="k" style="stroke:var(--gr);stroke-width:2"/><path d="M180 188h13" class="k" style="stroke:var(--tx);stroke-width:2"/>
+<path d="M47 185l15 7.5 15 -7.5" class="k" style="stroke:var(--gr);stroke-width:2"/>
+<rect x="10" y="262" width="340" height="40" rx="10" class="p" style="stroke-dasharray:5 4"/>
+<text x="180" y="287" class="s" text-anchor="middle">The full set of tests runs on its own schedule</text>
+<path d="M62 246V260" class="w d" style="stroke:var(--dm);stroke-width:1.6"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 126" width="720" height="252">
+<title>A release needs my yes before the trial and again after it</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF5;--gr:#3ECF8E;--or:#FF6B35;--ye:#F2C94C;--vi:#A78BFA}
+@media (prefers-color-scheme:light){svg{--sf:#FFFFFF;--rs:#EEF1F4;--bd:#B4BDC8;--tx:#14181F;--dm:#55606D;--bl:#1F6FD8;--gr:#12875A;--or:#D9480F;--ye:#B98900;--vi:#6D4BD8}}
+.t{fill:var(--tx);font-size:15px;font-weight:650}.b{fill:var(--tx);font-size:13px;font-weight:600}.s{fill:var(--dm);font-size:12.5px}
+.w{fill:none;stroke:var(--dm);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.d{stroke-dasharray:4 4}
+.c{fill:var(--rs);stroke:var(--bd);stroke-width:1.4}.p{fill:var(--sf);stroke:var(--bd);stroke-width:1.4}
+.k{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs><marker id="a-dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dm)"/></marker><marker id="a-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bl)"/></marker><marker id="a-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gr)"/></marker><marker id="a-or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--or)"/></marker><marker id="a-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--vi)"/></marker><marker id="a-ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ye)"/></marker><marker id="a-tx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tx)"/></marker></defs>
+<rect x="6" y="36" width="78" height="46" rx="10" class="c" style="stroke:var(--gr);stroke-width:2"/>
+<text x="45" y="56" class="b" text-anchor="middle">Shared</text>
+<text x="45" y="72" class="b" text-anchor="middle">code</text>
+<path d="M88 59H140" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<g transform="translate(114 26)"><circle cx="0" cy="-10" r="9" fill="var(--sf)" stroke="var(--tx)" stroke-width="2"/><path d="M-17 18c0 -22 34 -22 34 0z" fill="var(--sf)" stroke="var(--tx)" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="-10" r="8" fill="var(--ye)" opacity=".35"/><path d="M-16 17c0 -20 32 -20 32 0z" fill="var(--bl)" opacity=".3"/></g>
+<rect x="146" y="36" width="68" height="46" rx="10" class="c" />
+<text x="180" y="64" class="b" text-anchor="middle">Trial</text>
+<path d="M218 59H278" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<g transform="translate(248 26)"><circle cx="0" cy="-10" r="9" fill="var(--sf)" stroke="var(--tx)" stroke-width="2"/><path d="M-17 18c0 -22 34 -22 34 0z" fill="var(--sf)" stroke="var(--tx)" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="-10" r="8" fill="var(--ye)" opacity=".35"/><path d="M-16 17c0 -20 32 -20 32 0z" fill="var(--bl)" opacity=".3"/></g>
+<g transform="translate(318 62)"><rect x="-24" y="-6" width="48" height="15" rx="4" fill="var(--sf)" stroke="var(--tx)" stroke-width="2"/><rect x="-23" y="-5" width="46" height="13" rx="3" fill="var(--bl)" opacity=".3"/><path d="M6 -6v-9" class="k" style="stroke:var(--tx)"/><rect x="-4" y="-26" width="21" height="12" rx="3" fill="var(--sf)" stroke="var(--tx)" stroke-width="2"/><circle cx="11" cy="-20" r="2.6" fill="var(--bl)"/><circle cx="-17" cy="12" r="6.5" fill="var(--rs)" stroke="var(--tx)" stroke-width="2"/><circle cx="0" cy="12" r="6.5" fill="var(--rs)" stroke="var(--tx)" stroke-width="2"/><circle cx="17" cy="12" r="6.5" fill="var(--rs)" stroke="var(--tx)" stroke-width="2"/></g>
+<text x="114" y="80" class="s" text-anchor="middle">my yes</text>
+<text x="248" y="80" class="s" text-anchor="middle">my yes</text>
+<text x="45" y="102" class="s" text-anchor="middle">a numbered</text>
+<text x="45" y="118" class="s" text-anchor="middle">release</text>
+<text x="318" y="102" class="b" text-anchor="middle">Robot</text>
+</svg>

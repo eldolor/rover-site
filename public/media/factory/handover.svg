@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="720" height="600">
+<title>How a stopped worker and a full orchestrator are replaced</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF5;--gr:#3ECF8E;--or:#FF6B35;--ye:#F2C94C;--vi:#A78BFA}
+@media (prefers-color-scheme:light){svg{--sf:#FFFFFF;--rs:#EEF1F4;--bd:#B4BDC8;--tx:#14181F;--dm:#55606D;--bl:#1F6FD8;--gr:#12875A;--or:#D9480F;--ye:#B98900;--vi:#6D4BD8}}
+.t{fill:var(--tx);font-size:15px;font-weight:650}.b{fill:var(--tx);font-size:13px;font-weight:600}.s{fill:var(--dm);font-size:12.5px}
+.w{fill:none;stroke:var(--dm);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.d{stroke-dasharray:4 4}
+.c{fill:var(--rs);stroke:var(--bd);stroke-width:1.4}.p{fill:var(--sf);stroke:var(--bd);stroke-width:1.4}
+.k{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs><marker id="a-dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dm)"/></marker><marker id="a-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bl)"/></marker><marker id="a-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gr)"/></marker><marker id="a-or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--or)"/></marker><marker id="a-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--vi)"/></marker><marker id="a-ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ye)"/></marker><marker id="a-tx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tx)"/></marker></defs>
+<g transform="translate(34 52) scale(1.0)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--bl)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--bl)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--bl)"/><circle cx="7" cy="-2" r="2.6" fill="var(--bl)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--bl);stroke-width:1.8"/><path d="M-11 -14v-7c-8 -1 -8 -12 1 -12c2 -7 18 -7 20 0c9 0 9 11 1 12v7z" fill="var(--sf)" stroke="var(--bl)" stroke-width="2" stroke-linejoin="round"/><path d="M-11 -19h22" class="k" style="stroke:var(--bl);stroke-width:1.4"/></g>
+<text x="66" y="24" class="b" text-anchor="start">Worker A</text>
+<rect x="66" y="42" width="134" height="16" rx="4" fill="var(--bl)"/>
+<rect x="200" y="42" width="36" height="16" fill="var(--or)" opacity=".25"/>
+<circle cx="240" cy="50" r="9" fill="var(--or)"/><path d="M236.6 46.6l6.8 6.8M243.4 46.6l-6.8 6.8" class="k" style="stroke:var(--sf)"/>
+<text x="256" y="54.5" class="s" text-anchor="start">stops mid-step</text>
+<circle cx="110" cy="50" r="7" fill="var(--sf)" stroke="var(--gr)" stroke-width="3"/>
+<circle cx="155" cy="50" r="7" fill="var(--sf)" stroke="var(--gr)" stroke-width="3"/>
+<circle cx="200" cy="50" r="7" fill="var(--sf)" stroke="var(--gr)" stroke-width="3"/>
+<text x="190" y="80" class="s" text-anchor="end">saved to the server</text>
+<path d="M200 60V150" class="w d" style="stroke:var(--gr);stroke-width:1.6"/>
+<g transform="translate(34 110) scale(0.9)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--vi)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--vi)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--vi)"/><circle cx="7" cy="-2" r="2.6" fill="var(--vi)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--vi);stroke-width:1.8"/><path d="M-21 0v-6a21 18 0 0 1 42 0v6" class="k" style="stroke:var(--vi)"/><rect x="-25" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/><rect x="18" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/></g>
+<text x="66" y="114" class="s" text-anchor="start">Orchestrator frees the</text>
+<rect x="213.5" y="99" width="49" height="22" rx="11" fill="var(--sf)" stroke="var(--vi)" stroke-width="1.6"/><text x="238" y="114.5" class="b" text-anchor="middle">claim</text>
+<g transform="translate(34 172) scale(1.0)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--bl)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--bl)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--bl)"/><circle cx="7" cy="-2" r="2.6" fill="var(--bl)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--bl);stroke-width:1.8"/><path d="M-11 -14v-7c-8 -1 -8 -12 1 -12c2 -7 18 -7 20 0c9 0 9 11 1 12v7z" fill="var(--sf)" stroke="var(--bl)" stroke-width="2" stroke-linejoin="round"/><path d="M-11 -19h22" class="k" style="stroke:var(--bl);stroke-width:1.4"/></g>
+<text x="66" y="176" class="b" text-anchor="start">A fresh worker</text>
+<rect x="200" y="164" width="124" height="16" rx="4" fill="var(--bl)"/>
+<circle cx="200" cy="172" r="7" fill="var(--sf)" stroke="var(--gr)" stroke-width="3"/>
+<circle cx="330" cy="172" r="9" fill="var(--gr)"/><path d="M326 172l3 3.4 5 -6" class="k" style="stroke:var(--sf)"/>
+<text x="262" y="200" class="s" text-anchor="middle">starts from the last save</text>
+<path d="M10 216H350" class="w" style="stroke:var(--dm);stroke-width:1.6"/>
+<g transform="translate(34 254) scale(0.9)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--vi)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--vi)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--vi)"/><circle cx="7" cy="-2" r="2.6" fill="var(--vi)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--vi);stroke-width:1.8"/><path d="M-21 0v-6a21 18 0 0 1 42 0v6" class="k" style="stroke:var(--vi)"/><rect x="-25" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/><rect x="18" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/></g>
+<path d="M64 252H122" class="w" style="stroke:var(--vi)" marker-end="url(#a-vi)"/>
+<path d="M130 230h38l10 10v36h-48z" class="p" stroke-linejoin="round" style="stroke:var(--tx)"/><path d="M138 246h26M138 255h32M138 264h22" class="k" style="stroke:var(--dm);stroke-width:2"/>
+<path d="M186 252H242" class="w" style="stroke:var(--vi)" marker-end="url(#a-vi)"/>
+<g transform="translate(276 254) scale(0.9)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--vi)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--vi)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--vi)"/><circle cx="7" cy="-2" r="2.6" fill="var(--vi)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--vi);stroke-width:1.8"/><path d="M-21 0v-6a21 18 0 0 1 42 0v6" class="k" style="stroke:var(--vi)"/><rect x="-25" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/><rect x="18" y="-5" width="7" height="13" rx="3" fill="var(--vi)"/></g>
+<text x="34" y="290" class="s" text-anchor="middle">nearly full</text>
+<text x="154" y="290" class="s" text-anchor="middle">handoff note</text>
+<text x="276" y="290" class="s" text-anchor="middle">successor</text>
+</svg>

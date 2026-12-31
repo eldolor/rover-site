@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 230));
+const minutes = Math.max(1, Math.round((post.body ?? '').replace(/<figure[\s\S]*?<\/figure>/g, '').split(/\s+/).filter(Boolean).length / 230));
 const sections = headings.filter((h) => h.depth === 2);
 const day = fmtDate(post.data.date);
 // Search's main copy is the notebook entry when it tells the same full story
@@ -63,6 +63,9 @@ const canonicalPath = twin && !twin.data.short ? `/notebook/${twin.id}/` : undef
   .toc li { margin: 4px 0; }
   .body :global(h2[id]) { scroll-margin-top: 90px; }
   .body :global(a) { overflow-wrap: anywhere; }
+  .body :global(.drawing) { margin: 1.8em 0; padding: 16px 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .body :global(.drawing img) { display: block; width: 100%; max-width: 500px; height: auto; margin: 0 auto; }
+  .body :global(.drawing figcaption) { margin: 12px 8px 0; color: var(--text-dim); font-size: 0.9rem; line-height: 1.45; }
   .body :global(.clips) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 1.5em 0 0.6em; }
   .body :global(.clips figure) { margin: 0; }
   .body :global(.clips video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }

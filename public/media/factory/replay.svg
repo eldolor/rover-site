@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 304" width="720" height="608">
+<title>A failed pass mark added a step to the plan</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF5;--gr:#3ECF8E;--or:#FF6B35;--ye:#F2C94C;--vi:#A78BFA}
+@media (prefers-color-scheme:light){svg{--sf:#FFFFFF;--rs:#EEF1F4;--bd:#B4BDC8;--tx:#14181F;--dm:#55606D;--bl:#1F6FD8;--gr:#12875A;--or:#D9480F;--ye:#B98900;--vi:#6D4BD8}}
+.t{fill:var(--tx);font-size:15px;font-weight:650}.b{fill:var(--tx);font-size:13px;font-weight:600}.s{fill:var(--dm);font-size:12.5px}
+.w{fill:none;stroke:var(--dm);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.d{stroke-dasharray:4 4}
+.c{fill:var(--rs);stroke:var(--bd);stroke-width:1.4}.p{fill:var(--sf);stroke:var(--bd);stroke-width:1.4}
+.k{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs><marker id="a-dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dm)"/></marker><marker id="a-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bl)"/></marker><marker id="a-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gr)"/></marker><marker id="a-or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--or)"/></marker><marker id="a-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--vi)"/></marker><marker id="a-ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ye)"/></marker><marker id="a-tx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tx)"/></marker></defs>
+<text x="14" y="24" class="t" text-anchor="start">First replay</text>
+<text x="108" y="24" class="s" text-anchor="start">73.5% matched</text>
+<text x="346" y="24" class="b" text-anchor="end">pass mark 95%</text>
+<rect x="14" y="36" width="332" height="16" rx="4" fill="var(--bl)" opacity=".18"/><rect x="14" y="36" width="244.0" height="16" rx="4" fill="var(--bl)"/><path d="M329.4 29v30" stroke="var(--tx)" stroke-width="2"/>
+<circle cx="23" cy="74" r="9" fill="var(--or)"/><path d="M19.6 70.6l6.8 6.8M26.4 70.6l-6.8 6.8" class="k" style="stroke:var(--sf)"/>
+<text x="38" y="78.5" class="s" text-anchor="start">Missed. The recording lacked some inputs.</text>
+<path d="M180 90V108" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<rect x="46" y="112" width="268" height="56" rx="10" class="c" style="stroke:var(--bl);stroke-width:2"/>
+<path d="M60 122h28v34l-3.5 -3.4000000000000004l-3.5 3.4000000000000004l-3.5 -3.4000000000000004l-3.5 3.4000000000000004l-3.5 -3.4000000000000004l-3.5 3.4000000000000004l-3.5 -3.4000000000000004l-3.5 3.4000000000000004z" class="p" stroke-linejoin="round" style="stroke:var(--bl);stroke-width:2"/><path d="M60 122h28v34l-3.5 -3.4000000000000004l-3.5 3.4000000000000004l-3.5 -3.4000000000000004l-3.5 3.4000000000000004l-3.5 -3.4000000000000004l-3.5 3.4000000000000004l-3.5 -3.4000000000000004l-3.5 3.4000000000000004z" fill="var(--bl)" opacity=".14"/><rect x="67" y="128.8" width="17" height="3.1" rx="1.5" fill="var(--bl)" opacity="1"/><rect x="67" y="134.6" width="13" height="3.1" rx="1.5" fill="var(--dm)" opacity="0.55"/><rect x="67" y="140.4" width="15" height="3.1" rx="1.5" fill="var(--dm)" opacity="0.55"/>
+<text x="100" y="136" class="b" text-anchor="start">New step in the plan</text>
+<text x="100" y="154" class="s" text-anchor="start">save the missing inputs</text>
+<path d="M180 172V190" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
+<text x="14" y="212" class="t" text-anchor="start">Next replay</text>
+<text x="108" y="212" class="s" text-anchor="start">all 15,424 matched</text>
+<rect x="14" y="224" width="332" height="16" rx="4" fill="var(--bl)" opacity=".18"/><rect x="14" y="224" width="332.0" height="16" rx="4" fill="var(--bl)"/><path d="M329.4 217v30" stroke="var(--tx)" stroke-width="2"/>
+<circle cx="23" cy="262" r="9" fill="var(--gr)"/><path d="M19 262l3 3.4 5 -6" class="k" style="stroke:var(--sf)"/>
+<text x="38" y="266.5" class="s" text-anchor="start">The fix worked on all 20 searches.</text>
+<circle cx="23" cy="286" r="9" fill="var(--or)"/><path d="M19.6 282.6l6.8 6.8M26.4 282.6l-6.8 6.8" class="k" style="stroke:var(--sf)"/>
+<text x="38" y="290.5" class="s" text-anchor="start">The mark stays failed: one survey was cut.</text>
+</svg>
