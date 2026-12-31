@@ -6,33 +6,35 @@ tags: [claude-code, ai-agents, process]
 short: true
 ---
 
-By December 2026 Claude Code sessions (runs of Anthropic's coding agent) had been building Rover, a robot that searches a house for an object, for four months. The way they work had become a software factory. A request goes in at one end and finished code comes out at the other.
+Claude Code sessions (runs of Anthropic's coding agent) build Rover, a robot that searches a house for an object. The way they work is a software factory. A request goes in at one end and finished code comes out at the other.
 
 Think of a restaurant kitchen. Orders hang on a rail, each cook takes one, and somebody at the counter checks every plate.
 
-Our rail is a written plan, and the counter is an orchestrator session. The counts come from the project's repository on December 30, 2026. The test results come from the simulator, or from the robot's computer driving a simulated body.
+Our rail is a written plan, and the counter is an orchestrator session. The counts come from the project's repository. The test results come from the simulator, or from the robot's computer driving a simulated body.
 
-## Four layers move a request to finished code
+## The plan, the claims and the layers
 
-I choose what to build. A request becomes a section of the plan, with pass marks and steps written before the code. On December 30 the plan had 449 sections and 933 steps, 687 of them done.
+A request becomes a section of the plan, with pass marks and steps written before the code. The plan holds 449 sections and 933 steps, 687 of them done.
+
+A worker claims its step on the shared server first, so no other session can take it.
 
 The open work is split into ten areas, each with its own queue. An orchestrator session runs one area. It briefs a fresh worker for each step, reads the finished work itself and writes no feature code.
 
-Since December 24 one overseeing session has run the orchestrators. It approves pass marks and sets how many workers may run. Its messages are numbered, and the count stood at 173 on December 30.
+One overseeing session runs the orchestrators. It approves pass marks and sets how many workers may run. I decide what to build, and I keep spending, anything public and moving the robot.
 
 ## One feature shows how it works
 
-On December 10 I asked for every mission to be recorded, scored and replayed. The section opened with nine pass marks and eight steps, and the design was agreed on December 12.
+I asked for every mission to be recorded, scored and replayed. The section opened with nine pass marks and eight steps, and the first step was the design.
 
-A replay had to repeat at least 95% of a mission's decisions. On December 23 it repeated 73.5%, because the recording lacked some of what one search program had seen. A new step saved those inputs, and on December 24 all 15,424 decisions in 20 simulator searches matched.
+A replay had to repeat at least 95% of a mission's decisions. It repeated 73.5%, because the recording lacked some of what one search program had seen. A new step saved those inputs, and then all 15,424 decisions in 20 simulator searches matched.
 
-That mark is still recorded as failed, because one survey in the set, a mapping run, was cut short. By December 30 the feature had 14 steps, with 11 done. The last one waits for the real robot.
+That mark is still recorded as failed, because one survey in the set, a mapping run, was cut short. The feature now has 14 steps, with 11 done. The last one waits for the real robot.
 
-The full story is in the article [AI coding agents: How our software factory turns a request into finished code](../../articles/ai-coding-agents-how-our-software-factory-runs/). It adds what each layer decides, how the plan grew when a check failed, and what the coordination costs.
+The full story is in the article [AI coding agents: How our software factory turns a request into finished code](../../articles/ai-coding-agents-how-our-software-factory-runs/). It adds what each layer decides, how work survives a session that stops, and what the coordination costs.
 
 ## What it led to
 
-On December 30 I approved a rule for how finished work reaches the robot, as a numbered release with my yes before and after a trial. No release has gone through it yet. How the sessions came to need claims and queues is in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/)
+I have approved a rule for how finished work reaches the robot, as a numbered release with my yes before and after a trial. No release has gone through it yet. How the sessions came to need claims and queues is in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/)
 
 <details class="notes">
 <summary>Sources, as recorded</summary>
