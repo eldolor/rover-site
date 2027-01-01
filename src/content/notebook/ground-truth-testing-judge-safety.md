@@ -14,7 +14,7 @@ So we made a rule. Every change to safety is judged on ground truth, the true po
 
 ## The unreliable 18.0 cm was a camera looking sideways
 
-We built a ruler for this, a short program. It places a rectangle the size of the robot's body in the simulator's houses and works out how far the body could move before touching anything. The pass mark is 18 cm, set inside the veto's line to allow for sensor error and the distance moved between checks.
+We built a ruler for this, a short program. It places a rectangle the size of the robot's body in the simulator's houses and works out how far the body could move before touching anything. The bar is 18 cm of room, set inside the veto's line to allow for sensor error and the distance moved between checks.
 
 One test drove the robot slowly into a wall. Run with all our automated tests together, it read 18.0 cm in two of five runs. Run alone, it read 19.5 cm every time.
 

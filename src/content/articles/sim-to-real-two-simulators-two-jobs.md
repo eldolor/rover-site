@@ -31,7 +31,7 @@ One decision shows the idea. Each time the robot reaches a place, it must pick t
 
 A hand-written rule used to make that choice. Now a small learned model does, trained on 5,464 simulated houses.
 
-Tested on 588 simulated houses it had never seen, with the pass marks written first, it needed a median of 6 places chosen against the rule's 7 for everyday objects. It found the target about as often (within 1%). Showing a gain that small takes hundreds of searches, and that is what the grid is for.
+Tested on 588 simulated houses it had never seen, with the bars set first, it needed a median of 6 places chosen against the rule's 7 for everyday objects. It found the target about as often (within 1%). Showing a gain that small takes hundreds of searches, and that is what the grid is for.
 
 Those decisions ignore grip and bumps. A frontier (the edge between mapped and unmapped floor) is worth exploring, or a model's answer is worth checking, whatever the floor is made of.
 
@@ -60,7 +60,7 @@ Once MuJoCo has been calibrated against the real Rover (its constants fitted to 
 - slowing down by clearance, so the closer the obstacle, the slower;
 - the balance board.
 
-Each skill would be learned only in a situation the calibration says MuJoCo gets right. Each gets pass marks written before training, and each is judged on the real Rover.
+Each skill would be learned only in a situation the calibration says MuJoCo gets right. Each gets its bars set before training, and each is judged on the real Rover.
 
 A learned skill only proposes a speed or a maneuver. The safety code still checks every move. Driving itself, meaning path planning and the safety veto, stays hand-written on purpose.
 

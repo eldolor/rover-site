@@ -63,7 +63,7 @@ A claim is advisory. It keeps honest sessions apart, and it does not prove who m
 
 ## Some work needs the machine to itself
 
-Many of Rover's pass marks are timing numbers, such as how many ticks of the wheel-control loop, which runs 20 times a second, come late. Those numbers mean something only on a machine doing nothing else.
+Many of Rover's bars, the results a test needs to pass, are timing numbers, such as how many ticks of the wheel-control loop, which runs 20 times a second, come late. Those numbers mean something only on a machine doing nothing else.
 
 On October 31 one session's test suite, on six parallel workers, ran during another session's live simulator run on my 12-core desktop. During that run the load, a count of the jobs waiting for the processor, read 3.7 to 5.8.
 
@@ -97,7 +97,7 @@ On December 6 the rule book was 13 numbered rules over 448 lines. Most clauses a
 
 The sessions mostly stopped running into each other. When they do, I write down the date and add a rule.
 
-The full set of rules, with the orchestrator that now starts and paces the sessions, is in [AI coding agents: The rules that keep parallel Claude Code sessions apart](../../articles/ai-coding-agents-built-by-parallel-claude-code-sessions/). How the sessions are held to pass marks written before a test runs is in [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
+The full set of rules, with the orchestrator that now starts and paces the sessions, is in [AI coding agents: The rules that keep parallel Claude Code sessions apart](../../articles/ai-coding-agents-built-by-parallel-claude-code-sessions/). How the sessions are held to bars set before a test runs is in [Acceptance criteria: Why we set the bar before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
 
 What each session gets wrong inside its own work is the next question, in [AI coding agents: Why does a risky change get two bug reviews?](../../articles/ai-coding-agents-two-reviewers-more-bugs/).
 

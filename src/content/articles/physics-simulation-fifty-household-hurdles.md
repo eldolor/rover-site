@@ -5,7 +5,7 @@ date: 2026-12-04
 tldr:
   - "In December 2026 we listed fifty everyday things on a house floor that could stop the Rover, from socks and cables to stairs. Sorted by the physics a simulator must copy, they came down to ten jobs."
   - "Our contest between four physics engines had tested three of those ten jobs. Thirty-one of the fifty hurdles need at least one job it never tested, such as cloth, cables or a spill."
-  - "The real Rover had met eight of the fifty in its first drives in a real home, and some engines had gone out on tests that missed what it did. So we wrote pass marks for a fairer re-run of all four engines before building any scene for it."
+  - "The real Rover had met eight of the fifty in its first drives in a real home, and some engines had gone out on tests that missed what it did. So we set the bars for a fairer re-run of all four engines before building any scene for it."
   - "I stopped that re-run early and picked MuJoCo for now. One warning stands. The simulated Rover got stuck on a 6 mm edge, while the real one crossed its doormat lip 7 times out of 7, so no edge result counts until the Rover's weight on each axle is measured."
 ---
 
@@ -99,7 +99,7 @@ We went back over each engine's exit and held it against what the real Rover had
 
 The knock-outs might still stand. They rested partly on guesses, though, and a fairer contest should bring all four engines back.
 
-## We wrote the pass marks before building a single scene
+## We set the bars before building a single scene
 
 The fairer contest has one rule. An engine is out only for a defect that tuning it to real measurements cannot fix later. Such a defect is too little speed for the real need, a simulation that blows up, runs that do not repeat, or no plausible setting that produces a hurdle's outcome.
 
@@ -109,7 +109,7 @@ The fairer contest has one rule. An engine is out only for a defect that tuning 
 * In a cluttered house, with 30 small loose objects, two cables, a piece of cloth and the lidar running ten times a second, it must run at least twice real time.
 * Every scene must be stable and repeatable: no blow-ups, runs that repeat exactly (bit-identical), and a parked robot drifting no more than 1 mm.
 
-Everywhere the Rover has no evidence yet, we record the outcome and judge it once the Rover meets that hurdle. We wrote all of these pass marks down before a single new scene was built.
+Everywhere the Rover has no evidence yet, we record the outcome and judge it once the Rover meets that hurdle. We wrote all of these bars down before a single new scene was built.
 
 ## The re-run stopped early, and edges still wait on a real measurement
 
@@ -127,9 +127,9 @@ Still, it sat badly with the real Rover crossing its doormat lip 7 times out of 
 
 ## What it led to
 
-The list gave us ten scenes with pass marks written first. It also reopened a contest that had seemed settled.
+The list gave us ten scenes with their bars set first. It also reopened a contest that had seemed settled.
 
-It left a sharper question. Some engines went out on tests that missed what the real Rover does, so we needed to know whether the contest's other pass marks were right. The next entry, [Physics simulation: Did our tests reward what the real Rover does?](../../articles/physics-simulation-bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
+It left a sharper question. Some engines went out on tests that missed what the real Rover does, so we needed to know whether the contest's other bars were right. The next entry, [Physics simulation: Did our tests reward what the real Rover does?](../../articles/physics-simulation-bake-off-bars-realism-check/), holds each bar up against the Rover's own logs.
 
 <aside class="under-hood" aria-label="Under the hood">
 
@@ -141,7 +141,7 @@ For readers who build these systems.
 - Contact, as the re-run planned it: Drake with both point and hydroelastic contact, Chrono with both NSC and SMC, and the faster setting that stays stable and repeatable counts. Every driven wheel is a velocity servo the engine integrates, never a torque computed in Python between steps.
 - The simulated Rover: Waveshare's own URDF and STL meshes, with collision shapes measured from the CAD. From the CAD: six 80 mm wheels, a 174.5 mm track, the lidar 120 mm up. In the model all six wheel bottoms sit within 0.1 mm of one plane, and in MuJoCo and Drake it high-centers on its free middle wheels at a rigid 6 mm edge.
 - Scenes, in the simulator: ten hurdle scenes plus a flat floor, a glare room and a cluttered house. Unless a scene says otherwise, each runs at 0.03, 0.1, 0.2 and 0.3 m/s, square on and at 30 degrees, five seeds a point, in three phases (approach with every sensor on, forced contact, 0.3 m of reverse). Recorded: hold speed, pitch, roll, slip, wedging, the real-time factor with the lidar at 10 Hz.
-- Pass marks: frozen on December 4, 2026, before any scene ran. The first contest's thresholds were judgment calls. A judged mark here comes from a real-Rover record and must be met at some point of a plausible parameter range; everything else is recorded only. Real-Rover evidence: short bring-up drives from November 27 to December 2, 2026, such as the doormat-lip survey and the 4.81-degree pitch at a carpet edge.
+- Bars: frozen on December 4, 2026, before any scene ran. The first contest's thresholds were judgment calls. A judged bar here comes from a real-Rover record and must be met at some point of a plausible parameter range; everything else is recorded only. Real-Rover evidence: short bring-up drives from November 27 to December 2, 2026, such as the doormat-lip survey and the 4.81-degree pitch at a carpet edge.
 - Records on GitHub: the [simulated Rover from its CAD](https://github.com/eldolor/physical-ai-rover/blob/main/evaluations/rover-cad-sim/README.md).
 
 </aside>

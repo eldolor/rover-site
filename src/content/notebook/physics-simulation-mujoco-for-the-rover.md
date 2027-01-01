@@ -13,11 +13,11 @@ Pilots train in flight simulators because a crash there costs a restart instead 
 
 The answer is MuJoCo, with Drake as runner-up. The contest results all come from physics simulators.
 
-## MuJoCo was the only engine to pass every mark
+## MuJoCo was the only engine to clear every bar
 
-Ten engines were screened, and four went into a contest: MuJoCo, Drake, Genesis and Chrono. They drove a stand-in Rover, a box on six wheels, in four small scenes, among them a 12 mm lip and a balance board. Nine pass marks were written down before anything ran.
+Ten engines were screened, and four went into a contest: MuJoCo, Drake, Genesis and Chrono. They drove a stand-in Rover, a box on six wheels, in four small scenes, among them a 12 mm lip and a balance board. Nine bars, the results an engine needed to pass, were written down before anything ran.
 
-Set up as their own documentation recommends, every engine broke at least two marks. MuJoCo's default way of shaping friction locked the board's deck against the Rover, so the two slid as one block.
+Set up as their own documentation recommends, every engine missed at least two bars. MuJoCo's default way of shaping friction locked the board's deck against the Rover, so the two slid as one block.
 
 Switching to the exact friction shape, and making friction firmer, fixed it. MuJoCo then passed all nine at 32 times real time, against a bar of five.
 

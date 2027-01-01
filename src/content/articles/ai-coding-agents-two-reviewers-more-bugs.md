@@ -101,7 +101,7 @@ On these six commits the result is plain. However, the record behind it is thin 
 
 The push gate now warns when a review is missing, and the risky list follows where real bugs came from. How we keep the same sessions from colliding is in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/).
 
-The whole set of rules, with the orchestrator that now starts and paces the sessions, is in [AI coding agents: The rules that keep parallel Claude Code sessions apart](../../articles/ai-coding-agents-built-by-parallel-claude-code-sessions/). The bars the reviewed code is then measured against are in [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
+The whole set of rules, with the orchestrator that now starts and paces the sessions, is in [AI coding agents: The rules that keep parallel Claude Code sessions apart](../../articles/ai-coding-agents-built-by-parallel-claude-code-sessions/). The bars the reviewed code is then measured against are in [Acceptance criteria: Why we set the bar before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

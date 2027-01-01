@@ -5,7 +5,7 @@ date: 2026-12-08
 tldr:
   - "Every move the robot makes must pass a safety check that keeps it 20 cm from anything. In September 2026 that check was fooled twice in the simulator, and both times its own readings said all was well."
   - "So we judge every safety change against where the walls really are, which the simulator knows because it drew them. A separate program does the measuring and shares almost no code with the check."
-  - "The fix added a second check on the lidar, fixed to the robot's body. Simulator runs that ended under the 18 cm bar fell from 25 of 1,440 to 0 of 5,760."
+  - "The fix added a second check on the lidar, fixed to the robot's body. Simulator runs that ended with less than 18 cm of room, the bar for a pass, fell from 25 of 1,440 to 0 of 5,760."
   - "The same ruler later caught a lidar timing fault. It cannot judge a real floor, and how far the real Rover slides before it stops is still unmeasured."
 ---
 
@@ -43,7 +43,7 @@ One sweep is thousands of short drives in three houses, forwards and backwards, 
 
 It ignores the robot's sensors, the safety code's geometry and the simulator's own collision check, and its geometry is written from scratch. A bug in any of those cannot hide inside the ruler.
 
-The pass mark is 18 cm. That is the veto's 20 cm line, less the half centimeter the robot moves between two checks, less the 1.5 cm the simulated sensor can over-read in the worst case.
+The bar is 18 cm of room. That is the veto's 20 cm line, less the half centimeter the robot moves between two checks, less the 1.5 cm the simulated sensor can over-read in the worst case.
 
 The ruler explained the first bug. Inside about 30 cm the cone is narrower than the robot's body, so furniture off a front corner was outside it.
 

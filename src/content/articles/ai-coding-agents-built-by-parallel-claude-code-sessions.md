@@ -93,7 +93,7 @@ The review rule became a gate on October 9, 2026, after a session pushed three c
 
 ## A timing number needs the machine to itself
 
-Many of Rover's pass marks are timing numbers, such as late ticks in the 20 Hz wheel loop. They are valid only on a machine doing nothing else.
+Many of Rover's bars, the results a test needs to pass, are timing numbers, such as late ticks in the 20 Hz wheel loop. They are valid only on a machine doing nothing else.
 
 On October 31, 2026 one session's test suite ran during another's live simulator run. The machine's load sat above the project's validity bar for about three minutes, and the CPU clock dropped from about 4.0 GHz to about 3 GHz. The run had to be redone.
 
@@ -103,7 +103,7 @@ Other heavy work, such as test suites, training and builds, shares it and runs s
 
 The lock rules are still being tuned. On December 2, 2026 four test runs at once filled 15 GB of memory plus swap, and the operating system killed the Claude app. Now at most two run together.
 
-## The pass mark is written down first
+## We set the bar before the test
 
 I set the definition of done on September 25, 2026. Decisions rest on logs and data. Two of its five points carry most of the weight.
 
@@ -142,7 +142,7 @@ Workers never ask me directly. Their questions reach me through the orchestrator
 
 ## What it led to
 
-The rule behind every number on this site is the pass mark written before the test. The next entry, [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/), shows what those written bars caught.
+The rule behind every number on this site is the bar set before the test. The next entry, [Acceptance criteria: Why we set the bar before the test](../../articles/acceptance-criteria-the-bar-before-the-test/), shows what those written bars caught.
 
 <aside class="under-hood" aria-label="Under the hood">
 

@@ -4,7 +4,7 @@ description: "MuJoCo, with Drake as runner-up: why a robot needs a physics engin
 date: 2026-12-06
 tldr:
   - "In December 2026 we chose MuJoCo as the physics engine for the Rover's simulator, with Drake as runner-up, after ten engines were screened and four went into a contest."
-  - "Set up as their own documentation recommends, all four engines broke pass marks, and with an exact friction setting MuJoCo passed all nine at 32 times real time against a bar of five."
+  - "Set up as their own documentation recommends, all four engines missed bars we had set, and with an exact friction setting MuJoCo cleared all nine, at 32 times real time where the bar was five."
   - "A wider household comparison could rank no engine, because two checks in the shared scoring code failed every engine alike, so MuJoCo's contest result stands."
   - "Every contest result is from the simulator, and the first real Rover measurements, on hardwood on December 6 and 7, showed it turning about 41 to 43 degrees for every 90 commanded, which tunes the simulator; judging it waits for runs it never saw."
 ---
@@ -15,7 +15,7 @@ It left out rug edges, wheels slipping on shag carpet and a balance board that r
 
 The Rover is in hand, so the work has moved to what roboticists call sim-to-real. We build the Rover's body in a physics simulator and make the code good there. Then we carry it to the real Rover and check the simulator against it.
 
-That needs a physics engine, the part of a simulator that works out how things move when forces act on them. The answer is MuJoCo, with Drake as runner-up. MuJoCo was the only engine to pass every pass mark in a head-to-head contest, and in a wider comparison across household scenes it led on speed, stability and simulated sensors.
+That needs a physics engine, the part of a simulator that works out how things move when forces act on them. The answer is MuJoCo, with Drake as runner-up. MuJoCo was the only engine to clear every bar in a head-to-head contest, and in a wider comparison across household scenes it led on speed, stability and simulated sensors.
 
 The contest results all come from physics simulators. Real Rover numbers are labeled.
 
@@ -46,9 +46,9 @@ We started with ten engines and five practical gates, among them an open license
 
 Those four met a simple stand-in Rover, a box on six wheels, in four small scenes. There was a flat floor, a 12 mm lip, a patch of shag and the balance board.
 
-Because there was no real Rover data yet, the contest asked whether each engine's physics responds the right way. Nine pass marks were written down before anything ran.
+Because there was no real Rover data yet, the contest asked whether each engine's physics responds the right way. Nine bars, the results an engine needed to pass, were written down before anything ran.
 
-In round one each engine was set up as its own documentation recommends, and every one broke at least two pass marks.
+In round one each engine was set up as its own documentation recommends, and every one missed at least two bars.
 
 * MuJoCo's default way of shaping friction locked the board's deck against the Rover, so the two slid along as one block.
 * Drake ran at only about half of real time.
@@ -57,7 +57,7 @@ In round one each engine was set up as its own documentation recommends, and eve
 
 ## A better friction setting put MuJoCo through
 
-A second round took the two fast enough to matter, MuJoCo and Genesis. The pass marks stayed the same. Each engine could use only documented settings, written down before the run.
+A second round took the two fast enough to matter, MuJoCo and Genesis. The bars stayed the same. Each engine could use only documented settings, written down before the run.
 
 For MuJoCo the key change was the friction cone. Real friction can push in any direction along the floor, up to a limit that forms a circle. MuJoCo normally approximates that circle with a pyramid, which is fast.
 
@@ -71,7 +71,7 @@ Speed is how many times faster than real time the simulation ran (the real-time 
 | Board's deck rise | ≤ 5.2 mm | 16–19 mm |
 | Deepest contact | 2.08 mm | 1.98 mm |
 
-MuJoCo became about three and a half times slower. At 32 times real time it was still six times faster than its pass mark of five, and it passed all nine.
+MuJoCo became about three and a half times slower. At 32 times real time it was still six times faster than its bar of five, and it cleared all nine.
 
 Genesis went out. Its board rose too little in half the pushes, and it ran at 3.25 times real time against a bar of five.
 
@@ -107,7 +107,7 @@ The first loop improves the code. Build a faithful copy of the Rover in MuJoCo, 
 
 Then build hard scenes the old simulator could not show: rug edges of 3, 6, 12 and 20 mm, shag, a step below the lidar's view, the board, and braking on a slippery floor.
 
-Run the real code through them hundreds of times. Each run starts from a seed (a number that fixes every random choice), so any failure can be replayed. Fix what goes wrong, prove the fix against pass marks written first, and lock it in with an automated test.
+Run the real code through them hundreds of times. Each run starts from a seed (a number that fixes every random choice), so any failure can be replayed. Fix what goes wrong, prove the fix against a bar set first, and lock it in with an automated test.
 
 The second loop keeps the simulator honest. Write down what the simulator predicts before the real Rover is tested, so it cannot be quietly adjusted to match afterwards. Then run the real Rover on the same edges, floors and speeds.
 

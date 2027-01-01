@@ -142,7 +142,7 @@ The last stretch of the factory runs from the shared code to the robot. Finished
 
 <figure class="drawing"><img src="../../media/factory/release.svg" width="720" height="252" loading="lazy" decoding="async" alt="Shared code becomes a numbered release. It needs my yes to go to a trial and my yes again to go to the robot."><figcaption>The rule for the last stretch.</figcaption></figure>
 
-The collisions behind the claims and locks are in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/) Why a missed bar stays missed is in [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
+The collisions behind the claims and locks are in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/) Why a missed bar stays missed is in [Acceptance criteria: Why we set the bar before the test](../../articles/acceptance-criteria-the-bar-before-the-test/).
 
 <aside class="under-hood" aria-label="Under the hood">
 

@@ -1,6 +1,6 @@
 ---
-title: "Acceptance criteria: Why we write the pass mark down before the test"
-description: "Every test on the robot gets its pass mark in writing before it runs. A pass by 6 ms stays a pass, a miss by a hair stays a miss, and the failures taught us the most."
+title: "Acceptance criteria: Why we set the bar before the test"
+description: "Every test on the robot gets its bar in writing before it runs. A pass by 6 ms stays a pass, a miss by a hair stays a miss, and the failures taught us the most."
 date: 2026-12-08
 tags: [method, evaluation, design-decisions, simulator]
 short: true
@@ -8,9 +8,9 @@ short: true
 
 Until late September 2026, a piece of the robot's work counted as done when someone holding a phone could watch it do its job. On September 25 a watched run in the simulator showed the robot turning on the spot, 98 turns in 120 steps. The number meant to catch a robot that twitches back and forth read zero.
 
-The same day I replaced the rule: "use logs and data to make a data-driven decision." Picture an archer who shoots first and then paints the target around the arrow. A pass mark chosen after seeing the numbers is that painted target.
+The same day I replaced the rule: "use logs and data to make a data-driven decision." Picture an archer who shoots first and then paints the target around the arrow. A bar set after seeing the numbers is that painted target.
 
-Every test on the robot has its bar, the pass mark, written down before it runs, and a missed bar stays missed. The examples come from the simulator, the Jetson (the small computer the robot carries) and a rented cloud computer. None is a search on the real robot.
+Every test on the robot has its bar, the result it needs to pass, written down before it runs, and a missed bar stays missed. The examples come from the simulator, the Jetson (the small computer the robot carries) and a rented cloud computer. None is a search on the real robot.
 
 ## A pass by 6 ms counts, and so does a miss by a hair
 
@@ -30,7 +30,7 @@ The cost is that good work, such as the teacher's halved mistakes, stays filed u
 
 The real robot has driven surveys in a real home. However, none of its searches has yet ended in a confirmed find, and none of these results is from it.
 
-The full story is in the article [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/). It adds the five rules and the probe that leaked the answer.
+The full story is in the article [Acceptance criteria: Why we set the bar before the test](../../articles/acceptance-criteria-the-bar-before-the-test/). It adds the five rules and the probe that leaked the answer.
 
 ## What it led to
 

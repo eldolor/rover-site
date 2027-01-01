@@ -35,7 +35,7 @@ The full story is in the article [Physics simulation: What can stop a small robo
 
 ## What it led to
 
-The list reopened a contest that had seemed settled. The next entry, [Physics simulation: Did our tests reward what the real Rover does?](../../articles/physics-simulation-bake-off-bars-realism-check/), holds each pass mark up against the Rover's own logs.
+The list reopened a contest that had seemed settled. The next entry, [Physics simulation: Did our tests reward what the real Rover does?](../../articles/physics-simulation-bake-off-bars-realism-check/), holds each bar up against the Rover's own logs.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

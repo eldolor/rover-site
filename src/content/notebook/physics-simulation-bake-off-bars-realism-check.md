@@ -1,15 +1,15 @@
 ---
 title: "Physics simulation: Did our tests reward what the real Rover does?"
-description: "We held the physics-engine contest's pass marks up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behavior the Rover never showed."
+description: "We held the physics-engine contest's bars up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behavior the Rover never showed."
 date: 2026-12-04
 tags: [simulator, physics-engines, evaluation]
 sourceArtifact: "2eb06a55-c09b-4833-8920-bd17b77af326"
 short: true
 ---
 
-By early December 2026 the real Rover had run its first autonomous surveys of a real home. Earlier, to choose a physics engine (the code that works out how bodies move, collide and slip) for its simulator, I had set nine pass marks. I wrote them before the real Rover had driven anywhere.
+By early December 2026 the real Rover had run its first autonomous surveys of a real home. Earlier, to choose a physics engine (the code that works out how bodies move, collide and slip) for its simulator, I had set nine bars an engine had to clear. I set them before the real Rover had driven anywhere.
 
-It was like a driving test written before anyone had driven the car. So I checked the marks against the real Rover's own logs.
+It was like a driving test written before anyone had driven the car. So I checked the bars against the real Rover's own logs.
 
 Three stand, three should be tightened, and three rewarded behavior the Rover has never shown. One unmeasured number, how stiff the motors are, decided two verdicts. Every engine number here comes from the simulator, and every Rover number from the real Rover's logs.
 
@@ -35,7 +35,7 @@ The full story is in the article [Physics simulation: Did our tests reward what 
 
 The first job became clear. Measure the motor on the real Rover before fitting anything else, since turning, braking and the board all hinge on it.
 
-Every pass mark went into a fairer re-run of all four engines on the Rover's real shape and the household hurdles, proposed on December 4. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake the runner-up. The next entry, [Physics simulation: Which engine should the Rover practice in?](../../articles/physics-simulation-mujoco-for-the-rover/), tells how the contest ended.
+Every bar went into a fairer re-run of all four engines on the Rover's real shape and the household hurdles, proposed on December 4. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake the runner-up. The next entry, [Physics simulation: Which engine should the Rover practice in?](../../articles/physics-simulation-mujoco-for-the-rover/), tells how the contest ended.
 
 <details class="notes">
 <summary>Full technical notes, as recorded</summary>

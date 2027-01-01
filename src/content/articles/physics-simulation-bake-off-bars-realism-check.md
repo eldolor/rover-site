@@ -1,19 +1,19 @@
 ---
 title: "Physics simulation: Did our tests reward what the real Rover does?"
-description: "We held the physics-engine contest's pass marks up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behavior the Rover never showed."
+description: "We held the physics-engine contest's bars up against the real Rover's first drives. Three stand, three need tightening, and three rewarded behavior the Rover never showed."
 date: 2026-12-04
 tldr:
-  - "In December 2026 I checked the nine pass marks we had used to choose a physics engine for the Rover's simulator against the real Rover's first logged drives."
-  - "Three marks stand and three need tightening, and three rewarded behavior the real Rover never showed, such as a balance board that slid 41 to 50 cm in the simulator where the real one held like a wall."
+  - "In December 2026 I checked the nine bars, the results an engine needed to pass, that we had used to choose a physics engine for the Rover's simulator against the real Rover's first logged drives."
+  - "Three bars stand and three need tightening, and three rewarded behavior the real Rover never showed, such as a balance board that slid 41 to 50 cm in the simulator where the real one held like a wall."
   - "In quick probes of MuJoCo in the simulator, a soft placeholder motor turned only 10 to 23 degrees of a commanded 90 and a stiffer one up to 96, so one unmeasured number, the motor's stiffness, decided two verdicts."
   - "The probes ran after the contest's numbers were seen, so they describe and cannot overturn the choice of MuJoCo, and the first job they set is to measure the motor on the real Rover."
 ---
 
 By early December 2026 the real Rover had run its first autonomous surveys of a real home, along with careful tests over rugs and mats. That gave us a little real evidence about how it moves.
 
-Earlier, to choose a physics engine (the code that works out how bodies move, collide and slip) for the Rover's simulator, I had set nine pass marks. They asked how fast an engine runs, whether it stays stable, and whether a run repeats exactly. They also asked whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
+Earlier, to choose a physics engine (the code that works out how bodies move, collide and slip) for the Rover's simulator, I had set nine bars an engine had to clear. They asked how fast an engine runs, whether it stays stable, and whether a run repeats exactly. They also asked whether a simulated Rover brakes, climbs a lip, turns on the spot, slips on shag carpet and pushes a balance board the way a real robot would.
 
-The pass marks were written before anything was measured, as they should be. However, they were also written before the real Rover had driven anywhere, so most of them were judgment.
+The bars were set before anything was measured, as they should be. However, they were also set before the real Rover had driven anywhere, so most of them were judgment.
 
 It was like a driving test written before anyone had driven the car. It looked sensible on paper, and the car was still an unknown.
 
@@ -123,9 +123,9 @@ The first job became clear. Measure the motor on the real Rover before fitting a
 
 The placeholders also disagreed with each other. One model used a 3.2 kg Rover with 25 mm under the belly, and another 4.0 kg with 40 mm. By December 4 the maker's design drawings had put them at 3.92 kg and 23.4 mm under the center, though the real Rover later weighed about 2.9 kg on a scale.
 
-Every pass mark, kept, tightened or rewritten, went into a fairer re-run of all four engines on the Rover's real shape and the household hurdles. It was proposed on December 4 and waited on my yes.
+Every bar, kept, tightened or rewritten, went into a fairer re-run of all four engines on the Rover's real shape and the household hurdles. It was proposed on December 4 and waited on my yes.
 
-The re-run's pass marks were frozen that day. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake now the runner-up. On December 7 fixes to how its scenes are judged were re-run on MuJoCo alone.
+The re-run's bars were frozen that day. It started on December 5 and was stopped early on December 6, with MuJoCo the provisional pick and Drake now the runner-up. On December 7 fixes to how its scenes are judged were re-run on MuJoCo alone.
 
 The next entry, [Physics simulation: Which engine should the Rover practice in?](../../articles/physics-simulation-mujoco-for-the-rover/), tells how the contest ended and how practice in the simulator will reach the real robot.
 

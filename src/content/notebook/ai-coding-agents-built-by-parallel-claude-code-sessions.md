@@ -36,7 +36,7 @@ The full story is in the article [AI coding agents: The rules that keep parallel
 
 ## What it led to
 
-The rule behind every number on this site is the pass mark written before the test. [Acceptance criteria: Why we write the pass mark down before the test](../../articles/acceptance-criteria-the-bar-before-the-test/) shows what those written bars caught.
+The rule behind every number on this site is the bar set before the test. [Acceptance criteria: Why we set the bar before the test](../../articles/acceptance-criteria-the-bar-before-the-test/) shows what those written bars caught.
 
 <details class="notes">
 <summary>Sources, as recorded</summary>

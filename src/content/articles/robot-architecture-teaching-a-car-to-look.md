@@ -96,7 +96,7 @@ As it drives, the robot also draws its own floor plan from the laser, using SLAM
 
 On a tour of a furnished model house the robot reached 8 of 9 rooms. It missed a dining room. The route planner treats the robot as a circle, and it found a gap between chairs. The safety layer checks the robot's full rectangle, corners included, and refused that gap.
 
-"Done" is decided by numbers written down first. The measure and the passing score are recorded before a feature is built. Then it runs hundreds of times, because one good run can hide the one attempt in ten that drives into a door frame. A missed mark stays missed.
+"Done" is decided by numbers written down first. The measure and the passing score are recorded before a feature is built. Then it runs hundreds of times, because one good run can hide the one attempt in ten that drives into a door frame. A missed score stays missed.
 
 ## The robot's parts, and what is still hard
 

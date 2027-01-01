@@ -37,7 +37,7 @@ With memory it found 8 of 8, with a median of 134 seconds. All eight drove to th
 
 ## Once a thing moved, the robot kept going back
 
-Nothing had moved in those eight searches. So we wrote a harder test, with its pass marks set before the first run.
+Nothing had moved in those eight searches. So we wrote a harder test, with its bars set before the first run.
 
 We took small things in three simulated houses, such as a mug, a towel, headphones, a pet bowl and a red backpack. The robot searched for each one twice where it stood, which built up its memory. Then we moved the thing to another room, to a spot at least 1.5 m away in the same room, or out of the house.
 

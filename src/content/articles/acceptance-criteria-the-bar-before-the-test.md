@@ -1,10 +1,10 @@
 ---
-title: "Acceptance criteria: Why we write the pass mark down before the test"
-description: "Every test on the robot gets its pass mark in writing before it runs. A pass by 6 ms stays a pass, a miss by a hair stays a miss, and the failures taught us the most."
+title: "Acceptance criteria: Why we set the bar before the test"
+description: "Every test on the robot gets its bar in writing before it runs. A pass by 6 ms stays a pass, a miss by a hair stays a miss, and the failures taught us the most."
 date: 2026-12-08
 tldr:
   - "On September 25, 2026, I replaced the rule that work was done once someone watched it on a phone. That day a watched run in the simulator had a spinning robot scoring as perfectly steady."
-  - "Since then every test on the robot has its pass mark written down before it runs, and a missed mark stays missed, even by a hair."
+  - "Since then every test on the robot has its bar written down before it runs, and a missed bar stays missed, even by a hair."
   - "On the Jetson, the robot's small computer, an answer-time bar of 1.175 seconds was met by 6 ms, while a larger teacher model scored 94.92% precision on recorded walk frames against a bar of 95% and stays failed."
   - "The results come from the simulator, the Jetson and a rented cloud computer, and none of them is a search on the real Rover."
 ---
@@ -15,9 +15,9 @@ The number meant to catch a robot that twitches back and forth, how often a turn
 
 The same day I replaced the rule: "use logs and data to make a data-driven decision." Picture an archer who shoots first and then paints the target around wherever the arrow landed. Every shot is a bullseye, and nothing is learned.
 
-A pass mark chosen after seeing the numbers is that painted target. In the project's own words, it is "a description, not a test."
+A bar set after seeing the numbers is that painted target. In the project's own words, it is "a description, not a test."
 
-So every test on the robot has its bar, the pass mark, written down before it runs, and a missed bar stays missed. A pass by a hair counts, and so does a miss. The misses have taught us the most.
+So every test on the robot has its bar, the result it needs to pass, written down before it runs, and a missed bar stays missed. A pass by a hair counts, and so does a miss. The misses have taught us the most.
 
 The examples below come from the simulator, from the Jetson (the small computer the robot carries), and from a rented cloud computer. None of them is a search on the real robot.
 
@@ -141,4 +141,4 @@ For readers who build these systems.
 
 </aside>
 
-The records behind these numbers are in the notebook entry, [Acceptance criteria: Why we write the pass mark down before the test](../../notebook/acceptance-criteria-the-bar-before-the-test/).
+The records behind these numbers are in the notebook entry, [Acceptance criteria: Why we set the bar before the test](../../notebook/acceptance-criteria-the-bar-before-the-test/).

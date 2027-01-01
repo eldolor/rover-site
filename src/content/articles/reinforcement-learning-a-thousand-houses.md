@@ -116,7 +116,7 @@ The models lack information about where the target is likely to be, and that wor
 
 ## The learned chooser became the default
 
-Round 3's model had been tested with room names, and a search on the robot usually has none. So on October 31 it ran once without them on the 588 unseen simulated houses, with pass marks written first.
+Round 3's model had been tested with room names, and a search on the robot usually has none. So on October 31 it ran once without them on the 588 unseen simulated houses, with the bars set first.
 
 These tests also use everyday objects as the target, such as a basketball. The model needed a median of 6 trips against the rule's 7 for those, and 7 against 9 for the backpack. It found as many within 1%, and the same day it replaced the rule as the default.
 
