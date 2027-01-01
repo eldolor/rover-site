@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 304" width="720" height="608">
-<title>A failed pass mark added a step to the plan</title>
+<title>A missed bar added a step to the plan</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF5;--gr:#3ECF8E;--or:#FF6B35;--ye:#F2C94C;--vi:#A78BFA}
@@ -12,7 +12,7 @@ svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF
 <defs><marker id="a-dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--dm)"/></marker><marker id="a-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--bl)"/></marker><marker id="a-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--gr)"/></marker><marker id="a-or" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--or)"/></marker><marker id="a-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--vi)"/></marker><marker id="a-ye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ye)"/></marker><marker id="a-tx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tx)"/></marker></defs>
 <text x="14" y="24" class="t" text-anchor="start">First replay</text>
 <text x="108" y="24" class="s" text-anchor="start">73.5% matched</text>
-<text x="346" y="24" class="b" text-anchor="end">pass mark 95%</text>
+<text x="346" y="24" class="b" text-anchor="end">needs 95%</text>
 <rect x="14" y="36" width="332" height="16" rx="4" fill="var(--bl)" opacity=".18"/><rect x="14" y="36" width="244.0" height="16" rx="4" fill="var(--bl)"/><path d="M329.4 29v30" stroke="var(--tx)" stroke-width="2"/>
 <circle cx="23" cy="74" r="9" fill="var(--or)"/><path d="M19.6 70.6l6.8 6.8M26.4 70.6l-6.8 6.8" class="k" style="stroke:var(--sf)"/>
 <text x="38" y="78.5" class="s" text-anchor="start">Missed. The recording lacked some inputs.</text>
@@ -28,5 +28,5 @@ svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF
 <circle cx="23" cy="262" r="9" fill="var(--gr)"/><path d="M19 262l3 3.4 5 -6" class="k" style="stroke:var(--sf)"/>
 <text x="38" y="266.5" class="s" text-anchor="start">The fix worked on all 20 searches.</text>
 <circle cx="23" cy="286" r="9" fill="var(--or)"/><path d="M19.6 282.6l6.8 6.8M26.4 282.6l-6.8 6.8" class="k" style="stroke:var(--sf)"/>
-<text x="38" y="290.5" class="s" text-anchor="start">The mark stays failed: one survey was cut.</text>
+<text x="38" y="290.5" class="s" text-anchor="start">Still a miss: one survey was cut short.</text>
 </svg>

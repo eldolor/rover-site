@@ -143,7 +143,7 @@ def line_overview():
 def plan():
     p = [box(24, 8, 142, 206, 8, "p"), box(17, 14, 142, 206, 8, "p"), box(10, 20, 142, 206, 8, "p", f'style="stroke:{C["tx"]}"'),
          text(24, 44, "One section", "t", "start")]
-    for y, s in ((66, "Why it matters"), (86, "What exists"), (106, "Pass marks"), (126, "Steps")):
+    for y, s in ((66, "Why it matters"), (86, "What exists"), (106, "Bars to clear"), (126, "Steps")):
         p += [f'<circle cx="28" cy="{y-4}" r="3" fill="{C["bl"]}"/>', text(38, y, s, "s", "start")]
     for i in range(4):
         on = i == 1
@@ -168,7 +168,7 @@ def claim():
          arrow("M78 62H142", col="bl"), text(110, 52, "first"), line("M282 62H232", True, "or", 2), cross(224, 62), text(256, 52, "second"),
          text(50, 120, "owns the step"), text(310, 120, "refused, stops"),
          line("M180 104V146", col="bl"), line("M45 162V146H311V162", col="bl"), line("M124 146V162M218 146V162", col="bl")]
-    for x, w, s in ((14, 62, "Claim"), (88, 72, "Branch"), (172, 92, "Pass marks"), (276, 70, "Results")):
+    for x, w, s in ((14, 62, "Claim"), (88, 72, "Branch"), (172, 92, "The bar"), (276, 70, "Results")):
         p += [box(x, 162, w, 34, 8, "c", f'style="stroke:{C["bl"]}"'), text(x + w / 2, 184, s, "b")]
     p += [text(180, 218, "all four carry the same step number")]
     save("claim", 228, "Two workers ask for one step and only the first gets it", *p)
@@ -177,7 +177,7 @@ def claim():
 def layers():
     p = [person(40, 34), text(66, 32, "Me", "t", "start"), text(66, 49, "what to build, spending,", "s", "start"), text(66, 65, "public work, robot motion", "s", "start"),
          arrow("M40 62V96"), box(8, 102, 344, 78, 12, "c", f'style="stroke:{C["ye"]};stroke-width:2"'), bot(40, 152, "ye", "star"),
-         text(72, 128, "Overseeing session", "t", "start"), text(72, 146, "pass marks, order, pace", "s", "start"), text(72, 163, "numbered messages", "s", "start"),
+         text(72, 128, "Overseeing session", "t", "start"), text(72, 146, "the bar, order, pace", "s", "start"), text(72, 163, "numbered messages", "s", "start"),
          text(306, 124, "quota"),
          f'<path d="M278 160a28 28 0 0 1 56 0" fill="none" stroke="{C["bd"]}" stroke-width="7" stroke-linecap="round"/>'
          f'<path d="M278 160a28 28 0 0 1 42 -24.2" fill="none" stroke="{C["ye"]}" stroke-width="7" stroke-linecap="round"/>'
@@ -201,7 +201,7 @@ def layers():
 def checks():
     X, p = (62, 180, 298), []
     top, bot_y = 44, 178
-    st = [("Pass marks", "written first", X[0], top), ("Build", "by one worker", X[1], top), ("Review", "a second if risky", X[2], top),
+    st = [("The bar", "set first", X[0], top), ("Build", "by one worker", X[1], top), ("Review", "a second if risky", X[2], top),
           ("Orchestrator", "reads the branch", X[2], bot_y), ("Quick tests", "run by a script", X[1], bot_y), ("Shared code", "one copy for all", X[0], bot_y)]
     p += [arrow(f"M{X[0]+32} {top}H{X[1]-34}"), arrow(f"M{X[1]+32} {top}H{X[2]-34}"),
           arrow(f"M{X[2]} {top+68}V{bot_y-34}"), arrow(f"M{X[2]-32} {bot_y}H{X[1]+34}"), arrow(f"M{X[1]-32} {bot_y}H{X[0]+34}", col="gr")]
@@ -226,14 +226,14 @@ def replay():
         return (f'<rect x="{x0}" y="{y}" width="{w}" height="16" rx="4" fill="{C["bl"]}" opacity=".18"/>'
                 f'<rect x="{x0}" y="{y}" width="{w*v:.1f}" height="16" rx="4" fill="{C["bl"]}"/>'
                 f'<path d="M{m:.1f} {y-7}v30" stroke="{C["tx"]}" stroke-width="2"/>')
-    p = [text(x0, 24, "First replay", "t", "start"), text(x0 + 94, 24, "73.5% matched", "s", "start"), text(346, 24, "pass mark 95%", "b", "end"), meter(36, .735),
+    p = [text(x0, 24, "First replay", "t", "start"), text(x0 + 94, 24, "73.5% matched", "s", "start"), text(346, 24, "needs 95%", "b", "end"), meter(36, .735),
          cross(23, 74), text(38, 78.5, "Missed. The recording lacked some inputs.", "s", "start"),
          arrow("M180 90V108"), box(46, 112, 268, 56, 10, "c", f'style="stroke:{C["bl"]};stroke-width:2"'), ticket(60, 122, 28, 34, "bl"),
          text(100, 136, "New step in the plan", "b", "start"), text(100, 154, "save the missing inputs", "s", "start"), arrow("M180 172V190"),
          text(x0, 212, "Next replay", "t", "start"), text(x0 + 94, 212, "all 15,424 matched", "s", "start"), meter(224, 1),
          tick(23, 262), text(38, 266.5, "The fix worked on all 20 searches.", "s", "start"),
-         cross(23, 286), text(38, 290.5, "The mark stays failed: one survey was cut.", "s", "start")]
-    save("replay", 304, "A failed pass mark added a step to the plan", *p)
+         cross(23, 286), text(38, 290.5, "Still a miss: one survey was cut short.", "s", "start")]
+    save("replay", 304, "A missed bar added a step to the plan", *p)
 
 
 def handover():

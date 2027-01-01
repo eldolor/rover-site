@@ -18,7 +18,7 @@ svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF
 <rect x="8" y="102" width="344" height="78" rx="12" class="c" style="stroke:var(--ye);stroke-width:2"/>
 <g transform="translate(40 152) scale(1.0)"><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--sf)" stroke="var(--ye)" stroke-width="2"/><rect x="-19" y="-14" width="38" height="28" rx="8" fill="var(--ye)" opacity=".2"/><circle cx="-7" cy="-2" r="2.6" fill="var(--ye)"/><circle cx="7" cy="-2" r="2.6" fill="var(--ye)"/><path d="M-5 6q5 4 10 0" class="k" style="stroke:var(--ye);stroke-width:1.8"/><path d="M0 -34l3.4 6.9 7.6 1.1 -5.5 5.4 1.3 7.6 -6.8 -3.6 -6.8 3.6 1.3 -7.6 -5.5 -5.4 7.6 -1.1z" fill="var(--ye)"/></g>
 <text x="72" y="128" class="t" text-anchor="start">Overseeing session</text>
-<text x="72" y="146" class="s" text-anchor="start">pass marks, order, pace</text>
+<text x="72" y="146" class="s" text-anchor="start">the bar, order, pace</text>
 <text x="72" y="163" class="s" text-anchor="start">numbered messages</text>
 <text x="306" y="124" class="s" text-anchor="middle">quota</text>
 <path d="M278 160a28 28 0 0 1 56 0" fill="none" stroke="var(--bd)" stroke-width="7" stroke-linecap="round"/><path d="M278 160a28 28 0 0 1 42 -24.2" fill="none" stroke="var(--ye)" stroke-width="7" stroke-linecap="round"/><path d="M306 160l11 -17" class="k" style="stroke:var(--tx)"/><circle cx="306" cy="160" r="3.4" fill="var(--tx)"/>

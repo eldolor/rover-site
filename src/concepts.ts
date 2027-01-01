@@ -52,7 +52,7 @@ export const CONCEPTS: Record<string, Concept> = {
   distill: c('Model distillation', 'model-distillation', 'Teaching a small model from a large model’s answers.'),
   sim: c('Sim-to-real', 'sim-to-real', 'Closing the gap between what a simulator does and what the robot does.'),
   physics: c('Physics simulation', 'physics-simulation', 'A simulator that works out contact, friction and mass.'),
-  measure: c('Acceptance criteria', 'acceptance-criteria', 'The pass mark for a test, written down before it runs.'),
+  measure: c('Acceptance criteria', 'acceptance-criteria', 'The bar a test has to clear, set before it runs.'),
   agents: c('AI coding agents', 'ai-coding-agents', 'AI programs that write and test code, several at a time.'),
 };
 

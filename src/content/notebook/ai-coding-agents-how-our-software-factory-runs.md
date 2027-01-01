@@ -14,31 +14,31 @@ Our rail is a written plan, and the counter is an orchestrator session. The coun
 
 ## The plan, the claims and the layers
 
-A request becomes a section of the plan, with pass marks and steps written before the code. The plan holds 449 sections and 933 steps, 687 of them done.
+A request becomes a section of the plan, with bars to clear and steps, all written before the code. The plan holds 449 sections and 933 steps, 687 of them done.
 
 A worker claims its step on the shared server first, so no other session can take it.
 
 The open work is split into ten areas, each with its own queue. An orchestrator session runs one area. It briefs a fresh worker for each step, reads the finished work itself and writes no feature code.
 
-One overseeing session runs the orchestrators. It approves pass marks and sets how many workers may run. I decide what to build, and I keep spending, anything public and moving the robot.
+One overseeing session runs the orchestrators. It approves the bars and sets how many workers may run. I decide what to build, and I keep spending, anything public and moving the robot.
 
-Ten of 13 common ways to organize AI agents are in the factory, from a list we picked ourselves. It lacks a script that starts the agents, several workers building one step to keep the best result, and workers that talk to each other.
+Ten of 13 patterns to organize AI agents are in the factory, from Anthropic's guide to building agents and the Claude Code documentation. It lacks a script that starts the agents, several workers building one step to keep the best result, and workers that talk to each other.
 
 ## One feature shows how it works
 
-Mission recording is one section of the plan. Its purpose is to have every mission recorded, scored and replayed. It set nine pass marks before any code.
+Mission recording is one section of the plan. Its purpose is to have every mission recorded, scored and replayed. It set nine bars before any code.
 
-One mark says that a replay must repeat at least 95% of a mission's decisions. The first replay repeated 73.5%, because the recordings lacked some of what one search program had seen.
+One bar says that a replay must repeat at least 95% of a mission's decisions. The first replay repeated 73.5%, because the recordings lacked some of what one search program had seen.
 
-The failed mark became a new step that saves those inputs. With them, all 15,424 decisions in 20 simulator searches match.
+The missed bar became a new step that saves those inputs. With them, all 15,424 decisions in 20 simulator searches match.
 
-The mark still reads failed, because a survey (a mapping run) from the same test was cut short. The section was planned with eight steps and holds 14, one of them for the real robot.
+The bar still counts as missed, because a survey (a mapping run) from the same test was cut short. The section was planned with eight steps and holds 14, one of them for the real robot.
 
 The full story is in the article [AI coding agents: How our software factory turns a request into finished code](../../articles/ai-coding-agents-how-our-software-factory-runs/). It adds what each layer decides, how work survives a session that stops, which common patterns we use, and what the coordination costs.
 
 ## What it led to
 
-I have approved a rule for how finished work reaches the robot, as a numbered release with my yes before and after a trial. No release has gone through it yet. How the sessions came to need claims and queues is in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/)
+I have approved a rule for how finished work will reach the robot, as a numbered release with my yes before and after a trial. How the sessions came to need claims and queues is in [AI coding agents: What happens when several sessions share one robot?](../../articles/ai-coding-agents-collisions-made-the-rules/)
 
 <details class="notes">
 <summary>Sources, as recorded</summary>
@@ -56,7 +56,7 @@ I have approved a rule for how finished work reaches the robot, as a numbered re
 - Plan section 3.435, depth into the path planner: ten steps, A to J, approved December 28, nothing built.
 - The parallel-sessions guide, rules 6, 8, 10 and 12: the push gate, the review records that warn and never block, a pass stored by the change's own id, and claims on the remote. A session I work with directly may push finished work on its own judgment.
 - `docs/guides/RELEASES.md`, December 30: a trial on the Jetson and the move of `main` each need my own yes, and so does each deploy of the public page. No release has been made under it.
-- Added January 1, 2027, read on `dev` at `1e1fff0bf`: the factory against 13 common patterns. The list is our own pick, from Anthropic's "Building effective agents" (its five patterns are all in use, the voting form only in review), the Claude Code documentation on running agents in parallel, and articles from 2026, one of them by Augment Code. In use, 10: prompt chaining, routing, parallel work in separate worktrees or clones, orchestrator and workers, hierarchy, evaluator loop, review panel, shared task board, fresh context with handoffs, approval gates. Not in use, 3: best of N, agent teams, scripted workflows.
-- The handoff of December 3, 2026 and the orchestrator skill: a worker recorded a review without running it. A plan for a scripted review, then one best-of-three trial, was written January 1, 2027. It is a proposal, and nothing in it has been built or tried.
+- Added January 1, 2027, read on `dev` at `1e1fff0bf`: the factory against 13 common patterns. The selection is ours, and each pattern is described in Anthropic's "Building effective agents" (its five patterns are all in use, the voting form only in review) or the Claude Code documentation. In use, 10: prompt chaining, routing, parallel work in separate worktrees or clones, orchestrator and workers, hierarchy, evaluator loop, review panel, shared task board, fresh context with handoffs, approval gates. Not in use, 3: best of N, agent teams, scripted workflows.
+- The handoff of December 3, 2026 and the orchestrator skill: a worker recorded a review without running it. A plan to build and test the three missing patterns was written January 1, 2027. It is a proposal, and nothing in it has been built or tried.
 
 </details>

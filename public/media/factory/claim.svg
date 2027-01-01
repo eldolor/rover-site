@@ -31,7 +31,7 @@ svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF
 <rect x="88" y="162" width="72" height="34" rx="8" class="c" style="stroke:var(--bl)"/>
 <text x="124.0" y="184" class="b" text-anchor="middle">Branch</text>
 <rect x="172" y="162" width="92" height="34" rx="8" class="c" style="stroke:var(--bl)"/>
-<text x="218.0" y="184" class="b" text-anchor="middle">Pass marks</text>
+<text x="218.0" y="184" class="b" text-anchor="middle">The bar</text>
 <rect x="276" y="162" width="70" height="34" rx="8" class="c" style="stroke:var(--bl)"/>
 <text x="311.0" y="184" class="b" text-anchor="middle">Results</text>
 <text x="180" y="218" class="s" text-anchor="middle">all four carry the same step number</text>

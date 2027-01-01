@@ -19,7 +19,7 @@ svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF
 <circle cx="28" cy="82" r="3" fill="var(--bl)"/>
 <text x="38" y="86" class="s" text-anchor="start">What exists</text>
 <circle cx="28" cy="102" r="3" fill="var(--bl)"/>
-<text x="38" y="106" class="s" text-anchor="start">Pass marks</text>
+<text x="38" y="106" class="s" text-anchor="start">Bars to clear</text>
 <circle cx="28" cy="122" r="3" fill="var(--bl)"/>
 <text x="38" y="126" class="s" text-anchor="start">Steps</text>
 <rect x="24" y="138" width="114" height="15" rx="4" class="c" />

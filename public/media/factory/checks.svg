@@ -16,8 +16,8 @@ svg{--sf:#1C2129;--rs:#232A33;--bd:#3E4856;--tx:#E8ECEF;--dm:#A0A9B5;--bl:#5B9DF
 <path d="M266 178H214" class="w" style="stroke:var(--dm)" marker-end="url(#a-dm)"/>
 <path d="M148 178H96" class="w" style="stroke:var(--gr)" marker-end="url(#a-gr)"/>
 <circle cx="62" cy="44" r="28" fill="var(--rs)" stroke="var(--tx)" stroke-width="2"/>
-<text x="62" y="90" class="b" text-anchor="middle">1. Pass marks</text>
-<text x="62" y="106" class="s" text-anchor="middle">written first</text>
+<text x="62" y="90" class="b" text-anchor="middle">1. The bar</text>
+<text x="62" y="106" class="s" text-anchor="middle">set first</text>
 <circle cx="180" cy="44" r="28" fill="var(--rs)" stroke="var(--bl)" stroke-width="2"/>
 <text x="180" y="90" class="b" text-anchor="middle">2. Build</text>
 <text x="180" y="106" class="s" text-anchor="middle">by one worker</text>
