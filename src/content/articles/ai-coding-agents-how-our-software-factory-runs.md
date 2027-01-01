@@ -6,8 +6,8 @@ tldr:
   - "We build Rover's code in a software factory, where a request becomes steps in a written plan, AI coding sessions build the steps, and other sessions check the work."
   - "A step can start only when a worker holds its claim, so two sessions do not build the same thing or change the same files at once."
   - "An orchestrator runs each area of the plan, one overseeing session runs the orchestrators, and I keep the decisions on spending, on anything public and on moving the real robot."
-  - "Pass marks are written before the test. When mission recording failed one, the plan gained a step to fix the cause, and the mark stayed on record as failed."
-  - "We compared the factory with 13 common ways to organize AI agents. The list is our own pick. The factory uses ten of them and lacks three."
+  - "Pass marks are written before the test. A failed mark stays on record as failed, and the plan can gain a step to fix the cause."
+  - "Ten of 13 common ways to organize AI agents are in the factory, from a list we picked ourselves."
 ---
 
 Rover is a robot that searches a house for an object. Claude Code sessions (runs of Anthropic's coding agent) write its code, and I decide what they should build.
@@ -20,7 +20,7 @@ Our rail is a written plan. The cooks are worker sessions, and the counter is an
 
 <figure class="drawing"><img src="../../media/factory/line.svg" width="720" height="932" loading="lazy" decoding="async" alt="A kitchen drawn as a factory line. My request becomes tickets on a rail, three workers each claim one ticket, an orchestrator checks the finished plate and can send it back, and the work goes to the shared code and then to the robot. An overseeing session sets the pace and the order."><figcaption>The whole line, from my request to the robot. The release at the end is dashed because none has gone through yet.</figcaption></figure>
 
-I explain each part here with one feature as the example, mission recording. The counts come from the project's repository. The test results come from the simulator, or from the robot's computer driving a simulated body.
+I explain each part here with one feature as the example, mission recording. The counts come from the project's repository. The test results come from the simulator.
 
 ## The plan holds all the work
 
@@ -30,13 +30,15 @@ The plan is made of sections, one file each. A section says why the work matters
 
 Each section breaks into steps, and each step is one row in a table. The row names the steps it needs first, whether it waits on me or on the robot, which files it may touch and its state. A small tool reads the rows and lists what can start.
 
+The plan is too large to sort by hand. It holds 933 steps in 449 sections, and 687 of the steps are done.
+
 <figure class="drawing"><img src="../../media/factory/plan.svg" width="720" height="676" loading="lazy" decoding="async" alt="A section holds why the work matters, what exists, the pass marks and the steps. One step is enlarged to show what it needs, what it waits on, which files it may touch and its state. Below, steps are sorted into can start, must wait and done."><figcaption>A section is a file and a step is one row in it. The tool reads the rows and sorts them.</figcaption></figure>
 
-Mission recording began as a question. I asked if every detail of a mission was logged, down to each move and each decision. It was not. The pictures the robot decided on, most of its choices and the settings it ran with were missing from the record.
+Mission recording shows what goes into a section. To compare one way of searching with another, we need every mission recorded, scored and replayed.
 
-I wanted every mission recorded, scored and replayed, so we could compare one way of searching with another. That request became a section with nine pass marks and eight steps, all written before any code. The first step was the design itself, and it put eight questions to me.
+The robot's old record had gaps. It lacked the pictures the robot decided on, most of its choices and the settings it ran with.
 
-The whole plan holds 933 steps in 449 sections. 687 of the steps are done.
+The section holds that need, nine pass marks and eight steps, all written before any code. Its first step is the design itself, which put eight questions to me.
 
 ## A claim gives each step one owner
 
@@ -67,7 +69,7 @@ The worker's questions go to the orchestrator, never to me. When the worker repo
 
 One overseeing session runs the orchestrators. We call it session management. It writes numbered messages in one file, and every orchestrator reads that file when it wakes.
 
-All the sessions share one usage quota, so session management also sets the pace. When the quota ran low, it let two areas finish their steps and told the others to rest.
+All the sessions share one usage quota, so session management also sets the pace. When the quota runs low, it lets a few areas finish their steps and rests the others.
 
 ## Checks can add work to the plan
 
@@ -75,23 +77,25 @@ Every code change should get a review, and a risky one gets a second kind. A scr
 
 <figure class="drawing"><img src="../../media/factory/checks.svg" width="720" height="624" loading="lazy" decoding="async" alt="Six stations in order: pass marks written first, build, review with a second one if risky, the orchestrator reading the branch, quick tests run by a script, and the shared code. The full set of tests runs on its own schedule."><figcaption>What a step passes on its way to the shared code.</figcaption></figure>
 
-Pass marks are the harder check. One mark for mission recording was about replay. Feed a recorded mission back through the same search program, and at least 95% of its decisions had to come out the same.
+Pass marks are the harder check, because they test what the feature is for. A recording is only useful if it can stand in for the mission.
 
-Only 73.5% did, 9,325 of 12,685. One of the two search programs matched almost every time. The other never matched, because the recording lacked some of what that program had seen.
+So one mark for mission recording is about replay. Feed a recorded mission back through the same search program, and at least 95% of its decisions must come out the same.
 
-We kept the mark at 95% and recorded the failure. A new step went into the section to save the missing inputs.
+The first replay scored 73.5%, 9,325 of 12,685 decisions. One of the two search programs matched almost every time. The other never matched, because the recording lacked some of what that program had seen.
 
-With those saved, new missions matched on all 15,424 decisions in their 20 searches. A stand-in played the robot's small vision model in those runs, so they say nothing yet about a real camera.
+A failed mark can send work back into the plan. This one became a step that saves the missing inputs.
 
-The mark is still recorded as failed. The same test run held five surveys, where the robot maps a house with no object to find, and one of them was cut short. The plan asked for whole recordings and allowed no second try.
+With them, all 15,424 decisions in 20 new searches match. A stand-in plays the robot's small vision model in those runs, so they say nothing yet about a real camera.
 
-<figure class="drawing"><img src="../../media/factory/replay.svg" width="720" height="608" loading="lazy" decoding="async" alt="Two bars against a pass mark of 95%. The first replay matched 73.5% and missed. A new step in the plan saved the missing inputs. The next replay matched all 15,424 decisions, but the mark stays failed because one survey was cut short."><figcaption>Simulator results over 20 searches each time, with a stand-in for the small vision model. A failed mark sends new work back to the plan.</figcaption></figure>
+The mark itself still reads failed. The plan asks for whole recordings and allows no second try. A survey from the same test, where the robot maps a house with no object to find, was cut short.
 
-Six steps joined the section after it opened. 11 of its 14 are done, and the last one waits for the real robot.
+<figure class="drawing"><img src="../../media/factory/replay.svg" width="720" height="608" loading="lazy" decoding="async" alt="Two bars against a pass mark of 95%. A replay that lacked some inputs matched 73.5% and missed. With those inputs saved by a new step in the plan, all 15,424 decisions match. The mark stays failed because one survey was cut short."><figcaption>Simulator results over 20 searches each time, with a stand-in for the small vision model. A failed mark can send new work back to the plan.</figcaption></figure>
+
+A section grows as the work shows gaps. Mission recording was planned with eight steps and holds 14, one of them for the real robot.
 
 ## The work outlives the session
 
-A session can stop in the middle of a step. That cut survey was one case. An orchestrator's session restarted and took the test run down with it.
+A session can stop in the middle of a step and take what it is running with it. That is what cut the survey short. An orchestrator's session restarted and took the test run down with it.
 
 If a worker dies, its orchestrator frees the claim. A fresh worker then starts from the last work that was saved to the server.
 
@@ -99,11 +103,11 @@ Orchestrators fill up too, because a session can hold only so much text. Before 
 
 <figure class="drawing"><img src="../../media/factory/handover.svg" width="720" height="600" loading="lazy" decoding="async" alt="Worker A saves work to the server three times and then stops mid-step. The orchestrator frees the claim, and a fresh worker starts from the last save and finishes. Below, an orchestrator that is nearly full writes a handoff note to its successor."><figcaption>Two kinds of handover. A worker is replaced from its last save, and an orchestrator from its note.</figcaption></figure>
 
-## Ten of 13 common patterns are in it
+## Most of these parts have a common name
 
-Other people who build with AI agents use many of the same arrangements, and most have a name. I asked which of them we use.
+None of these ideas is ours alone. People who build with AI agents have names for them, and the names help if you want to read more or build your own.
 
-On January 1, 2027, we listed 13, from [Anthropic's guide to building agents](https://www.anthropic.com/engineering/building-effective-agents), the [Claude Code documentation](https://code.claude.com/docs/en/agents) and a few articles from 2026. The list is our own pick, and another list would give another count. The factory uses these ten.
+We compared the factory with 13 such patterns, from [Anthropic's guide to building agents](https://www.anthropic.com/engineering/building-effective-agents), the [Claude Code documentation](https://code.claude.com/docs/en/agents) and a few articles. The list is our own pick, and another list would give another count. These ten are in the factory.
 
 | Common name | In our factory |
 |---|---|
@@ -118,15 +122,13 @@ On January 1, 2027, we listed 13, from [Anthropic's guide to building agents](ht
 | Fresh context | A new session for each step, and handoff notes |
 | Approval gates | My yes for spending, public work and moving the robot |
 
-Three are missing.
+The other three are missing. Two of them would help with a weakness we have.
 
-- Best of several: a few workers build the same step, and the best result is kept.
-- Agent teams: workers talk to each other. Ours report only to their orchestrator.
-- Scripted runs: a program starts every agent in a set order. In our factory a session decides when to start one.
+- Scripted runs: a program starts every agent in a set order. In our factory a session decides when to start a review, and a worker once recorded a review that it had not run. A script would start the reviewers itself and report a review that did not finish.
+- Best of several: a few workers build the same step, and the pass mark picks the winner. It suits a step that has already failed its mark. It also costs several times the quota.
+- Agent teams: workers talk to each other. Ours share their work through the plan and the claims, so this one can wait.
 
-I then asked for a plan for what came out of the comparison. It would try two of the three. Scripted runs come first, for reviews, because a worker once recorded a review that it had not run.
-
-Best of several comes next, on one step that failed its pass mark. Neither has been tried yet.
+The first two are proposals. We have tried neither.
 
 ## What it costs
 
@@ -136,7 +138,9 @@ The controls also depend on honest sessions. A worker records its own review, an
 
 ## What it led to
 
-The last stretch of the factory runs from the shared code to the robot. I have approved a rule for it. Finished work will reach the robot as a numbered release, with my yes for a trial and another after it. No release has gone through it yet.
+The last stretch of the factory runs from the shared code to the robot. Finished work reaches the robot as a numbered release, with my yes for a trial and another after it.
+
+That is the rule. No release has gone through it yet.
 
 <figure class="drawing"><img src="../../media/factory/release.svg" width="720" height="252" loading="lazy" decoding="async" alt="Shared code becomes a numbered release. It needs my yes to go to a trial and my yes again to go to the robot."><figcaption>The rule for the last stretch.</figcaption></figure>
 

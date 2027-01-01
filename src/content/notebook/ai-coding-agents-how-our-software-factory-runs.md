@@ -10,7 +10,7 @@ Claude Code sessions (runs of Anthropic's coding agent) build Rover, a robot tha
 
 Think of a restaurant kitchen. Orders hang on a rail, each cook takes one, and somebody at the counter checks every plate.
 
-Our rail is a written plan, and the counter is an orchestrator session. The counts come from the project's repository. The test results come from the simulator, or from the robot's computer driving a simulated body.
+Our rail is a written plan, and the counter is an orchestrator session. The counts come from the project's repository. The test results come from the simulator.
 
 ## The plan, the claims and the layers
 
@@ -22,15 +22,17 @@ The open work is split into ten areas, each with its own queue. An orchestrator 
 
 One overseeing session runs the orchestrators. It approves pass marks and sets how many workers may run. I decide what to build, and I keep spending, anything public and moving the robot.
 
-We also compared the factory with 13 common ways to organize AI agents, a list we picked ourselves. It uses ten. It lacks several workers building one step to keep the best result, workers that talk to each other, and a script that starts the agents.
+Ten of 13 common ways to organize AI agents are in the factory, from a list we picked ourselves. It lacks a script that starts the agents, several workers building one step to keep the best result, and workers that talk to each other.
 
 ## One feature shows how it works
 
-I asked for every mission to be recorded, scored and replayed. The section opened with nine pass marks and eight steps, and the first step was the design.
+Mission recording is one section of the plan. Its purpose is to have every mission recorded, scored and replayed. It set nine pass marks before any code.
 
-A replay had to repeat at least 95% of a mission's decisions. It repeated 73.5%, because the recording lacked some of what one search program had seen. A new step saved those inputs, and then all 15,424 decisions in 20 simulator searches matched.
+One mark says that a replay must repeat at least 95% of a mission's decisions. The first replay repeated 73.5%, because the recordings lacked some of what one search program had seen.
 
-That mark is still recorded as failed, because one survey in the set, a mapping run, was cut short. The feature now has 14 steps, with 11 done. The last one waits for the real robot.
+The failed mark became a new step that saves those inputs. With them, all 15,424 decisions in 20 simulator searches match.
+
+The mark still reads failed, because a survey (a mapping run) from the same test was cut short. The section was planned with eight steps and holds 14, one of them for the real robot.
 
 The full story is in the article [AI coding agents: How our software factory turns a request into finished code](../../articles/ai-coding-agents-how-our-software-factory-runs/). It adds what each layer decides, how work survives a session that stops, which common patterns we use, and what the coordination costs.
 
