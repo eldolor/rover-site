@@ -22,6 +22,8 @@ The open work is split into ten areas, each with its own queue. An orchestrator 
 
 One overseeing session runs the orchestrators. It approves pass marks and sets how many workers may run. I decide what to build, and I keep spending, anything public and moving the robot.
 
+We also compared the factory with 13 common ways to organize AI agents, a list we picked ourselves. It uses ten. It lacks several workers building one step to keep the best result, workers that talk to each other, and a script that starts the agents.
+
 ## One feature shows how it works
 
 I asked for every mission to be recorded, scored and replayed. The section opened with nine pass marks and eight steps, and the first step was the design.
@@ -30,7 +32,7 @@ A replay had to repeat at least 95% of a mission's decisions. It repeated 73.5%,
 
 That mark is still recorded as failed, because one survey in the set, a mapping run, was cut short. The feature now has 14 steps, with 11 done. The last one waits for the real robot.
 
-The full story is in the article [AI coding agents: How our software factory turns a request into finished code](../../articles/ai-coding-agents-how-our-software-factory-runs/). It adds what each layer decides, how work survives a session that stops, and what the coordination costs.
+The full story is in the article [AI coding agents: How our software factory turns a request into finished code](../../articles/ai-coding-agents-how-our-software-factory-runs/). It adds what each layer decides, how work survives a session that stops, which common patterns we use, and what the coordination costs.
 
 ## What it led to
 
@@ -52,5 +54,7 @@ I have approved a rule for how finished work reaches the robot, as a numbered re
 - Plan section 3.435, depth into the path planner: ten steps, A to J, approved December 28, nothing built.
 - The parallel-sessions guide, rules 6, 8, 10 and 12: the push gate, the review records that warn and never block, a pass stored by the change's own id, and claims on the remote. A session I work with directly may push finished work on its own judgment.
 - `docs/guides/RELEASES.md`, December 30: a trial on the Jetson and the move of `main` each need my own yes, and so does each deploy of the public page. No release has been made under it.
+- Added January 1, 2027, read on `dev` at `1e1fff0bf`: the factory against 13 common patterns. The list is our own pick, from Anthropic's "Building effective agents" (its five patterns are all in use, the voting form only in review), the Claude Code documentation on running agents in parallel, and articles from 2026, one of them by Augment Code. In use, 10: prompt chaining, routing, parallel work in separate worktrees or clones, orchestrator and workers, hierarchy, evaluator loop, review panel, shared task board, fresh context with handoffs, approval gates. Not in use, 3: best of N, agent teams, scripted workflows.
+- The handoff of December 3, 2026 and the orchestrator skill: a worker recorded a review without running it. A plan for a scripted review, then one best-of-three trial, was written January 1, 2027. It is a proposal, and nothing in it has been built or tried.
 
 </details>

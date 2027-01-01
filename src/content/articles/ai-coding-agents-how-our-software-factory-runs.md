@@ -7,6 +7,7 @@ tldr:
   - "A step can start only when a worker holds its claim, so two sessions do not build the same thing or change the same files at once."
   - "An orchestrator runs each area of the plan, one overseeing session runs the orchestrators, and I keep the decisions on spending, on anything public and on moving the real robot."
   - "Pass marks are written before the test. When mission recording failed one, the plan gained a step to fix the cause, and the mark stayed on record as failed."
+  - "We compared the factory with 13 common ways to organize AI agents. The list is our own pick. The factory uses ten of them and lacks three."
 ---
 
 Rover is a robot that searches a house for an object. Claude Code sessions (runs of Anthropic's coding agent) write its code, and I decide what they should build.
@@ -97,6 +98,35 @@ If a worker dies, its orchestrator frees the claim. A fresh worker then starts f
 Orchestrators fill up too, because a session can hold only so much text. Before that happens, an orchestrator writes a short handoff note and a successor takes over the area. The repository holds 242 of these notes.
 
 <figure class="drawing"><img src="../../media/factory/handover.svg" width="720" height="600" loading="lazy" decoding="async" alt="Worker A saves work to the server three times and then stops mid-step. The orchestrator frees the claim, and a fresh worker starts from the last save and finishes. Below, an orchestrator that is nearly full writes a handoff note to its successor."><figcaption>Two kinds of handover. A worker is replaced from its last save, and an orchestrator from its note.</figcaption></figure>
+
+## Ten of 13 common patterns are in it
+
+Other people who build with AI agents use many of the same arrangements, and most have a name. I asked which of them we use.
+
+On January 1, 2027, we listed 13, from [Anthropic's guide to building agents](https://www.anthropic.com/engineering/building-effective-agents), the [Claude Code documentation](https://code.claude.com/docs/en/agents) and a few articles from 2026. The list is our own pick, and another list would give another count. The factory uses these ten.
+
+| Common name | In our factory |
+|---|---|
+| Prompt chaining | A step goes through fixed stages, with checks between them |
+| Routing | Reviews and routine steps go to a smaller model |
+| Parallel work | Each worker has its own copy of the code |
+| Orchestrator and workers | One orchestrator for each area |
+| Hierarchy | The overseeing session runs the orchestrators |
+| Evaluator loop | Work is sent back, at most twice |
+| Review panel | A risky change gets two kinds of review |
+| Shared task board | The plan and its claims |
+| Fresh context | A new session for each step, and handoff notes |
+| Approval gates | My yes for spending, public work and moving the robot |
+
+Three are missing.
+
+- Best of several: a few workers build the same step, and the best result is kept.
+- Agent teams: workers talk to each other. Ours report only to their orchestrator.
+- Scripted runs: a program starts every agent in a set order. In our factory a session decides when to start one.
+
+I then asked for a plan for what came out of the comparison. It would try two of the three. Scripted runs come first, for reviews, because a worker once recorded a review that it had not run.
+
+Best of several comes next, on one step that failed its pass mark. Neither has been tried yet.
 
 ## What it costs
 
